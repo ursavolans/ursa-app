@@ -193,7 +193,7 @@
 /* ── Stars summary ──────────────────────────────────────────────────────── */
 [data-main="spheres"] > [data-slot="summary-box"] {
   top: calc(var(--main-top) - var(--sph-over));
-  bottom: calc(var(--bar) + var(--grip-box));
+  bottom: calc(var(--bar) + var(--grip-box) - var(--under));
   padding-top: var(--sph-over);
 }
 [data-main="spheres"] [data-slot="summary-inner"] {
@@ -205,7 +205,7 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: calc(-1 * var(--sph-over)) 0 0;
+  inset: calc(-1 * var(--sph-over)) 0 calc(-1 * var(--under));
   background: var(--sph-veil);
   -webkit-mask-image: var(--sph-veil-mask);
   mask-image: var(--sph-veil-mask);

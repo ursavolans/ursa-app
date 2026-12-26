@@ -15,13 +15,27 @@ import {
   useRef,
   useState,
 } from "react";
-import { type Finger, type Glide, SLOP, clamp, fingerSpeed, glide } from "~/lib/glide";
+import {
+  type Finger,
+  type Glide,
+  SLOP,
+  clamp,
+  fingerSpeed,
+  glide,
+  reach,
+  soften,
+  speedPast,
+} from "~/lib/glide";
 import { type PulldownScreen, pullClaim, releaseGoal } from "~/lib/pulldown";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** y0 and from: where the finger and the panel were when the pull began, in px */
-type Drag = { y0: number; from: number; finger: Finger; moved: boolean };
+/** One frame, in ms */
+const FRAME = 16;
+
+/** y0 and from: where the finger and the panel were when the pull began, in px; seen: when the panel
+ *  was last put under the finger */
+type Drag = { y0: number; from: number; finger: Finger; moved: boolean; seen: number };
 
 export function Pulldown({
   screen,
@@ -48,7 +62,7 @@ export function Pulldown({
   const panelRef = useRef<HTMLDivElement>(null);
   const gripRef = useRef<HTMLButtonElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  /** Progress, where it goes, full travel in px, free space under the list */
+  /** Progress (outside 0–1 it is past an end), where it goes, full travel in px, free space under the list */
   const at = useRef(0);
   const goal = useRef<0 | 1>(0);
   const span = useRef(0);
@@ -69,7 +83,7 @@ export function Pulldown({
     const scroll = scrollRef.current;
     const panel = panelRef.current;
     if (!scroll || !panel) return;
-    const hidden = at.current * span.current;
+    const hidden = clamp(at.current) * span.current;
     const below = scroll.scrollHeight - pad.current - scroll.scrollTop;
     const more = below > scroll.clientHeight - hidden - 6 && !(whole && at.current > 0.05);
     panel.toggleAttribute("data-scrolled", scroll.scrollTop > 2);
@@ -82,21 +96,26 @@ export function Pulldown({
       const panel = panelRef.current;
       const scroll = scrollRef.current;
       if (!panel || !scroll) return;
-      const y = p * span.current;
+      const seen = soften(p * span.current, 0, span.current);
+      const y = Math.max(0, seen);
+      const inside = Math.min(y, span.current);
+      const height = panel.offsetHeight;
       // The list reaches under the bottom bar by the way the panel went: let its end scroll into view.
       // Sizes are read before anything is written, so that a frame does not lay out the list twice
       if (!whole) {
         if (p) scroll.style.setProperty("--reach", `${span.current}px`);
-        const end = scroll.scrollHeight - scroll.clientHeight - span.current + y;
+        const end = scroll.scrollHeight - scroll.clientHeight - span.current + inside;
         if (p && scroll.scrollTop > end) scroll.scrollTop = Math.max(0, end);
         if (!p) scroll.style.removeProperty("--reach");
       }
       fades();
-      panel.style.transform = p ? `translate3d(0,${y.toFixed(1)}px,0)` : "";
+      // Past its closed place only the top edge rises: a gap would open above the bottom bar
+      const rise = seen < 0 ? ` scaleY(${(1 - seen / height).toFixed(5)})` : "";
+      panel.style.transform = p ? `translate3d(0,${y.toFixed(1)}px,0)${rise}` : "";
       panel.parentElement?.toggleAttribute("data-pulled", p > 0);
       boxRef.current?.style.setProperty("--shown", `${(above.current + y).toFixed(1)}px`);
       for (const el of document.querySelectorAll<HTMLElement>("[data-pull]")) {
-        el.style.setProperty("--pull", p.toFixed(4));
+        el.style.setProperty("--pull", clamp(p).toFixed(4));
         el.style.setProperty("--pull-y", `${y.toFixed(1)}px`);
       }
     },
@@ -124,7 +143,7 @@ export function Pulldown({
       span.current = room;
       return;
     }
-    box.style.maxHeight = `${above.current + room}px`;
+    box.style.maxHeight = `calc(${above.current + room}px + var(--under))`;
     span.current = clamp(inner.offsetHeight - above.current, 0, room);
   }, [whole]);
 
@@ -136,9 +155,10 @@ export function Pulldown({
     return was ? was.glide.speedAt(performance.now() - was.start) : 0;
   }, []);
 
-  /** To one of the ends, going on with the speed of the finger, or of the movement it turns back. */
+  /** To one of the ends, going on with the speed of the finger, or of the movement it turns back.
+   *  `start` is when the panel was at its present place: a throw loses no frame between the two. */
   const settle = useCallback(
-    (to: 0 | 1, speed?: number) => {
+    (to: 0 | 1, speed?: number, start = performance.now()) => {
       const had = halt();
       const main = panelRef.current?.parentElement;
       goal.current = to;
@@ -151,13 +171,12 @@ export function Pulldown({
         main?.removeAttribute("data-moving");
         return apply(to);
       }
-      const start = performance.now();
       run.current = { glide: move, start };
       main?.setAttribute("data-moving", "");
       const step = (now: number) => {
         const t = now - start;
         if (t < move.ms) {
-          apply(Math.max(0, move.at(t) / way));
+          apply(move.at(t) / way);
           anim.current = requestAnimationFrame(step);
           return;
         }
@@ -175,16 +194,17 @@ export function Pulldown({
       halt();
       const finger = fingerSpeed();
       finger.move(y, time);
-      return { y0: y, from: at.current * span.current, finger, moved };
+      return { y0: y, from: at.current * span.current, finger, moved, seen: performance.now() };
     },
     [halt],
   );
 
-  /** The finger moved to y: the panel follows it exactly and stops at both ends. */
+  /** The finger moved to y: the panel follows it exactly and gives a little past both ends. */
   const follow = useCallback(
     (d: Drag, y: number, time: number) => {
       d.finger.move(y, time);
-      apply(clamp((d.from + y - d.y0) / Math.max(1, span.current)));
+      d.seen = performance.now();
+      apply(reach(d.from + y - d.y0, 0, span.current) / Math.max(1, span.current));
     },
     [apply],
   );
@@ -192,7 +212,12 @@ export function Pulldown({
   const release = useCallback(
     (d: Drag, time: number) => {
       const speed = d.finger.at(time);
-      settle(releaseGoal(at.current, speed), speed);
+      const place = at.current * span.current;
+      settle(
+        releaseGoal(at.current, speed),
+        speedPast(speed, place, 0, span.current),
+        Math.max(d.seen, performance.now() - FRAME),
+      );
     },
     [settle],
   );

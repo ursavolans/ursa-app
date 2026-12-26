@@ -413,6 +413,10 @@ html:has([data-main]) [data-slot="navdock"]::before {
   overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
+  /* The summary goes on behind the rounded corners of the panel, also when a throw takes the panel a
+     little past its open place */
+  --under: calc(var(--main-r) + var(--panel-give));
+  padding-bottom: var(--under);
   color: var(--frost-on-sky-ink);
   --k: clamp(0, var(--pull, 0), 1);
   opacity: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));

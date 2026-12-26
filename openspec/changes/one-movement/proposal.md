@@ -7,6 +7,7 @@ The summary panels and the sheets answer one gesture in five different ways, sta
 ## What Changes
 
 - One movement for the summary panels of Today, Projects and Spheres, for every bottom sheet and for the menu of a sphere (`docs/design-reference.md`, Motion).
+- A flick ends softly: the panel or the sheet passes its place a little and comes back.
 - A pull goes on with the speed of the finger; a pull that stopped before the finger was lifted is not a flick.
 - A sheet can be caught while it comes in, and its backdrop answers the finger.
 

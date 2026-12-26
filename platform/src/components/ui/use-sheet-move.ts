@@ -1,7 +1,8 @@
 // Movement of a sheet and of the menu of a sphere (#723): it comes from below, follows the finger down and
-// stretches a little when pulled up, can be caught while it comes in, goes on with the speed it was let go
-// with, and its backdrop lightens on the way. The movement is the one of the summary panels (lib/glide.ts). The sheet stays mounted until it has
-// left. With Reduce Motion it follows the finger and changes at once otherwise.
+// gives a little when pulled up, can be caught while it comes in, goes on with the speed it was let go
+// with, and its backdrop lightens on the way. The movement is the one of the summary panels (lib/glide.ts).
+// The sheet stays mounted until it has left. With Reduce Motion it follows the finger and changes at once
+// otherwise.
 import { type RefCallback, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   FLICK,
@@ -11,7 +12,9 @@ import {
   fingerSpeed,
   glide,
   glideFrames,
-  stretch,
+  reach,
+  soften,
+  speedPast,
 } from "~/lib/glide";
 
 // Pulled down by more than this, in px, the sheet closes; a flick closes it from a shorter way (#534).
@@ -21,9 +24,14 @@ const FLICK_MIN = 40;
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** The backdrop of a sheet that leaves goes out no faster than this, in ms */
+const DIM = 240;
+
 /** Below its place the sheet moves; above it only its top edge rises, so that no gap opens under it. */
-const seen = (y: number, height: number) =>
-  y < 0 ? `scaleY(${(1 - y / height).toFixed(5)})` : `translateY(${y.toFixed(2)}px)`;
+function look(place: number, height: number) {
+  const y = soften(place, 0, Infinity);
+  return `translateY(${Math.max(0, y).toFixed(2)}px) scaleY(${(1 - Math.min(0, y) / height).toFixed(5)})`;
+}
 
 /** Moves one sheet and its backdrop; place 0 is the open sheet, further places lie below it. */
 function mover(sheet: HTMLElement, backdrop: () => HTMLElement | null) {
@@ -39,7 +47,7 @@ function mover(sheet: HTMLElement, backdrop: () => HTMLElement | null) {
 
   const put = (y: number) => {
     place = y;
-    sheet.style.transform = y ? seen(y, sheet.offsetHeight) : "";
+    sheet.style.transform = y ? look(y, sheet.offsetHeight) : "";
     const el = backdrop();
     if (el) el.style.opacity = y > 0 ? String(light(y, away())) : "";
   };
@@ -56,24 +64,30 @@ function mover(sheet: HTMLElement, backdrop: () => HTMLElement | null) {
     return glide.speedAt(t);
   };
 
-  const go = (to: number, speed: number, rest: number, then?: () => void) => {
+  const go = (to: number, speed: number, then?: () => void) => {
     const whole = away();
     const height = sheet.offsetHeight;
-    const g = glide(place, to, speed, rest);
     const from = place;
+    // The last part of the way out is only the shadow
+    const g = glide(from, to, speed, to ? { rest: whole * 0.02, once: true } : {});
     put(to);
-    if (from === to || calm()) return then?.();
-    const timing = { duration: g.ms };
+    if (!g.ms || calm()) return then?.();
     const move = sheet.animate(
-      glideFrames(g, (y) => ({ transform: seen(from < 0 ? Math.min(y, -1e-6) : y, height) })),
-      timing,
+      glideFrames(g, (y) => ({ transform: look(y, height) })),
+      g.ms,
     );
-    const fade = backdrop()?.animate(
-      glideFrames(g, (y) => ({ opacity: light(y, whole) })),
-      timing,
-    );
+    const fade = to
+      ? backdrop()?.animate([{ opacity: light(from, whole) }, { opacity: 0 }], {
+          duration: Math.max(DIM, g.ms),
+          easing: "ease-out",
+        })
+      : backdrop()?.animate(
+          glideFrames(g, (y) => ({ opacity: light(y, whole) })),
+          g.ms,
+        );
     run = { sheet: move, backdrop: fade, glide: g };
-    move.onfinish = () => {
+    const last = to && fade ? fade : move;
+    last.onfinish = () => {
       if (run?.sheet !== move) return;
       run = null;
       then?.();
@@ -86,12 +100,10 @@ function mover(sheet: HTMLElement, backdrop: () => HTMLElement | null) {
     place: () => place,
     /** Below the screen, before it is painted for the first time */
     hide: () => put(away()),
-    come: (speed = halt()) => go(0, speed, 0.5),
+    come: (speed = halt()) => go(0, speed),
     leave: (speed: number, then: () => void) => {
       const had = halt();
-      const whole = away();
-      // The last part of the way is only the shadow
-      go(whole, speed || had, whole * 0.02, then);
+      go(away(), speed || had, then);
     },
   };
 }
@@ -209,7 +221,7 @@ function usePull(
       }
       pulled = y - y0;
       const place = from + pulled;
-      m.put(place > 0 ? place : -stretch(-place));
+      m.put(reach(place, 0, Infinity));
       if (e.cancelable) e.preventDefault();
     };
     const end = (e: Event) => {
@@ -219,7 +231,7 @@ function usePull(
       if (!taken || !m) return;
       const speed = finger.at(e.timeStamp);
       const leaves = speed > FLICK ? pulled > FLICK_MIN : speed > -FLICK && pulled > CLOSE_AT;
-      if (!leaves) return m.come(speed);
+      if (!leaves) return m.come(speedPast(speed, m.place(), 0, Infinity));
       now.current.onClose(speed);
       // The caller may keep the sheet open
       requestAnimationFrame(() => {

@@ -5,7 +5,7 @@ How the summary panels of Today, Projects and Spheres, the bottom sheets and the
 ## ADDED Requirements
 
 ### Requirement: One movement
-The summary panels, the bottom sheets and the menu of a sphere SHALL open and close with the same movement, which starts without a jump and never passes its end. Source: `docs/design-reference.md`, Motion.
+The summary panels, the bottom sheets and the menu of a sphere SHALL open and close with the same movement, which starts without a jump and, after a tap or a slow pull, stands still at its end. Source: `docs/design-reference.md`, Motion.
 
 #### Scenario: Ways of different length
 - **WHEN** a short and a tall sheet open after a tap
@@ -21,7 +21,11 @@ A panel or a sheet that is let go SHALL continue with the speed of the finger. A
 
 #### Scenario: A flick
 - **WHEN** the handle of a sheet is pulled down fast and let go after a short way
-- **THEN** the sheet closes, and sooner than after a tap
+- **THEN** the sheet goes on at the speed of the finger and closes
+
+#### Scenario: A flick ends softly
+- **WHEN** the panel is flicked open or closed
+- **THEN** it passes its end by a few pixels and comes back, and neither a gap nor a seam shows
 
 #### Scenario: A pull that stopped
 - **WHEN** the handle is pulled down fast for a short way, held still and let go

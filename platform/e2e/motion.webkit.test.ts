@@ -147,7 +147,7 @@ test("the backdrop lightens under the finger; a flick back up keeps the sheet (#
   expect(await openSheet().count()).toBe(1);
 }, 30_000);
 
-test("pulled up, a sheet stretches a little and stays on the bottom edge (#723)", async () => {
+test("pulled up, a sheet gives a little and stays on the bottom edge (#723)", async () => {
   const home = (await openSheet().boundingBox())!;
   await touchHandle(
     [
@@ -159,7 +159,7 @@ test("pulled up, a sheet stretches a little and stays on the bottom edge (#723)"
   );
   const box = (await openSheet().boundingBox())!;
   expect(home.y - box.y).toBeGreaterThan(8);
-  expect(home.y - box.y).toBeLessThan(32);
+  expect(home.y - box.y).toBeLessThan(16);
   expect(box.y + box.height).toBeCloseTo(home.y + home.height, 0);
   await openSheet().dispatchEvent("touchend");
   await stands();

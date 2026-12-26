@@ -86,7 +86,7 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: calc(-1 * var(--pd-gap)) 0 0;
+  inset: calc(-1 * var(--pd-gap)) 0 calc(-1 * var(--under));
   background: var(--pd-veil);
   -webkit-mask-image: var(--pd-veil-mask);
   mask-image: var(--pd-veil-mask);
