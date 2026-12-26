@@ -179,10 +179,13 @@ test("a thrown panel passes its end softly and comes back, without a gap (#723)"
       const panel = document.querySelector<HTMLElement>('[data-slot="panel"]')!;
       const target = panel.querySelector('[data-slot="modes"]')!;
       const y0 = target.getBoundingClientRect().top + 5;
+      // The touches keep their own time: the speed of the throw does not depend on the machine
+      let time = performance.now();
       const fire = (type: string, y: number) => {
         const t = { identifier: 7, target, clientX: 195, clientY: y };
         const e = new Event(type, { bubbles: true, cancelable: true });
         Object.defineProperty(e, "touches", { value: type === "touchend" ? [] : [t] });
+        Object.defineProperty(e, "timeStamp", { value: (time += 16) });
         target.dispatchEvent(e);
       };
       fire("touchstart", y0);
