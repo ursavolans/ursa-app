@@ -268,3 +268,47 @@ test("the flower behind the last tile is seen through it (#749)", async () => {
     await browser.close();
   }
 }, 45_000);
+
+// A tile inside an element that is not fully opaque has nothing to filter: it is pale during the entrance
+// and turns darker at once at the end (#752). Stop the entrance just before its end and compare with rest.
+test("the glass of the tiles works during the entrance of Menu too (#752)", async () => {
+  const browser = await chromium.launch();
+  try {
+    const target = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await signIn(target);
+    await target.goto(E2E_URL + "/spheres");
+    await target.waitForLoadState("networkidle");
+    // The living layers move and come in slowly by themselves
+    await target.addStyleTag({
+      content:
+        '[data-slot^="sky-"]{visibility:hidden!important}[data-slot="view"][data-enter] *{animation-play-state:paused!important}',
+    });
+    await target.locator('[data-slot="nav"] a[href="/menu"]').click();
+    await target.locator('[data-slot="view"][data-enter] [data-menu-tile="notes"]').waitFor();
+    const seek = (ms: number) =>
+      target.locator('[data-slot="view"]').evaluate((el, ms) => {
+        const all = el
+          .getAnimations({ subtree: true })
+          .filter((a) => (a as CSSAnimation).animationName === "glass-enter");
+        for (const a of all) a.currentTime = ms;
+        return all.length;
+      }, ms);
+    const box = (await target.locator('[data-menu-tile="habits"]').boundingBox())!;
+    // The corner of the tile: no icon and no name
+    const clip = { x: Math.round(box.x) + 20, y: Math.round(box.y) + 40, width: 30, height: 40 };
+    const mean = async () => {
+      const red = await redChannel(target, clip);
+      return red.reduce((sum, v) => sum + v, 0) / red.length;
+    };
+    expect(await seek(245)).toBeGreaterThan(0);
+    const before = await mean();
+    await seek(250);
+    const after = await mean();
+    expect(Math.abs(before - after)).toBeLessThan(2);
+    // The same place without the glass: the check sees the difference
+    await target.addStyleTag({ content: "[data-menu-tile]{backdrop-filter:none!important}" });
+    expect(Math.abs((await mean()) - after)).toBeGreaterThan(8);
+  } finally {
+    await browser.close();
+  }
+}, 45_000);
