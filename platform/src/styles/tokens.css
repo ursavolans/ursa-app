@@ -268,8 +268,8 @@
       rgba(34, 54, 82, 0.95)
     );
   /* Cold light passes through Frosted glass: indigo at contact, lake blue further out. */
-  --glass-contact: 24 46 106;
-  --glass-cast: 17 67 132;
+  --glass-contact: 37 50 82;
+  --glass-cast: 45 70 104;
   --sheet-sh:
     inset 0 1px rgba(245, 248, 255, 0.38), inset 0 6px 7px -6px rgba(202, 235, 255, 0.36),
     inset 0 10px 9px -8px rgb(var(--glass-contact) / 0.24),
