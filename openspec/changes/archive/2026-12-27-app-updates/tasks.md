@@ -11,7 +11,7 @@
 - [x] 2.1 Write the rules in `src/lib/app-version.ts`; verify in `app-version.test.ts`: same version, another version, quiet or not, a version tried before, an answer that is not a name, no storage
 - [x] 2.2 Count the writes on their way in `serverFnFetch` (`src/lib/writes.ts`); verify in a unit test that a failed write leaves the count too and that the count falls a second after the last answer
 - [x] 2.3 Ask on the return and load at a quiet moment (`src/components/shell/use-app-version.ts`, used by `_app.tsx`); verify in `e2e/app-version.webkit.test.ts`: a return with another version keeps the screen, the same version does not reload, a running timer goes on
-- [x] 2.4 Wait while something is open, typed, being saved or touched, and load after the next change of section; verify in `e2e/app-version.webkit.test.ts` with an open form, a query in Search, a write held back, a message and a late answer
+- [x] 2.4 Wait while something is open, typed, being saved or touched, and load after the next change of section; verify in `e2e/app-version.webkit.test.ts` with an open form, a query in Search, a write held back, a message, a screen that is still opening and a late answer
 - [x] 2.5 Never reload twice for one version, without a connection or for a wrong answer; verify in `e2e/app-version.webkit.test.ts`
 - [x] 2.6 Hold back the failures of reads that the reload cuts off; verify in `e2e/app-version.webkit.test.ts` with slow records and a slow page that no error is shown
 - [x] 2.7 Carry the drafts of closed sheets over an update (`src/lib/drafts.ts`, used by the nine forms); verify in `drafts.test.ts` the way there and back, a form loaded later and a storage that is full, and in `e2e/app-version.webkit.test.ts` with quick add and a project note

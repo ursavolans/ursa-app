@@ -72,7 +72,13 @@ export function useAppVersion() {
     let repeat = 0;
 
     const quiet = () =>
-      !touched && !covered() && !typed() && !isWriting() && queries.isMutating() === 0;
+      !touched &&
+      !covered() &&
+      !typed() &&
+      !isWriting() &&
+      queries.isMutating() === 0 &&
+      // Code of a screen that is cut off makes the router reload as well, and it does so only once
+      router.state.status === "idle";
     const stop = () => {
       asking?.abort();
       window.clearTimeout(repeat);

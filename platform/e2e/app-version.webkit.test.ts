@@ -145,6 +145,26 @@ test("an open form stays; the next section brings the update, and the text is st
   await noSheet();
 }, 60_000);
 
+test("a return while a screen is still opening: the update waits for it", async () => {
+  await page.goto(E2E_URL + "/");
+  await page.waitForLoadState("networkidle");
+  const code = /projects\.index/;
+  await page.route(code, async (route) => {
+    await Bun.sleep(1_200);
+    await route.fallback().catch(() => {});
+  });
+  reloads = loads = 0;
+  deploy();
+  await link(copy.nav.projects).click();
+  await comeBack();
+  await until(() => asked > 0);
+  await page.waitForTimeout(300);
+  expect(reloads).toBe(0);
+  await reloaded();
+  expect(new URL(page.url()).pathname).toBe("/projects");
+  await page.unroute(code);
+}, 40_000);
+
 test("the reload cuts off reads that are running, and the old screen says nothing about it", async () => {
   await page.goto(E2E_URL + "/");
   await page.waitForLoadState("networkidle");
@@ -214,7 +234,7 @@ test("a write on its way and the message about its failure are waited for", asyn
   expect(await message().count()).toBe(0);
 
   letGo();
-  await message().filter({ hasText: "Not saved" }).waitFor();
+  await message().filter({ hasText: copy.errors.saveFailedPrefix }).waitFor();
   await page.waitForTimeout(1_100);
   await comeBack();
   await stays(2);

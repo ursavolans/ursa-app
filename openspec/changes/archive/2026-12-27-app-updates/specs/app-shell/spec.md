@@ -30,7 +30,7 @@ When the owner returns to the application and the server has another version tha
 - **THEN** the timer goes on with the time it had
 
 ### Requirement: An update waits for a quiet moment
-The application SHALL NOT load a new version while something is open over the screen, text is typed in a field, a change is being saved or waits for its turn, a message is shown, or after the owner has touched the screen since the return. Source: `docs/design-spec.md` 2.5.
+The application SHALL NOT load a new version while something is open over the screen, text is typed in a field, a change is being saved or waits for its turn, a message is shown, another screen is still opening, or after the owner has touched the screen since the return. Source: `docs/design-spec.md` 2.5.
 
 #### Scenario: An open form
 - **GIVEN** the form of a new task is open with a typed name
@@ -51,6 +51,11 @@ The application SHALL NOT load a new version while something is open over the sc
 - **GIVEN** a message says that a change was not saved
 - **WHEN** another version is found
 - **THEN** it is not loaded while the message is shown
+
+#### Scenario: A screen is still opening
+- **GIVEN** the owner has chosen Projects and its code is still being loaded
+- **WHEN** another version is found
+- **THEN** it is loaded once, after Projects has opened
 
 #### Scenario: The owner is already using the screen
 - **GIVEN** the answer about the version comes late
