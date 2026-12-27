@@ -25,7 +25,7 @@ A panel or a sheet that is let go SHALL continue with the speed of the finger. A
 
 #### Scenario: A flick ends softly
 - **WHEN** the panel is flicked open or closed
-- **THEN** it passes its end by a few pixels and comes back, and neither a gap nor a seam shows
+- **THEN** it slows down evenly, passes its end by no more than 3 px, comes back once, and neither a gap nor a seam shows
 
 #### Scenario: A pull that stopped
 - **WHEN** the handle is pulled down fast for a short way, held still and let go
@@ -45,7 +45,7 @@ A sheet SHALL follow the finger from the place where it is, also while it comes 
 
 #### Scenario: Pulled up
 - **WHEN** an open sheet is pulled up
-- **THEN** its top edge rises a little and its lower edge stays
+- **THEN** it rises by a few pixels without being stretched, and no gap opens under it
 
 #### Scenario: Backdrop
 - **WHEN** a sheet is pulled down and held

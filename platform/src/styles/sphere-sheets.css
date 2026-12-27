@@ -22,7 +22,6 @@
   background: var(--smenu-bg);
   box-shadow: var(--smenu-sh);
   color: var(--ink);
-  transform-origin: bottom;
 }
 [data-slot="smenu-head"] {
   display: flex;

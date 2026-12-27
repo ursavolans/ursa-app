@@ -21,35 +21,36 @@ describe("glide", () => {
 
   test("goes on with the speed of the finger", () => {
     for (const speed of [0.1, 0.6, 1.5, 4]) {
-      const g = glide(100, 300, speed);
-      expect((g.at(1) - g.at(0)) / 1).toBeCloseTo(speed, 1);
+      const g = glide(100, 400, speed);
+      expect((g.at(0.1) - g.at(0)) / 0.1).toBeCloseTo(speed, 1);
       expect(g.speedAt(0)).toBeCloseTo(speed);
     }
   });
 
-  test("stands still at its goal after a tap and after a slow pull", () => {
-    for (const speed of [0, 0.2, FLICK])
-      for (const from of [40, 200, 290])
-        expect(Math.max(...places(glide(from, 300, speed)))).toBeLessThan(301.5);
+  test("near its goal it takes only the speed that the rest of the way takes up softly", () => {
+    expect(glide(260, 300, 4).speedAt(0)).toBeLessThan(1.5);
+    expect(glide(299, 300, 4).speedAt(0)).toBeLessThan(0.3);
   });
 
-  test("a throw passes its goal softly and comes back, the harder the further", () => {
-    const past = [0.6, 1.5, 3, 4].map((v) => Math.max(...places(glide(150, 300, v))) - 300);
-    expect(past).toEqual([...past].sort((a, b) => a - b));
-    expect(past[0]!).toBeGreaterThan(1);
-    expect(past[3]!).toBeLessThan(60);
-    for (const v of [0.6, 1.5, 3, 60]) {
-      const g = glide(150, 300, v);
-      expect(g.at(g.ms)).toBe(300);
-      expect(soften(Math.max(...places(g)), 0, 300) - 300).toBeLessThan(GIVE);
-    }
+  test("a tap stands still at its goal, a throw passes it by a hair and does not swing", () => {
+    expect(Math.max(...places(glide(0, 300)))).toBeLessThanOrEqual(300);
+    for (const left of [0, 5, 40, 95, 150, 260])
+      for (const v of [0.2, 0.6, 1.5, 3, 60]) {
+        const way = places(glide(300 - left, 300, v));
+        const top = Math.max(...way);
+        expect(soften(top, 0, 300) - 300).toBeLessThan(3);
+        // One way there and one way back
+        const back = way.slice(way.indexOf(top));
+        expect(back).toEqual([...back].sort((a, b) => b - a));
+      }
   });
 
-  test("a throw is not cut off: it loses its speed bit by bit", () => {
-    for (const v of [1, 2, 3, 4]) {
-      const g = glide(150, 300, v);
+  test("a throw loses its speed bit by bit", () => {
+    for (const left of [40, 95, 200]) {
+      const g = glide(300 - left, 300, 3);
+      const v = g.speedAt(0);
       for (let t = 0; t < g.ms - 17; t += 1)
-        expect(Math.abs(g.speedAt(t + 16) - g.speedAt(t))).toBeLessThan(0.45 * v);
+        expect(Math.abs(g.speedAt(t + 16) - g.speedAt(t))).toBeLessThan(0.5 * v);
     }
   });
 
@@ -162,8 +163,8 @@ describe("past an end of the way", () => {
     expect(speedPast(-2, -GIVE, 0, 260)).toBe(-1);
     expect(speedPast(-2, 260 + GIVE, 0, 260)).toBe(-2);
   });
-  test("the summary goes on as far below the panel", async () => {
+  test("what lies behind an edge goes on as far", async () => {
     const css = await Bun.file(`${import.meta.dir}/../styles/tokens.css`).text();
-    expect(css).toContain(`--panel-give: ${GIVE}px;`);
+    expect(css).toContain(`--give: ${GIVE}px;`);
   });
 });

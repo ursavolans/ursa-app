@@ -1,7 +1,7 @@
 // The one movement of everything that slides under a finger: the summary panels of Today, Projects and
 // Spheres, the sheets and the menu of a sphere (#723). A spring that starts with the speed of the finger:
-// it stands still at its goal after a tap and passes it softly after a throw; what counts as a flick, and
-// how an end of the way gives.
+// it stands still at its goal after a tap and passes it by a hair after a throw; what counts as a flick,
+// and how an end of the way gives.
 // Pure functions in px and ms; components/shell/pulldown.tsx and components/ui/use-sheet-move.ts move
 // things by them. Numbers: docs/design-reference.md, Motion.
 
@@ -12,19 +12,13 @@ export const SLOP = 6;
 /** From this speed, in px/ms, the finger throws: the direction decides and not the place */
 export const FLICK = 0.35;
 
-type Spring = {
-  /** How fast the spring answers, in ms */
-  response: number;
-  /** 1 stops without passing the goal, less than 1 passes it a little and comes back */
-  damping: number;
-};
-/** After a tap or a slow pull: any way looks finished after about 320 ms */
-const CALM: Spring = { response: 300, damping: 0.99 };
-/** After a throw: looser, so that the speed is taken up softly instead of being cut off at the end */
-const THROWN: Spring = { response: 400, damping: 0.8 };
-/** Out of sight: as loose as a throw, but slows down on the way out */
-const OUT: Spring = { response: 400, damping: 0.99 };
-/** Speed that a throw may bring along, in px/ms */
+/** How fast the spring answers, in ms: after a tap or a slow pull any way looks finished after about
+ *  320 ms, after a throw it slows down longer */
+const CALM = 300;
+const THROWN = 360;
+/** So far beyond its goal, in ms of the spring, a throw may aim: it passes the goal by 2 or 3 px */
+const AIM = 10;
+/** The fastest throw, in px/ms */
 const FASTEST = 4;
 const LONGEST = 900;
 
@@ -38,9 +32,10 @@ export type Glide = {
 };
 
 /**
- * Movement from one place to another that goes on with the given speed (px/ms, downward positive).
- * `rest` is the part of the way, in px, that may be cut off at the end. With `once` it ends as soon as it
- * arrives: for a sheet that leaves the screen.
+ * Movement from one place to another that goes on with the given speed (px/ms, downward positive). It
+ * brings along only as much speed as the rest of the way can take up softly: with more it would hit the
+ * end or swing. `rest` is the part of the way, in px, that may be cut off at the end. With `once` it ends
+ * as soon as it arrives: for a sheet that leaves the screen.
  */
 export function glide(
   from: number,
@@ -49,17 +44,11 @@ export function glide(
   { rest = 0.5, once = false }: { rest?: number; once?: boolean } = {},
 ): Glide {
   const way = from - to;
-  const start = clamp(speed, -FASTEST, FASTEST);
-  const { response, damping } = Math.abs(start) <= FLICK ? CALM : once ? OUT : THROWN;
-  const rate = (2 * Math.PI) / response;
-  const fade = damping * rate;
-  const turn = rate * Math.sqrt(1 - damping * damping);
-  const push = (start + fade * way) / turn;
-  const left = (t: number) =>
-    (way * Math.cos(turn * t) + push * Math.sin(turn * t)) * Math.exp(-fade * t);
-  const slope = (t: number) =>
-    turn * (push * Math.cos(turn * t) - way * Math.sin(turn * t)) * Math.exp(-fade * t) -
-    fade * left(t);
+  const rate = (2 * Math.PI) / (Math.abs(speed) > FLICK ? THROWN : CALM);
+  const most = Math.min(FASTEST, rate * (Math.abs(way) * 1.45 + AIM));
+  const start = clamp(speed, -most, most);
+  const push = start + rate * way;
+  const left = (t: number) => (way + push * t) * Math.exp(-rate * t);
   let ms = 0;
   for (let t = 0; t < LONGEST; t += 1) {
     const now = left(t);
@@ -69,7 +58,8 @@ export function glide(
   return {
     ms,
     at: (t) => (t >= ms ? to : to + left(Math.max(0, t))),
-    speedAt: (t) => (t >= ms ? 0 : slope(Math.max(0, t))),
+    speedAt: (t) =>
+      t >= ms ? 0 : push * Math.exp(-rate * Math.max(0, t)) - rate * left(Math.max(0, t)),
   };
 }
 
@@ -102,9 +92,9 @@ export function fingerSpeed() {
 }
 export type Finger = ReturnType<typeof fingerSpeed>;
 
-/** Past an end of its way a thing goes on ever harder and never further than this, in px.
- *  The summary goes on as far below the panel (--panel-give in styles/tokens.css) */
-export const GIVE = 16;
+/** Past an end of its way a thing goes on ever harder and never further than this, in px. What lies
+ *  behind the edge goes on as far (--give in styles/tokens.css) */
+export const GIVE = 8;
 /** A finger further past the end than this moves nothing more */
 const PAST = GIVE * 3;
 

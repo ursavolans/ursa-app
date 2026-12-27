@@ -96,9 +96,10 @@
   --text-act: var(--fs-act);
   --text-btn: var(--fs-btn);
   --text-toast: var(--fs-toast);
-  --spacing-sheet: var(--sheet-max-h);
-  --spacing-sheet-task: var(--sheet-task-max-h);
-  --spacing-sheet-inbox: var(--sheet-inbox-h);
+  /* A sheet goes on below the edge of the screen by --give */
+  --spacing-sheet: calc(var(--sheet-max-h) + var(--give));
+  --spacing-sheet-task: calc(var(--sheet-task-max-h) + var(--give));
+  --spacing-sheet-inbox: calc(var(--sheet-inbox-h) + var(--give));
   --spacing-grab-w: var(--grab-w);
   --spacing-grab-h: var(--grab-h);
   --spacing-menu-w: var(--menu-w);

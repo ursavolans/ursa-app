@@ -147,7 +147,7 @@ test("the backdrop lightens under the finger; a flick back up keeps the sheet (#
   expect(await openSheet().count()).toBe(1);
 }, 30_000);
 
-test("pulled up, a sheet gives a little and stays on the bottom edge (#723)", async () => {
+test("pulled up, a sheet gives a little and opens no gap under it (#723)", async () => {
   const home = (await openSheet().boundingBox())!;
   await touchHandle(
     [
@@ -158,9 +158,11 @@ test("pulled up, a sheet gives a little and stays on the bottom edge (#723)", as
     false,
   );
   const box = (await openSheet().boundingBox())!;
-  expect(home.y - box.y).toBeGreaterThan(8);
-  expect(home.y - box.y).toBeLessThan(16);
-  expect(box.y + box.height).toBeCloseTo(home.y + home.height, 0);
+  expect(home.y - box.y).toBeGreaterThan(3);
+  expect(home.y - box.y).toBeLessThan(8);
+  // It is moved and not stretched, and its lower edge stays below the screen
+  expect(box.height).toBeCloseTo(home.height, 0);
+  expect(box.y + box.height).toBeGreaterThan(page.viewportSize()!.height);
   await openSheet().dispatchEvent("touchend");
   await stands();
 }, 30_000);

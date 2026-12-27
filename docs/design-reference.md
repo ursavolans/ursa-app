@@ -164,8 +164,8 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 | Movement | Value |
 | --- | --- |
 | Summary panel, bottom sheet, menu of a sphere | one movement for all, in both themes: a spring, response 300 ms, that stops without passing its goal, so that any way looks finished after about 320 ms; it starts from rest after a tap and with the speed of the finger after a pull (proposed) |
-| The same after a flick | a looser spring, response 400 ms, damping 80 %: it takes up the speed bit by bit, passes the goal a little and comes back. A sheet that leaves the screen slows down on the way and does not come back (proposed) |
-| Past an end | the panel at both ends and a sheet above its place go on ever harder, never further than 16 px, under the finger and after a flick; above its place only the top edge rises, the lower edge stays on the screen edge (proposed) |
+| The same after a flick | response 360 ms; it brings along only as much speed as the rest of the way can take up softly, passes the goal by 2–3 px at most, returns once and does not swing. A sheet that leaves the screen slows down on the way and does not come back (proposed) |
+| Past an end | under the finger the panel at both ends and a sheet above its place go on ever harder, never further than 8 px. They move as they are and are never stretched: the panel goes on under the bottom bar, a sheet below the edge of the screen, the summary under the panel (proposed) |
 | Summary panel under the finger | follows exactly between its ends; can be caught and reversed at any point; let go, it takes the nearer end |
 | Bottom sheet under the finger | follows exactly down; can be caught while it comes in (proposed); closes when pulled down more than 110 px |
 | Flick | faster than 0.35 px/ms over the last 77 ms; it decides by its direction. A finger that stood longer before it was lifted makes no flick (proposed) |

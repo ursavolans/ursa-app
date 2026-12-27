@@ -125,11 +125,12 @@ html:has([data-main]) {
 [data-main] > [data-slot="panel"] {
   position: absolute;
   z-index: 4;
-  inset: var(--main-top) 0 var(--bar);
+  /* It goes on under the opaque bottom bar: no gap opens there when it rises past its place */
+  inset: var(--main-top) 0 calc(var(--bar) - var(--give));
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: 0;
+  padding: 0 0 var(--give);
   border: 0;
   border-radius: var(--main-r) var(--main-r) 0 0;
   background: var(--main-lines, none), var(--main-grain), var(--main-panel);
@@ -415,7 +416,7 @@ html:has([data-main]) [data-slot="navdock"]::before {
   scrollbar-width: none;
   /* The summary goes on behind the rounded corners of the panel, also when a throw takes the panel a
      little past its open place */
-  --under: calc(var(--main-r) + var(--panel-give));
+  --under: calc(var(--main-r) + var(--give));
   padding-bottom: var(--under);
   color: var(--frost-on-sky-ink);
   --k: clamp(0, var(--pull, 0), 1);

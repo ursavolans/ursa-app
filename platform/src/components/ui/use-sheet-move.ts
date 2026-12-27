@@ -27,11 +27,7 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 /** The backdrop of a sheet that leaves goes out no faster than this, in ms */
 const DIM = 240;
 
-/** Below its place the sheet moves; above it only its top edge rises, so that no gap opens under it. */
-function look(place: number, height: number) {
-  const y = soften(place, 0, Infinity);
-  return `translateY(${Math.max(0, y).toFixed(2)}px) scaleY(${(1 - Math.min(0, y) / height).toFixed(5)})`;
-}
+const look = (place: number) => `translateY(${soften(place, 0, Infinity).toFixed(2)}px)`;
 
 /** Moves one sheet and its backdrop; place 0 is the open sheet, further places lie below it. */
 function mover(sheet: HTMLElement, backdrop: () => HTMLElement | null) {
@@ -47,7 +43,7 @@ function mover(sheet: HTMLElement, backdrop: () => HTMLElement | null) {
 
   const put = (y: number) => {
     place = y;
-    sheet.style.transform = y ? look(y, sheet.offsetHeight) : "";
+    sheet.style.transform = y ? look(y) : "";
     const el = backdrop();
     if (el) el.style.opacity = y > 0 ? String(light(y, away())) : "";
   };
@@ -66,14 +62,13 @@ function mover(sheet: HTMLElement, backdrop: () => HTMLElement | null) {
 
   const go = (to: number, speed: number, then?: () => void) => {
     const whole = away();
-    const height = sheet.offsetHeight;
     const from = place;
     // The last part of the way out is only the shadow
     const g = glide(from, to, speed, to ? { rest: whole * 0.02, once: true } : {});
     put(to);
     if (!g.ms || calm()) return then?.();
     const move = sheet.animate(
-      glideFrames(g, (y) => ({ transform: look(y, height) })),
+      glideFrames(g, (y) => ({ transform: look(y) })),
       g.ms,
     );
     const fade = to

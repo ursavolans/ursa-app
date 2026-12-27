@@ -171,7 +171,7 @@ test("handle: a pull that stopped before the finger was lifted is not a flick (#
   await waitClosed();
 }, 30_000);
 
-test("a thrown panel passes its end softly and comes back, without a gap (#723)", async () => {
+test("a thrown panel passes its end by a hair and comes back, without a gap (#723)", async () => {
   /** Throws the panel by touch on the row under the handle; places of its edges from there on. */
   const thrown = (way: number) =>
     page.evaluate(async (way) => {
@@ -208,17 +208,16 @@ test("a thrown panel passes its end softly and comes back, without a gap (#723)"
   const down = await thrown(180);
   await waitOpen();
   const past = Math.max(...down.map((s) => s.top)) - (await top());
-  expect(past).toBeGreaterThan(2);
-  expect(past).toBeLessThan(16);
+  expect(past).toBeGreaterThan(0.5);
+  expect(past).toBeLessThan(5);
 
   const up = await thrown(-180);
   await waitClosed();
   const over = (await top()) - Math.min(...up.map((s) => s.top));
-  expect(over).toBeGreaterThan(1);
-  expect(over).toBeLessThan(16);
-  // The lower edge does not rise with it: nothing opens above the bottom bar
-  const end = up.at(-1)!.bottom;
-  expect(Math.min(...up.map((s) => s.bottom))).toBeGreaterThan(end - 1);
+  expect(over).toBeLessThan(5);
+  // Its lower edge stays under the bottom bar
+  const bar = (await page.locator('[data-slot="navdock"]').boundingBox())!.y;
+  expect(Math.min(...up.map((s) => s.bottom))).toBeGreaterThan(bar);
 }, 30_000);
 
 test("header stays fixed: list scrolls inside panel, not page", async () => {

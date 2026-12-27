@@ -96,10 +96,8 @@ export function Pulldown({
       const panel = panelRef.current;
       const scroll = scrollRef.current;
       if (!panel || !scroll) return;
-      const seen = soften(p * span.current, 0, span.current);
-      const y = Math.max(0, seen);
-      const inside = Math.min(y, span.current);
-      const height = panel.offsetHeight;
+      const y = soften(p * span.current, 0, span.current);
+      const inside = clamp(y, 0, span.current);
       // The list reaches under the bottom bar by the way the panel went: let its end scroll into view.
       // Sizes are read before anything is written, so that a frame does not lay out the list twice
       if (!whole) {
@@ -109,9 +107,7 @@ export function Pulldown({
         if (!p) scroll.style.removeProperty("--reach");
       }
       fades();
-      // Past its closed place only the top edge rises: a gap would open above the bottom bar
-      const rise = seen < 0 ? ` scaleY(${(1 - seen / height).toFixed(5)})` : "";
-      panel.style.transform = p ? `translate3d(0,${y.toFixed(1)}px,0)${rise}` : "";
+      panel.style.transform = p ? `translate3d(0,${y.toFixed(1)}px,0)` : "";
       panel.parentElement?.toggleAttribute("data-pulled", p > 0);
       boxRef.current?.style.setProperty("--shown", `${(above.current + y).toFixed(1)}px`);
       for (const el of document.querySelectorAll<HTMLElement>("[data-pull]")) {
@@ -135,7 +131,7 @@ export function Pulldown({
       main.style.setProperty("--under-dock", `${Math.round(under)}px`);
     }
     pad.current = parseFloat(getComputedStyle(scroll).paddingBottom) || 0;
-    const room = Math.max(0, panel.offsetHeight - scroll.offsetTop);
+    const room = scroll.offsetHeight;
     const box = boxRef.current;
     const inner = innerRef.current;
     above.current = box ? panel.offsetTop - box.offsetTop : 0;

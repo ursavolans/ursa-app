@@ -243,7 +243,7 @@ export function SheetFrame({
               el?.focus();
             }}
             className={cn(
-              "fixed inset-x-0 bottom-(--sheet-bottom) z-9 mx-auto flex max-h-sheet w-[min(var(--app-width),100%)] flex-col overflow-hidden rounded-t-sheet outline-none origin-bottom transition-[bottom] duration-320 ease-spring",
+              "fixed inset-x-0 bottom-[calc(var(--sheet-bottom)-var(--give))] z-9 mx-auto flex max-h-sheet w-[min(var(--app-width),100%)] flex-col overflow-hidden rounded-t-sheet pb-(--give) outline-none transition-[bottom] duration-320 ease-spring",
               className,
             )}
           >
