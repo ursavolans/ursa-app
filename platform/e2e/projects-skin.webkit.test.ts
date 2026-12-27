@@ -4,7 +4,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Page } from "playwright";
 import { copy } from "./support/copy";
-import { waitPanel } from "./support/pulldown";
+import { tapHandle, waitPanel } from "./support/pulldown";
 import { type AppSession, E2E_URL, openApp, pickTheme } from "./support/session";
 
 let session: AppSession;
@@ -58,7 +58,7 @@ test("Frosted Light shows the treeline on Projects", async () => {
 });
 
 test("the summary shows totals beside the Halo, without tiles (#565)", async () => {
-  await page.getByRole("button", { name: copy.projects.showSummary }).click();
+  await tapHandle(page, copy.projects.showSummary);
   await waitPanel(page, true);
   const gauge = page.locator('[data-slot="goals-gauge"]');
   await gauge.waitFor();
@@ -69,7 +69,7 @@ test("the summary shows totals beside the Halo, without tiles (#565)", async () 
 });
 
 test("Celestial Atlas shows the swift and the Sextant instead", async () => {
-  await page.getByRole("button", { name: copy.projects.hideSummary }).click();
+  await tapHandle(page, copy.projects.hideSummary);
   await pickTheme(page, copy.settings.themeAtlas);
   await page.goto(E2E_URL + "/projects");
   await page.getByRole("heading", { name: copy.projects.title }).first().waitFor();
@@ -80,7 +80,7 @@ test("Celestial Atlas shows the swift and the Sextant instead", async () => {
   expect(
     await page.locator('[data-slot="sky-art"][data-screen="projects"] [data-art="swift"]').count(),
   ).toBe(1);
-  await page.getByRole("button", { name: copy.projects.showSummary }).click();
+  await tapHandle(page, copy.projects.showSummary);
   await waitPanel(page, true);
   await page.locator('[data-slot="goals-gauge"]').waitFor();
   expect(await shown('[data-slot="goals-gauge"] > svg', "gauge")).toEqual(["sextant"]);

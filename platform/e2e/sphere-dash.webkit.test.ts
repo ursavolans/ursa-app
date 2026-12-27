@@ -3,7 +3,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
 import { copy } from "./support/copy";
-import { waitPanel } from "./support/pulldown";
+import { tapHandle, waitPanel } from "./support/pulldown";
 import { signIn } from "./support/session";
 
 const BASE = process.env.E2E_URL ?? "http://127.0.0.1:3000";
@@ -29,7 +29,7 @@ const dash = () => page.getByRole("region", { name: copy.spheres.dash.regionLabe
 
 /** The Stars summary is open and its stars have settled. */
 async function openStars() {
-  await page.getByRole("button", { name: copy.spheres.dash.showStars }).click();
+  await tapHandle(page, copy.spheres.dash.showStars);
   await waitPanel(page, true);
   await dash().locator('[data-slot="stars"][data-settled]').waitFor();
 }
@@ -88,7 +88,7 @@ test("a month shows one mark per day; the handle brings the list back", async ()
   await dash().locator('[data-slot="star-marks"][data-kind="month"]').waitFor();
   expect(await dash().locator('[data-slot="star-marks"] > span').count()).toBeGreaterThan(27);
   await period().getByRole("button", { name: copy.spheres.dash.showWeekPattern }).click();
-  await page.getByRole("button", { name: copy.spheres.dash.hideStars }).click();
+  await tapHandle(page, copy.spheres.dash.hideStars);
   await page.getByRole("button", { name: copy.spheres.dash.showStars }).waitFor();
   await waitPanel(page, false);
   expect(await page.locator('[data-slot="sphere-more"]').count()).toBeGreaterThan(0);
@@ -134,6 +134,6 @@ test("feeling 0–10 rating adds warm glow and period note persists (#155, #545)
   await input.press("Enter");
   await dash().locator('[data-slot="star-note"][data-empty]').waitFor();
 
-  await page.getByRole("button", { name: copy.spheres.dash.hideStars }).click();
+  await tapHandle(page, copy.spheres.dash.hideStars);
   expect(errors).toEqual([]);
 }, 30_000);
