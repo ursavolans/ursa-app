@@ -14,12 +14,13 @@ import type { ProjectRow } from "~/data/collections";
 import { useRecords } from "~/data/use-data";
 import { monthGrid } from "~/lib/calendar";
 import { monthOf, today } from "~/lib/dates";
+import { draftStore } from "~/lib/drafts";
 import { dayMonthYear } from "~/lib/format";
 import { newId } from "~/lib/id";
 import { type Milestone, type StageDraft, sortMilestones, stageSave } from "~/lib/milestones";
 
 /** Changes left by a pull down or a tap outside; restored when the stage is opened again. */
-const drafts = new Map<string, StageDraft>();
+const drafts = draftStore<StageDraft>("stage");
 
 export function StageForm({
   project,

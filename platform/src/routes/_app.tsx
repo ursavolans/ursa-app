@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { NavDock } from "~/components/shell/nav";
 import { PullRefresh } from "~/components/shell/pull-refresh";
 import { TimerPill } from "~/components/shell/timer";
+import { useAppVersion } from "~/components/shell/use-app-version";
 import { collectionQuery, useOffline, waitOnServer } from "~/data/use-data";
 import { applyCloudShadow, readCloudShadow } from "~/lib/skin";
 
@@ -55,6 +56,8 @@ function Shell() {
   useEffect(() => {
     applyCloudShadow(readCloudShadow());
   }, []);
+
+  useAppVersion();
 
   // Without a connection "+", checkboxes and Save are dimmed (styles in settings-pages.css)
   const offline = useOffline();

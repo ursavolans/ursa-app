@@ -12,9 +12,13 @@ import { useSheetGrow } from "~/components/ui/sheet-motion";
 import { toast } from "~/components/ui/toast";
 import { useCollection, useOffline, useRecords } from "~/data/use-data";
 import { clockTime, today } from "~/lib/dates";
+import { draftStore } from "~/lib/drafts";
 import { newId } from "~/lib/id";
 import { quickIdeaDrafts } from "~/lib/ideas";
 import { quickNoteDraft, quickTaskDrafts, quickTaskLines } from "~/lib/quick-add";
+
+/** The text of the closed sheet */
+const drafts = draftStore<string>("quick-add");
 
 export function QuickAddSheet({
   open,
@@ -23,7 +27,12 @@ export function QuickAddSheet({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
-  const [text, setText] = useState("");
+  const [text, setText] = useState(() => drafts.get("text") ?? "");
+  const changeText = (next: string) => {
+    if (next) drafts.set("text", next);
+    else drafts.delete("text");
+    setText(next);
+  };
   // "Back" of the system closes the sheet first; the screen behind it stays
   const closeOnBack = useCallback(
     ({ action }: { action: string }) => {
@@ -36,7 +45,7 @@ export function QuickAddSheet({
   useBlocker({ shouldBlockFn: closeOnBack, enableBeforeUnload: false, disabled: !open });
   return (
     <Sheet open={open} onOpenChange={onOpenChange} title="Quick add" bodyClassName="pt-0">
-      <QuickAddForm text={text} onText={setText} onClose={() => onOpenChange(false)} />
+      <QuickAddForm text={text} onText={changeText} onClose={() => onOpenChange(false)} />
     </Sheet>
   );
 }

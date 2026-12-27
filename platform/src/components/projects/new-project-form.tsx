@@ -27,6 +27,7 @@ import type { ProjectLink, ProjectRow, ProjectStatus, Row } from "~/data/collect
 import { useRecords } from "~/data/use-data";
 import { monthGrid } from "~/lib/calendar";
 import { monthOf, today, type Day } from "~/lib/dates";
+import { draftStore } from "~/lib/drafts";
 import { dayMonth, dayMonthYear } from "~/lib/format";
 import { newId } from "~/lib/id";
 import { linkDefaultTitle, linkParse } from "~/lib/links";
@@ -61,7 +62,7 @@ export type NewProjectSource = {
 };
 
 /** Left by a pull down or a tap outside; restored when the sheet is opened again from the same place. */
-const drafts = new Map<string, Draft>();
+const drafts = draftStore<Draft>("new-project");
 
 export function NewProjectForm({
   projects,

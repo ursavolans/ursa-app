@@ -26,6 +26,7 @@ import type { Row } from "~/data/collections";
 import { draftOf, useCloud, useCollection } from "~/data/use-data";
 import { dayTimeQuery, taskSpheresQuery } from "~/data/use-today-board";
 import { addDays, type Day, today, weekday } from "~/lib/dates";
+import { draftStore } from "~/lib/drafts";
 import { dayShort } from "~/lib/format";
 import {
   asksEditScope,
@@ -70,7 +71,7 @@ type View = "form" | "repeat" | "scope";
 type Ask = "save" | "undate" | "delete";
 
 /** Changes left by a pull down or a tap outside; laid over the task when it is opened again. */
-const drafts = new Map<string, Partial<TaskForm>>();
+const drafts = draftStore<Partial<TaskForm>>("task");
 
 const EMPTY: TaskForm = {
   title: "",

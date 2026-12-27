@@ -12,6 +12,7 @@ import { toast } from "~/components/ui/toast";
 import { useSheetSave } from "~/components/ui/use-sheet-save";
 import { draftOf, useCollection, useRecords } from "~/data/use-data";
 import { today } from "~/lib/dates";
+import { draftStore } from "~/lib/drafts";
 import { dayMonth, dayMonthYear } from "~/lib/format";
 import { newId } from "~/lib/id";
 import { EMPTY_SEED, type EntryKind, seedText, textSeed } from "~/lib/turn-into";
@@ -19,7 +20,7 @@ import { EMPTY_SEED, type EntryKind, seedText, textSeed } from "~/lib/turn-into"
 export type IdeaTarget = { mode: "new" } | { mode: "edit"; id: string };
 
 /** Changes left by a pull down or a tap outside; laid over the idea when it is opened again. */
-const drafts = new Map<string, string>();
+const drafts = draftStore<string>("idea");
 
 export function IdeaForm({
   target,
