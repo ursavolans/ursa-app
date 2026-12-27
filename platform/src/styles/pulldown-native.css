@@ -36,11 +36,13 @@
   overscroll-behavior-y: auto;
 }
 
-/* Goes with the panel and ends at its edge, outside both arcs */
+/* Goes with the panel and ends at its edge, outside both arcs. It begins far above the track: past the open
+   end the browser moves everything down, and what is inside still has room to stand still */
 [data-slot="pull-clip"] {
+  --lead: 50dvh;
   position: absolute;
-  inset: 0 0 auto;
-  height: calc(var(--main-top) + var(--span, 0px) + var(--main-r));
+  inset: calc(-1 * var(--lead)) 0 auto;
+  height: calc(var(--lead) + var(--main-top) + var(--span, 0px) + var(--main-r));
   overflow: clip;
 }
 :root:not([data-skin="atlas"]) [data-slot="pull-clip"] {
@@ -51,7 +53,7 @@
     radial-gradient(circle var(--main-r) at 0 100%, transparent 98%, black) right 0 bottom 0 /
       var(--main-r) var(--main-r) no-repeat;
 }
-/* Stands still on the screen between the two ends and gives way together with the panel past them */
+/* Stands still on the screen, also past the ends: only the panel gives way */
 [data-slot="pull-still"] {
   position: sticky;
   top: 0;
@@ -65,17 +67,32 @@
   height: 100dvh;
   pointer-events: none;
 }
+/* Below the open place of the panel the veil goes on evenly to the bottom bar: that part is seen while the
+   panel is pulled past its end */
 [data-slot="pull-veil"] {
   position: absolute;
   inset: calc(var(--main-top) - var(--sph-over)) 0 auto;
-  height: calc(var(--sph-over) + var(--span, 0px) + var(--main-r));
-  background: var(--sph-veil);
+  height: calc(var(--sph-over) + var(--span, 0px) + var(--main-r) + var(--grip-box));
   mask-image: var(--sph-veil-mask);
   --k: clamp(0, var(--pull, 0), 1);
   opacity: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
   pointer-events: none;
 }
-[data-skin="atlas"] :is([data-slot="pull-veil"], [data-slot="pull-air"]) {
+[data-slot="pull-veil"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 var(--grip-box);
+  background: var(--sph-veil);
+}
+[data-slot="pull-veil"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--grip-box);
+  background: var(--sph-veil) 0 100% / 100% 10000%;
+}
+[data-skin="atlas"] [data-slot="pull-air"],
+[data-skin="atlas"] [data-slot="pull-still"] [data-slot="summary-inner"]::before {
   display: none;
 }
 [data-main="spheres"] [data-slot="pull-still"] > [data-slot="summary-box"] {
