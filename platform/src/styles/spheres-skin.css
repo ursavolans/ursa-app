@@ -191,25 +191,15 @@
 }
 
 /* ── Stars summary ──────────────────────────────────────────────────────── */
-[data-main="spheres"] > [data-slot="summary-box"] {
+[data-main="spheres"] [data-slot="summary-box"] {
   top: calc(var(--main-top) - var(--sph-over));
-  bottom: calc(var(--bar) + var(--grip-box) - var(--under));
+  height: calc(var(--sph-over) + var(--span, 0px) + var(--under));
   padding-top: var(--sph-over);
 }
 [data-main="spheres"] [data-slot="summary-inner"] {
   position: relative;
   display: flex;
   min-height: 100%;
-}
-[data-skin="atlas"] [data-main="spheres"] [data-slot="summary-inner"]::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: calc(-1 * var(--sph-over)) 0 calc(-1 * var(--under));
-  background: var(--sph-veil);
-  -webkit-mask-image: var(--sph-veil-mask);
-  mask-image: var(--sph-veil-mask);
-  pointer-events: none;
 }
 [data-slot="sphere-dash"] {
   flex: 1;

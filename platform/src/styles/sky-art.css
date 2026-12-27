@@ -1,7 +1,8 @@
 /* Sky artwork of the main screens, fixed layers per screen (components/shell/sky-art.tsx).
    They sit just above the sky and below the panel, so the glass blurs what lies under it.
    Still pieces cost nothing per frame: pictures from public/art, placed by tokens. The living layers of
-   Frosted Light are canvases (components/shell/sky-life.tsx). --pull is the way of the summary panel. */
+   Frosted Light are canvases (components/shell/sky-life.tsx). What moves with the summary panel takes its
+   way from the timeline --panel, or from --pull where the browser has none. */
 [data-slot="sky-art"] {
   position: fixed;
   inset: 0;
@@ -12,78 +13,16 @@
   overflow: hidden;
 }
 /* In front of the lake, the shore and the stems: light of the window, cloud shadow, the nearest stem,
-   fireflies. All of it ends at the edge of the panel, with its rounded corners, and nothing of it is seen
-   through the glass. The box follows the panel (--pull-y) and what is inside stands still, so that only
-   the compositor works while the panel moves. */
+   fireflies. On the main screens it lies in the track of the panel (pulldown.css); Menu has no panel */
 [data-slot="sky-air"] {
-  --cut: 100vh;
   position: fixed;
   z-index: -1;
-  top: calc(-1 * var(--cut));
-  right: 0;
-  left: 0;
+  inset: 0 0 auto;
   margin-inline: auto;
   width: min(var(--app-width), 100%);
-  height: calc(var(--cut) + env(safe-area-inset-top) + var(--air-end) + var(--main-r));
-  -webkit-mask: var(--air-mask);
-  mask: var(--air-mask);
+  height: 100dvh;
   overflow: hidden;
   pointer-events: none;
-  transform: translate3d(0, var(--pull-y, 0px), 0);
-}
-[data-slot="sky-air"] > div {
-  position: absolute;
-  top: var(--cut);
-  left: 0;
-  width: 100%;
-  height: 100dvh;
-  transform: translate3d(0, calc(-1 * var(--pull-y, 0px)), 0);
-}
-[data-slot="sky-air"][data-screen="today"] {
-  --air-end: var(--today-top);
-  --veil: var(--sum-veil);
-  --veil-mask: var(--sum-veil-mask);
-  --veil-over: 0px;
-  --veil-progress: clamp(0, (var(--pull, 0) - 0.06) / 0.62, 1);
-}
-[data-slot="sky-air"][data-screen="projects"] {
-  --air-end: var(--projects-top);
-}
-[data-slot="sky-air"][data-screen="spheres"] {
-  --air-end: var(--spheres-top);
-}
-/* The scroll box ends at the panel top. Paint the veil on the moving sky mask instead,
-   including the exposed crescents. Keep the content and its measured travel unchanged. */
-[data-slot="sky-air"][data-screen="projects"] {
-  --veil: var(--pd-veil);
-  --veil-mask: var(--pd-veil-mask);
-  --veil-over: 0px;
-}
-[data-slot="sky-air"][data-screen="spheres"] {
-  --veil: var(--sph-veil);
-  --veil-mask: var(--sph-veil-mask);
-  --veil-over: var(--sph-over);
-}
-[data-slot="sky-air"]:is(
-    [data-screen="today"],
-    [data-screen="projects"],
-    [data-screen="spheres"]
-  )::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: calc(var(--pull-y, 0px) + var(--veil-over) + var(--main-r));
-  background: var(--veil);
-  mask-image: var(--veil-mask);
-  --k: var(--veil-progress, clamp(0, var(--pull, 0), 1));
-  opacity: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
-}
-/* Menu has no panel */
-[data-slot="sky-air"][data-screen="menu"] {
-  --cut: 0px;
-  height: 100dvh;
-  -webkit-mask: none;
-  mask: none;
 }
 /* Everything starts below the status bar */
 [data-art="chart"] {
@@ -198,6 +137,76 @@ html[data-cloud="off"] [data-art="foil"] > i::after {
   width: calc(200 * var(--art-unit));
   aspect-ratio: 200 / 130;
   opacity: calc(1 - var(--pull, 0) * 0.7);
+}
+
+/* On the timeline of the panel (pulldown.css): how each piece stands when the summary is open. The other
+   end is the rule of the piece itself, with --pull at 0 */
+@supports (animation-timeline: scroll()) {
+  [data-art="coast"] {
+    animation: art-coast linear both;
+    animation-timeline: --panel;
+  }
+  [data-art="figure"] {
+    animation: art-figure linear both;
+    animation-timeline: --panel;
+  }
+  [data-art="marks"] {
+    animation: art-gone var(--smoothstep) both;
+    animation-timeline: --panel;
+    animation-range: 62% 100%;
+  }
+  [data-art="foil"] > i {
+    animation: art-foil linear both;
+    animation-timeline: --panel;
+  }
+  [data-art="chart"] [data-art="paper"] {
+    animation: art-paper linear both;
+    animation-timeline: --panel;
+  }
+  [data-art="chart"] [data-art="swift"] {
+    animation: art-swift linear both;
+    animation-timeline: --panel;
+  }
+  [data-screen="projects"] > [data-slot="sky-plants"] {
+    animation: art-plants linear both;
+    animation-timeline: --panel;
+  }
+}
+@keyframes art-coast {
+  from {
+    transform: translate3d(0, calc(var(--chart-coast-y) + var(--chart-coast-dy)), 0);
+  }
+}
+@keyframes art-figure {
+  from {
+    transform: translate3d(34.546%, calc(var(--chart-figure-y) + var(--chart-figure-dy)), 0)
+      scale(0.525, calc(var(--chart-figure-sy) - var(--chart-figure-dsy)));
+  }
+}
+@keyframes art-gone {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes art-foil {
+  from {
+    transform: translate3d(324%, 0, 0) skewX(-17deg);
+  }
+}
+@keyframes art-paper {
+  from {
+    transform: translate3d(0, calc(var(--chart-paper-y) - var(--today-rise)), 0);
+  }
+}
+@keyframes art-swift {
+  from {
+    opacity: 0.3;
+  }
+}
+@keyframes art-plants {
+  from {
+    filter: opacity(0.43);
+  }
 }
 
 /* ── Frosted Light landscape (#555, #558) ──
@@ -327,7 +336,7 @@ html[data-cloud="off"] [data-art="foil"] > i::after {
 }
 /* Wider than the phone column: soft sides instead of a visible edge */
 @media (min-width: 37.5em) {
-  :is([data-slot="landscape"], [data-slot="sky-air"] > div, [data-art="chart"]) {
+  :is([data-slot="landscape"], [data-slot="sky-air"], [data-slot="pull-air"], [data-art="chart"]) {
     -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
     mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
   }

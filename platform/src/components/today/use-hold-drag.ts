@@ -1,8 +1,8 @@
 // The gesture of every list whose rows can be moved: hold a row and it follows the finger or the
 // mouse; the list scrolls by itself near its edges. What moves and where it lands is a DragPlan:
 // use-task-drag.ts (Today), habits/use-habit-drag.ts (All habits).
-// A hold on a control is not a drag. If the summary sheet already claimed the gesture (touchmove
-// defaultPrevented), a hold does not start one either.
+// A hold on a control is not a drag. If another gesture already claimed the touch (touchmove
+// defaultPrevented, as pull to refresh does), a hold does not start one either.
 import { type RefObject, useEffect, useRef } from "react";
 import { edgeSpeed } from "~/lib/day-summary";
 
@@ -221,7 +221,6 @@ export function useHoldDrag({
         moveDrag(t.clientY);
         return;
       }
-      // Summary sheet (summary-pulldown) already claimed the gesture — not a long press
       if (timer && e.defaultPrevented) return cancelTimer();
       if (
         timer &&

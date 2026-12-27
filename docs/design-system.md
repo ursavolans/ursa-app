@@ -24,7 +24,8 @@ Purpose: nothing drifts from screen to screen, and a change of appearance ("make
 | `src/styles/theme-d.css` | Shared sky, panel, dock, and surface layout rules consumed by both Wave 1 themes |
 | `src/styles/parts.css` | Fills, frames, shadows and movement of the shared parts: buttons, card, field, segmented control, chip, stepper, switch, sheet, small menu, toast, notice. Sits in the `components` layer, so a class passed to a part wins |
 | `src/styles/app.css` | Tailwind `@theme` mappings and shared rules (`body`, fields, buttons) |
-| `src/styles/main-screens.css` | Frame of Today, Projects and Spheres: header over the picture, panel with the handle, list that scrolls inside it, place of the summary; header and grouping row of Today |
+| `src/styles/main-screens.css` | Frame of Today, Projects and Spheres: header over the picture, panel with the handle, list that scrolls inside it; header and grouping row of Today |
+| `src/styles/pulldown.css` | How the panel of these screens moves: the native scroll area with its two places, what stands still behind it (header, light, veil, summary), what fades on the way |
 | `src/styles/day-summary.css`, `projects-list.css`, `projects-dash.css`, `spheres-skin.css` | Contents of the main screens: the day summary, the list and the summary of Projects, the list and the summary of Spheres |
 | `src/styles/rows.css`, `timeline.css` | Rows of tasks and habits with the parts of the day; the Timeline mode |
 | `src/styles/ideas.css` | Idea catcher over the frame of the notes and the rows of Inbox; the sheet of an idea |
@@ -138,12 +139,12 @@ Specialized geometry tokens kept in `tokens.css` so no raw pixel numbers appear 
 | — | `--mn-sun-*`, `--mn-glow*`, `--mn-rim*`, `--mn-tile-*` | token-defined | light of the sun on the tiles of Menu |
 | — | `--glass-far-blur`, `--glass-near-blur`, `--glass-near-op`, `--plant-front-op` | 1.65, .86 px, 78, 42 % | stems of Today behind and in front of the glass (`GlassPlants` and `SkyFront` in `shell/sky-life`) |
 | — | `--plant-quiet` | 1 px, 32 % | stems of Projects, Spheres and Menu |
-| — | `--air-mask` | token-defined | cuts the light and the nearest stem at the rounded edge of the panel |
 | — | `--frame-w`, `--field-clip` | 0 px · Atlas 1 px | frame of cards, buttons, menus and sheets. Frosted Light has none, so the light top line lies on the very edge; a transparent frame would push it 1 px down |
 | — | `--lines-today`, `--lines-projects`, `--lines-spheres`, `--lines-summary` | Atlas only | engraved lines on the paper (`public/art/atlas-lines-*.svg`), listed before `--grain` in `background` |
 | — | `--field-on` | token-defined | frame of a large field that takes the caret when its sheet opens |
 | `max-w-login-width`, `py-login-pad`, `size-login-icon`, `text-login-title`, `p-login-field-pad` | `--login-*` | 340, 28, 72, 22, 14 px | sign-in page layout |
-| `ease-spring` | `--spring` | `cubic-bezier(.22,1,.36,1)` | thumb, menu, toast, a sheet that grows or meets the keyboard; panels and sheets themselves move by `src/lib/glide.ts` |
+| `ease-spring` | `--spring` | `cubic-bezier(.22,1,.36,1)` | thumb, menu, toast, a sheet that grows or meets the keyboard; sheets themselves move by `src/lib/glide.ts`, the summary panels by the native scrolling of the browser |
+| — | `--smoothstep` | `cubic-bezier(.36,0,.64,1)` | what fades on the way of a summary panel |
 | — | `--spring-knob`, `--spring-check`, `--press`, `--glide` | see `tokens.css` | knob of the switch, check mark, press, glint |
 | `ease-soft` | `--ease` | `cubic-bezier(.3,.7,.2,1)` | day strip |
 | `bg-scrim` | `--scrim` | token-defined | sheet backdrop dimming |
@@ -182,7 +183,8 @@ Both active themes consume the same semantic tokens in `platform/src/styles/toke
 ### Frosted Light (`frosted`, default)
 
 - **Character:** light northern mist glass ("Quiet Air") over the fixed sky layer, combining **Window Light**, **Pearl Edge** specular rims, and slow ambient light and landscape motion (aurora, breeze, lights, and Cloud Shadow drift) controlled per device via `data-cloud="on|off"` (Settings → Moving light).
-- **Frosted Light compositing.** Use `--glass-contact` for the indigo bevel and contact shadow and `--glass-cast` for the diffuse blue shadow of panels, sheets and Menu tiles. The veil of Today, Projects and Spheres belongs to the moving `sky-air` mask. Its height includes the corner radius independently of the scroll box. In Menu, `tile-lake` reuses the landscape artwork and waterline. Align the sample by column, row and `--menu-scroll`, blur it with extra room outside the cut, then apply the tint and rim. Reduce Transparency hides the sample and restores the plain card.
+- **Frosted Light compositing.** Use `--glass-contact` for the indigo bevel and contact shadow and `--glass-cast` for the diffuse blue shadow of panels, sheets and Menu tiles. The veil of Today, Projects and Spheres (`pull-veil`) lies inside `pull-clip`, which goes with the panel and ends outside both of its arcs; the veil goes on below the open place of the panel. In Menu, `tile-lake` reuses the landscape artwork and waterline. Align the sample by column, row and `--menu-scroll`, blur it with extra room outside the cut, then apply the tint and rim. Reduce Transparency hides the sample and restores the plain card.
+- **Summary panels** (`src/components/shell/pulldown.tsx`): never move the panel by a script. It lies in a scroll area with two snap points (`pull-track`), and what must stand still behind it sticks to the screen (`pull-still`). A box between them may have `overflow: clip`, never `hidden`, which would take the sticking away; the track never gets `pointer-events: none`, iOS would stop scrolling it. What fades or moves on the way follows the scroll timeline `--panel`, 0 % open and 100 % closed, by a keyframe for the open end; the closed end is the rule of the element. Without scroll timelines and with Reduce Motion the script writes the progress as `--pull` and `--way`, so the rule of the element also has the formula of the way.
 - **Blur budget:** `backdrop-filter` is allowed only on major chrome surfaces (`[data-slot="panel"]`, bottom sheets, Menu tiles), **never on individual scrolling list rows**. Always declare `-webkit-backdrop-filter` **before** `backdrop-filter` for iOS Safari (`blur-order.test.ts` checks this).
 - **Fallbacks:** every translucent surface has a solid fallback under `@supports not (backdrop-filter)` and `prefers-reduced-transparency: reduce`. Ambient motion disables cleanly under `prefers-reduced-motion: reduce` and when Moving light is switched off.
 

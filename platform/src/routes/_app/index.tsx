@@ -14,7 +14,7 @@ import { TodayTimeline } from "~/components/today/today-timeline";
 import { Pulldown } from "~/components/shell/pulldown";
 import { HabitDaySheet, type HabitDayTarget } from "~/components/habits/habit-day-sheet";
 import { ListGate } from "~/components/cloud-notice";
-import { SkyArt } from "~/components/shell/sky-art";
+import { SkyAir, SkyArt } from "~/components/shell/sky-art";
 import { GlassPlants } from "~/components/shell/sky-life";
 import { useKeptEntry } from "~/components/shell/use-kept";
 import { TodayHeader } from "~/components/today/today-header";
@@ -60,6 +60,7 @@ function Today() {
   const board = useTodayBoard(selected);
   const actions = useTodayActions(selected);
   const dayLogs = useCollection("dayLogs");
+  const front = useRef<HTMLCanvasElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const ready = !board.loading && !dayLogs.isLoading;
   useListPlace(listRef, { day: selected, mode, ready });
@@ -134,7 +135,7 @@ function Today() {
     <>
       {/* Outside the section: the calendar slides it with a transform, which would re-anchor the
           fixed sky layers to the section and make them jump (#555) */}
-      <SkyArt screen="today" />
+      <SkyArt screen="today" front={front} />
       <section
         aria-label="Today"
         data-slot="today-screen"
@@ -142,18 +143,21 @@ function Today() {
         data-cal={calendar.phase === "closed" ? undefined : calendar.phase}
         inert={calendar.phase !== "closed"}
       >
-        <div data-slot="sky">
-          <TodayHeader
-            selected={selected}
-            today={now}
-            calendarOpen={calendar.phase === "enter" || calendar.phase === "open"}
-            onOpenCalendar={calendar.open}
-            onOpenInbox={() => setInboxOpen(true)}
-          />
-          <DayStrip selected={selected} motionNonce={motionNonce} onSelect={selectDay} />
-        </div>
         <Pulldown
           screen="today"
+          head={
+            <>
+              <TodayHeader
+                selected={selected}
+                today={now}
+                calendarOpen={calendar.phase === "enter" || calendar.phase === "open"}
+                onOpenCalendar={calendar.open}
+                onOpenInbox={() => setInboxOpen(true)}
+              />
+              <DayStrip selected={selected} motionNonce={motionNonce} onSelect={selectDay} />
+            </>
+          }
+          air={<SkyAir screen="today" front={front} />}
           glass={<GlassPlants />}
           names={{
             closed: "Day summary",

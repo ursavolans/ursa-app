@@ -11,7 +11,7 @@ export async function waitPanel(page: Page, open: boolean): Promise<void> {
       !!panel &&
       !main!.hasAttribute("data-moving") &&
       grip?.getAttribute("aria-expanded") === String(open) &&
-      panel.parentElement!.hasAttribute("data-pulled") === open
+      main!.hasAttribute("data-pulled") === open
     );
   }, open);
 }
@@ -19,8 +19,22 @@ export async function waitPanel(page: Page, open: boolean): Promise<void> {
 /** How far the panel has moved down from its closed place, in pixels. */
 export const pulledBy = (page: Page): Promise<number> =>
   page
-    .locator('[data-main] [data-slot="panel"]')
-    .evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42);
+    .locator('[data-slot="pull-track"]')
+    .evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
+
+/** Holds the panel at a part of its way, 0 closed and 1 open, as under a finger that stands still.
+ *  Playwright cannot pull a native scroll area with a finger. `letGo` gives it back to the browser. */
+export async function holdPanel(page: Page, part: number): Promise<void> {
+  await page.locator('[data-slot="pull-track"]').evaluate((el, part) => {
+    (el as HTMLElement).style.scrollSnapType = "none";
+    el.scrollTop = (el.scrollHeight - el.clientHeight) * (1 - part);
+  }, part);
+  await page.waitForTimeout(150);
+}
+export const letGo = (page: Page): Promise<void> =>
+  page.locator('[data-slot="pull-track"]').evaluate((el) => {
+    (el as HTMLElement).style.scrollSnapType = "";
+  });
 
 /** Closes the panel if it is open. */
 export async function closePanel(page: Page): Promise<void> {

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ListGate } from "~/components/cloud-notice";
 import { ProjectEdit, type ProjectEditTarget } from "~/components/projects/project-edit";
 import { ProjectList } from "~/components/projects/project-list";
@@ -8,7 +8,7 @@ import { ProjectYears } from "~/components/projects/project-years";
 import { ProjectsDash } from "~/components/projects/projects-dash";
 import { GlassEdge } from "~/components/shell/glass-edge";
 import { Pulldown } from "~/components/shell/pulldown";
-import { SkyArt } from "~/components/shell/sky-art";
+import { SkyAir, SkyArt } from "~/components/shell/sky-art";
 import { useKeptState } from "~/components/shell/use-kept";
 import { collectionQuery, useCollection, waitOnServer } from "~/data/use-data";
 import {
@@ -44,6 +44,7 @@ function Projects() {
   const cy = currentYear();
 
   const [year, setYear] = useKeptState("year", cy);
+  const front = useRef<HTMLCanvasElement>(null);
   const [edit, setEdit] = useState<ProjectEditTarget>(null);
   const [rolloverOpen, setRolloverOpen] = useState(false);
   const [focusIds, setFocusIds] = useKeptState<readonly string[] | null>("waiting", null);
@@ -62,14 +63,16 @@ function Projects() {
 
   return (
     <section aria-label="Projects" data-main="projects">
-      <SkyArt screen="projects" />
-      <div data-slot="sky">
-        <h1>Projects</h1>
-        <ProjectYears years={years} selected={year} onSelect={selectYear} />
-      </div>
-
+      <SkyArt screen="projects" front={front} />
       <Pulldown
         screen="projects"
+        head={
+          <>
+            <h1>Projects</h1>
+            <ProjectYears years={years} selected={year} onSelect={selectYear} />
+          </>
+        }
+        air={<SkyAir screen="projects" front={front} />}
         glass={<GlassEdge />}
         names={{
           closed: "Projects summary",
