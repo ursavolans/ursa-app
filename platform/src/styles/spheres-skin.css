@@ -191,7 +191,7 @@
 }
 
 /* ── Stars summary ──────────────────────────────────────────────────────── */
-[data-main="spheres"] > [data-slot="summary-box"] {
+[data-main="spheres"] [data-slot="summary-box"] {
   top: calc(var(--main-top) - var(--sph-over));
   bottom: calc(var(--bar) + var(--grip-box) - var(--under));
   padding-top: var(--sph-over);

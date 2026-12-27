@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { ListGate } from "~/components/cloud-notice";
 import { GlassEdge } from "~/components/shell/glass-edge";
-import { Pulldown } from "~/components/shell/pulldown";
+import { PulldownNative } from "~/components/shell/pulldown-native";
 import { SkyArt } from "~/components/shell/sky-art";
 import { FirstRun, NoSpheres } from "~/components/spheres/first-run";
 import { SphereDash } from "~/components/spheres/sphere-dash";
@@ -39,6 +39,7 @@ function Spheres() {
   const [edit, setEdit] = useState<SphereFormTarget>(null);
   /** "Choose spheres" of the quiet state */
   const [choosing, setChoosing] = useState(false);
+  const [air, setAir] = useState<HTMLDivElement | null>(null);
   const navigate = useNavigate();
   // Without spheres there is nothing to show for a period: only the title stays
   const has = liveSpheres(spheres).length > 0;
@@ -49,7 +50,7 @@ function Spheres() {
 
   return (
     <section aria-label="Spheres" data-main="spheres">
-      <SkyArt screen="spheres" />
+      <SkyArt screen="spheres" air={air} />
       <div data-slot="sky">
         <h1>Spheres</h1>
         {has ? (
@@ -65,8 +66,9 @@ function Spheres() {
           </>
         ) : null}
       </div>
-      <Pulldown
+      <PulldownNative
         screen="spheres"
+        air={setAir}
         glass={<GlassEdge />}
         names={{
           closed: (
@@ -100,7 +102,7 @@ function Spheres() {
             <FirstRun onDone={() => setChoosing(false)} />
           )}
         </ListGate>
-      </Pulldown>
+      </PulldownNative>
       <SphereForm
         target={edit}
         onOpenChange={(open) => {

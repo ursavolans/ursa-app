@@ -8,6 +8,7 @@
 // CSS picks the layers per theme and screen, and moves them with the summary panel (--pull):
 // styles/sky-art.css.
 import { useRef } from "react";
+import { createPortal } from "react-dom";
 import { SkyAurora, SkyFront, SkyLife } from "~/components/shell/sky-life";
 
 /** Light from the window high on the right and a slow cloud: only on Today (theme-d.css, #532) */
@@ -26,7 +27,14 @@ function WindowLight() {
   );
 }
 
-export function SkyArt({ screen }: { screen: "today" | "projects" | "spheres" | "menu" }) {
+/** `air`: the place inside the native panel for what lies in front of the landscape (trial, #740) */
+export function SkyArt({
+  screen,
+  air,
+}: {
+  screen: "today" | "projects" | "spheres" | "menu";
+  air?: HTMLElement | null;
+}) {
   const front = useRef<HTMLCanvasElement>(null);
   return (
     <>
@@ -56,12 +64,16 @@ export function SkyArt({ screen }: { screen: "today" | "projects" | "spheres" | 
         <i data-art="treeline" />
         <SkyLife screen={screen} front={front} />
       </div>
-      <div data-slot="sky-air" data-screen={screen} data-pull="" aria-hidden="true">
-        <div>
-          {screen === "today" ? <WindowLight /> : null}
-          <SkyFront screen={screen} canvas={front} />
+      {air === undefined ? (
+        <div data-slot="sky-air" data-screen={screen} data-pull="" aria-hidden="true">
+          <div>
+            {screen === "today" ? <WindowLight /> : null}
+            <SkyFront screen={screen} canvas={front} />
+          </div>
         </div>
-      </div>
+      ) : air ? (
+        createPortal(<SkyFront screen={screen} canvas={front} />, air)
+      ) : null}
     </>
   );
 }

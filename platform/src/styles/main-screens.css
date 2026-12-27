@@ -17,7 +17,7 @@ html:has([data-main]) {
   overflow-y: clip;
 }
 [data-slot="view"]:has(> [data-main]),
-[data-slot="view"] > [data-main]:has(> [data-slot="panel"]) {
+[data-slot="view"] > [data-main]:has([data-slot="panel"]) {
   display: block;
   position: relative;
   height: 100%;
@@ -123,7 +123,7 @@ html:has([data-main]) {
 }
 
 /* ── Panel ──────────────────────────────────────────────────────────────── */
-[data-main] > [data-slot="panel"] {
+[data-main] [data-slot="panel"] {
   position: absolute;
   z-index: 4;
   /* It goes on under the opaque bottom bar: no gap opens there when it rises past its place */
@@ -139,28 +139,28 @@ html:has([data-main]) {
   -webkit-backdrop-filter: var(--main-blur);
   backdrop-filter: var(--main-blur);
 }
-[data-main][data-moving] > [data-slot="panel"] {
+[data-main][data-moving] [data-slot="panel"] {
   will-change: transform;
 }
 /* Pearl edge along the top arc of the glass of Today: it thins out in the corners, the sides of the
    screen have no line. The lists have an even line on top (--lists-panel-sh) */
-[data-main] > [data-slot="panel"]::before {
+[data-main] [data-slot="panel"]::before {
   padding: var(--pearl-w) 0 0;
   background: var(--pearl);
 }
-:is([data-main="projects"], [data-main="spheres"]) > [data-slot="panel"]::before,
-[data-skin="atlas"] [data-main] > [data-slot="panel"]::before {
+:is([data-main="projects"], [data-main="spheres"]) [data-slot="panel"]::before,
+[data-skin="atlas"] [data-main] [data-slot="panel"]::before {
   display: none;
 }
 /* Frosted Light: sheen of the window on the glass of Today.
    Celestial Atlas: painted fade under the handle, only while something is scrolled away */
-[data-main] > [data-slot="panel"]::after {
+[data-main] [data-slot="panel"]::after {
   background: var(--today-sheen);
 }
-:is([data-main="projects"], [data-main="spheres"]) > [data-slot="panel"]::after {
+:is([data-main="projects"], [data-main="spheres"]) [data-slot="panel"]::after {
   display: none;
 }
-[data-skin="atlas"] [data-main] > [data-slot="panel"]::after {
+[data-skin="atlas"] [data-main] [data-slot="panel"]::after {
   display: block;
   inset: var(--grip-box) 0 auto;
   z-index: 1;
@@ -170,13 +170,13 @@ html:has([data-main]) {
   opacity: 0;
   transition: opacity 0.14s;
 }
-[data-skin="atlas"] [data-main="today"] > [data-slot="panel"]::after {
+[data-skin="atlas"] [data-main="today"] [data-slot="panel"]::after {
   top: calc(var(--grip-box) + var(--modes-h));
 }
-[data-skin="atlas"] [data-main] > [data-slot="panel"][data-scrolled]::after {
+[data-skin="atlas"] [data-main] [data-slot="panel"][data-scrolled]::after {
   opacity: 1;
 }
-[data-main] > [data-slot="panel"] > * {
+[data-main] [data-slot="panel"] > * {
   margin: 0;
 }
 /* Glass of Today in Frosted Light, from back to front: the blurred lake, the far and the near stems,
@@ -190,7 +190,7 @@ html:has([data-main]) {
   border-radius: inherit;
   pointer-events: none;
 }
-:root:not([data-skin="atlas"]) [data-main="today"] > [data-slot="panel"] {
+:root:not([data-skin="atlas"]) [data-main="today"] [data-slot="panel"] {
   background: none;
 }
 [data-slot="glass-body"] {
@@ -375,7 +375,7 @@ html:has([data-main]) {
   mask-image: var(--mask);
   transition: --edge-k 0.14s;
 }
-[data-main="today"] > [data-slot="panel"][data-scrolled] > [data-slot="panel-scroll"] {
+[data-main="today"] [data-slot="panel"][data-scrolled] > [data-slot="panel-scroll"] {
   --edge-k: 1;
 }
 [data-skin="atlas"] [data-main="today"] [data-slot="panel-scroll"] {
@@ -600,7 +600,7 @@ html:has([data-main]) [data-slot="navdock"]::before {
   height: var(--modes-h);
   margin: 0 var(--sp-8);
 }
-[data-main="today"] > [data-slot="panel"] > [data-slot="modes"] {
+[data-main="today"] [data-slot="panel"] > [data-slot="modes"] {
   margin: 0 var(--sp-8);
 }
 [data-slot="modes"]::after {
@@ -667,7 +667,7 @@ html:has([data-main]) [data-slot="navdock"]::before {
 
 /* ── Fallbacks ──────────────────────────────────────────────────────────── */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  [data-main] > [data-slot="panel"] {
+  [data-main] [data-slot="panel"] {
     background: var(--frost-fallback-panel);
   }
 }
@@ -675,16 +675,16 @@ html:has([data-main]) [data-slot="navdock"]::before {
   [data-slot="panel-glass"] {
     display: none;
   }
-  [data-main] > [data-slot="panel"] {
+  [data-main] [data-slot="panel"] {
     background: var(--frost-fallback-panel);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  :root:not([data-skin="atlas"]) [data-main="today"] > [data-slot="panel"] {
+  :root:not([data-skin="atlas"]) [data-main="today"] [data-slot="panel"] {
     background: var(--frost-fallback-panel);
   }
-  :root:not([data-skin="atlas"]) [data-main] > [data-slot="panel"]::before,
-  :root:not([data-skin="atlas"]) [data-main] > [data-slot="panel"]::after {
+  :root:not([data-skin="atlas"]) [data-main] [data-slot="panel"]::before,
+  :root:not([data-skin="atlas"]) [data-main] [data-slot="panel"]::after {
     display: none;
   }
   :root:not([data-skin="atlas"]) [data-slot="quick-launch"] {
