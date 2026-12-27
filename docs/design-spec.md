@@ -227,7 +227,7 @@ The summary has two views within **one open panel position**. Opening it reveals
 
 **Details.** Show the full sphere name, active day count and denominator, followed by the days and two actions. Use `6 / 7` for six active days in a finished week and `2 / 2` for both elapsed days on Tuesday. The seven Monday-first marks are read-only. Dragging over them never scrubs the chart or changes the period. For a month, `View dates` opens a read-only calendar with active dates in seven columns. A period with no records keeps the selector and both actions available.
 
-- `Note` opens the period note. `Save` keeps the edit. `Cancel` leaves the previous note intact. A saved note is available through `Notes`.
+- `Note` opens the period note sheet. `Save` keeps the edit; `Cancel` leaves the previous note intact. When a note is saved for the period, the detail-column button label changes from `Note` to `Notes` and reopens that period note (separate from `Menu → Notes`).
 - `Feeling` or the saved value opens the optional 0–10 scale. Tapping a number saves and closes it. Tapping the saved number again clears it. Return to the same details after closing any of these sheets. Keep the common [failed-save behavior](design-reference.md#loading-offline-and-failed-save).
 - Expose the full name, active days and selected state of each star. Provide an explicit expand/collapse button with its current state. Only visible controls participate in focus order. When targets overlap, use the nearest star centre. The decorative rings never intercept a tap.
 

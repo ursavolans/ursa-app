@@ -354,7 +354,7 @@ Fills are in [Colors](#colors). A top line is the first 1 px of the part itself,
 
 **Reduce Transparency:** light, Cloud Shadow, blur, sheen, pearl edge and bent edge go; the tiles of Menu are plain dark cards; the Frosted panel is solid `#385174`, cards on Projects `#425e84`, "+" `#eaf4fc`. **Reduce Motion:** light, glass and grain stay, Cloud Shadow stops.
 
-Instruments of the summaries are described with their screens: bar of light and dial on [Today](#today), halo and sextant on [Projects](#projects), light veil and star chart on [Spheres](#spheres).
+Instruments of the summaries are described with their screens: bar of light and dial on [Today](#today), halo and sextant on [Projects](#projects), [Compact Stars](#compact-stars) and star chart on [Spheres](#spheres).
 
 ## Other phone sizes
 
@@ -723,7 +723,7 @@ The Stars summary shows active days and an optional feeling for each sphere. The
 | Activity hairline | Omit the strip, including in an empty period (owner, 27 Dec) | y 87, 3 tall, gap 2, no glow. Each sphere has a segment proportional to its active days. Track `rgba(220,236,252,.14)`, one line `rgba(220,236,252,.18)` without activity |
 | Line above the list | Rows directly below the handle (proposed) | y 148, 12, caption color. Sphere count on the left, `Personal context` on the right |
 | Row | 70 tall, padding 14 vertical. First row at y 146 closed or 378 open (proposed) | 70 tall, padding 14 vertical, first at y 174 |
-| Icon | Frosted disc 40, with the same pictogram as the selected star (proposed) | seal 40 × 40, r 10 10 10 3, `#162637`, frame `#e6cb9944`, pressed in `0 2 4 rgba(5,12,22,.45)`. Glyph 20, stroke 1.75, color of the sphere |
+| Icon | circle 38: `rgba(238,248,255,.18)`, `.03` at 68 %, then gone; glyph 20, stroke 1.75, color of the sphere, glow 6 `rgba(200,236,255,.35)`. Frosted disc 40 with the selected-star pictogram is proposed for owner review | seal 40 × 40, r 10 10 10 3, `#162637`, frame `#e6cb9944`, pressed in `0 2 4 rgba(5,12,22,.45)`. Glyph 20, stroke 1.75, color of the sphere |
 | Name | x 72, 16.5/20 w400 ls −0.17 | x 74, Georgia 17/21 |
 | Context | 13/17.5, 3 below, one line with an ellipsis, secondary text | same |
 | `···` | 34 × 38, 18, x 336, caption color | same |
@@ -744,15 +744,15 @@ The Stars summary shows active days and an optional feeling for each sphere. The
 
 **Planned for Frosted Light, 27 Dec 2026.** A compact summary leaves room for the list. A tap can give the entire summary area to the constellation. The panel has two stops, closed and open. The map has a distinct pearl edge, fine four-point stars, one persistent pictogram and a ripple from the centre. The [interaction table](design-spec.md#compact-stars-in-frosted-light-planned) defines what each tap does.
 
-**Review frame (proposed).** The following measurements, materials, timings and short labels are proposals. Coordinates use the [standard origin](#how-to-read-the-tables). In a 390 × 844 frame with 50 above the content, panel tops of 98 and 330 land at screen y 148 and 380. The status inset belongs to the device.
+**Review frame (proposed).** The following measurements, materials, timings and short labels are proposals. Coordinates use the [standard origin](#how-to-read-the-tables). In a 390 × 844 device frame with a 50 top status inset and a 28 bottom home-indicator inset (92 dock total), panel tops of 98 and 330 land at screen y 148 and 380, leaving 324 between the list start (y 378) and the dock (y 702). Status and home-indicator insets belong to the device.
 
 | Element | Geometry and appearance |
 | --- | --- |
-| Panel | Travel 232. Handle zone 48. With the summary open, the list starts at y 378. The 324 visible pixels above the dock in this frame fit four complete rows and part of the next. Keep the shared glass, grain, curved edge and native bounce. |
+| Panel | Travel 232. Handle zone 48. With the summary open, the list starts at y 378, leaving 402 above the 64 bottom bar in the baseline 390 × 844 content frame (324 with 50 top and 28 bottom device insets — four complete rows and part of the next). Keep the shared glass, grain, curved edge and native bounce. |
 | Summary | x 0, y 112, 390 × 218. Compact map occupies the left 244. The detail column starts at x 246, width 126, right inset 18. Centre the column vertically at 51% of the field. No separate legend or card. |
 | Detail | Name 17/22 medium, wrapping within the column. Count 38 w300, slash and denominator 17 w350, `active days` in size 12 below the count. Seven evenly spaced 11.5 letters, then 6.5 dots in sphere color or muted blue. `View dates` replaces the week in month mode. |
 | Actions | A thin divider above `Note` or `Notes` and `Feeling` or `8/10`. Text 12.5, writing icon 15, warm four-point star 14. Use the shared sheet for notes, dates and the 11 rating stops. Keep the rating scale outside the map. |
-| Map control | Lower left at x 0, y 294. A pair of diagonal arrows reverses on expansion. Stars have 44 × 44 hit areas even though the artwork is smaller. |
+| Map control | Lower left at x 0, y 294, 36 × 36. A pair of diagonal arrows reverses on expansion. Stars have 44 × 44 hit areas even though the artwork is smaller. |
 | Expanded map | Use the full 390 × 218. Replace details with names 12.5 and counts 13 in sphere color. Emphasize the selected label in white. Keep the visible list, header and dock in place. |
 
 **Positions.** Work in local map units. The centre relative to the field is (122, 110) at scale 1.59 in compact view and (195, 110) at 1.27 in expanded view. Expansion makes room for labels. It preserves the ratio of each distance to the boundary.
