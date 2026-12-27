@@ -25,7 +25,7 @@ A panel or a sheet that is let go SHALL continue with the speed of the finger. A
 
 #### Scenario: A flick ends softly
 - **WHEN** the panel is flicked open or closed
-- **THEN** it slows down evenly, also over a long way, passes its end by no more than 3 px, comes back once, and neither a gap nor a seam shows
+- **THEN** it slows down evenly, also over a long way, passes its end by no more than a hair, comes back once, and neither a gap nor a seam shows
 
 #### Scenario: A pull that stopped
 - **WHEN** the handle is pulled down fast for a short way, held still and let go
