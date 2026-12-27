@@ -104,7 +104,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 26 Dec | Frosted Light, Projects and Spheres — “Let’s go with A” (owner, translated). Thin refracting edge. |
 | 26 Dec | Frosted Light — “I agree, let’s record it that way” (owner, translated). Light matte glass for Menu tiles and dense matte glass for bottom sheets throughout the app. |
 | 27 Dec | Frosted Light — “Adopt the new procedure and correct the rollout” (owner, translated). Quiet Today grain, continuous shading outside the panel corners and visible lake blur through Menu tiles. |
-| 27 Dec | Frosted Light — “The shadows under the glass should have complex colour” and “The shadow is too blue, reduce the saturation” (owner, translated). Muted indigo contact and a soft, low-chroma blue cast. |
+| 27 Dec | Frosted Light — “The shadows under the glass should have complex colour” and “The muted version is approved” (owner, translated). Muted indigo contact and a soft, low-chroma blue cast. |
 
 ## How to read the tables
 
