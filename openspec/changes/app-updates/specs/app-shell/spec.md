@@ -15,6 +15,11 @@ When the owner returns to the application and the server has another version tha
 - **WHEN** the owner returns to the application
 - **THEN** the new version is loaded and Projects is open
 
+#### Scenario: Records are being read when the reload begins
+- **GIVEN** the return has started to read the records again
+- **WHEN** the new version is loaded
+- **THEN** the old screen does not say `No connection` before it goes away
+
 #### Scenario: The same version
 - **WHEN** the owner returns and the server has the version that is running
 - **THEN** the screen stays as it was left, without a reload
@@ -25,7 +30,7 @@ When the owner returns to the application and the server has another version tha
 - **THEN** the timer goes on with the time it had
 
 ### Requirement: An update waits for a quiet moment
-The application SHALL NOT load a new version while something is open over the screen, text is typed in a field, a change is being saved, a message offers an action, or after the owner has touched the screen since the return. Source: `docs/design-spec.md` 2.5.
+The application SHALL NOT load a new version while something is open over the screen, text is typed in a field, a change is being saved or waits for its turn, a message is shown, or after the owner has touched the screen since the return. Source: `docs/design-spec.md` 2.5.
 
 #### Scenario: An open form
 - **GIVEN** the form of a new task is open with a typed name
@@ -42,6 +47,11 @@ The application SHALL NOT load a new version while something is open over the sc
 - **WHEN** another version is found
 - **THEN** it is not loaded before the server has answered
 
+#### Scenario: A message about a failed save
+- **GIVEN** a message says that a change was not saved
+- **WHEN** another version is found
+- **THEN** it is not loaded while the message is shown
+
 #### Scenario: The owner is already using the screen
 - **GIVEN** the answer about the version comes late
 - **WHEN** the owner has touched the screen before it
@@ -55,6 +65,24 @@ A version that was found but not loaded SHALL be loaded with the next change of 
 - **WHEN** the form is closed and the owner opens another section
 - **THEN** the new version is loaded and that section is open
 
+### Requirement: Unsaved text of a closed sheet survives an update
+Text that a closed sheet keeps for its next opening SHALL still be there after a new version was loaded. If it cannot be carried over, the application SHALL NOT load the new version at that moment. Source: `docs/design-reference.md`, Sheets and Task sheet; `docs/design-spec.md` 2.2 and 2.5.
+
+#### Scenario: Quick add
+- **GIVEN** quick add was closed with typed text and without saving
+- **WHEN** a new version is loaded and quick add is opened
+- **THEN** the text is in the field
+
+#### Scenario: A form whose code is loaded later
+- **GIVEN** the sheet of a project note was pulled down with changes
+- **WHEN** a new version is loaded on Today, and the project and its note are opened after that
+- **THEN** the changes are in the form
+
+#### Scenario: Too much to carry
+- **GIVEN** a draft holds photos that do not fit into the storage of the device
+- **WHEN** another version is found
+- **THEN** the application goes on with the draft and without a reload
+
 ### Requirement: Updating never harms a working application
 The application SHALL load one version at most once, and SHALL go on unchanged when the version of the server cannot be learned. Source: `docs/design-spec.md` 2.5.
 
@@ -66,6 +94,11 @@ The application SHALL load one version at most once, and SHALL go on unchanged w
 #### Scenario: No connection
 - **WHEN** the owner returns without a connection
 - **THEN** nothing is reloaded and the usual notice of the screen is shown
+
+#### Scenario: The connection is lost before a missed update
+- **GIVEN** an update waited because a form was open
+- **WHEN** the owner opens another section without a connection
+- **THEN** that section opens and nothing is reloaded
 
 #### Scenario: An answer that is not a version
 - **WHEN** the server or something on the way answers with an error or a page
