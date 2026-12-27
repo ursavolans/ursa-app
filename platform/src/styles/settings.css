@@ -2,8 +2,8 @@
    Target: docs/design-reference.md, "Settings". The switch: parts.css. No @layer: these rules win. */
 
 [data-slot="sheet"].set-sheet {
-  height: calc(var(--set-sheet-h) + var(--screen-gap));
-  max-height: var(--sheet-task-max-h);
+  height: calc(var(--set-sheet-h) + var(--screen-gap) + var(--give));
+  max-height: calc(var(--sheet-task-max-h) + var(--give));
 }
 
 /* ── Header: Back, the title in the middle, Done ── */

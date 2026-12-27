@@ -104,6 +104,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 26 Dec | Frosted Light, Projects and Spheres — “Let’s go with A” (owner, translated). Thin refracting edge. |
 | 26 Dec | Frosted Light — “I agree, let’s record it that way” (owner, translated). Light matte glass for Menu tiles and dense matte glass for bottom sheets throughout the app. |
 | 27 Dec | Frosted Light — “Adopt the new procedure and correct the rollout” (owner, translated). Quiet Today grain, continuous shading outside the panel corners and visible lake blur through Menu tiles. |
+| 27 Dec | Summary panels, bottom sheets and the menu of a sphere, both themes — “It seems better, I approve it for now” (owner, translated, after a try on a phone). One movement without swinging and stretching; the values stand in [Motion](#motion). |
 | 27 Dec | Frosted Light — “The shadows under the glass should have complex colour” and “The muted version is approved” (owner, translated). Muted indigo contact and a soft, low-chroma blue cast. |
 
 ## How to read the tables
@@ -165,13 +166,16 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 
 | Movement | Value |
 | --- | --- |
-| Summary panel, full travel | Today: F opens in 370 ms, closes in 340 ms; A 360 / 330. Projects: 300 / 320. Spheres: 320 / 340. Decelerates: `1 − (1 − t)³` on opening, a slightly softer power on closing |
-| Summary panel, short travel | Today: time shrinks with the distance, never below 120 ms. Projects and Spheres: the full time |
-| Summary panel under the finger | follows exactly; can be caught and reversed at any point; a flick faster than 0.35 px/ms decides the direction, on Today 0.38 and only if the last movement is not older than 77 ms |
+| Summary panel, bottom sheet, menu of a sphere | one movement for all, in both themes: a spring, response 300 ms, that stops without passing its goal, so that any way looks finished after about 320 ms; it starts from rest after a tap and with the speed of the finger after a pull |
+| The same after a flick | response 360 to 520 ms, the longer the way is for the speed, so that after the finger it slows down and hardly speeds up; it brings along only as much speed as the rest of the way can take up softly, passes the goal by 2–3 px at most, returns once and does not swing. A sheet that leaves the screen slows down on the way and does not come back |
+| Past an end | under the finger the panel at both ends and a sheet above its place go on ever harder, never further than 8 px. They move as they are and are never stretched: the panel goes on under the bottom bar, a sheet below the edge of the screen, the summary under the panel |
+| Summary panel under the finger | follows exactly between its ends; can be caught and reversed at any point; let go, it takes the nearer end |
+| Bottom sheet under the finger | follows exactly down; can be caught while it comes in; closes when pulled down more than 110 px |
+| Flick | faster than 0.35 px/ms over the last 77 ms; it decides by its direction. A finger that stood longer before it was lifted makes no flick |
+| Backdrop of a sheet | as light as the sheet is far from its place, also under the finger |
 | Handle caption | crossfades while the panel moves. Old text leaves / new one arrives, in % of the travel: Today A 36–56 / 44–64, Today F 48–60 / 56–68, both with a 2 px shift; Projects and Spheres 0–48 / 32–80, 4 px |
 | Summary content | appears while the panel moves: Today A from 14 % of the travel, Today F between 6 and 68 % |
 | Bear, Swift | with the summary opening the bear shrinks by 21 % and its labels 01–03 fade in the first 38 % of the travel; the swift fades to .30. With Reduce Motion the bear turns into a blind impression |
-| Bottom sheet | 320 ms, `cubic-bezier(.22, 1, .36, 1)`; closes when pulled down more than 110 px or flicked faster than 0.35 px/ms; backdrop 240 ms |
 | Segmented thumb | 260 ms, `cubic-bezier(.22, 1, .36, 1)`; label color 180 ms |
 | Switch knob | 260 ms with a light overshoot, `cubic-bezier(.22, 1.25, .36, 1)`; track 220 ms |
 | Checkbox | 200 ms with an overshoot, `cubic-bezier(.22, 1.4, .36, 1)`; fill 180 ms; the mark appears in 150 ms |

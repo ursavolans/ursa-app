@@ -159,6 +159,67 @@ test("drag handle down opens, up closes", async () => {
   await waitClosed();
 }, 30_000);
 
+test("handle: a pull that stopped before the finger was lifted is not a flick (#723)", async () => {
+  const g = (await grip().boundingBox())!;
+  const x = g.x + g.width / 2;
+  await page.mouse.move(x, g.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(x, g.y + 80, { steps: 3 });
+  expect(await pulled()).toBeGreaterThan(30);
+  await page.waitForTimeout(150);
+  await page.mouse.up();
+  await waitClosed();
+}, 30_000);
+
+test("a thrown panel passes its end by a hair and comes back, without a gap (#723)", async () => {
+  /** Throws the panel by touch on the row under the handle; places of its edges from there on. */
+  const thrown = (way: number) =>
+    page.evaluate(async (way) => {
+      const frame = () => new Promise((r) => requestAnimationFrame(r));
+      const panel = document.querySelector<HTMLElement>('[data-slot="panel"]')!;
+      const target = panel.querySelector('[data-slot="modes"]')!;
+      const y0 = target.getBoundingClientRect().top + 5;
+      // The touches keep their own time: the speed of the throw does not depend on the machine
+      let time = performance.now();
+      const fire = (type: string, y: number) => {
+        const t = { identifier: 7, target, clientX: 195, clientY: y };
+        const e = new Event(type, { bubbles: true, cancelable: true });
+        Object.defineProperty(e, "touches", { value: type === "touchend" ? [] : [t] });
+        Object.defineProperty(e, "timeStamp", { value: (time += 16) });
+        target.dispatchEvent(e);
+      };
+      fire("touchstart", y0);
+      for (const part of [0.1, 0.4, 0.7, 1]) {
+        await frame();
+        fire("touchmove", y0 + way * part);
+      }
+      fire("touchend", y0 + way);
+      const seen: { top: number; bottom: number }[] = [];
+      const main = panel.parentElement!;
+      do {
+        await frame();
+        const { top, bottom } = panel.getBoundingClientRect();
+        seen.push({ top, bottom });
+      } while (main.hasAttribute("data-moving"));
+      return seen;
+    }, way);
+  const top = async () => (await page.locator('[data-slot="panel"]').boundingBox())!.y;
+
+  const down = await thrown(180);
+  await waitOpen();
+  const past = Math.max(...down.map((s) => s.top)) - (await top());
+  // How far exactly: lib/glide.test.ts. A busy machine may skip the frames in which it shows
+  expect(past).toBeLessThan(5);
+
+  const up = await thrown(-180);
+  await waitClosed();
+  const over = (await top()) - Math.min(...up.map((s) => s.top));
+  expect(over).toBeLessThan(5);
+  // Its lower edge stays under the bottom bar
+  const bar = (await page.locator('[data-slot="navdock"]').boundingBox())!.y;
+  expect(Math.min(...up.map((s) => s.bottom))).toBeGreaterThan(bar);
+}, 30_000);
+
 test("header stays fixed: list scrolls inside panel, not page", async () => {
   const head = page.getByRole("heading", { level: 1 });
   const before = (await head.boundingBox())!.y;
@@ -283,7 +344,7 @@ test("open summary fits completely, cards not clipped", async () => {
   await page.getByRole("button", { name: copy.summary.showButton }).click();
   await waitOpen();
   const cut = await page
-    .locator('[data-slot="summary-inner"]')
+    .locator('[data-slot="summary-box"]')
     .evaluate((el) => el.scrollHeight - el.clientHeight);
   expect(cut).toBeLessThanOrEqual(0);
   await grip().focus();

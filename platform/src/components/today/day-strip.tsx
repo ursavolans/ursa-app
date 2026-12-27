@@ -68,7 +68,7 @@ export function DayStrip({
     <div
       ref={boxRef}
       data-slot="days"
-      data-pull=""
+      data-pull="self"
       role="group"
       aria-label="Weekdays"
       onScroll={onScroll}

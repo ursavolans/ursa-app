@@ -283,7 +283,8 @@ for (const skin of ["frosted", "atlas"] as const) {
       expect(box).toMatchObject({
         x: 0,
         w: 390,
-        bottom: 844,
+        // It goes on below the screen by --give
+        bottom: 844 + 8,
         radius: t.sheet,
         border: t.sheetEdge,
         blur: t.sheetBlur,

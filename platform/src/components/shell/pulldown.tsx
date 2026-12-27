@@ -3,8 +3,10 @@
 // grouping row and a list that stands at its top pull the panel down over the summary; a tap on the
 // handle does the same. A screen always opens with the summary closed (#722).
 // Only the panel moves (translate3d): everything that answers to the movement (caption, summary, day
-// strip, sky) carries data-pull and gets the progress 0–1 as --pull and the way in px as --pull-y.
-// Geometry and look: styles/main-screens.css, timing and gestures: lib/pulldown.ts.
+// strip, sky) carries data-pull and gets the progress 0–1 as --pull and the way in px as --pull-y; with
+// data-pull="self" only the element itself gets the progress, as --way, and what is inside is not painted
+// again.
+// Geometry and look: styles/main-screens.css, movement: lib/glide.ts, gestures: lib/pulldown.ts.
 import { useQueryClient } from "@tanstack/react-query";
 import {
   type ReactNode,
@@ -16,19 +18,27 @@ import {
   useState,
 } from "react";
 import {
-  type PulldownScreen,
+  type Finger,
+  type Glide,
+  SLOP,
   clamp,
-  pullClaim,
-  releaseGoal,
-  settling,
-  travelOf,
-} from "~/lib/pulldown";
+  fingerSpeed,
+  glide,
+  reach,
+  soften,
+  speedPast,
+} from "~/lib/glide";
+import { type PulldownScreen, pullClaim, releaseGoal } from "~/lib/pulldown";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const travel = (screen: PulldownScreen) =>
-  travelOf(screen, document.documentElement.dataset.skin === "atlas");
 
-type Drag = { y0: number; from: number; last: number; at: number; speed: number; moved: boolean };
+/** One frame, in ms */
+const FRAME = 16;
+/** A late frame moves the panel no further than two: it slows down and does not jump */
+const LATE = FRAME * 2;
+
+/** y0 and from: where the finger and the panel were when the pull began, in px */
+type Drag = { y0: number; from: number; finger: Finger; moved: boolean };
 
 export function Pulldown({
   screen,
@@ -55,14 +65,17 @@ export function Pulldown({
   const panelRef = useRef<HTMLDivElement>(null);
   const gripRef = useRef<HTMLButtonElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  /** Progress, where it goes, full travel in px, free space under the list */
+  /** Progress (outside 0–1 it is past an end), where it goes, full travel in px, free space under the list */
   const at = useRef(0);
   const goal = useRef<0 | 1>(0);
   const span = useRef(0);
   const pad = useRef(0);
+  /** Way added under the list so that its end scrolls into view while the panel is open */
+  const under = useRef(0);
   /** From the top of the summary to the closed panel */
   const above = useRef(0);
   const anim = useRef(0);
+  const run = useRef<{ glide: Glide; t: number } | null>(null);
   const drag = useRef<Drag | null>(null);
   const tapped = useRef(false);
   const [open, setOpen] = useState(false);
@@ -75,8 +88,8 @@ export function Pulldown({
     const scroll = scrollRef.current;
     const panel = panelRef.current;
     if (!scroll || !panel) return;
-    const hidden = at.current * span.current;
-    const below = scroll.scrollHeight - pad.current - scroll.scrollTop;
+    const hidden = clamp(at.current) * span.current;
+    const below = scroll.scrollHeight - pad.current - under.current - scroll.scrollTop;
     const more = below > scroll.clientHeight - hidden - 6 && !(whole && at.current > 0.05);
     panel.toggleAttribute("data-scrolled", scroll.scrollTop > 2);
     panel.parentElement?.toggleAttribute("data-more", more);
@@ -88,25 +101,41 @@ export function Pulldown({
       const panel = panelRef.current;
       const scroll = scrollRef.current;
       if (!panel || !scroll) return;
-      const y = p * span.current;
-      panel.style.transform = p ? `translate3d(0,${y.toFixed(1)}px,0)` : "";
+      const y = soften(p * span.current, 0, span.current);
+      const inside = clamp(y, 0, span.current);
+      // The end of the list goes back with the panel. Sizes are read before anything is written, so that a
+      // frame does not lay out the list twice
+      if (under.current) {
+        const end = scroll.scrollHeight - scroll.clientHeight - under.current + inside;
+        if (scroll.scrollTop > end) scroll.scrollTop = Math.max(0, end);
+      }
+      fades();
+      // Also at rest: without a transform Safari builds the layer anew on the first move and stands still
+      // for several frames
+      panel.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
       panel.parentElement?.toggleAttribute("data-pulled", p > 0);
       boxRef.current?.style.setProperty("--shown", `${(above.current + y).toFixed(1)}px`);
       for (const el of document.querySelectorAll<HTMLElement>("[data-pull]")) {
-        el.style.setProperty("--pull", p.toFixed(4));
+        if (el.dataset.pull === "self") {
+          el.style.setProperty("--way", clamp(p).toFixed(4));
+          continue;
+        }
+        el.style.setProperty("--pull", clamp(p).toFixed(4));
         el.style.setProperty("--pull-y", `${y.toFixed(1)}px`);
       }
-      // The list reaches under the bottom bar by the way the panel went: let its end scroll into view
-      if (!whole) {
-        if (p) scroll.style.setProperty("--reach", `${span.current}px`);
-        const end = scroll.scrollHeight - scroll.clientHeight - span.current + y;
-        if (p && scroll.scrollTop > end) scroll.scrollTop = Math.max(0, end);
-        if (!p) scroll.style.removeProperty("--reach");
-      }
-      fades();
     },
-    [fades, whole],
+    [fades],
   );
+
+  /** At rest the list reaches under the bottom bar by the way the panel went: its end can be scrolled into
+   *  view. It lays the list out anew, so it waits until the panel stands. */
+  const rest = useCallback(() => {
+    under.current = at.current && !whole ? span.current : 0;
+    const scroll = scrollRef.current;
+    if (under.current) scroll?.style.setProperty("--reach", `${under.current}px`);
+    else scroll?.style.removeProperty("--reach");
+    fades();
+  }, [fades, whole]);
 
   /** Full travel: to the end of the summary, but the handle and its row stay above the bottom bar. */
   const measure = useCallback(() => {
@@ -120,8 +149,8 @@ export function Pulldown({
       const under = main.getBoundingClientRect().bottom - dock.getBoundingClientRect().top;
       main.style.setProperty("--under-dock", `${Math.round(under)}px`);
     }
-    pad.current = parseFloat(getComputedStyle(scroll).paddingBottom) || 0;
-    const room = Math.max(0, panel.offsetHeight - scroll.offsetTop);
+    pad.current = (parseFloat(getComputedStyle(scroll).paddingBottom) || 0) - under.current;
+    const room = scroll.offsetHeight;
     const box = boxRef.current;
     const inner = innerRef.current;
     above.current = box ? panel.offsetTop - box.offsetTop : 0;
@@ -129,73 +158,99 @@ export function Pulldown({
       span.current = room;
       return;
     }
-    box.style.maxHeight = `${above.current + room}px`;
+    box.style.maxHeight = `calc(${above.current + room}px + var(--under))`;
     span.current = clamp(inner.offsetHeight - above.current, 0, room);
   }, [whole]);
 
+  /** Stops the panel where it is; returns the speed it had, in px/ms. */
+  const halt = useCallback(() => {
+    cancelAnimationFrame(anim.current);
+    const was = run.current;
+    run.current = null;
+    return was ? was.glide.speedAt(was.t) : 0;
+  }, []);
+
+  /** To one of the ends, going on with the speed of the finger, or of the movement it turns back. */
   const settle = useCallback(
-    (to: 0 | 1) => {
-      cancelAnimationFrame(anim.current);
+    (to: 0 | 1, speed?: number) => {
+      const had = halt();
       const main = panelRef.current?.parentElement;
       goal.current = to;
       setOpen(to === 1);
       // An opened summary asks for fresh data by itself, there is no pull-to-refresh here
       if (to) void qc.refetchQueries({ type: "active", stale: true });
-      const from = at.current;
-      if (reduced() || Math.abs(from - to) < 0.002) {
+      const way = Math.max(1, span.current);
+      const move = glide(at.current * way, to * way, speed ?? had);
+      if (reduced() || !move.ms) {
         main?.removeAttribute("data-moving");
-        return apply(to);
+        apply(to);
+        return rest();
       }
-      const { ms, at: place } = settling(travel(screen), from, to);
-      const start = performance.now();
+      const now = { glide: move, t: 0 };
+      run.current = now;
       main?.setAttribute("data-moving", "");
-      const step = (now: number) => {
-        const u = Math.max(0, now - start) / ms;
-        apply(u < 1 ? place(u) : to);
-        if (u < 1) anim.current = requestAnimationFrame(step);
-        else main?.removeAttribute("data-moving");
+      let last = 0;
+      const step = (time: number) => {
+        now.t += last ? Math.min(LATE, time - last) : FRAME;
+        last = time;
+        if (now.t < move.ms) {
+          apply(move.at(now.t) / way);
+          anim.current = requestAnimationFrame(step);
+          return;
+        }
+        run.current = null;
+        apply(to);
+        rest();
+        main?.removeAttribute("data-moving");
       };
       anim.current = requestAnimationFrame(step);
     },
-    [apply, qc, screen],
+    [apply, halt, qc, rest],
   );
 
-  const grab = useCallback((y: number, moved: boolean): Drag => {
-    cancelAnimationFrame(anim.current);
-    return { y0: y, from: at.current, last: y, at: performance.now(), speed: 0, moved };
-  }, []);
+  const grab = useCallback(
+    (y: number, moved: boolean, time: number): Drag => {
+      halt();
+      const finger = fingerSpeed();
+      finger.move(y, time);
+      return { y0: y, from: at.current * span.current, finger, moved };
+    },
+    [halt],
+  );
 
-  /** The finger moved to y: the panel follows it exactly and stops at both ends. */
+  /** The finger moved to y: the panel follows it exactly and gives a little past both ends. */
   const follow = useCallback(
-    (d: Drag, y: number) => {
-      const now = performance.now();
-      if (now > d.at) d.speed = (y - d.last) / (now - d.at);
-      d.last = y;
-      d.at = now;
-      apply(clamp(d.from + (y - d.y0) / Math.max(1, span.current)));
+    (d: Drag, y: number, time: number) => {
+      d.finger.move(y, time);
+      apply(reach(d.from + y - d.y0, 0, span.current) / Math.max(1, span.current));
     },
     [apply],
   );
 
   const release = useCallback(
-    (d: Drag) => settle(releaseGoal(travel(screen), at.current, d.speed, performance.now() - d.at)),
-    [screen, settle],
+    (d: Drag, time: number) => {
+      const speed = d.finger.at(time);
+      const place = at.current * span.current;
+      settle(releaseGoal(at.current, speed), speedPast(speed, place, 0, span.current));
+    },
+    [settle],
   );
 
-  useLayoutEffect(() => {
+  /** The sizes changed: an open panel keeps to the summary, a moving one goes on */
+  const fit = useCallback(() => {
     measure();
     apply(at.current);
-  }, [apply, has, measure]);
+    if (!run.current && !drag.current) rest();
+  }, [apply, measure, rest]);
+
+  useLayoutEffect(fit, [fit, has]);
 
   // Data arrived, a row unfolded, the window or the theme changed: an open panel keeps to the summary
   useEffect(() => {
     const panel = panelRef.current;
     const scroll = scrollRef.current;
     if (!panel || !scroll) return;
-    const ro = new ResizeObserver(() => {
-      measure();
-      apply(at.current);
-    });
+    const ro = new ResizeObserver(fit);
     const seen = [panel, innerRef.current, document.querySelector('[data-slot="navdock"]')];
     for (const el of seen) if (el) ro.observe(el);
     // The list has no box of its own size: watch what is inside it
@@ -207,7 +262,7 @@ export function Pulldown({
       mo.disconnect();
       scroll.removeEventListener("scroll", fades);
     };
-  }, [apply, fades, has, measure]);
+  }, [fades, fit, has]);
 
   useEffect(() => () => cancelAnimationFrame(anim.current), []);
 
@@ -226,37 +281,37 @@ export function Pulldown({
       d: Drag | null;
     } | null = null;
 
-    const finish = () => {
+    const finish = (time: number) => {
       document.removeEventListener("touchmove", move, { capture: true });
       document.removeEventListener("touchend", end, { capture: true });
       document.removeEventListener("touchcancel", end, { capture: true });
       const d = g?.d;
       g = null;
       drag.current = null;
-      if (d) release(d);
+      if (d) release(d, time);
     };
     function move(e: TouchEvent) {
       if (!g) return;
       const t = [...e.touches].find((x) => x.identifier === g!.id);
-      if (!t || e.touches.length !== 1) return finish();
+      if (!t || e.touches.length !== 1) return finish(e.timeStamp);
       if (!g.d) {
         // A row or a card is already lifted by a long press: the gesture is its own
-        if (panel!.querySelector(".is-drag")) return finish();
+        if (panel!.querySelector(".is-drag")) return finish(e.timeStamp);
         const claim = pullClaim(t.clientX - g.x, t.clientY - g.y, g.start);
         if (claim === "wait") return;
-        if (claim === "pass") return finish();
-        g.d = grab(t.clientY, true);
+        if (claim === "pass") return finish(e.timeStamp);
+        g.d = grab(t.clientY, true, e.timeStamp);
         drag.current = g.d;
       }
       if (e.cancelable) e.preventDefault();
-      follow(g.d, t.clientY);
+      follow(g.d, t.clientY, e.timeStamp);
     }
     function end(e: TouchEvent) {
       if (!g || [...e.touches].some((x) => x.identifier === g!.id)) return;
-      finish();
+      finish(e.timeStamp);
     }
     const start = (e: TouchEvent) => {
-      if (g) finish();
+      if (g) finish(e.timeStamp);
       const el = e.target instanceof Element ? e.target : null;
       // The handle and the grip of a row have their own gestures
       if (e.touches.length !== 1 || !el || gripRef.current?.contains(el)) return;
@@ -290,7 +345,7 @@ export function Pulldown({
     if (!d) return;
     if (d.moved) {
       tapped.current = true;
-      release(d);
+      release(d, e.timeStamp);
     } else if (e.type !== "pointerup") settle(at.current > 0.5 ? 1 : 0);
   };
 
@@ -301,7 +356,7 @@ export function Pulldown({
           ref={boxRef}
           id={summaryId}
           data-slot="summary-box"
-          data-pull=""
+          data-pull="self"
           data-open={open ? "" : undefined}
           aria-hidden={!open}
           inert={!open}
@@ -329,15 +384,18 @@ export function Pulldown({
             onPointerDown={(e) => {
               if (e.button !== 0 || drag.current) return;
               tapped.current = false;
-              drag.current = grab(e.clientY, false);
+              drag.current = grab(e.clientY, false, e.timeStamp);
               e.currentTarget.setPointerCapture(e.pointerId);
             }}
             onPointerMove={(e) => {
               const d = drag.current;
               if (!d) return;
-              if (!d.moved && Math.abs(e.clientY - d.y0) < travel(screen).slop) return;
-              d.moved = true;
-              follow(d, e.clientY);
+              if (!d.moved) {
+                if (Math.abs(e.clientY - d.y0) < SLOP) return;
+                d.moved = true;
+                d.y0 = e.clientY;
+              }
+              follow(d, e.clientY, e.timeStamp);
             }}
             onPointerUp={onUp}
             onPointerCancel={onUp}

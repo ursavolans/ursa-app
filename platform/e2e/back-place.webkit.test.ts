@@ -144,7 +144,8 @@ test("Quick add: Back of the system closes the sheet, the next one leaves the sc
 
   await systemBack();
   await sheet.waitFor({ state: "detached" });
-  expect(page.url()).toBe(project);
+  // The browser has already gone back and is returned; a sheet that has hardly come in is gone sooner
+  await page.waitForURL(project);
   await plus.click();
   expect(await sheet.getByLabel(copy.quickAdd.text, { exact: true }).inputValue()).toBe(
     "Fictitious thought",
