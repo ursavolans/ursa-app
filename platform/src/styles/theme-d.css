@@ -37,6 +37,7 @@ body {
 
 /* Section enter transition: animate opacity on sky and panel separately rather than the
    whole section (otherwise glass cannot see the sky and renders unblurred, #387).
+   In Menu each tile is glass by itself, so every tile comes in by itself, not their list (#752).
    Shift uses the translate property: panel transform is reserved for the pull-down spring. */
 [data-slot="view"][data-enter]:has(
     :is([data-slot="panel"], [data-panel], [data-slot="menu-sections"])
@@ -44,7 +45,13 @@ body {
   animation: none;
 }
 [data-slot="view"][data-enter]
-  :is([data-slot="sky"], [data-slot="panel"], [data-panel], [data-slot="menu-sections"]) {
+  :is(
+    [data-slot="sky"],
+    [data-slot="panel"],
+    [data-panel],
+    [data-slot="menu-grid"] > *,
+    [data-slot="menu-sections"] > :not([data-slot="menu-grid"])
+  ) {
   animation: glass-enter 0.25s ease;
 }
 @keyframes glass-enter {
