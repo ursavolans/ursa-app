@@ -1077,7 +1077,8 @@
   --end-fade: linear-gradient(transparent, rgba(45, 69, 103, 0.82) 55%, rgba(45, 69, 103, 0.98));
   /* Glass of the panels. Today has the pearl edge and the sheen of the window, the lists a thin bevel */
   --main-r: var(--r-sheet);
-  /* So far a panel or a sheet goes past an end of its way (GIVE in lib/glide.ts) */
+  /* So far a sheet goes past its place (GIVE in lib/glide.ts); the summary panel paints so far under the
+     bottom bar */
   --give: 8px;
   --main-blur: blur(16px) saturate(1.3);
   --today-panel:

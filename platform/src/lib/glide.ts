@@ -1,9 +1,8 @@
-// The one movement of everything that slides under a finger: the summary panels of Today, Projects and
-// Spheres, the sheets and the menu of a sphere (#723). A spring that starts with the speed of the finger:
-// it stands still at its goal after a tap and passes it by a hair after a throw; what counts as a flick,
-// and how an end of the way gives.
-// Pure functions in px and ms; components/shell/pulldown.tsx and components/ui/use-sheet-move.ts move
-// things by them. Numbers: docs/design-reference.md, Motion.
+// The one movement of the sheets and of the menu of a sphere (#723). A spring that starts with the speed of
+// the finger: it stands still at its goal after a tap and passes it by a hair after a throw; what counts as
+// a flick, and how an end of the way gives.
+// Pure functions in px and ms; components/ui/use-sheet-move.ts moves things by them. Numbers:
+// docs/design-reference.md, Motion.
 
 export const clamp = (n: number, min = 0, max = 1) => Math.max(min, Math.min(max, n));
 

@@ -66,6 +66,10 @@ export function Pulldown({
   const goal = useRef<0 | 1>(0);
   const moving = useRef(false);
   const finger = useRef(false);
+  /** A tap sent the panel to its goal and it is not there yet */
+  const sent = useRef(false);
+  /** Marks the panel as moving, until it stands */
+  const start = useRef<() => void>(undefined);
   const [open, setOpen] = useState(false);
   const has = summary != null;
   // On Spheres the summary takes the whole screen and only the handle stays
@@ -166,6 +170,11 @@ export function Pulldown({
     const stand = () => {
       if (finger.current) return;
       clearTimeout(timer);
+      const place = goal.current ? 0 : span.current;
+      const stopped = sent.current && Math.abs(track.scrollTop - place) > 1;
+      sent.current = false;
+      // A sheet that opens on the way stops the scroll of a tap, and the browser leaves the panel there
+      if (stopped) return track.scrollTo({ top: place, behavior: "instant" });
       moving.current = false;
       main.removeAttribute("data-moving");
       const to = track.scrollTop < span.current / 2 ? 1 : 0;
@@ -173,17 +182,23 @@ export function Pulldown({
       hold(to === 1);
       fit();
     };
-    const move = () => {
+    start.current = () => {
       if (!moving.current) {
         moving.current = true;
         main.setAttribute("data-moving", "");
       }
-      follow();
       wait();
+    };
+    const move = () => {
+      start.current?.();
+      follow();
     };
     const touch = (e: TouchEvent) => {
       finger.current = e.touches.length > 0;
-      if (finger.current) return clearTimeout(timer);
+      if (finger.current) {
+        sent.current = false;
+        return clearTimeout(timer);
+      }
       // The next finger takes the panel, also in the middle of its way
       hold(span.current - track.scrollTop > 0.5);
       wait();
@@ -211,11 +226,14 @@ export function Pulldown({
   }, [fit, follow, has, hold, turn]);
 
   const go = (to: 0 | 1) => {
+    const track = trackRef.current;
+    if (!track) return;
     turn(to);
-    trackRef.current?.scrollTo({
-      top: to ? 0 : span.current,
-      behavior: reduced() ? "instant" : "smooth",
-    });
+    const top = to ? 0 : span.current;
+    // The panel already moves at the tap, not with the first event of the scroll
+    sent.current = Math.abs(track.scrollTop - top) > 1;
+    if (sent.current) start.current?.();
+    track.scrollTo({ top, behavior: reduced() ? "instant" : "smooth" });
   };
 
   return (
