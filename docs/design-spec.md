@@ -194,11 +194,37 @@ Three separate layers never collapsed into a single score:
 
 Rules: computed from task/habit `sphereIds`; every habit counts toward the balance of its spheres; multi-sphere tasks split shares equally and count toward rhythm in both; calendar weeks start Monday with 04:00 rollover; tone stays gentle (no red, `"3 of 5"` instead of percentages, `"last time N days ago"` when no rhythm is set).
 
-- **Header:** the title with the period beside it (`‹ 14–20 Dec ›`). Tapping the range switches between the week and its month. Under it the activity hairline: one segment per sphere, as long as its active days. Both stay in place while the summary is open; without spheres both are absent.
-- **Stars summary:** the handle pulls the list down until only the handle is left above the bottom bar. Look of both themes: [Spheres](design-reference.md#spheres).
-  - **Map:** every sphere keeps its own direction, so the shape can be compared week to week; the distance from the centre means active days, never a share of time. The current week or month scales against the days that have passed, a finished one against its full length. Stars glide when the period changes.
-  - **Selected sphere:** name, active days, one mark per day, a short note of the period (a tap opens a field for it) and the feeling from 0 to 10. The question about the feeling is folded until it is asked for or answered; the same number again clears the answer, and nothing is carried to the next period. The sphere with the most active days is shown first; tapping a star or its name selects another.
-  - A rated star glows warm, the stronger the higher the rating; a rating of 0 is a ring and differs from an unrated star.
+#### Stars and the selected period
+
+- With no spheres, show [First run](design-reference.md#first-run) or the quiet list state. Omit the period, handle and constellation. With spheres, keep the title and period fixed. The arrows move one week or month. Disable forward navigation at the current period. Tap the date range to switch between the week and its month.
+- One active day counts once per sphere, even with multiple qualifying events. Start at the top and proceed clockwise in sphere order. Keep directions fixed across periods. Distance encodes the fraction of active days. Use elapsed days including today for a period in progress and the full length for a completed period. Two active days on Tuesday reach the same boundary as seven in a completed week. This boundary is a scale, never a personal target.
+- Initially select the sphere with the most active days. Break ties in list order, including a period with no activity. Keep activity, optional feelings and notes independent. A rating changes warmth only. Zero has its own ring. An unanswered rating has no warm mark. Notes and ratings belong to the sphere and period, with no carryover.
+- Follow the [shared panel rules](#35-pull-down-dashboards-and-sheets) for opening, closing, scrolling and restoring the list. The [design reference](design-reference.md#spheres) defines the open position for each theme.
+
+#### Compact Stars in Frosted Light (planned)
+
+The summary has two views within **one open panel position**. Opening it reveals the constellation beside the selected sphere's details and keeps the first part of the list visible. The expanded view uses that same space for the map and its labels. Neither view changes the panel height when the data changes.
+
+| Starting point and action | Result |
+| --- | --- |
+| Summary closed → tap or pull the handle | Show the compact view. Keep the list visible below it. |
+| Either view → tap a star | Select that sphere in place. Its icon replaces the star and stays until the next selection. The previous icon returns to a star. Keep the current view. |
+| Compact → tap empty map space or `Expand constellation` | Hide the details and show the expanded map with short names and counts. Keep the same selection and period. |
+| Expanded → tap a name or count | Select that sphere and return to compact details. |
+| Expanded → tap empty map space or `Show selected sphere` | Return to details for the current selection. |
+| Either view → change period | Keep the selected sphere and view. Update distances, counts, marks, note and feeling for the new period. |
+| Either view → tap the handle | Close the summary. |
+| Tap a visible list row | Open the [sphere screen](design-reference.md#sphere-screen). Its `···` menu remains a separate action. |
+
+**Details.** Show the full sphere name, active day count and denominator, followed by the days and two actions. Use `6 / 7` for six active days in a finished week and `2 / 2` for both elapsed days on Tuesday. The seven Monday-first marks are read-only. Dragging over them never scrubs the chart or changes the period. For a month, `View dates` opens a read-only calendar with active dates in seven columns. A period with no records keeps the selector and both actions available.
+
+- `Note` opens the period note. `Save` keeps the edit. `Cancel` leaves the previous note intact. A saved note is available through `Notes`.
+- `Feeling` or the saved value opens the optional 0–10 scale. Tapping a number saves and closes it. Tapping the saved number again clears it. Return to the same details after closing any of these sheets. Keep the common [failed-save behavior](design-reference.md#loading-offline-and-failed-save).
+- Expose the full name, active days and selected state of each star. Provide an explicit expand/collapse button with its current state. Only visible controls participate in focus order. When targets overlap, use the nearest star centre. The decorative rings never intercept a tap.
+
+#### Stars in Celestial Atlas
+
+The activity hairline stays under the period. Opening Stars leaves the handle above the bottom bar. Tap a star or its name to select it. Show the selected name, active days, marks and period note below the map. The feeling question opens the inline scale. A repeated rating clears it.
 
 ## 6. Other screens and modules
 

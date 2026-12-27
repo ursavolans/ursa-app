@@ -107,6 +107,10 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 27 Dec | Bottom sheets and the menu of a sphere, both themes — “It seems better, I approve it for now” (owner, translated, after a try on a phone). One movement without swinging and stretching; the values stand in [Motion](#motion). |
 | 27 Dec | Summary panels of Today, Projects and Spheres, both themes — “A pleasant movement and a pleasant bounce” of the list in Menu is the model, “Yes, move it to Today and Projects”, “Yes, everything is good” (owner, translated, after tries on a phone). The panel moves as a native list of the device; what lies behind it stands still; see [Motion](#motion). |
 | 27 Dec | Frosted Light — “The shadows under the glass should have complex colour” and “The muted version is approved” (owner, translated). Muted indigo contact and a soft, low-chroma blue cast. |
+| 27 Dec | Spheres, Frosted Light — “The panel flies all the way to the bottom”, “Can we tap the constellation so it takes up the whole area?” and “C is better” (owner, translated). Keep the list in view. Give the constellation the larger share and expand it in place. |
+| 27 Dec | Spheres, Frosted Light — “I don’t like the colored strip either”, “The finger mode overloads the diagram” and “It would be better if an icon appeared in its place when you tap a star”, followed by “I agree, better if they stay” (owner, translated). Keep one selected icon. |
+| 27 Dec | Spheres, Frosted Light — “The pearly one in particular needs clearer boundaries”, “Bring all the graphics into the style of this theme”, “Tone down the glow a little”, “Make elegant little stars” and “Mark the boundary of the circle they move toward, like ripples on water” (owner, translated). |
+| 27 Dec | Spheres, Frosted Light — “Make the wave go from inside too” (owner, translated). [Compact Stars](#compact-stars) describes the movement. |
 
 ## How to read the tables
 
@@ -123,7 +127,7 @@ The panel (the sheet with the list) starts at a **different height on each scree
 | --- | --- | --- | --- | --- |
 | Today | F 190 · A 224 | day circles | F 19 · A 15 | F 386 on an empty day, 419 with one sphere, 447 with two, 475 with three or more · A 352, 388, 419, 450 |
 | Projects | 120 | row of years | F 36 · A 26 | F 343 · A 431 |
-| Spheres | 98 | activity hairline | 8 | 738: bottom bar top minus the 42 px handle zone |
+| Spheres | 98 | F title and period · A activity hairline | F open sky · A 8 | F 330 (proposed), see [Compact Stars](#compact-stars) · A 738, bottom bar top minus the 42 px handle zone |
 | Menu | no panel: tiles lie on the sky (owner, 24 Dec) | — | — | — |
 
 - The panel top is a fixed number per screen and theme. In Frosted Light the summary remains visible outside both rounded corners throughout the pull. The shading on Today, Projects and Spheres follows the arc through the full radius, even at full extension. No horizontal seam crosses the exposed corners.
@@ -139,7 +143,7 @@ The panel (the sheet with the list) starts at a **different height on each scree
 | Screen title, Projects | y 14; F 36 w300 ls −0.6 · A Georgia 37 w400 ls −0.8 |
 | Screen title, Spheres | y 14; F 35 w300 · A Georgia 36 w400 |
 | Panel | full width, bottom at the bottom bar; radius on top only: F 26 · A 16 (Today 17) |
-| Handle zone | Today 38, Projects 36, Spheres 42 tall; the whole zone answers a tap and a pull |
+| Handle zone | Today 38, Projects 36, Spheres F 48 (proposed), A 42 tall. The whole zone answers a tap and a pull |
 | Handle | centred pill. Today F 42 × 3.5, A 44 × 4; Projects 42 × 3.5; 8 below the panel top. Spheres 44 × 3.5, 11 below |
 | Handle caption | 12/16 (Spheres 12.5), centred, 16–18 below the panel top |
 | Bottom bar | 64 tall (Today in Atlas 68), 1 px hairline on top, side padding 20; labels 14, active w500 with an underline |
@@ -254,7 +258,7 @@ No shade lies under the day strip of Today: it takes the lightness away from the
 
 Projects, Spheres and Menu have no window light and no Cloud Shadow. The light of Projects and Spheres is the warm glow inside the glass under the sun. A soft shade lies on their sky behind the words of the header: Projects ellipse 200 × 44 at 78 / 94, `rgba(32,50,78,.36)`; Spheres 220 × 52 at 88 / 46, `rgba(32,50,78,.32)`; both gone at 78 %.
 
-**Diffuse lake reflection (owner, 26 Dec).** Frosted Light on Today, Projects and Spheres only. Keep the existing horizon, shore and stems. Soften the lake image below the waterline with blur 4, masked from zero at the shore to full at 16, full through 95, zero at 175. This belongs to the artwork, separate from the single panel blur. No added ripple strokes or animated highlights.
+**Diffuse lake reflection (owner, 26 Dec).** Frosted Light on Today, Projects and Spheres only. Keep the existing horizon, shore and stems. Soften the lake image below the waterline with blur 4, masked from zero at the shore to full at 16, full through 95, zero at 175. This belongs to the artwork, separate from the single panel blur. Keep the lake reflection itself free of ripple strokes and animated highlights. The [Stars wave](#wave-from-the-centre-proposed-timing) belongs to the chart alone.
 
 From front to back over the landscape, below the treeline and window light. Offsets in px from the waterline, positive downward. Ellipse radii in px, fading from the centre to transparent at the edge.
 
@@ -707,9 +711,7 @@ Takes the place of the photo everywhere: on a card and at the head of the projec
 
 ### Spheres
 
-The list of life spheres with a full-screen summary behind it, Stars: how many active days each sphere had and how it felt.
-
-**Structure, top to bottom:** title and period · activity hairline · panel: handle, one line about the list, one row per sphere · bottom bar. When the panel is pulled down, only its handle stays above the bottom bar and the summary fills the screen.
+The Stars summary shows active days and an optional feeling for each sphere. The title and period stay above the list. The handle reveals [Compact Stars](#compact-stars) on the water in Frosted Light and a [full-screen star chart](#celestial-atlas-stars) in Celestial Atlas. Both use the shared [panel motion](#motion) and the [same activity and period rules](design-spec.md#stars-and-the-selected-period).
 
 **Header and list**
 
@@ -717,11 +719,10 @@ The list of life spheres with a full-screen summary behind it, Stars: how many a
 | --- | --- | --- |
 | Period | right edge at x 370, y 20; range 13.5/18; arrows 24 × 24, sign 17, no frame | in a frame 138 × 28, y 18, r 10, fill `#142232d4`, line `#e6cc9d42`; arrows 20 × 20 |
 | Arrow that cannot be used | 34 % | same |
-| Activity hairline | y 87, 3 tall, r 3, gap 3; one piece per sphere, as long as its active days, in its color with a glow 8; track `rgba(24,42,68,.38)`, shadow `0 1 6 rgba(16,30,52,.28)` | y 87, 3 tall, gap 2, no glow; track `rgba(220,236,252,.14)` |
-| Hairline without activity | one line `rgba(220,236,252,.18)` | same |
-| Line above the list | y 148, 12; the number of spheres on the left, `Personal context` on the right; caption color | same |
-| Row | 70 tall, padding 14 vertical, first at y 174 | same |
-| Icon | circle 38: `rgba(238,248,255,.18)`, `.03` at 68 %, then gone; glyph 20, stroke 1.75, color of the sphere, glow 6 `rgba(200,236,255,.35)` | seal 40 × 40, r 10 10 10 3, `#162637`, frame `#e6cb9944`, pressed in `0 2 4 rgba(5,12,22,.45)`; same glyph |
+| Activity hairline | Omit the strip, including in an empty period (owner, 27 Dec) | y 87, 3 tall, gap 2, no glow. Each sphere has a segment proportional to its active days. Track `rgba(220,236,252,.14)`, one line `rgba(220,236,252,.18)` without activity |
+| Line above the list | Rows directly below the handle (proposed) | y 148, 12, caption color. Sphere count on the left, `Personal context` on the right |
+| Row | 70 tall, padding 14 vertical. First row at y 146 closed or 378 open (proposed) | 70 tall, padding 14 vertical, first at y 174 |
+| Icon | Frosted disc 40, with the same pictogram as the selected star (proposed) | seal 40 × 40, r 10 10 10 3, `#162637`, frame `#e6cb9944`, pressed in `0 2 4 rgba(5,12,22,.45)`. Glyph 20, stroke 1.75, color of the sphere |
 | Name | x 72, 16.5/20 w400 ls −0.17 | x 74, Georgia 17/21 |
 | Context | 13/17.5, 3 below, one line with an ellipsis, secondary text | same |
 | `···` | 34 × 38, 18, x 336, caption color | same |
@@ -734,46 +735,103 @@ The list of life spheres with a full-screen summary behind it, Stars: how many a
 | --- | --- |
 | Handle | F `Light & balance`, A `✦ Stars & reflection`; open: `Back to spheres` |
 | Period | `14–20 Dec` for a week; `December` for a month (owner, 24 Dec) |
+| Context of a row | the words of the owner, otherwise up to two active projects. With neither, centre the name vertically |
+| Month of another year | with its year, e.g. `December 2025` (owner, 24 Dec) |
+| Ends of the scale | `Rough`, `Great` |
+
+#### Compact Stars
+
+**Planned for Frosted Light, 27 Dec 2026.** A compact summary leaves room for the list. A tap can give the entire summary area to the constellation. The panel has two stops, closed and open. The map has a distinct pearl edge, fine four-point stars, one persistent pictogram and a ripple from the centre. The [interaction table](design-spec.md#compact-stars-in-frosted-light-planned) defines what each tap does.
+
+**Review frame (proposed).** The following measurements, materials, timings and short labels are proposals. Coordinates use the [standard origin](#how-to-read-the-tables). In a 390 × 844 frame with 50 above the content, panel tops of 98 and 330 land at screen y 148 and 380. The status inset belongs to the device.
+
+| Element | Geometry and appearance |
+| --- | --- |
+| Panel | Travel 232. Handle zone 48. With the summary open, the list starts at y 378. The 324 visible pixels above the dock in this frame fit four complete rows and part of the next. Keep the shared glass, grain, curved edge and native bounce. |
+| Summary | x 0, y 112, 390 × 218. Compact map occupies the left 244. The detail column starts at x 246, width 126, right inset 18. Centre the column vertically at 51% of the field. No separate legend or card. |
+| Detail | Name 17/22 medium, wrapping within the column. Count 38 w300, slash and denominator 17 w350, `active days` in size 12 below the count. Seven evenly spaced 11.5 letters, then 6.5 dots in sphere color or muted blue. `View dates` replaces the week in month mode. |
+| Actions | A thin divider above `Note` or `Notes` and `Feeling` or `8/10`. Text 12.5, writing icon 15, warm four-point star 14. Use the shared sheet for notes, dates and the 11 rating stops. Keep the rating scale outside the map. |
+| Map control | Lower left at x 0, y 294. A pair of diagonal arrows reverses on expansion. Stars have 44 × 44 hit areas even though the artwork is smaller. |
+| Expanded map | Use the full 390 × 218. Replace details with names 12.5 and counts 13 in sphere color. Emphasize the selected label in white. Keep the visible list, header and dock in place. |
+
+**Positions.** Work in local map units. The centre relative to the field is (122, 110) at scale 1.59 in compact view and (195, 110) at 1.27 in expanded view. Expansion makes room for labels. It preserves the ratio of each distance to the boundary.
+
+- For sphere index `i` in a list of `n`, use `θ = 2πi/n`. For active days `a` and eligible days `d` use `r = 23 + 31 × clamp(a/d, 0, 1)`. Offset the centre by `scale × (r sin θ, −r cos θ)`. The maximum is always 54 units, including a quiet period. The radius is about 86 screen px in compact view and 69 in expanded view. Never normalize by the busiest sphere.
+- Eight equally spaced directions are a review example. Place labels clockwise from the top at (195, 19), (301, 48), (327, 110), (301, 172), (195, 200), (89, 172), (63, 110), (89, 48) in field pixels. Move the top and bottom captions outward by up to 5 at high activity. For other counts or long names, keep full names accessible and keep labels clear of icons, the handle and each other.
+- With no spheres show [First run](#first-run) or the quiet list. One sphere draws a point, two draw a segment, three or more form a closed outline. In an entirely quiet period omit the outline and fill. Keep the boundary at r 54. Place the selected icon and dimmed remaining stars at r 23. Show a zero count with the period denominator.
+
+**Drawing order, back to front.** Confine the effect to Stars. Keep the lake and the panel independent. A local Spheres reflection opacity of 36% is proposed for review. The shared reflection specification remains in force pending approval. The geometry below is in map units unless marked in screen pixels.
+
+| Layer | Treatment |
+| --- | --- |
+| Water | Fine continuous boundary at r 54, width 0.61, cool white to pale aqua at 18–60% opacity. A faint second ring at r 57.6, width 0.57, fades from 29% to transparent along the circle. No ticks, spokes or target grid. Only the inner circle measures activity. |
+| Pearl | Join neighbouring star centres with straight segments and rounded joins. A diagonal wash runs from (18%, 0) to (75%, 100%). Use `#ffefe4` at 33%, `#dbc7f9` at 28%, `#9bceef` at 14%, `#88f8ea` at 26% and `#b1cef9` at 18% opacity. Stops at 0, 24, 49, 69 and 100%. Keep the centre translucent. The soft outer edge has blur 2 and opacity 14%. |
+| Moving water | Pass one wave over the fill and beneath the sharp edge, stars, labels and icon. The wave never moves data points, captures a tap or changes the selection. |
+| Edge | A cool refracted line at 95.8% scale, width 0.42 at 19%. The main edge passes through the star centres, width 0.88 at 79%, from ivory to pale cyan. Keep it legible against the brightest water. |
+| Stars | Four tapered rays with longer vertical tips, about 15 × 21 screen px, white with a small diamond in sphere color and a white pinprick. Restrained cool halo. Keep the same apparent size in both views. |
+| Selection | Replace the spark at its exact centre with a single frosted disc about 32 screen px across. Smoky blue core, fine cool rim, soft upper reflection, rounded outline pictogram in sphere color. No time limit or surrounding ring of icons. |
+| Feeling | A positive rating `v` adds a warm peach glow behind the point with radius `13 + 12 × v/10` at `0.28 + 0.46 × v/10` strength before the star scale of 1.59. Zero uses a warm outline outside the mark, including when selected. Leave unrated stars cool. |
+
+**Motion.** Each transition starts at the displayed state. Keep the [shared panel and sheet motion](#motion) independent of chart timing. Keep the chart anchored to the water during a pull.
+
+| Trigger | Visual result at normal speed |
+| --- | --- |
+| Selection | Spark to icon 310 ms, focus 335 ms, faint local pulse 530 ms. During a 410 ms change the old details rise 8 px and fade over the first 29%. The name, total, day marks and actions start entering at 28%, staggered by about 16 ms, from 9 px below. Repeated taps never stack icons. |
+| Expand / return | 495 / 445 ms. Centre the map as details fade out, then reveal labels from 43% to 97% of the transition. Reverse on return. A single subdued light travels along the edge over 620 ms on expansion or period change. |
+| Period | Date 300 ms, radial movement 425 ms. Interpolate counts and the contour through the same points. Keep the selected icon attached throughout. |
+| Rating | Warmth or the zero ring changes over 480 ms. Distances stay fixed. |
+| Reduce Motion | Apply the final view, icon, data and rating immediately. Keep both resting rings. Skip pulses, traveling highlights and waves. Preserve the shared native behavior under the finger. |
+
+##### Wave from the centre (proposed timing)
+
+Run once on first reveal, on expansion and on star selection, including a repeat tap. No idle loop. Let `t` run from 0 to 1 over 1,470 ms. All fades use smoothstep between the stated endpoints.
+
+1. Begin at the current map centre. The front follows `r = 66 × (1 − (1 − t)^1.92)`. Fade in during the first 14%, hold through 38%, then fade out by 93%.
+2. Draw a thin ice-blue crest of width 0.71 at 76% over a pale refraction (width 2.15 at 14.5%) and a soft shadow (width 2.2 at 10%). Over the first 28% separate the refraction 0.65 ahead of the front, the shadow 1.42 behind and a faint wake 5.3 behind.
+3. At r 51–58 lift the outer reflection outward by up to 1.55. The front crosses the fixed r 54 boundary at about 0.86 s. Settle the reflection from 68% to the end. Leave the two resting circles exactly where they started.
+4. A new star tap starts a fresh wave immediately. Let the previous one continue and fade within 16% of the duration (about 235 ms). Keep at most these two waves and take the larger displacement of the reflection.
+
+##### Visual checks for Compact Stars
+
+At 390 px, use synthetic data. With one active day in seven, a star sits at r 27.43. With six it sits at r 49.57. With seven it sits exactly on the inner ring. Check both views at these distances and with all spheres quiet. At full activity the top and bottom icons must clear the labels. Compare the panel at both stops and halfway, with short and long lists. A quick second tap must leave one icon and two resting circles after the wave settles.
+
+#### Celestial Atlas Stars
+
+The open summary fills the space down to the handle above the bottom bar. The activity hairline stays visible.
+
+| Place | Text |
+| --- | --- |
 | Line above the list | `6 active spheres`, `Personal context` |
-| Context of a row | the words of the owner; without them up to two active projects; with neither the line is absent and the name stands in the middle |
 | Legend | `Distance · active days`, `Warm glow · your feeling` |
 | Active days | `5 active days`, `1 active day`, `No days logged` |
 | Period without a note | `+ Add a note`; without active days `No records yet this week.`, `No records yet this month.` (owner, 24 Dec) |
-| Month of another year | with its year: `December 2025` (owner, 24 Dec) |
 | Feeling, not rated | `How did it feel? ⌄` and `Optional · never carried forward`; unfolded `Optional · this week only` |
 | Feeling, rated | `Felt 9/10 ⌃` and `Tap 9 again to clear` |
-| Ends of the scale | `Rough`, `Great` |
 
-**Stars summary**
+| Element | Celestial Atlas |
+| --- | --- |
+| Lies on | chart paper, padding 4 / 20 / 10 |
+| Map | x 20, y 102, 350 wide; as tall as the space left, at most 316 |
+| Legend | 11.5/15.5, left caption color, right the color of feeling. Share free space equally above and below. Position at y 445 with the scale, y 472 without |
+| Selected sphere | in a frame 1 px `#e6cb9938`, r 12, padding 14 / 15 / 13, fill `rgba(24,41,58,.92)` to `rgba(16,30,44,.94)`; y 495, y 550 |
+| Name, active days | Georgia 21/24 |
+| Days of the week | letter 11, bar 40 × 2.5 |
+| Note of the period | Georgia italic 14.5/20 |
+| Feeling | rule above; question 13/17.5 w500 in the color of feeling, hint 11.5 caption color on the right |
+| Scale | eleven stops 27 × 27, digit 12.5; chosen: filled with the color of feeling, digit w600 `#152438`, glow 14; chosen 0: ring 1.5 with a glow 8, no fill |
+| Ends of the scale | 10.5, caption color |
 
-| Element | Frosted Light | Celestial Atlas |
-| --- | --- | --- |
-| Lies on | the water of the landscape; padding 4 / 20 / 10 | chart paper, same padding |
-| Map | x 20, y 102, 350 wide; as tall as the space left, at most 316 | same |
-| Legend | 11.5/15.5, left caption color, right the color of feeling; the free space is shared evenly above and below it: y 449 with the scale, y 486 without | y 445, y 472 |
-| Selected sphere | open text, padding 12 / 2 / 6; stands on the bottom of the summary: y 503 with the scale, y 578 without | in a frame 1 px `#e6cb9938`, r 12, padding 14 / 15 / 13, fill `rgba(24,41,58,.92)` to `rgba(16,30,44,.94)`; y 495, y 550 |
-| Name, active days | 21/24 w500 `#ffffff`, 12.5 secondary text | Georgia 21/24 |
-| Days of the week | seven columns: letter 11, below it a drop 6.5 with a glow when active | letter 11, bar 40 × 2.5 |
-| Note of the period | 14/20, secondary text | Georgia italic 14.5/20 |
-| Feeling | rule above; question 13/17.5 w500 in the color of feeling, hint 11.5 caption color on the right | same |
-| Scale | eleven stops 27 × 27, digit 12.5; chosen: filled with the color of feeling, digit w600 `#152438`, glow 14; chosen 0: ring 1.5 with a glow 8, no fill | same |
-| Ends of the scale | 10.5, caption color | same |
+**The map.** Field 350 × 292, centre (175, 146). Follow the [shared directions and active-day scale](design-spec.md#stars-and-the-selected-period). With six spheres the directions are 60° apart. From no active days to all eligible days the radius runs from 24 to 98. Names stand on r 124 in Georgia 12.5, secondary text. The selected name is w500, `#f2cd8c`.
 
-**The map.** Field 350 × 292, centre (175, 146).
-
-- Every sphere keeps its own direction forever: six spheres stand every 60° from the top. The distance from the centre is the number of active days: r 24 for none, r 98 for every day of the period that has passed. It never means a share of time.
-- Names stand on r 124, F 12 · A Georgia 12.5, secondary text. The selected one is w500, F `#ffffff` · A `#f2cd8c`.
-- The first selected sphere is the one with the most active days.
-
-| Part | Frosted Light: light veil | Celestial Atlas: star chart |
-| --- | --- | --- |
-| Shape through the stars | one smooth closed curve; fill from the centre `#e8f8ff` at 28 %, `#9ceee2` at 14 % at 56 %, `#b8d8f8` at 6 %; line 1.25 `rgba(244,251,255,.52)` with a glow 2.6 | straight lines 1.05 `rgba(242,205,140,.42)`, fill `.06` |
-| Around it | a second veil 12 further out, `rgba(182,232,244,.12)`, blur 9; a circle r 104 `rgba(232,246,255,.03)` | rings r 34, 66 (dashed 2 / 4) and 98, `#e6cb99` at 13, 13 and 24 %; 36 ticks on the outer ring; one ray per sphere at 14 % |
-| Star | white spark of four rays, 5.6; selected 7.4 | crisp star of four rays, 6.8 `#dbe9f8`; selected 8.2; rated `#ffe4b0` |
-| Feeling | warm glow, r 20 to 38 and strength 48 to 98 % as the rating grows: `#ffe4c4` at 86 %, `#ffc28e` at 34 % at 48 %, gone | r 16 to 32, strength 42 to 95 %: `#f5cf8b` at 76 %, `#e8b86a` at 26 % at 52 %, gone |
-| Rated 0 | ring r 10.5, 1.5 px `#ffd4ab` on `rgba(42,64,94,.55)` | ring r 10.5, 1.5 px `#f2cd8c` on `#101b2b` |
-| Not rated | cool glow r 15 at 75 % | no glow |
-| Selected | ring r 16, 1.15 px `rgba(255,255,255,.82)` | ring r 15.5, 1.1 px `#faf0e0` at 85 % |
+| Part | Drawing |
+| --- | --- |
+| Shape through the stars | straight lines 1.05 `rgba(242,205,140,.42)`, fill `.06` |
+| Around it | rings r 34, 66 (dashed 2 / 4) and 98, `#e6cb99` at 13, 13 and 24 %; 36 ticks on the outer ring; one ray per sphere at 14 % |
+| Star | crisp star of four rays, 6.8 `#dbe9f8`; selected 8.2; rated `#ffe4b0` |
+| Feeling | r 16 to 32, strength 42 to 95 %: `#f5cf8b` at 76 %, `#e8b86a` at 26 % at 52 %, gone |
+| Rated 0 | ring r 10.5, 1.5 px `#f2cd8c` on `#101b2b` |
+| Not rated | no glow |
+| Selected | ring r 15.5, 1.1 px `#faf0e0` at 85 % |
 
 **States**
 
@@ -833,9 +891,15 @@ A floating card at the bottom, opened by `···` of a row in the list. The scre
 
 ### Sphere screen
 
-One sphere: what belongs to it, how it should feel, its projects, habits and activity. Contents and labels come from the layout. No theme mockup draws this screen, so its look is taken from the [project screen](#project-screen) and the list of [Spheres](#spheres) (owner, 24 Dec).
+One sphere: what belongs to it, how it should feel, its projects, habits and activity. Contents and labels come from the layout. Its base layout follows the [project screen](#project-screen) and the list of [Spheres](#spheres) (owner, 24 Dec).
 
 **Structure, top to bottom:** Back and `···` · icon, name, personal context · vision · tabs · the content of the tab · bottom bar with `Spheres` active. There are no arrows to the neighboring spheres; the tabs start on `Projects`.
+
+**Frosted Light artwork, 27 Dec (proposed).** The same sphere pictogram can connect the selected star, list row and sphere page. The proposed page composition needs a separate owner decision. Keep the head below as the reference until then.
+
+- On the secondary blue sky, place a few fine stars and a fading line behind the selected disc. Use the high light at the upper right. No lake horizon or activity rings on the sphere page.
+- Centre the disc in a 90 × 90 box at x 150, y 51. Centre the name at y 170 in Manrope 26/34 w400, the context 6 below in 13 and the vision 18 below that in 15/23 with a maximum width of 324.
+- In the two-line vision example, the glass begins at y 330. Tabs sit at x 20, y 347, 350 × 38. Preserve the controls, years and contents specified for each tab.
 
 **Head**
 
