@@ -247,10 +247,9 @@
   --toast-sh: 0 12px 30px rgba(4, 12, 24, 0.45), inset 0 1px rgba(246, 252, 255, 0.22);
   /* Sheet and small menu: edges and shadows */
   --sheet-edge: transparent;
-  /* Nothing sharp shows through the sheet and through the tiles on the sky */
+  /* Nothing sharp shows through the sheet; the tiles of Menu are clear glass, a flower is seen in them */
   --sheet-blur: blur(36px) saturate(1.2);
-  --tile-softness: 17px;
-  --tile-blur: blur(var(--tile-softness)) saturate(1.19);
+  --tile-blur: blur(2px) saturate(1.3) brightness(0.8);
   --today-grain-strength: 0.28;
   --sheet-fill:
     radial-gradient(
@@ -355,7 +354,6 @@
   --reflection-opacity: 0.74;
   --lists-blur: blur(16px) saturate(1.25);
   --lists-edge-opacity: 0.6;
-  --mn-rim-width: 1px;
   --quiet-grain: var(--grain);
   @supports (
     background-image: -webkit-cross-fade(url(""), linear-gradient(transparent, transparent), 0.76)
@@ -1527,21 +1525,24 @@
   --mn-tile-lh: 20px;
   --mn-tile-w: 500;
   --mn-tile-press: rgba(238, 248, 255, 0.14);
-  /* Frosted Light: the sun of the horizon stands between the two columns, just above the first row */
-  --mn-sun-x: 5px;
-  --mn-sun-y: -6px;
-  --mn-glow-r: 190px;
-  --mn-glow: rgba(255, 239, 214, 0.26);
-  --mn-glow-far: rgba(220, 241, 255, 0.075);
-  --mn-rim-r: 150px;
-  --mn-rim: rgba(255, 250, 237, 0.68);
-  --mn-rim-far: rgba(230, 250, 255, 0.11);
-  --mn-tile-body: linear-gradient(rgba(35, 58, 87, 0.43), rgba(32, 54, 81, 0.62));
-  --mn-tile-cast: 3px;
-  --mn-tile-in:
-    inset 0 1px rgba(237, 249, 255, 0.42), inset 0 5px 6px -5px rgba(216, 236, 255, 0.26),
-    inset 0 -1px rgba(193, 224, 255, 0.1);
-  --mn-tile-far: 6px 15px rgb(var(--glass-cast) / 0.2);
+  /* Frosted Light: clear glass. Its rim and its inner light make the tile, not a dark body */
+  --mn-tile-body: linear-gradient(
+    var(--wl-haze),
+    rgba(255, 250, 240, 0.06),
+    rgba(24, 48, 80, 0.1) 40%,
+    rgba(24, 48, 80, 0.16)
+  );
+  --mn-tile-sh:
+    inset 0 0 16px rgba(236, 247, 255, 0.16), inset 0 10px 14px -10px rgba(255, 252, 244, 0.4),
+    0 10px 22px -8px rgb(var(--glass-contact) / 0.38);
+  --mn-rim-width: 1.25px;
+  --mn-rim: linear-gradient(
+    var(--wl-haze),
+    rgba(255, 252, 244, 0.92),
+    rgba(236, 247, 255, 0.3) 38%,
+    rgba(236, 247, 255, 0.21) 66%,
+    rgba(236, 247, 255, 0.55)
+  );
   --mn-soon-h: 50px;
   --mn-soon-fs: 16px;
   --mn-gh-top: 22px;
