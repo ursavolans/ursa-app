@@ -31,10 +31,26 @@ const TILE_PAGES: Record<string, "/habits" | "/notes" | "/ideas"> = {
 
 /** Fades at the edges of the list: only where there is something to scroll to. */
 function fades(list: HTMLElement) {
-  const pad = parseFloat(getComputedStyle(list).paddingBottom) || 0;
-  const below = list.scrollHeight - list.clientHeight - list.scrollTop - pad;
-  list.style.setProperty("--menu-scroll", `${list.scrollTop}px`);
-  list.toggleAttribute("data-scrolled", list.scrollTop > 0);
+  const style = getComputedStyle(list);
+  const pad = parseFloat(style.paddingBottom) || 0;
+  const top = list.scrollTop;
+  const below = list.scrollHeight - list.clientHeight - top - pad;
+  // Masking a glass ancestor isolates its backdrop. Fade only the tiles crossing
+  // the top edge, then switch to the list mask once the entire grid is gone.
+  const grid = list.querySelector<HTMLElement>('[data-slot="menu-grid"]');
+  const visible = grid && top < grid.offsetTop + grid.offsetHeight;
+  const fade = parseFloat(style.getPropertyValue("--mn-fade-top"));
+  const offsets = Array.from(grid?.children ?? [], (el) => {
+    const tile = el as HTMLElement;
+    return { tile, start: top - tile.offsetTop };
+  });
+  for (const { tile, start } of offsets) {
+    const fading = visible && top > 0 && start > -fade;
+    tile.toggleAttribute("data-fading", !!fading);
+    if (fading) tile.style.setProperty("--fade-start", `${start}px`);
+  }
+  list.toggleAttribute("data-scrolled", top > 0);
+  list.toggleAttribute("data-grid-visible", !!visible);
   list.parentElement?.toggleAttribute("data-more", below > 2);
 }
 
@@ -106,7 +122,6 @@ export function MenuScreen({
             {tiles.map((tile) => {
               const body = (
                 <>
-                  <i data-slot="tile-lake" aria-hidden="true" />
                   <Icon name={TILE_ICONS[tile.id]!} size={26} stroke={1.6} />
                   <span>{tile.label}</span>
                 </>

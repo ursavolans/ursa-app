@@ -27,7 +27,7 @@
   padding: var(--mn-list-pt) var(--sp-8) var(--mn-list-pb);
 }
 /* The list fades under the title only while scrolled. */
-[data-slot="menu-sections"][data-scrolled] {
+[data-slot="menu-sections"][data-scrolled]:not([data-grid-visible]) {
   -webkit-mask-image: linear-gradient(transparent, black var(--mn-fade-top));
   mask-image: linear-gradient(transparent, black var(--mn-fade-top));
 }
@@ -90,6 +90,8 @@
     var(--mn-tile-body);
   --tile-sh: var(--mn-tile-in), var(--cast) var(--mn-tile-far);
   position: relative;
+  -webkit-backdrop-filter: var(--tile-blur);
+  backdrop-filter: var(--tile-blur);
 }
 :root:not([data-skin="atlas"]) [data-slot="menu-grid"] > :nth-child(odd) {
   --sun-x: calc(100% + var(--mn-sun-x));
@@ -116,52 +118,15 @@
   mask-composite: exclude;
   pointer-events: none;
 }
-/* Blur a screen-aligned sample of the same lake. A scrolling backdrop filter can
-   compute correctly in WebKit without affecting a single pixel. */
-[data-slot="tile-lake"] {
-  display: none;
-}
-:root:not([data-skin="atlas"]) [data-menu-tile] {
-  isolation: isolate;
-  overflow: hidden;
-  background: none;
-  box-shadow: var(--cast) var(--mn-tile-far);
-}
-:root:not([data-skin="atlas"]) [data-slot="tile-lake"] {
-  display: block;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-:root:not([data-skin="atlas"]) [data-slot="tile-lake"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--tile-bg);
-  box-shadow: var(--mn-tile-in);
-  border-radius: var(--r-card);
-}
-[data-menu-tile]:nth-child(n + 3) [data-slot="tile-lake"] {
-  --row-y: calc(var(--mn-tile-h) + var(--sp-5));
-}
-:root:not([data-skin="atlas"]) [data-slot="tile-lake"]::before {
-  content: "";
-  position: absolute;
-  z-index: -2;
-  --bleed: calc(3 * var(--tile-softness));
-  inset: calc(-1 * var(--bleed));
-  background: var(--lake) center top / 100% auto no-repeat var(--art-lake);
-  background-size: calc(200% - 4 * var(--bleed) + 2 * var(--sp-8) + var(--sp-5)) auto;
-  background-position: calc(var(--bleed) - var(--sp-8))
-    calc(
-      var(--bleed) + var(--water) - var(--lake-up) * var(--art-unit) - var(--mn-list-top) -
-        var(--mn-list-pt) - var(--row-y, 0px) + var(--menu-scroll, 0px)
-    );
-  filter: var(--tile-blur);
-}
-:root:not([data-skin="atlas"]) [data-menu-tile]:nth-child(even) [data-slot="tile-lake"]::before {
-  background-position-x: calc(100% - var(--bleed) + var(--sp-8));
+/* Extend the mask past the tile so its cast shadow can fade with the glass. */
+[data-slot="menu-grid"] > [data-fading] {
+  --tile-fade: linear-gradient(
+    transparent var(--fade-start),
+    black calc(var(--fade-start) + var(--mn-fade-top))
+  );
+  -webkit-mask: var(--tile-fade) center top / 200% 200% no-repeat;
+  mask: var(--tile-fade) center top / 200% 200% no-repeat;
+  mask-clip: no-clip;
 }
 [data-slot="menu-grid"] > * svg {
   color: var(--goal);
@@ -233,12 +198,9 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  :root:not([data-skin="atlas"]) [data-slot="tile-lake"] {
-    display: none;
-  }
   /* No sky, no sun: the tiles are plain dark cards */
   :root:not([data-skin="atlas"]) [data-slot="menu-grid"] > * {
-    background: var(--dark-card);
+    --tile-blur: none;
     --tile-bg: var(--dark-card);
     --tile-sh: var(--card-sh);
   }
@@ -247,9 +209,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root:not([data-skin="atlas"]) [data-menu-tile]:active [data-slot="tile-lake"]::after {
-    background: linear-gradient(var(--mn-tile-press), var(--mn-tile-press)), var(--tile-bg);
-  }
   [data-slot="menu-grid"] > :active {
     scale: none;
     background:
