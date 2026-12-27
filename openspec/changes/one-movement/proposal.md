@@ -11,7 +11,7 @@ The summary panels and the sheets answer one gesture in five different ways, sta
 - A pull goes on with the speed of the finger; a pull that stopped before the finger was lifted is not a flick.
 - A sheet can be caught while it comes in, and its backdrop answers the finger.
 
-The values replace approved ones, so they are marked `(proposed)` until the owner has tried them on a phone. The change is not merged before that.
+The values replace approved ones. The owner accepted them on 27 Dec 2026, after trying four versions on a phone.
 
 **Out of scope:** the Calendar and the pages of Settings, which move sideways; the small menus, the toast and the timer; the height of a sheet that grows with its content.
 
