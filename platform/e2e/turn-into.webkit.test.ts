@@ -116,7 +116,8 @@ test("task → note, Undo brings the task back", async () => {
 }, 60_000);
 
 test("a running timer keeps the kind", async () => {
-  await page.getByRole("button", { name: copy.timer.startButton(NAME), exact: true }).tap();
+  const start = taskRow().getByRole("button", { name: copy.timer.startButton(NAME), exact: true });
+  await start.tap();
   await openTask();
   await kind().tap();
   const other = page.getByRole("menuitemradio", { disabled: true });
@@ -127,7 +128,9 @@ test("a running timer keeps the kind", async () => {
   await press(copy.common.cancel);
   await sheetClosed();
   await page.getByRole("button", { name: copy.timer.stopAndSave, exact: true }).tap();
-  await page.getByText(copy.timer.tooShortToast, { exact: true }).waitFor();
+  // Either duration is valid here. The timer suite checks the five-second threshold (#729).
+  await page.locator('[data-slot="timer-pill"]').waitFor({ state: "detached" });
+  await start.waitFor();
 }, 60_000);
 
 test("task → habit → task → note → task", async () => {
