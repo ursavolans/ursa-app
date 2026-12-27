@@ -47,7 +47,7 @@
   opacity: 1;
 }
 
-/* ── Tiles: the dark card ── */
+/* ── Tiles: the dark card in Atlas, clear glass in Frosted Light ── */
 [data-slot="menu-grid"] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -74,31 +74,13 @@
   text-decoration: none;
   transition: scale 0.14s var(--press);
 }
-/* Frosted Light: every tile is lit from the sun on the horizon. It stands at the inner edge of both columns:
-   the nearer the tile, the stronger the light, and its shadow falls away from the sun */
+/* Frosted Light: clear glass over the living landscape, so a flower behind a tile is seen through it */
 :root:not([data-skin="atlas"]) [data-slot="menu-grid"] > * {
-  --sun-x: var(--mn-sun-x);
-  --sun: 100%;
-  --cast: var(--mn-tile-cast);
-  --tile-bg:
-    radial-gradient(
-      circle var(--mn-glow-r) at var(--sun-x) var(--mn-sun-y),
-      color-mix(in srgb, var(--mn-glow) var(--sun), transparent),
-      color-mix(in srgb, var(--mn-glow-far) var(--sun), transparent) 46%,
-      transparent 78%
-    ),
-    var(--mn-tile-body);
-  --tile-sh: var(--mn-tile-in), var(--cast) var(--mn-tile-far);
+  --tile-bg: var(--mn-tile-body);
+  --tile-sh: var(--mn-tile-sh);
   position: relative;
   -webkit-backdrop-filter: var(--tile-blur);
   backdrop-filter: var(--tile-blur);
-}
-:root:not([data-skin="atlas"]) [data-slot="menu-grid"] > :nth-child(odd) {
-  --sun-x: calc(100% + var(--mn-sun-x));
-  --cast: calc(-1 * var(--mn-tile-cast));
-}
-:root:not([data-skin="atlas"]) [data-slot="menu-grid"] > :nth-child(n + 3) {
-  --sun: 48%;
 }
 :root:not([data-skin="atlas"]) [data-slot="menu-grid"] > *::before {
   content: "";
@@ -106,12 +88,7 @@
   inset: 0;
   border-radius: inherit;
   padding: var(--mn-rim-width);
-  background: radial-gradient(
-    circle var(--mn-rim-r) at var(--sun-x) var(--mn-sun-y),
-    var(--mn-rim),
-    var(--mn-rim-far) 60%,
-    transparent
-  );
+  background: var(--mn-rim);
   -webkit-mask: var(--frost-rim-mask);
   -webkit-mask-composite: xor;
   mask: var(--frost-rim-mask);
@@ -197,8 +174,14 @@
   padding-inline: var(--save-px);
 }
 
+/* Without the blur the names would stand on the bare lake */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:not([data-skin="atlas"]) [data-slot="menu-grid"] > * {
+    --tile-bg: var(--dark-card);
+  }
+}
 @media (prefers-reduced-transparency: reduce) {
-  /* No sky, no sun: the tiles are plain dark cards */
+  /* The tiles are plain dark cards */
   :root:not([data-skin="atlas"]) [data-slot="menu-grid"] > * {
     --tile-blur: none;
     --tile-bg: var(--dark-card);
