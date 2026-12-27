@@ -638,7 +638,8 @@ html:has([data-main]) [data-slot="navdock"]::before {
 
 /* ── Fallbacks ──────────────────────────────────────────────────────────── */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  [data-main] [data-slot="panel"] {
+  [data-main] [data-slot="panel"],
+  [data-skin="atlas"] [data-main] [data-slot="panel"] {
     background: var(--frost-fallback-panel);
   }
 }
@@ -646,7 +647,8 @@ html:has([data-main]) [data-slot="navdock"]::before {
   [data-slot="panel-glass"] {
     display: none;
   }
-  [data-main] [data-slot="panel"] {
+  [data-main] [data-slot="panel"],
+  [data-skin="atlas"] [data-main] [data-slot="panel"] {
     background: var(--frost-fallback-panel);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

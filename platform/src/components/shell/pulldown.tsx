@@ -174,7 +174,7 @@ export function Pulldown({
       const stopped = sent.current && Math.abs(track.scrollTop - place) > 1;
       sent.current = false;
       // A sheet that opens on the way stops the scroll of a tap, and the browser leaves the panel there
-      if (stopped) return track.scrollTo({ top: place, behavior: "instant" });
+      if (stopped) track.scrollTo({ top: place, behavior: "instant" });
       moving.current = false;
       main.removeAttribute("data-moving");
       const to = track.scrollTop < span.current / 2 ? 1 : 0;
