@@ -4,6 +4,7 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
 import { addDays, clockTime, today } from "../src/lib/dates";
 import { copy } from "./support/copy";
+import { tapHandle } from "./support/pulldown";
 import { E2E_URL, newNote, sheetSettled, showToday, signIn } from "./support/session";
 
 // Distinct wording so it does not collide with other test files (which use "note" for task notes).
@@ -174,7 +175,7 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
   await sheetClosed();
 
   // 1. Attach Photo of the day via Today pull-down quick slot.
-  await page.getByRole("button", { name: copy.summary.showButton }).click();
+  await tapHandle(page, copy.summary.showButton);
   const photoSlot = page.locator('[data-slot="sum-photo"]');
   await photoSlot.waitFor();
   await photoSlot.click();
@@ -188,7 +189,7 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
   await photoSheet.locator('[data-slot="dayphoto-frame"] img').waitFor();
   await page.keyboard.press("Escape");
   await sheetClosed();
-  await page.getByRole("button", { name: copy.summary.hideButton }).click();
+  await tapHandle(page, copy.summary.hideButton);
 
   // The day strip shows the photo under a dark veil with a white number, without a corner badge.
   await stripCircle.locator("img").waitFor();
@@ -229,7 +230,7 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
   // 2. Replace the photo through the summary; a tap on the selected day only selects it.
   await stripCircle.tap();
   expect(await page.locator('[data-slot="sheet"]').count()).toBe(0);
-  await page.getByRole("button", { name: copy.summary.showButton }).click();
+  await tapHandle(page, copy.summary.showButton);
   await page.locator('[data-slot="sum-photo"]').click();
   await photoSheet.waitFor();
   await sheetSettled(photoSheet);
@@ -249,7 +250,7 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
   );
   await page.keyboard.press("Escape");
   await sheetClosed();
-  await page.getByRole("button", { name: copy.summary.hideButton }).click();
+  await tapHandle(page, copy.summary.hideButton);
 
   const ed2 = await openNewNote();
   await ed2.getByRole("textbox", { name: copy.dayLogs.textInputLabel }).fill(WITH_PHOTO_TEXT);
@@ -258,7 +259,7 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
   await row(WITH_PHOTO_TEXT).waitFor();
 
   // 3. Today pull-down quick slot shows thumbnail and lets user remove the photo cleanly.
-  await page.getByRole("button", { name: copy.summary.showButton }).click();
+  await tapHandle(page, copy.summary.showButton);
   await photoSlot.waitFor();
   await photoSlot.locator("img").waitFor();
   if (SHOTS) {
@@ -290,7 +291,7 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
   await page.keyboard.press("Escape");
   await sheetClosed();
   // Close pull-down and delete the test text note so Today returns clean.
-  await page.getByRole("button", { name: copy.summary.hideButton }).click();
+  await tapHandle(page, copy.summary.hideButton);
   await page.waitForFunction(
     (day) => !document.querySelector(`[data-slot="days"] [data-slot="day"][data-d="${day}"] img`),
     now,

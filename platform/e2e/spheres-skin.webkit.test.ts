@@ -4,7 +4,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Page } from "playwright";
 import { copy } from "./support/copy";
-import { waitPanel } from "./support/pulldown";
+import { tapHandle, waitPanel } from "./support/pulldown";
 import { type AppSession, E2E_URL, openApp, pickTheme } from "./support/session";
 
 let session: AppSession;
@@ -39,7 +39,7 @@ async function shownCount(slot: string) {
 }
 
 async function openStars() {
-  await page.getByRole("button", { name: copy.spheres.dash.showStars }).click();
+  await tapHandle(page, copy.spheres.dash.showStars);
   await waitPanel(page, true);
   await page.locator('[data-slot="stars"][data-settled]').waitFor();
 }

@@ -11,6 +11,7 @@ import { toast } from "~/components/ui/toast";
 import { draftOf, useCollection, useRecords } from "~/data/use-data";
 import { clockTime, type Day, today } from "~/lib/dates";
 import { dayLogsOf, newNoteTime } from "~/lib/day-logs";
+import { draftStore } from "~/lib/drafts";
 import { newId } from "~/lib/id";
 import { EMPTY_SEED, type EntryKind, seedText, textSeed } from "~/lib/turn-into";
 
@@ -55,7 +56,7 @@ export type NoteTarget = Exclude<DayLogTarget, null>;
 type Draft = { time?: string; text?: string };
 
 /** Changes left by a pull down or a tap outside; laid over the note when it is opened again. */
-const drafts = new Map<string, Draft>();
+const drafts = draftStore<Draft>("day-note");
 
 const VALID_TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 

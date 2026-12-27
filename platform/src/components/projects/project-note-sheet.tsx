@@ -14,6 +14,7 @@ import { toast } from "~/components/ui/toast";
 import type { SaveNoteInput } from "~/data/use-project-notes";
 import { shrinkCover } from "~/lib/cover";
 import { monthOf, today, type Day } from "~/lib/dates";
+import { draftStore } from "~/lib/drafts";
 import { dayMonthYear } from "~/lib/format";
 import { newId } from "~/lib/id";
 import { monthGrid } from "~/lib/calendar";
@@ -30,7 +31,7 @@ type Photo = { id: string; data?: string };
 type Draft = { date: Day; text: string; photos: Photo[]; pin: boolean };
 
 /** Changes left by a pull down or a tap outside; laid over the note when it is opened again. */
-const drafts = new Map<string, Draft>();
+const drafts = draftStore<Draft>("project-note");
 
 export function ProjectNoteSheet({
   target,

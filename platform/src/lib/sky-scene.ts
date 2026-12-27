@@ -63,14 +63,15 @@ export const SCENES = {
     ],
     motes: false,
   },
-  // The lake of Spheres moved up so that the horizon lies between the title and the tiles
+  // The lake of Spheres moved up so that the horizon lies between the title and the tiles; the stems
+  // stand further in, a flower behind the last tile
   menu: {
     water: 80,
     aurora: { x: 270, y: 10, wave: 16, reach: 140, power: 0.44, tall: 105 },
     path: { x: 206, spread: 16 },
     plants: [
-      { x: 378, y: 236, h: 250, tint: "far", seed: 101, size: 0.7, sway: 4, delay: 0.32 },
-      { x: 372, y: 306, h: 240, tint: "front", seed: 1078, size: 0.8, sway: 0, delay: 0 },
+      { x: 352, y: 236, h: 250, tint: "far", seed: 101, size: 0.7, sway: 4, delay: 0.32 },
+      { x: 346, y: 306, h: 240, tint: "front", seed: 1078, size: 0.8, sway: 0, delay: 0 },
     ],
     motes: false,
   },

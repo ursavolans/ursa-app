@@ -6,7 +6,7 @@
 import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
 import { copy } from "./support/copy";
-import { holdPanel, letGo, pulledBy, waitPanel } from "./support/pulldown";
+import { holdPanel, letGo, pulledBy, tapHandle, waitPanel } from "./support/pulldown";
 import { signIn } from "./support/session";
 
 const BASE = process.env.E2E_URL ?? "http://127.0.0.1:3000";
@@ -78,7 +78,7 @@ async function swipe(x: number, y: number, dy: number, steps = 10) {
 }
 
 test("tap handle opens summary with real data; Escape closes", async () => {
-  await page.getByRole("button", { name: copy.summary.showButton }).click();
+  await tapHandle(page, copy.summary.showButton);
   const sum = page.getByRole("region", { name: copy.summary.regionLabel });
   await waitOpen();
   expect(await grip().getAttribute("aria-expanded")).toBe("true");
@@ -209,7 +209,7 @@ test("past the open end only the panel gives way, what lies behind stands still 
       at.push(await topOf(selector));
     return at;
   };
-  await page.getByRole("button", { name: copy.summary.showButton }).click();
+  await tapHandle(page, copy.summary.showButton);
   await waitOpen();
   const before = await places();
   const panel = await topOf('[data-slot="panel"]');
@@ -270,12 +270,12 @@ test("a pull belongs to the panel while the summary is open, to the list otherwi
   await scroller().evaluate((el) => (el.scrollTop = 200));
   const place = await scroller().evaluate((el) => el.scrollTop);
   expect(place).toBeGreaterThan(50);
-  await page.getByRole("button", { name: copy.summary.showButton }).click();
+  await tapHandle(page, copy.summary.showButton);
   await waitOpen();
   // An open one: a finger on the list moves the panel, the list keeps its place
   expect((await list()).scrolls).toBe("hidden");
   expect(await scroller().evaluate((el) => el.scrollTop)).toBe(place);
-  await page.getByRole("button", { name: copy.summary.hideButton }).click();
+  await tapHandle(page, copy.summary.hideButton);
   await waitClosed();
   expect((await list()).scrolls).toBe("auto");
   expect(await scroller().evaluate((el) => el.scrollTop)).toBe(place);
@@ -287,7 +287,7 @@ test("a summary longer than its room scrolls by itself, the handle stays above t
     rows.style.height = "900px";
     el.append(rows);
   });
-  await page.getByRole("button", { name: copy.summary.showButton }).click();
+  await tapHandle(page, copy.summary.showButton);
   await waitPanel(page, true);
   const box = page.locator('[data-slot="summary-box"]');
   expect(await box.evaluate((el) => getComputedStyle(el).overflowY)).toBe("auto");
@@ -306,7 +306,7 @@ test("no pull-to-refresh on Today", async () => {
 
 test("Today opens with the summary closed: after another section, Back and a reload (#722)", async () => {
   const open = async () => {
-    await page.getByRole("button", { name: copy.summary.showButton }).click();
+    await tapHandle(page, copy.summary.showButton);
     await waitOpen();
   };
   const closed = async () => {
@@ -373,7 +373,7 @@ test("dragging a task auto-scrolls the list near edges", async () => {
 test("open summary fits completely, cards not clipped", async () => {
   // iPhone 16 Pro excluding status bar and home indicator (874 − 62 − 34)
   await page.setViewportSize({ width: 402, height: 778 });
-  await page.getByRole("button", { name: copy.summary.showButton }).click();
+  await tapHandle(page, copy.summary.showButton);
   await waitOpen();
   const cut = await page
     .locator('[data-slot="summary-box"]')
@@ -388,7 +388,7 @@ test("open summary fits completely, cards not clipped", async () => {
 test("day state: pick mood and energy beside photo, persist across reload, and clear (#537)", async () => {
   const mood = "Calm";
   const energy = "7";
-  await page.getByRole("button", { name: copy.summary.showButton }).click();
+  await tapHandle(page, copy.summary.showButton);
   await waitOpen();
 
   await page.locator('[data-slot="sum-state"]').click();
@@ -404,7 +404,7 @@ test("day state: pick mood and energy beside photo, persist across reload, and c
 
   await page.reload();
   await page.waitForLoadState("networkidle");
-  await page.getByRole("button", { name: copy.summary.showButton }).click();
+  await tapHandle(page, copy.summary.showButton);
   await waitOpen();
   expect(await page.locator('[data-slot="sum-mood"]').textContent()).toBe(mood);
   expect(await page.locator('[data-slot="sum-energy"]').textContent()).toContain("7 / 10");

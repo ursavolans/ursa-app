@@ -25,6 +25,7 @@ import { requestAutoshiftAgain } from "~/data/use-autoshift";
 import { useRecords } from "~/data/use-data";
 import { monthGrid } from "~/lib/calendar";
 import { monthOf, today, type Day } from "~/lib/dates";
+import { draftStore } from "~/lib/drafts";
 import { dayMonthYear } from "~/lib/format";
 import { linkAutoTitle, linksInText } from "~/lib/links";
 import {
@@ -54,7 +55,7 @@ type Draft = {
   deadline: Day | null;
 };
 
-const drafts = new Map<string, Draft>();
+const drafts = draftStore<Draft>("project-settings");
 
 export function ProjectSettingsForm({
   project,

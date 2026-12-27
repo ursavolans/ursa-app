@@ -9,6 +9,7 @@ import { SaveErrorStrip } from "~/components/ui/state";
 import { toast } from "~/components/ui/toast";
 import { useSheetSave } from "~/components/ui/use-sheet-save";
 import type { ProjectLink } from "~/data/collections";
+import { draftStore } from "~/lib/drafts";
 import { linkDefaultTitle, linkParse, linkSite } from "~/lib/links";
 
 /** index null: a new link */
@@ -61,7 +62,7 @@ export function ProjectLinksTab({
 type Draft = { address: string; name: string };
 
 /** Changes left by a pull down or a tap outside */
-const drafts = new Map<string, Draft>();
+const drafts = draftStore<Draft>("project-link");
 
 export function LinkSheet({
   target,

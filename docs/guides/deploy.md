@@ -63,6 +63,8 @@ On every container start, `platform/Dockerfile` runs:
 
 The endpoint `GET /healthz` is unauthenticated and returns `200 ok` with `Cache-Control: no-store`. The `Dockerfile` includes a built-in `HEALTHCHECK` against `http://127.0.0.1:3000/healthz`.
 
+The endpoint `GET /version` is unauthenticated as well and returns the name of the running build as plain text, with `Cache-Control: no-store`. Every build has a new name.
+
 ## 5. Reverse proxy and HTTPS
 
 Terminate TLS at the reverse proxy and forward HTTP requests to port `3000`. Configure the proxy to forward two headers:
@@ -168,6 +170,7 @@ Remove the temporary `/tmp/ursa.dump`, `/tmp/ursa.json`, and test database (`dro
 ## 8. Updating and rolling back
 
 - **Updating:** build and deploy the new image from `platform/Dockerfile`. Migrations run automatically before the server starts. Back up the database before deploying a release that changes the schema.
+- **Open applications:** an application that is open on a phone or in a browser loads the deployed version by itself when its owner returns to it, after an update and after a rollback. Only a version from before `/version` existed cannot do that: close it completely once.
 - **Rolling back:** redeploy the previous container image tag or commit. If the newer release applied an irreversible schema or data migration, restore the PostgreSQL backup taken before the upgrade.
 
 ## 9. Verification
@@ -175,12 +178,13 @@ Remove the temporary `/tmp/ursa.dump`, `/tmp/ursa.json`, and test database (`dro
 After starting or updating the deployment:
 
 1. `https://<your-domain>/healthz` returns `ok`.
-2. `https://<your-domain>/login` opens and accepts `URSA_PASSWORD`.
-3. If agent connections are configured, Settings → "Agents" displays `https://<your-domain>/mcp`.
+2. `https://<your-domain>/version` returns another name than before the deployment.
+3. `https://<your-domain>/login` opens and accepts `URSA_PASSWORD`.
+4. If agent connections are configured, Settings → "Agents" displays `https://<your-domain>/mcp`.
 
 ## Verifying the image without local Docker
 
-The container image is built and verified on every CI run (`Docker image` step in `.github/workflows/platform-ci.yml`): build, migrations, `/healthz`, redirect on `/`, and the `healthy` container status. To verify the production server locally without Docker:
+The container image is built and verified on every CI run (`Docker image` step in `.github/workflows/platform-ci.yml`): build, migrations, `/healthz`, one version in both halves of the build, redirect on `/`, and the `healthy` container status. To verify the production server locally without Docker:
 
 ```bash
 cd platform

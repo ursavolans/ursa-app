@@ -16,6 +16,14 @@ export async function waitPanel(page: Page, open: boolean): Promise<void> {
   }, open);
 }
 
+/** Taps the handle of the panel, by its name where the test knows it. The panel lies in a scroll area, and
+ *  Playwright scrolls to an element that still moves with the entrance of its screen before it tries again:
+ *  that opens the summary, and the tap then closes it. A finger never scrolls to what it touches (#748). */
+export const tapHandle = (page: Page, name?: string): Promise<void> =>
+  (name ? page.getByRole("button", { name }) : page.locator('[data-slot="summary-grip"]')).click({
+    scroll: "none",
+  });
+
 /** How far the panel has moved down from its closed place, in pixels. */
 export const pulledBy = (page: Page): Promise<number> =>
   page
@@ -39,6 +47,6 @@ export const letGo = (page: Page): Promise<void> =>
 /** Closes the panel if it is open. */
 export async function closePanel(page: Page): Promise<void> {
   const grip = page.locator('[data-slot="summary-grip"]');
-  if ((await grip.getAttribute("aria-expanded")) === "true") await grip.click();
+  if ((await grip.getAttribute("aria-expanded")) === "true") await tapHandle(page);
   await waitPanel(page, false);
 }
