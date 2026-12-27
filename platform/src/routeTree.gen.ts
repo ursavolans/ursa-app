@@ -15,6 +15,7 @@ import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LogoutRouteImport } from './routes/logout'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as VersionRouteImport } from './routes/version'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppAgentsRouteImport } from './routes/_app/agents'
 import { Route as AppDataRouteImport } from './routes/_app/data'
@@ -57,6 +58,11 @@ const LogoutRoute = LogoutRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VersionRoute = VersionRouteImport.update({
+  id: '/version',
+  path: '/version',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -137,6 +143,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/logout': typeof LogoutRoute
   '/mcp': typeof McpRoute
+  '/version': typeof VersionRoute
   '/agents': typeof AppAgentsRoute
   '/data': typeof AppDataRoute
   '/ideas': typeof AppIdeasRoute
@@ -157,6 +164,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/logout': typeof LogoutRoute
   '/mcp': typeof McpRoute
+  '/version': typeof VersionRoute
   '/agents': typeof AppAgentsRoute
   '/data': typeof AppDataRoute
   '/ideas': typeof AppIdeasRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/logout': typeof LogoutRoute
   '/mcp': typeof McpRoute
+  '/version': typeof VersionRoute
   '/_app/agents': typeof AppAgentsRoute
   '/_app/data': typeof AppDataRoute
   '/_app/ideas': typeof AppIdeasRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/logout'
     | '/mcp'
+    | '/version'
     | '/agents'
     | '/data'
     | '/ideas'
@@ -224,6 +234,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/logout'
     | '/mcp'
+    | '/version'
     | '/agents'
     | '/data'
     | '/ideas'
@@ -246,6 +257,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/logout'
     | '/mcp'
+    | '/version'
     | '/_app/agents'
     | '/_app/data'
     | '/_app/ideas'
@@ -269,6 +281,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   LogoutRoute: typeof LogoutRoute
   McpRoute: typeof McpRoute
+  VersionRoute: typeof VersionRoute
   OauthConsentRoute: typeof OauthConsentRoute
 }
 
@@ -314,6 +327,13 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/version': {
+      id: '/version'
+      path: '/version'
+      fullPath: '/version'
+      preLoaderRoute: typeof VersionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/': {
@@ -458,6 +478,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   LogoutRoute: LogoutRoute,
   McpRoute: McpRoute,
+  VersionRoute: VersionRoute,
   OauthConsentRoute: OauthConsentRoute,
 }
 export const routeTree = rootRouteImport

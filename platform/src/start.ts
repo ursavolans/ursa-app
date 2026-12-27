@@ -10,13 +10,16 @@ import { securityHeaders } from "~/server/security-headers";
 import { requestToken, sessionIsValid } from "~/server/auth";
 import { handleConsentRequest, handleOAuth, handleOAuthLogin } from "~/server/oauth";
 import { loginLocation } from "~/lib/auth-redirect";
+import { heldWhileLeaving } from "~/lib/app-version";
+import { countWrite } from "~/lib/writes";
 
-// Public routes when signed out: login, logout, health check, icons, and manifest —
+// Public routes when signed out: login, logout, health check, version, icons, and manifest —
 // mobile OS fetches icons without cookies (matches prototype).
 const PUBLIC = new Set([
   "/login",
   "/logout",
   "/healthz",
+  "/version",
   "/manifest.webmanifest",
   "/icon-180.png",
   "/icon-192.png",
@@ -100,7 +103,10 @@ function redirect(request: Request, location: string): Response {
 // Browser client: if server returns 401 (session expired or signed out elsewhere), redirect to login
 // and return to the same screen after signing in.
 const serverFnFetch: CustomFetch = async (input, init) => {
-  const res = await fetch(input, init);
+  const method = init?.method ?? (input instanceof Request ? input.method : "GET");
+  const send = () => fetch(input, init).catch(heldWhileLeaving);
+  // An update of the application waits for the writes (#744)
+  const res = await (method === "GET" ? send() : countWrite(send));
   if (res.status === 401 && typeof window !== "undefined") {
     window.location.assign(loginLocation(`${window.location.pathname}${window.location.search}`));
   }

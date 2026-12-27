@@ -58,6 +58,15 @@ describe("login", () => {
     await post("/logout", {}, sessionFrom(evil));
   });
 
+  test("the version is named without a session and never cached; nothing else opens (#744)", async () => {
+    const res = await get("/version");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("content-type")).toStartWith("text/plain");
+    expect(await res.text()).toMatch(/^(dev|[0-9a-z]{8,12})$/);
+    for (const path of ["/version/x", "/versions"]) expect((await get(path)).status).toBe(303);
+  });
+
   test("wrong password shows error message", async () => {
     const res = await post("/login", { password: WRONG_PASSWORD }, "", "e2e-wrong");
     expect(res.headers.get("location")).toBe("/login?e=wrong");

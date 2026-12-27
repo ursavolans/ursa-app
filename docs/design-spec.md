@@ -69,6 +69,15 @@ Details shown in the mockup, to be confirmed in its section of the design refere
 
 Open: habits, `History`, Now and Later, Timeline, Spheres and Menu on a large screen, Celestial Atlas, and the width at which the layout begins.
 
+### 2.5 New versions
+
+The application on the Home Screen keeps itself current; the owner does nothing for it and is asked nothing (owner, 27 December 2026: automatic updating comes first).
+
+- **When:** on the return to the application, if the server has another version. The same screen opens again, from its beginning: a list at its start, Today on the current day with its summary closed. A running timer goes on.
+- **A quiet moment only:** nothing is loaded while a sheet, the calendar, a menu or a confirmation is open, while a field holds text, while a change is being saved, while a message is shown, or once the screen was touched after the return. A missed update comes with the next change of screen or the next return.
+- **Nothing typed is lost:** the text that a closed sheet keeps for its next opening is still there after an update. If it cannot be carried over, the update waits.
+- **Never in the way:** without a connection or when the version cannot be learned, the application goes on as it is; one version is loaded at most once. No message, no button and no version number appear.
+
 ## 3. Today
 
 ### 3.1 Parts of the day and view modes
