@@ -1,9 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ListGate } from "~/components/cloud-notice";
 import { GlassEdge } from "~/components/shell/glass-edge";
-import { PulldownNative } from "~/components/shell/pulldown-native";
-import { SkyArt } from "~/components/shell/sky-art";
+import { Pulldown } from "~/components/shell/pulldown";
+import { SkyAir, SkyArt } from "~/components/shell/sky-art";
 import { FirstRun, NoSpheres } from "~/components/spheres/first-run";
 import { SphereDash } from "~/components/spheres/sphere-dash";
 import { SphereForm, type SphereFormTarget } from "~/components/spheres/sphere-form";
@@ -39,7 +39,7 @@ function Spheres() {
   const [edit, setEdit] = useState<SphereFormTarget>(null);
   /** "Choose spheres" of the quiet state */
   const [choosing, setChoosing] = useState(false);
-  const [air, setAir] = useState<HTMLDivElement | null>(null);
+  const front = useRef<HTMLCanvasElement>(null);
   const navigate = useNavigate();
   // Without spheres there is nothing to show for a period: only the title stays
   const has = liveSpheres(spheres).length > 0;
@@ -50,25 +50,27 @@ function Spheres() {
 
   return (
     <section aria-label="Spheres" data-main="spheres">
-      <SkyArt screen="spheres" air={air} />
-      <div data-slot="sky">
-        <h1>Spheres</h1>
-        {has ? (
-          <>
-            <SpherePeriod
-              kind={sky.kind}
-              label={sky.label}
-              canNext={sky.canNext}
-              onKind={sky.setKind}
-              onShift={sky.shift}
-            />
-            <SphereHairline bands={sky.bands} />
-          </>
-        ) : null}
-      </div>
-      <PulldownNative
+      <SkyArt screen="spheres" front={front} />
+      <Pulldown
         screen="spheres"
-        air={setAir}
+        head={
+          <>
+            <h1>Spheres</h1>
+            {has ? (
+              <>
+                <SpherePeriod
+                  kind={sky.kind}
+                  label={sky.label}
+                  canNext={sky.canNext}
+                  onKind={sky.setKind}
+                  onShift={sky.shift}
+                />
+                <SphereHairline bands={sky.bands} />
+              </>
+            ) : null}
+          </>
+        }
+        air={<SkyAir screen="spheres" front={front} />}
         glass={<GlassEdge />}
         names={{
           closed: (
@@ -102,7 +104,7 @@ function Spheres() {
             <FirstRun onDone={() => setChoosing(false)} />
           )}
         </ListGate>
-      </PulldownNative>
+      </Pulldown>
       <SphereForm
         target={edit}
         onOpenChange={(open) => {

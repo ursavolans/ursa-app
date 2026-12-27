@@ -173,6 +173,8 @@
 
   /* Components */
   --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  /* Close to 3x² - 2x³: what fades on the way of a panel */
+  --smoothstep: cubic-bezier(0.36, 0, 0.64, 1);
   /* Movement of shared parts: settle, press, glint; light overshoot of the switch knob and the check */
   --spring: cubic-bezier(0.22, 1, 0.36, 1);
   --press: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -1078,13 +1080,6 @@
   /* So far a panel or a sheet goes past an end of its way (GIVE in lib/glide.ts) */
   --give: 8px;
   --main-blur: blur(16px) saturate(1.3);
-  /* What lies in front of the lake ends at the panel: two corners follow its rounded edge */
-  --air-mask:
-    linear-gradient(#000, #000) 0 0 / 100% calc(100% - var(--main-r) + 1px) no-repeat,
-    radial-gradient(circle var(--main-r) at 100% 100%, transparent 97%, #000) 0 100% / var(--main-r)
-      var(--main-r) no-repeat,
-    radial-gradient(circle var(--main-r) at 0 100%, transparent 97%, #000) 100% 100% / var(--main-r)
-      var(--main-r) no-repeat;
   --today-panel:
     radial-gradient(
       ellipse 90% 30% at var(--wl-source) 0%,
@@ -1559,6 +1554,8 @@
 /* ── Celestial Atlas ([data-skin="atlas"]): opaque engraved chart paper, brass gold, serifs ── */
 [data-skin="atlas"] {
   --sum-paper: linear-gradient(123deg, #21384b, #172b3c 57%, #112332);
+  /* The lower edge of the paper, going on below it */
+  --sum-paper-end: linear-gradient(90deg, #1a2f41, #172b3c 29%, #112332);
   --sum-paper-line: rgba(225, 190, 121, 0.37);
   --sum-ink: var(--ink);
   --sum-ink2: #d4dce0;
@@ -1941,12 +1938,14 @@
   --lines-spheres: url("/art/atlas-lines-spheres.svg") 0 0 / 100% 100% no-repeat;
   --lines-summary: url("/art/atlas-lines-summary.svg") calc(78.6% + 286px) 0 no-repeat;
   --today-panel: linear-gradient(115deg, #26394a, #162535 80%);
+  --today-panel-end: #162535;
   --today-panel-sh:
     inset 0 1px rgba(238, 219, 178, 0.59), 0 -2px 3px rgba(1, 15, 29, 0.53),
     0 -7px 16px rgba(2, 12, 24, 0.2);
   --today-sheen: none;
   --pearl: none;
   --lists-panel: linear-gradient(118deg, #213344, #142231 78%);
+  --lists-panel-end: #142231;
   --lists-panel-sh:
     inset 0 1px rgba(240, 214, 162, 0.58), 0 -2px 4px rgba(1, 14, 28, 0.6),
     0 -8px 18px rgba(2, 12, 24, 0.25);

@@ -296,14 +296,18 @@ export function GlassPlants() {
   const style = place(PLANTS, SCENES.today);
   return (
     <>
-      <div>
-        <canvas data-slot="glass-far" style={style} />
-        <canvas data-slot="glass-near" style={style} />
+      <div data-slot="glass-room">
+        <div data-slot="glass-still">
+          <canvas data-slot="glass-far" style={style} />
+          <canvas data-slot="glass-near" style={style} />
+        </div>
       </div>
       <i data-slot="glass-body" />
       <GlassEdge today />
-      <div>
-        <canvas data-slot="glass-front" style={style} />
+      <div data-slot="glass-room">
+        <div data-slot="glass-still">
+          <canvas data-slot="glass-front" style={style} />
+        </div>
       </div>
     </>
   );
@@ -364,7 +368,9 @@ export function SkyLife({
       const panel = document.querySelector('[data-slot="panel"]');
       const unit = el.getBoundingClientRect().width / 390 || 1;
       const top = ((panel ? panel.getBoundingClientRect().top : innerHeight) + scrollY) / unit;
-      rest = Math.min(rest, top);
+      // A closed panel may give way upwards: its place is where it stands
+      const pulled = panel?.closest("[data-main]")?.hasAttribute("data-pulled");
+      rest = pulled ? Math.min(rest, top) : top;
       const moved = prev === null || still ? 0 : top - prev;
       prev = top;
       stem = stemStep(stem, moved, dt);
