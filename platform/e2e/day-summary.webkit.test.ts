@@ -1,12 +1,12 @@
-// Day summary behind the panel of Today: opened by the handle, by the grouping row and by a list at its
-// top; the header stays fixed, the list scrolls inside the panel, the screen always opens with the
-// summary closed, no pull-to-refresh on Today. WebKit, iPhone 390×844.
-// Touch gestures use synthetic touch events (in WebKit without iOS, new Touch() is unavailable):
-// tests verify gesture routing (sheet vs. scroll); browser-native touch scrolling is not exercised here.
+// Day summary behind the panel of Today: a tap on the handle opens it, the panel stands at one of its two
+// ends, past them only the panel gives way; the header stays fixed, the list scrolls inside the panel, the
+// screen always opens with the summary closed, no pull-to-refresh on Today. WebKit, iPhone 390×844.
+// The panel is a native scroll area (#740) and WebKit without iOS has no native touch: the tests hold the
+// panel by its scroll place and check who gets a pull. How it feels under a finger is tried on a phone.
 import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
 import { copy } from "./support/copy";
-import { pulledBy, waitPanel } from "./support/pulldown";
+import { holdPanel, letGo, pulledBy, waitPanel } from "./support/pulldown";
 import { signIn } from "./support/session";
 
 const BASE = process.env.E2E_URL ?? "http://127.0.0.1:3000";
@@ -103,18 +103,9 @@ test("tap handle opens summary with real data; Escape closes", async () => {
   await waitClosed();
 }, 30_000);
 
-test("drag handle down opens, up closes", async () => {
-  const g = (await grip().boundingBox())!;
-  const x = g.x + g.width / 2;
-  const y = g.y + g.height / 2;
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  for (let i = 1; i <= 10; i++) {
-    await page.mouse.move(x, y + i * 30);
-    await page.waitForTimeout(16);
-  }
+test("on the way the glass and the stems do not change; let go, the panel takes the nearer end (#740)", async () => {
+  await holdPanel(page, 0.6);
   expect(await pulled()).toBeGreaterThan(100);
-  // The glass itself does not change while the panel moves
   const moving = await page.evaluate(() => {
     const inner = document.querySelector('[data-slot="summary-inner"]') as HTMLElement;
     const panel = document.querySelector('[data-slot="panel"]') as HTMLElement;
@@ -131,97 +122,130 @@ test("drag handle down opens, up closes", async () => {
       blur,
       stems: ["sky-plants", "sky-front"].map(at),
       stemsInGlass: ["glass-far", "glass-near", "glass-front"].map(at),
-      willChange: panel.style.willChange,
     };
   });
   expect(moving.opacity).toBe("1");
   expect(moving.blur).not.toBe("none");
-  expect(moving.willChange).toBe("");
   // The stems behind and in front of the glass stay on the stems of the landscape (#678)
   const stem = moving.stems[0]!;
   expect(stem[3]).toBeGreaterThan(0);
   for (const at of [...moving.stems, ...moving.stemsInGlass]) expect(at).toEqual(stem);
-  await page.mouse.up();
+  await letGo(page);
   await waitOpen();
   expect(await grip().getAttribute("aria-expanded")).toBe("true");
 
-  // Handle moved down together with the panel
-  const g2 = (await grip().boundingBox())!;
-  expect(g2.y).toBeGreaterThan(g.y + 100);
-  await page.mouse.move(x, g2.y + g2.height / 2);
-  await page.mouse.down();
-  for (let i = 1; i <= 12; i++) {
-    await page.mouse.move(x, g2.y - i * 40);
-    await page.waitForTimeout(16);
-  }
-  expect(await pulled()).toBeLessThan(100);
-  await page.mouse.up();
+  await holdPanel(page, 0.25);
+  await letGo(page);
   await waitClosed();
+  expect(await pulled()).toBe(0);
 }, 30_000);
 
-test("handle: a pull that stopped before the finger was lifted is not a flick (#723)", async () => {
-  const g = (await grip().boundingBox())!;
-  const x = g.x + g.width / 2;
-  await page.mouse.move(x, g.y + 10);
-  await page.mouse.down();
-  await page.mouse.move(x, g.y + 80, { steps: 3 });
-  expect(await pulled()).toBeGreaterThan(30);
-  await page.waitForTimeout(150);
-  await page.mouse.up();
-  await waitClosed();
-}, 30_000);
-
-test("a thrown panel passes its end by a hair and comes back, without a gap (#723)", async () => {
-  /** Throws the panel by touch on the row under the handle; places of its edges from there on. */
-  const thrown = (way: number) =>
-    page.evaluate(async (way) => {
-      const frame = () => new Promise((r) => requestAnimationFrame(r));
-      const panel = document.querySelector<HTMLElement>('[data-slot="panel"]')!;
-      const target = panel.querySelector('[data-slot="modes"]')!;
-      const y0 = target.getBoundingClientRect().top + 5;
-      // The touches keep their own time: the speed of the throw does not depend on the machine
-      let time = performance.now();
-      const fire = (type: string, y: number) => {
-        const t = { identifier: 7, target, clientX: 195, clientY: y };
-        const e = new Event(type, { bubbles: true, cancelable: true });
-        Object.defineProperty(e, "touches", { value: type === "touchend" ? [] : [t] });
-        Object.defineProperty(e, "timeStamp", { value: (time += 16) });
-        target.dispatchEvent(e);
-      };
-      fire("touchstart", y0);
-      for (const part of [0.1, 0.4, 0.7, 1]) {
-        await frame();
-        fire("touchmove", y0 + way * part);
-      }
-      fire("touchend", y0 + way);
-      const seen: { top: number; bottom: number }[] = [];
-      const main = panel.parentElement!;
-      do {
-        await frame();
-        const { top, bottom } = panel.getBoundingClientRect();
-        seen.push({ top, bottom });
-      } while (main.hasAttribute("data-moving"));
-      return seen;
-    }, way);
-  const top = async () => (await page.locator('[data-slot="panel"]').boundingBox())!.y;
-
-  const down = await thrown(180);
+test("a tap brings the panel to its end also when its scroll is stopped on the way (#740)", async () => {
+  // Something that comes into view or takes the focus stops a smooth scroll where it is
+  const stopHalfway = () =>
+    page.locator('[data-slot="pull-track"]').evaluate(
+      (el) =>
+        new Promise<void>((done) => {
+          const way = el.scrollHeight - el.clientHeight;
+          el.addEventListener("scroll", function stop() {
+            if (el.scrollTop < 10 || el.scrollTop > way - 10) return;
+            el.removeEventListener("scroll", stop);
+            el.scrollTo({ top: el.scrollTop, behavior: "instant" });
+            done();
+          });
+          document.querySelector<HTMLElement>('[data-slot="summary-grip"]')!.click();
+        }),
+    );
+  await stopHalfway();
   await waitOpen();
-  const past = Math.max(...down.map((s) => s.top)) - (await top());
-  // How far exactly: lib/glide.test.ts. A busy machine may skip the frames in which it shows
-  expect(past).toBeLessThan(5);
-
-  const up = await thrown(-180);
+  expect(await pulled()).toBeGreaterThan(100);
+  await stopHalfway();
   await waitClosed();
-  const over = (await top()) - Math.min(...up.map((s) => s.top));
-  expect(over).toBeLessThan(5);
-  // Its lower edge stays under the bottom bar
-  const bar = (await page.locator('[data-slot="navdock"]').boundingBox())!.y;
-  expect(Math.min(...up.map((s) => s.bottom))).toBeGreaterThan(bar);
+  expect(await pulled()).toBeLessThan(1);
+}, 30_000);
+
+test("the summary and its veil appear on the way of the panel, also with Reduce Motion (#740)", async () => {
+  const shown = (slot: string) =>
+    page.locator(`[data-slot="${slot}"]`).evaluate((el) => Number(getComputedStyle(el).opacity));
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    await page.emulateMedia({ reducedMotion });
+    await resetToday();
+    for (const slot of ["summary-box", "pull-veil"]) expect(await shown(slot)).toBe(0);
+    await holdPanel(page, 0.4);
+    for (const slot of ["summary-box", "pull-veil"]) {
+      expect(await shown(slot)).toBeGreaterThan(0.3);
+      expect(await shown(slot)).toBeLessThan(0.8);
+    }
+    await holdPanel(page, 1);
+    for (const slot of ["summary-box", "pull-veil"]) expect(await shown(slot)).toBe(1);
+  }
+  await page.emulateMedia({ reducedMotion: null });
+}, 30_000);
+
+/** Moves the panel past an end by `by` px, as a pull does on a phone: down past the open summary, or up
+ *  past the closed place. */
+async function pastEnd(end: "open" | "closed", by: number) {
+  const shift =
+    end === "open"
+      ? `[data-slot="pull-space"]{box-sizing:content-box;padding-bottom:${by}px}[data-slot="pull-clip"]{margin-top:${by}px}`
+      : `[data-slot="pull-track"]>[data-slot="panel"]{margin-bottom:${by}px}`;
+  const style = await page.addStyleTag({
+    content: `[data-slot="pull-track"]{scroll-snap-type:none!important}${shift}`,
+  });
+  await page
+    .locator('[data-slot="pull-track"]')
+    .evaluate((el, end) => (el.scrollTop = end === "open" ? 0 : el.scrollHeight), end);
+  await page.waitForTimeout(150);
+  return () => style.evaluate((el) => el.parentNode?.removeChild(el));
+}
+const topOf = (selector: string) =>
+  page.locator(selector).evaluate((el) => Math.round(el.getBoundingClientRect().top));
+
+test("past the open end only the panel gives way, what lies behind stands still (#740)", async () => {
+  const behind = ['[data-main="today"] h1', '[data-slot="days"]', '[data-slot="summary-box"]'];
+  const places = async () => {
+    const at: number[] = [];
+    for (const selector of [...behind, '[data-slot="window-light"]'])
+      at.push(await topOf(selector));
+    return at;
+  };
+  await page.getByRole("button", { name: copy.summary.showButton }).click();
+  await waitOpen();
+  const before = await places();
+  const panel = await topOf('[data-slot="panel"]');
+  const back = await pastEnd("open", 120);
+  expect(await topOf('[data-slot="panel"]')).toBe(panel + 120);
+  expect(await places()).toEqual(before);
+  // The veil goes on under the summary down to the panel
+  const veil = (await page.locator('[data-slot="pull-veil"]').boundingBox())!;
+  expect(veil.y + veil.height).toBeGreaterThan(panel + 120);
+  await back();
+}, 30_000);
+
+test("a closed panel that rises past its place goes over the header, without a gap below (#740)", async () => {
+  const strip = (await page.locator('[data-slot="days"] .day.sel').boundingBox())!;
+  const owner = () =>
+    page.evaluate(
+      ([x, y]) =>
+        document
+          .elementFromPoint(x!, y!)
+          ?.closest('[data-slot="panel"], [data-slot="sky"]')
+          ?.getAttribute("data-slot"),
+      [strip.x + strip.width / 2, strip.y + strip.height / 2] as const,
+    );
+  expect(await owner()).toBe("sky");
+  const back = await pastEnd("closed", 100);
+  expect(await owner()).toBe("panel");
+  const panel = (await page.locator('[data-slot="panel"]').boundingBox())!;
+  const bar = (await page.locator('[data-slot="navdock"]').boundingBox())!;
+  expect(panel.y + panel.height).toBeGreaterThan(bar.y);
+  await back();
 }, 30_000);
 
 test("header stays fixed: list scrolls inside panel, not page", async () => {
   const head = page.getByRole("heading", { level: 1 });
+  // Lower than a phone, so that the fictitious list is always longer than its room
+  await page.setViewportSize({ width: 390, height: 664 });
   const before = (await head.boundingBox())!.y;
   const room = await scroller().evaluate((el) => el.scrollHeight - el.clientHeight);
   expect(room).toBeGreaterThan(100);
@@ -235,34 +259,42 @@ test("header stays fixed: list scrolls inside panel, not page", async () => {
   await scroller().evaluate((el) => (el.scrollTop = 0));
 }, 30_000);
 
-test("touch: list at top drags sheet, middle of list scrolls, filter drags sheet", async () => {
-  const card = (await page.locator('[data-slot="twrap"]').first().boundingBox())!;
-  const x = card.x + card.width / 2;
-
-  // List at top: drag down opens
-  await swipe(x, card.y + card.height / 2, 320);
-  await waitOpen();
-  // Open summary: drag up on list closes (cards moved below bottom bar,
-  // drag by part heading — it is also inside the list), with margin past the initial pullClaim step (-45 px)
-  const head = (await page.locator('[data-slot="part-name"]').first().boundingBox())!;
-  await swipe(head.x + head.width / 2, head.y + head.height / 2, -450);
-  await waitClosed();
-
-  // Scrolled list: drag down scrolls, pull-down does not move
+test("a pull belongs to the panel while the summary is open, to the list otherwise (#740)", async () => {
+  const list = () =>
+    scroller().evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { scrolls: style.overflowY, handsOver: style.overscrollBehaviorY };
+    });
+  // A closed panel: the list scrolls, and at its top it hands the pull over to the panel
+  expect(await list()).toEqual({ scrolls: "auto", handsOver: "auto" });
   await scroller().evaluate((el) => (el.scrollTop = 200));
-  const mid = (await scroller().boundingBox())!;
-  await swipe(x, mid.y + mid.height / 2, 200);
-  await page.waitForTimeout(300);
-  expect(await grip().getAttribute("aria-expanded")).toBe("false");
-  expect(await pulled()).toBe(0);
-
-  // By the grouping row: drags pull-down even when list is scrolled
-  const f = (await page.locator('[data-slot="modes"]').boundingBox())!;
-  await swipe(f.x + f.width / 2, f.y + f.height / 2, 320);
+  const place = await scroller().evaluate((el) => el.scrollTop);
+  expect(place).toBeGreaterThan(50);
+  await page.getByRole("button", { name: copy.summary.showButton }).click();
   await waitOpen();
+  // An open one: a finger on the list moves the panel, the list keeps its place
+  expect((await list()).scrolls).toBe("hidden");
+  expect(await scroller().evaluate((el) => el.scrollTop)).toBe(place);
   await page.getByRole("button", { name: copy.summary.hideButton }).click();
   await waitClosed();
-  await scroller().evaluate((el) => (el.scrollTop = 0));
+  expect((await list()).scrolls).toBe("auto");
+  expect(await scroller().evaluate((el) => el.scrollTop)).toBe(place);
+}, 30_000);
+
+test("a summary longer than its room scrolls by itself, the handle stays above the bar (#740)", async () => {
+  await page.locator('[data-slot="summary-inner"]').evaluate((el) => {
+    const rows = document.createElement("div");
+    rows.style.height = "900px";
+    el.append(rows);
+  });
+  await page.getByRole("button", { name: copy.summary.showButton }).click();
+  await waitPanel(page, true);
+  const box = page.locator('[data-slot="summary-box"]');
+  expect(await box.evaluate((el) => getComputedStyle(el).overflowY)).toBe("auto");
+  expect(await box.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(100);
+  const row = (await page.locator('[data-slot="modes"]').boundingBox())!;
+  const bar = (await page.locator('[data-slot="navdock"]').boundingBox())!;
+  expect(row.y + row.height).toBeLessThanOrEqual(bar.y + 1);
 }, 30_000);
 
 test("no pull-to-refresh on Today", async () => {

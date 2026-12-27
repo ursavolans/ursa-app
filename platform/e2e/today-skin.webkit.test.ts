@@ -191,13 +191,12 @@ test("the Today shade continues past the top line outside the left arc (#734)", 
   expect(await step()).toBeLessThan(12);
   // A deliberately rectangular cut must be detected even on a nearly uniform lake.
   const marker = await page.addStyleTag({
-    content:
-      '[data-slot="sky-air"] {--sum-veil:red} [data-slot="panel"] {box-shadow:none!important}',
+    content: '[data-main="today"] {--sum-veil:red} [data-slot="panel"] {box-shadow:none!important}',
   });
   try {
     expect(await step()).toBeLessThan(12);
     const cut = await page.addStyleTag({
-      content: '[data-slot="sky-air"]::after {clip-path:inset(0 0 var(--main-r) 0)}',
+      content: '[data-slot="pull-clip"] {clip-path:inset(0 0 var(--main-r) 0)}',
     });
     try {
       expect(await step()).toBeGreaterThan(30);
@@ -231,12 +230,12 @@ test("the list reflection stays at the shore and the summary mask follows both c
     );
     expect((await reflection.boundingBox())?.y).toBe(y);
     const mask = await page
-      .locator('[data-slot="summary-box"]')
+      .locator('[data-slot="pull-clip"]')
       .evaluate((e) => getComputedStyle(e).maskImage);
     expect(mask.match(/radial-gradient/g)?.length).toBe(2);
     // Mark the veil, keeping its actual bounds, mask and stacking order.
     const marker = await page.addStyleTag({
-      content: '[data-slot="sky-air"] {--pd-veil:red;--sph-veil:red}',
+      content: "[data-main] {--pd-veil:red;--sph-veil:red}",
     });
     try {
       const panel = (await page.locator('[data-slot="panel"]').boundingBox())!;
@@ -311,7 +310,7 @@ test("Today grain is attenuated over the whole view (#730)", async () => {
 
 test("no shade lies under the day strip (owner, 26 Dec, #701)", async () => {
   const layers = await page
-    .locator('[data-slot="sky-air"] > div')
+    .locator('[data-slot="pull-air"]')
     .evaluate((el) => [
       getComputedStyle(el, "::before").content,
       getComputedStyle(el, "::after").content,
@@ -378,7 +377,7 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     await page.goto(E2E_URL + path);
     await page.waitForLoadState("networkidle");
     const layers = await page
-      .locator('[data-main] > [data-slot="panel"]')
+      .locator('[data-main] [data-slot="panel"]')
       .evaluate((el) => getComputedStyle(el).backgroundImage);
     const order = [`atlas-lines-${name}.svg`, "/art/grain.png", "linear-gradient"].map((layer) =>
       layers.indexOf(layer),
