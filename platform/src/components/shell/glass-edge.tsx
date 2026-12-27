@@ -97,7 +97,7 @@ export function GlassEdge({ today = false }: { today?: boolean }) {
     };
     const size = new ResizeObserver(() => void measure());
     size.observe(el);
-    // Pulldown writes the way of the panel into the style of [data-pull]
+    // Pulldown writes the way of the panel into the style of the glass
     const move = new MutationObserver(draw);
     move.observe(glass, { attributes: true, attributeFilter: ["style"] });
     return () => {

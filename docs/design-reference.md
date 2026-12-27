@@ -104,7 +104,8 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 26 Dec | Frosted Light, Projects and Spheres — “Let’s go with A” (owner, translated). Thin refracting edge. |
 | 26 Dec | Frosted Light — “I agree, let’s record it that way” (owner, translated). Light matte glass for Menu tiles and dense matte glass for bottom sheets throughout the app. |
 | 27 Dec | Frosted Light — “Adopt the new procedure and correct the rollout” (owner, translated). Quiet Today grain, continuous shading outside the panel corners and visible lake blur through Menu tiles. |
-| 27 Dec | Summary panels, bottom sheets and the menu of a sphere, both themes — “It seems better, I approve it for now” (owner, translated, after a try on a phone). One movement without swinging and stretching; the values stand in [Motion](#motion). |
+| 27 Dec | Bottom sheets and the menu of a sphere, both themes — “It seems better, I approve it for now” (owner, translated, after a try on a phone). One movement without swinging and stretching; the values stand in [Motion](#motion). |
+| 27 Dec | Summary panels of Today, Projects and Spheres, both themes — “A pleasant movement and a pleasant bounce” of the list in Menu is the model, “Yes, move it to Today and Projects”, “Yes, everything is good” (owner, translated, after tries on a phone). The panel moves as a native list of the device; what lies behind it stands still; see [Motion](#motion). |
 | 27 Dec | Frosted Light — “The shadows under the glass should have complex colour” and “The muted version is approved” (owner, translated). Muted indigo contact and a soft, low-chroma blue cast. |
 
 ## How to read the tables
@@ -138,7 +139,7 @@ The panel (the sheet with the list) starts at a **different height on each scree
 | Screen title, Projects | y 14; F 36 w300 ls −0.6 · A Georgia 37 w400 ls −0.8 |
 | Screen title, Spheres | y 14; F 35 w300 · A Georgia 36 w400 |
 | Panel | full width, bottom at the bottom bar; radius on top only: F 26 · A 16 (Today 17) |
-| Handle zone | Today 38, Projects 36, Spheres 42 tall; the whole zone is draggable |
+| Handle zone | Today 38, Projects 36, Spheres 42 tall; the whole zone answers a tap and a pull |
 | Handle | centred pill. Today F 42 × 3.5, A 44 × 4; Projects 42 × 3.5; 8 below the panel top. Spheres 44 × 3.5, 11 below |
 | Handle caption | 12/16 (Spheres 12.5), centred, 16–18 below the panel top |
 | Bottom bar | 64 tall (Today in Atlas 68), 1 px hairline on top, side padding 20; labels 14, active w500 with an underline |
@@ -166,12 +167,16 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 
 | Movement | Value |
 | --- | --- |
-| Summary panel, bottom sheet, menu of a sphere | one movement for all, in both themes: a spring, response 300 ms, that stops without passing its goal, so that any way looks finished after about 320 ms; it starts from rest after a tap and with the speed of the finger after a pull |
+| Summary panel | moves as a native list of the device: its scrolling, throw and bounce, without values of our own, in both themes. It has two places, closed and open, and always comes to rest at one of them; a tap on the handle takes it to the other |
+| Summary panel under the finger | the handle, the grouping row, a list that stands at its top and, while the summary is open, the whole list and the summary move the panel; it can be caught and reversed at any point; let go, it takes the place the throw leads to. A list that is scrolled away goes to its own top first |
+| Summary panel past an end | gives way and bounces back as a native list. The header, the landscape, the light of the window, the stems and the summary stand still. Past the open place the shading of the summary goes on evenly down to the panel; past the closed place the panel goes over the header, and no gap opens above the bottom bar |
+| Summary longer than its room | scrolls by itself first; at its end the pull goes on to the panel |
+| Summary panel with Reduce Motion | a tap changes it at once; under the finger it moves as a native list |
+| Bottom sheet, menu of a sphere | one movement for all, in both themes: a spring, response 300 ms, that stops without passing its goal, so that any way looks finished after about 320 ms; it starts from rest after a tap and with the speed of the finger after a pull |
 | The same after a flick | response 360 to 520 ms, the longer the way is for the speed, so that after the finger it slows down and hardly speeds up; it brings along only as much speed as the rest of the way can take up softly, passes the goal by 2–3 px at most, returns once and does not swing. A sheet that leaves the screen slows down on the way and does not come back |
-| Past an end | under the finger the panel at both ends and a sheet above its place go on ever harder, never further than 8 px. They move as they are and are never stretched: the panel goes on under the bottom bar, a sheet below the edge of the screen, the summary under the panel |
-| Summary panel under the finger | follows exactly between its ends; can be caught and reversed at any point; let go, it takes the nearer end |
+| Bottom sheet past its place | under the finger it goes on ever harder, never further than 8 px. It moves as it is and is never stretched: it goes on below the edge of the screen |
 | Bottom sheet under the finger | follows exactly down; can be caught while it comes in; closes when pulled down more than 110 px |
-| Flick | faster than 0.35 px/ms over the last 77 ms; it decides by its direction. A finger that stood longer before it was lifted makes no flick |
+| Flick of a sheet | faster than 0.35 px/ms over the last 77 ms; it decides by its direction. A finger that stood longer before it was lifted makes no flick |
 | Backdrop of a sheet | as light as the sheet is far from its place, also under the finger |
 | Handle caption | crossfades while the panel moves. Old text leaves / new one arrives, in % of the travel: Today A 36–56 / 44–64, Today F 48–60 / 56–68, both with a 2 px shift; Projects and Spheres 0–48 / 32–80, 4 px |
 | Summary content | appears while the panel moves: Today A from 14 % of the travel, Today F between 6 and 68 % |

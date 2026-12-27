@@ -1,6 +1,6 @@
 // Movement of a sheet and of the menu of a sphere (#723): it comes from below, follows the finger down and
 // gives a little when pulled up, can be caught while it comes in, goes on with the speed it was let go
-// with, and its backdrop lightens on the way. The movement is the one of the summary panels (lib/glide.ts).
+// with, and its backdrop lightens on the way. The movement itself: lib/glide.ts.
 // The sheet stays mounted until it has left. With Reduce Motion it follows the finger and changes at once
 // otherwise.
 import { type RefCallback, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";

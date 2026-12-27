@@ -1,7 +1,9 @@
 /* Main screens: Today, Projects and Spheres (docs/design-reference.md, "Complete screens").
    The header lies on the sky, the panel with the list starts at a fixed height, the summary waits behind
    it. The page itself does not scroll: the list scrolls inside the panel, and the panel slides down over
-   the summary (components/shell/pulldown.tsx). Its way is --pull, 0 to 1, on every [data-pull].
+   the summary (components/shell/pulldown.tsx). How the panel moves, what stands behind it and what fades
+   on its way: styles/pulldown.css; without scroll timelines the way is --pull, 0 to 1, on every
+   [data-pull].
    No @layer: these rules win over the utilities and over the common panel of theme-d.css. */
 
 /* ── Frame ──────────────────────────────────────────────────────────────── */
@@ -17,7 +19,7 @@ html:has([data-main]) {
   overflow-y: clip;
 }
 [data-slot="view"]:has(> [data-main]),
-[data-slot="view"] > [data-main]:has(> [data-slot="panel"]) {
+[data-slot="view"] > [data-main]:has([data-slot="panel"]) {
   display: block;
   position: relative;
   height: 100%;
@@ -26,6 +28,7 @@ html:has([data-main]) {
   --main-top: var(--today-top);
   --grip-box: var(--today-grip);
   --main-panel: var(--today-panel);
+  --main-panel-end: var(--today-panel-end);
   --main-panel-sh: var(--today-panel-sh);
   --main-end: var(--list-end-today);
 }
@@ -39,6 +42,7 @@ html:has([data-main]) {
 }
 :is([data-main="projects"], [data-main="spheres"]) {
   --main-panel: var(--lists-panel);
+  --main-panel-end: var(--lists-panel-end);
   --main-panel-sh: var(--lists-panel-sh);
   --main-end: var(--list-end);
 }
@@ -80,20 +84,20 @@ html:has([data-main]) {
 }
 
 /* ── Header over the picture ────────────────────────────────────────────── */
-[data-main] > [data-slot="sky"] {
+[data-main] [data-slot="sky"] {
   position: absolute;
   z-index: 5;
   inset: 0 0 auto;
   height: var(--main-top);
   pointer-events: none;
 }
-[data-main="projects"] > [data-slot="sky"] {
+[data-main="projects"] [data-slot="sky"] {
   background: var(--projects-shade);
 }
-[data-main="spheres"] > [data-slot="sky"] {
+[data-main="spheres"] [data-slot="sky"] {
   background: var(--spheres-shade);
 }
-[data-main] > [data-slot="sky"] > * {
+[data-main] [data-slot="sky"] > * {
   margin: 0;
   pointer-events: auto;
 }
@@ -123,44 +127,37 @@ html:has([data-main]) {
 }
 
 /* ── Panel ──────────────────────────────────────────────────────────────── */
-[data-main] > [data-slot="panel"] {
-  position: absolute;
-  z-index: 4;
-  /* It goes on under the opaque bottom bar: no gap opens there when it rises past its place */
-  inset: var(--main-top) 0 calc(var(--bar) - var(--give));
+[data-main] [data-slot="panel"] {
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: 0 0 var(--give);
   border: 0;
   border-radius: var(--main-r) var(--main-r) 0 0;
-  background: var(--main-lines, none), var(--main-grain), var(--main-panel);
+  background: var(--main-grain), var(--main-panel);
+  background-origin: border-box;
   box-shadow: var(--main-panel-sh);
   -webkit-backdrop-filter: var(--main-blur);
   backdrop-filter: var(--main-blur);
 }
-[data-main][data-moving] > [data-slot="panel"] {
-  will-change: transform;
-}
 /* Pearl edge along the top arc of the glass of Today: it thins out in the corners, the sides of the
    screen have no line. The lists have an even line on top (--lists-panel-sh) */
-[data-main] > [data-slot="panel"]::before {
+[data-main] [data-slot="panel"]::before {
   padding: var(--pearl-w) 0 0;
   background: var(--pearl);
 }
-:is([data-main="projects"], [data-main="spheres"]) > [data-slot="panel"]::before,
-[data-skin="atlas"] [data-main] > [data-slot="panel"]::before {
+:is([data-main="projects"], [data-main="spheres"]) [data-slot="panel"]::before,
+[data-skin="atlas"] [data-main] [data-slot="panel"]::before {
   display: none;
 }
 /* Frosted Light: sheen of the window on the glass of Today.
    Celestial Atlas: painted fade under the handle, only while something is scrolled away */
-[data-main] > [data-slot="panel"]::after {
+[data-main] [data-slot="panel"]::after {
   background: var(--today-sheen);
 }
-:is([data-main="projects"], [data-main="spheres"]) > [data-slot="panel"]::after {
+:is([data-main="projects"], [data-main="spheres"]) [data-slot="panel"]::after {
   display: none;
 }
-[data-skin="atlas"] [data-main] > [data-slot="panel"]::after {
+[data-skin="atlas"] [data-main] [data-slot="panel"]::after {
   display: block;
   inset: var(--grip-box) 0 auto;
   z-index: 1;
@@ -170,33 +167,54 @@ html:has([data-main]) {
   opacity: 0;
   transition: opacity 0.14s;
 }
-[data-skin="atlas"] [data-main="today"] > [data-slot="panel"]::after {
+[data-skin="atlas"] [data-main="today"] [data-slot="panel"]::after {
   top: calc(var(--grip-box) + var(--modes-h));
 }
-[data-skin="atlas"] [data-main] > [data-slot="panel"][data-scrolled]::after {
+[data-skin="atlas"] [data-main] [data-slot="panel"][data-scrolled]::after {
   opacity: 1;
 }
-[data-main] > [data-slot="panel"] > * {
+[data-main] [data-slot="panel"] > * {
   margin: 0;
 }
 /* Glass of Today in Frosted Light, from back to front: the blurred lake, the far and the near stems,
    the body of the glass, the nearest stem; then sheen, text and pearl edge. The stems stand still while
-   the panel moves (components/shell/sky-life.tsx) */
+   the panel moves (components/shell/sky-life.tsx): they stick to the screen. Clipped, not hidden: a box
+   with hidden overflow would be what they stick to */
 [data-slot="panel-glass"] {
   position: absolute;
   z-index: -1;
   inset: 0;
-  overflow: hidden;
+  overflow: clip;
   border-radius: inherit;
   pointer-events: none;
 }
-:root:not([data-skin="atlas"]) [data-main="today"] > [data-slot="panel"] {
+:root:not([data-skin="atlas"]) [data-main="today"] [data-slot="panel"] {
   background: none;
 }
-[data-slot="glass-body"] {
+[data-main="today"] [data-slot="panel-glass"] {
+  inset: 0 0 calc(-1 * var(--below));
+}
+[data-slot="glass-body"]::before {
+  content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 0 var(--below);
   background: var(--today-panel);
+}
+/* Under the bottom bar the last line of the glass goes on evenly */
+[data-slot="glass-body"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--below);
+  background: var(--today-panel) 0 100% / 100% 10000%;
+}
+[data-skin="atlas"] [data-main] [data-slot="panel"] {
+  background:
+    var(--main-lines),
+    var(--main-grain),
+    var(--main-panel) no-repeat,
+    var(--main-panel-end);
+  background-origin: padding-box;
 }
 /* The bent lake along the top edge moves with the panel (components/shell/glass-edge.tsx) */
 [data-slot="glass-edge"] {
@@ -206,10 +224,14 @@ html:has([data-main]) {
   width: 100%;
   height: var(--edge-h);
 }
-[data-slot="panel-glass"] > div {
+[data-slot="glass-room"] {
   position: absolute;
-  inset: 0;
-  transform: translate3d(0, calc(-1 * var(--pull-y, 0px)), 0);
+  inset: calc(-1 * (var(--span, 0px) + var(--lead))) 0 0;
+}
+[data-slot="glass-still"] {
+  position: sticky;
+  top: calc(var(--safe) + var(--main-top));
+  height: 0;
 }
 :is([data-slot="glass-far"], [data-slot="glass-near"], [data-slot="glass-front"]) {
   position: absolute;
@@ -252,8 +274,8 @@ html:has([data-main]) {
   padding: var(--grip-y) 0 0;
   font-size: var(--fs-small);
   color: var(--grip-ink);
-  touch-action: none;
-  cursor: grab;
+  touch-action: pan-y;
+  cursor: pointer;
 }
 [data-slot="summary-grip-pill"] {
   flex: none;
@@ -287,6 +309,7 @@ html:has([data-main]) {
 [data-slot="summary-grip-label"] em {
   --k: clamp(0, (var(--pull, 0) - var(--from)) / var(--over), 1);
   --e: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
+  --name-shift: var(--sp-1);
   grid-area: 1 / 1;
   font-style: normal;
   white-space: nowrap;
@@ -295,13 +318,13 @@ html:has([data-main]) {
   --from: 0.48;
   --over: 0.12;
   opacity: calc(1 - var(--e));
-  transform: translateY(calc(var(--e) * -1 * var(--sp-1)));
+  transform: translateY(calc(var(--e) * -1 * var(--name-shift)));
 }
 [data-slot="summary-grip-label"] em:last-child {
   --from: 0.56;
   --over: 0.12;
   opacity: var(--e);
-  transform: translateY(calc((1 - var(--e)) * var(--sp-1)));
+  transform: translateY(calc((1 - var(--e)) * var(--name-shift)));
 }
 [data-skin="atlas"] [data-main="today"] [data-slot="summary-grip-label"] em:first-child {
   --from: 0.36;
@@ -313,16 +336,15 @@ html:has([data-main]) {
 }
 :is([data-main="projects"], [data-main="spheres"]) [data-slot="summary-grip-label"] em {
   --e: var(--k);
+  --name-shift: var(--sp-2);
 }
 :is([data-main="projects"], [data-main="spheres"]) [data-slot="summary-grip-label"] em:first-child {
   --from: 0;
   --over: 0.476;
-  transform: translateY(calc(var(--e) * -1 * var(--sp-2)));
 }
 :is([data-main="projects"], [data-main="spheres"]) [data-slot="summary-grip-label"] em:last-child {
   --from: 0.32;
   --over: 0.476;
-  transform: translateY(calc((1 - var(--e)) * var(--sp-2)));
 }
 /* A spark runs along the edge while the panel is pulled */
 [data-slot="panel-spark"] {
@@ -332,10 +354,12 @@ html:has([data-main]) {
   width: 44%;
   height: 1px;
   background: var(--spark);
+  --spark-end: 120%;
   transform: translateX(calc(var(--pull, 0) * 126% - 6%));
   pointer-events: none;
 }
 [data-main="today"] [data-slot="panel-spark"] {
+  --spark-end: 115%;
   transform: translateX(calc(var(--pull, 0) * 115%));
 }
 
@@ -344,10 +368,11 @@ html:has([data-main]) {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  overscroll-behavior-y: contain;
+  /* A pull down in a list that stands at its top goes on to the panel */
+  overscroll-behavior-y: auto;
   overflow-anchor: none;
   scrollbar-width: none;
-  padding: 0 var(--sp-8) calc(var(--main-end) + var(--timer-room, 0px) + var(--reach, 0px));
+  padding: 0 var(--sp-8) calc(var(--main-end) + var(--timer-room, 0px));
   scroll-padding-bottom: var(--sp-10);
   text-shadow: var(--list-sh);
   -webkit-mask-image: var(--list-mask);
@@ -375,7 +400,7 @@ html:has([data-main]) {
   mask-image: var(--mask);
   transition: --edge-k 0.14s;
 }
-[data-main="today"] > [data-slot="panel"][data-scrolled] > [data-slot="panel-scroll"] {
+[data-main="today"] [data-slot="panel"][data-scrolled] > [data-slot="panel-scroll"] {
   --edge-k: 1;
 }
 [data-skin="atlas"] [data-main="today"] [data-slot="panel-scroll"] {
@@ -404,60 +429,6 @@ html:has([data-main]) {
 }
 html:has([data-main]) [data-slot="navdock"]::before {
   display: none;
-}
-
-/* ── Summary behind the panel ───────────────────────────────────────────── */
-/* These change in every frame of the panel. Inherited, they would make Safari paint again everything
-   inside the element: the stars with their glow, the weeks of the strip */
-@property --way {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-@property --shown {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-@property --k {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-[data-slot="summary-box"] {
-  position: absolute;
-  z-index: 3;
-  inset: var(--main-top) 0 auto;
-  visibility: hidden;
-  overflow: hidden auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-  /* The summary goes on behind the rounded corners of the panel, also when a throw takes the panel a
-     little past its open place */
-  --under: calc(var(--main-r) + var(--give));
-  padding-bottom: var(--under);
-  color: var(--frost-on-sky-ink);
-  --k: clamp(0, var(--way), 1);
-  opacity: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
-}
-[data-main][data-pulled] > [data-slot="summary-box"] {
-  visibility: visible;
-}
-[data-slot="summary-box"]::-webkit-scrollbar {
-  display: none;
-}
-/* Glass shows only the picture behind it: the summary ends where the panel begins */
-:root:not([data-skin="atlas"]) [data-slot="summary-box"] {
-  /* Continue the summary outside both arcs, stopping exactly at the glass. */
-  mask:
-    linear-gradient(black, black) 0 0/100% var(--shown) no-repeat,
-    radial-gradient(circle var(--main-r) at 100% 100%, transparent 98%, black) left 0 top
-      var(--shown)/var(--main-r) var(--main-r) no-repeat,
-    radial-gradient(circle var(--main-r) at 0 100%, transparent 98%, black) right 0 top
-      var(--shown)/var(--main-r) var(--main-r) no-repeat;
-}
-:root:not([data-skin="atlas"]) [data-main="today"] > [data-slot="summary-box"] {
-  --k: clamp(0, (var(--way) - 0.06) / 0.62, 1);
 }
 
 /* ── Today: header ──────────────────────────────────────────────────────── */
@@ -600,7 +571,7 @@ html:has([data-main]) [data-slot="navdock"]::before {
   height: var(--modes-h);
   margin: 0 var(--sp-8);
 }
-[data-main="today"] > [data-slot="panel"] > [data-slot="modes"] {
+[data-main="today"] [data-slot="panel"] > [data-slot="modes"] {
   margin: 0 var(--sp-8);
 }
 [data-slot="modes"]::after {
@@ -667,7 +638,8 @@ html:has([data-main]) [data-slot="navdock"]::before {
 
 /* ── Fallbacks ──────────────────────────────────────────────────────────── */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  [data-main] > [data-slot="panel"] {
+  [data-main] [data-slot="panel"],
+  [data-skin="atlas"] [data-main] [data-slot="panel"] {
     background: var(--frost-fallback-panel);
   }
 }
@@ -675,16 +647,17 @@ html:has([data-main]) [data-slot="navdock"]::before {
   [data-slot="panel-glass"] {
     display: none;
   }
-  [data-main] > [data-slot="panel"] {
+  [data-main] [data-slot="panel"],
+  [data-skin="atlas"] [data-main] [data-slot="panel"] {
     background: var(--frost-fallback-panel);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  :root:not([data-skin="atlas"]) [data-main="today"] > [data-slot="panel"] {
+  :root:not([data-skin="atlas"]) [data-main="today"] [data-slot="panel"] {
     background: var(--frost-fallback-panel);
   }
-  :root:not([data-skin="atlas"]) [data-main] > [data-slot="panel"]::before,
-  :root:not([data-skin="atlas"]) [data-main] > [data-slot="panel"]::after {
+  :root:not([data-skin="atlas"]) [data-main] [data-slot="panel"]::before,
+  :root:not([data-skin="atlas"]) [data-main] [data-slot="panel"]::after {
     display: none;
   }
   :root:not([data-skin="atlas"]) [data-slot="quick-launch"] {

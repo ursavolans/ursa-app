@@ -1,0 +1,313 @@
+/* The panel of Today, Projects and Spheres as a native scroll area (components/shell/pulldown.tsx, #740).
+   The track covers the screen and has two snap points; --span is the way of the panel between them. The
+   timeline --panel runs from the open summary (0 %) to the closed one (100 %), so a progress p of the
+   opening stands at 1 - p of the timeline. Without scroll timelines, and with Reduce Motion, the script
+   writes p as --pull and --way.
+   Loaded after main-screens.css. No @layer, as there. */
+
+/* These change in every frame of the panel. Inherited, they would make Safari paint again everything
+   inside the element: the stars with their glow, the weeks of the strip */
+@property --way {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --k {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+/* The layers of the sky lie outside the track and follow the same timeline */
+[data-slot="app"]:has([data-main]) {
+  timeline-scope: --panel;
+}
+[data-main] {
+  --safe: env(safe-area-inset-top);
+  /* Room above the track: past the open end the browser moves everything down, and what stands still
+     needs somewhere to stand */
+  --lead: 50dvh;
+  /* So far below the open place of the panel the veil goes on: that part is seen past the end */
+  --past: 36dvh;
+  /* The track and the panel go on so far below the screen: no gap opens when the panel rises past its
+     place. The part of the panel under the bottom bar is its lower border: what is painted by the height
+     of the panel keeps to the part that is seen */
+  --deep: calc(2 * var(--dock-h));
+  --below: calc(var(--bar) + var(--deep) - var(--give));
+  /* The summary goes on behind the rounded corners of the panel */
+  --under: calc(var(--main-r) + var(--give));
+  /* When the summary and its veil appear: from this progress, over this much of the way */
+  --fade-from: 0;
+  --fade-over: 1;
+}
+
+/* ── Track ──────────────────────────────────────────────────────────────── */
+[data-slot="pull-track"] {
+  position: absolute;
+  z-index: 4;
+  inset: calc(-1 * var(--safe)) 0 calc(-1 * var(--deep));
+  overflow: hidden scroll;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scroll-snap-type: y mandatory;
+  scroll-timeline: --panel block;
+  scrollbar-width: none;
+}
+[data-slot="pull-track"]::-webkit-scrollbar {
+  display: none;
+}
+[data-slot="pull-space"] {
+  height: calc(var(--safe) + var(--main-top) + var(--span, 0px));
+  scroll-snap-align: start;
+}
+[data-slot="pull-track"] > [data-slot="panel"] {
+  position: relative;
+  height: calc(100% - var(--safe) - var(--main-top));
+  padding: 0 0 var(--give);
+  border-bottom: var(--below) solid transparent;
+  scroll-snap-align: end;
+}
+/* While the summary is open a finger on the list moves the panel */
+[data-slot="pull-track"][data-held] :is([data-slot="panel-scroll"], [data-inner-scroll]) {
+  overflow-y: hidden;
+}
+
+/* ── Behind the panel ───────────────────────────────────────────────────── */
+/* Goes with the panel and ends at its edge, outside both arcs: the glass shows only the landscape */
+[data-slot="pull-clip"] {
+  position: absolute;
+  inset: calc(-1 * var(--lead)) 0 auto;
+  height: calc(var(--lead) + var(--safe) + var(--main-top) + var(--span, 0px) + var(--main-r));
+  overflow: clip;
+}
+:root:not([data-skin="atlas"]) [data-slot="pull-clip"] {
+  mask:
+    linear-gradient(black, black) 0 0/100% calc(100% - var(--main-r)) no-repeat,
+    radial-gradient(circle var(--main-r) at 100% 100%, transparent 98%, black) left 0 bottom 0 /
+      var(--main-r) var(--main-r) no-repeat,
+    radial-gradient(circle var(--main-r) at 0 100%, transparent 98%, black) right 0 bottom 0 /
+      var(--main-r) var(--main-r) no-repeat;
+}
+/* Stands still on the screen, also past the ends: only the panel gives way */
+[data-slot="pull-still"] {
+  position: sticky;
+  top: var(--safe);
+  height: 0;
+}
+[data-slot="pull-air"] {
+  position: absolute;
+  top: calc(-1 * var(--safe));
+  left: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ── Veil under the text of the summary ─────────────────────────────────── */
+[data-main="today"] {
+  --veil: var(--sum-veil);
+  --veil-mask: var(--sum-veil-mask);
+}
+[data-main="projects"] {
+  --veil: var(--pd-veil);
+  --veil-mask: var(--pd-veil-mask);
+}
+[data-main="spheres"] {
+  --veil: var(--sph-veil);
+  --veil-mask: var(--sph-veil-mask);
+  --veil-over: var(--sph-over);
+}
+[data-slot="pull-veil"] {
+  --size: calc(var(--veil-over, 0px) + var(--span, 0px) + var(--main-r));
+  position: absolute;
+  inset: calc(var(--main-top) - var(--veil-over, 0px)) 0 auto;
+  height: calc(var(--size) + var(--past));
+  mask-image: var(--veil-mask);
+  pointer-events: none;
+}
+[data-slot="pull-veil"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--size);
+  background: var(--veil);
+}
+/* The last line of the veil, evenly */
+[data-slot="pull-veil"]::after {
+  content: "";
+  position: absolute;
+  inset: var(--size) 0 0;
+  background: var(--veil) 0 100% / 100% 10000%;
+}
+/* The veil of Today is slanted, 96deg, and ends before the right side. One longer gradient goes on without
+   a seam; narrower by the tangent of the slant, it keeps every colour where it was */
+:root:not([data-skin="atlas"]) [data-main="today"] {
+  --fade-from: 0.06;
+  --fade-over: 0.62;
+}
+:root:not([data-skin="atlas"]) [data-main="today"] [data-slot="pull-veil"] {
+  width: calc(100% - 0.105 * var(--past));
+}
+:root:not([data-skin="atlas"]) [data-main="today"] [data-slot="pull-veil"]::before {
+  height: 100%;
+}
+:root:not([data-skin="atlas"]) [data-main="today"] [data-slot="pull-veil"]::after {
+  display: none;
+}
+[data-skin="atlas"] [data-slot="pull-air"] {
+  display: none;
+}
+/* Celestial Atlas, Projects: the paper is cut at the line of the panel */
+[data-skin="atlas"] [data-main="projects"] {
+  --veil-over: var(--pd-gap);
+}
+[data-skin="atlas"] [data-main="projects"] [data-slot="pull-veil"] {
+  clip-path: inset(var(--pd-gap) 0 0);
+}
+/* Celestial Atlas, Today: chart paper instead of a veil. It starts under the risen strip of days and
+   follows it down while the panel closes */
+[data-skin="atlas"] [data-main="today"] {
+  --fade-over: 0.14;
+}
+[data-skin="atlas"] [data-main="today"] [data-slot="pull-veil"] {
+  --size: calc(var(--today-rise) + var(--span, 0px) + var(--under));
+  top: calc(var(--main-top) - var(--today-rise));
+  background:
+    var(--lines-summary),
+    var(--grain),
+    var(--sum-paper) 0 0 / 100% var(--size) no-repeat,
+    var(--sum-paper-end);
+  box-shadow: inset 0 1px var(--sum-paper-line);
+  mask-image: none;
+}
+[data-skin="atlas"] [data-main="today"] [data-slot="pull-veil"]::before,
+[data-skin="atlas"] [data-main="today"] [data-slot="pull-veil"]::after {
+  display: none;
+}
+[data-skin="atlas"] [data-main="today"] [data-slot="summary-box"] {
+  top: calc(var(--main-top) - var(--today-rise));
+}
+[data-skin="atlas"] [data-main="today"] :is([data-slot="pull-veil"], [data-slot="summary-box"]) {
+  transform: translate3d(0, calc((1 - var(--way)) * var(--today-rise)), 0);
+}
+
+/* ── Summary ────────────────────────────────────────────────────────────── */
+[data-slot="summary-box"] {
+  position: absolute;
+  z-index: 3;
+  inset: var(--main-top) 0 auto;
+  visibility: hidden;
+  overflow: clip;
+  padding-bottom: var(--under);
+  color: var(--frost-on-sky-ink);
+}
+[data-main][data-pulled] [data-slot="summary-box"] {
+  visibility: visible;
+}
+/* Longer than its room: it scrolls by itself, and at its end the finger moves the panel */
+[data-slot="summary-box"][data-long] {
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+[data-slot="summary-box"]::-webkit-scrollbar {
+  display: none;
+}
+[data-slot="pull-still"] > :is([data-slot="pull-veil"], [data-slot="summary-box"]) {
+  --k: clamp(0, (var(--pull, 0) - var(--fade-from)) / var(--fade-over), 1);
+  opacity: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
+}
+
+/* ── On the way ─────────────────────────────────────────────────────────── */
+@supports (animation-timeline: scroll()) {
+  [data-slot="pull-still"] > :is([data-slot="pull-veil"], [data-slot="summary-box"]) {
+    animation: pull-out var(--smoothstep) both;
+    animation-timeline: --panel;
+    animation-range: calc((1 - var(--fade-from) - var(--fade-over)) * 100%)
+      calc((1 - var(--fade-from)) * 100%);
+  }
+  [data-skin="atlas"] [data-main="today"] :is([data-slot="pull-veil"], [data-slot="summary-box"]) {
+    animation:
+      pull-out var(--smoothstep) both,
+      pull-paper linear both;
+    animation-timeline: --panel;
+    animation-range:
+      86% 100%,
+      0% 100%;
+  }
+  [data-skin="atlas"] [data-slot="days"] {
+    animation: pull-strip linear both;
+    animation-timeline: --panel;
+  }
+  [data-slot="summary-grip-label"] em {
+    --move: linear;
+    animation: pull-name-closed var(--move) both;
+    animation-timeline: --panel;
+    animation-range: calc((1 - var(--from) - var(--over)) * 100%) calc((1 - var(--from)) * 100%);
+  }
+  [data-main="today"] [data-slot="summary-grip-label"] em {
+    --move: var(--smoothstep);
+  }
+  [data-slot="summary-grip-label"] em:last-child {
+    animation-name: pull-name-open;
+  }
+  [data-slot="panel-spark"] {
+    animation: pull-spark linear both;
+    animation-timeline: --panel;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="atlas"] [data-main="today"] {
+    --fade-over: 0.001;
+  }
+}
+/* The other end of each is the rule of the element itself: the panel is closed there */
+@keyframes pull-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pull-paper {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes pull-strip {
+  from {
+    transform: translate3d(0, calc(-1 * var(--today-rise)), 0);
+  }
+}
+@keyframes pull-name-closed {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--name-shift)));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pull-name-open {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(var(--name-shift));
+  }
+}
+@keyframes pull-spark {
+  from {
+    transform: translateX(var(--spark-end));
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-slot="pull-air"],
+  :root:not([data-skin="atlas"]) [data-slot="pull-veil"] {
+    display: none;
+  }
+}

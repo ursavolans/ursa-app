@@ -236,7 +236,7 @@ html[data-cloud="off"] [data-slot="cloud-shadow"] {
 }
 /* While a timer is running (timer.css), reserve space for the floating panel. The main screens reserve it
    inside their own list (main-screens.css) */
-html[data-timing] :is([data-slot="panel"], [data-panel]):not([data-main] > *) {
+html[data-timing] :is([data-slot="panel"], [data-panel]):not([data-main] *) {
   padding-bottom: calc(env(safe-area-inset-bottom) + var(--app-pad-bottom) + var(--timer-room));
 }
 /* Blocks inside the panel stand 12 px further in (text edge 20 px from the screen) */
