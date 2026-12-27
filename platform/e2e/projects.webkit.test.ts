@@ -5,6 +5,7 @@ import { type Browser, type Page, webkit } from "playwright";
 import postgres from "postgres";
 import { currentYear } from "../src/lib/projects";
 import { copy } from "./support/copy";
+import { tapHandle } from "./support/pulldown";
 import { signIn } from "./support/session";
 
 const BASE = process.env.E2E_URL ?? "http://127.0.0.1:3000";
@@ -135,7 +136,7 @@ test("summary: awaiting attention filters the list and lets it go", async () => 
       .filter({ hasText: title });
     await unplannedCard.waitFor();
 
-    await page.getByRole("button", { name: copy.projects.showSummary }).click();
+    await tapHandle(page, copy.projects.showSummary);
     const awaiting = page.locator('button[data-slot="pd-row"][data-k="awaiting"]');
     await awaiting.click();
     expect(await awaiting.getAttribute("aria-pressed")).toBe("true");

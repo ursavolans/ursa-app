@@ -4,6 +4,7 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Page } from "playwright";
 import { redChannel } from "./support/pixels";
 import { copy } from "./support/copy";
+import { tapHandle } from "./support/pulldown";
 import { type AppSession, openApp, E2E_URL, pickTheme } from "./support/session";
 
 let session: AppSession;
@@ -173,8 +174,7 @@ const edgeLight = () =>
 test("the Today shade continues past the top line outside the left arc (#734)", async () => {
   await page.goto(E2E_URL + "/");
   await page.waitForLoadState("networkidle");
-  const grip = page.locator('[data-slot="summary-grip"]');
-  await grip.click();
+  await tapHandle(page);
   await page.waitForFunction(
     () =>
       document.querySelector('[data-slot="summary-grip"]')?.getAttribute("aria-expanded") ===
@@ -206,7 +206,7 @@ test("the Today shade continues past the top line outside the left arc (#734)", 
   } finally {
     await marker.evaluate((el) => el.parentNode?.removeChild(el));
   }
-  await grip.click();
+  await tapHandle(page);
 }, 30000);
 
 test("the list reflection stays at the shore and the summary mask follows both corners (#725)", async () => {
@@ -221,8 +221,7 @@ test("the list reflection stays at the shore and the summary mask follows both c
     expect(await reflection.evaluate((e) => getComputedStyle(e).backgroundImage)).toContain(
       "reflection-" + path.slice(1) + ".webp",
     );
-    const handle = page.locator('[data-slot="summary-grip"]');
-    await handle.click();
+    await tapHandle(page);
     await page.waitForFunction(
       () =>
         document.querySelector('[data-slot="summary-grip"]')?.getAttribute("aria-expanded") ===
@@ -252,7 +251,7 @@ test("the list reflection stays at the shore and the summary mask follows both c
     } finally {
       await marker.evaluate((el) => el.parentNode?.removeChild(el));
     }
-    await handle.click();
+    await tapHandle(page);
   }
 }, 45000);
 
