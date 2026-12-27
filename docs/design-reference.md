@@ -104,7 +104,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 26 Dec | Frosted Light, Projects and Spheres — “Let’s go with A” (owner, translated). Thin refracting edge. |
 | 26 Dec | Frosted Light — “I agree, let’s record it that way” (owner, translated). Light matte glass for Menu tiles and dense matte glass for bottom sheets throughout the app. |
 | 27 Dec | Frosted Light — “Adopt the new procedure and correct the rollout” (owner, translated). Quiet Today grain, continuous shading outside the panel corners and visible lake blur through Menu tiles. |
-| 27 Dec | Frosted Light — “The shadows under the glass should have complex colour” and “Cooler, more blue” (owner, translated). Indigo contact and a diffused blue cast. |
+| 27 Dec | Frosted Light — “The shadows under the glass should have complex colour” and “The shadow is too blue, reduce the saturation” (owner, translated). Muted indigo contact and a soft, low-chroma blue cast. |
 
 ## How to read the tables
 
@@ -289,9 +289,9 @@ Frosted Light list panels on Projects and Spheres and bottom sheets on every scr
 | 6 | Nearest stem, Today | in front of the glass and of the sheen, sharp (.48), 42 % (owner, 26 Dec); the text of the list lies over it. The fireflies stay above the panel |
 | 6 | Sheen | under the top edge at the source: Today ellipse 68 × 24 %, `rgba(255,244,228,.16)`, `rgba(212,238,255,.05)` at 55 %, gone at 78 %; secondary screens 68 × 22 %, gone at 76 %. None on Projects and Spheres |
 | 7 | Pearl edge, Today and secondary screens | 1.25 px along the top edge, thinning out in the rounded corners; the sides have no line (owner, 25 Dec; drawn as a ring). Brightness runs around the panel from 44.9°: warm `rgba(255,250,240,.92)` facing the light, `rgba(244,250,255,.54)` 36° further, `rgba(220,240,255,.06)` at 84°, cool reflection `rgba(182,222,252,.22)` at 178°, `.04` at 232°, `rgba(244,250,255,.46)` at 322°. On secondary screens .50 and .44 instead of .54 and .46 |
-| 7 | Thickness, Today and secondary screens (owner, 26 Dec) | inside the panel: line 1 px `rgba(255,250,240,.34)` under the top edge, light bevel `0 7 9 −6 rgba(255,244,226,.42)`, dark line `0 17 16 −13 rgba(24,46,106,.50)`, on secondary screens .45 |
+| 7 | Thickness, Today and secondary screens (owner, 26 Dec) | inside the panel: line 1 px `rgba(255,250,240,.34)` under the top edge, light bevel `0 7 9 −6 rgba(255,244,226,.42)`, dark line `0 17 16 −13 rgba(37,50,82,.50)`, on secondary screens .45 |
 | 7 | Edge, Projects and Spheres | even top line 1 px `rgba(245,248,255,.34)`, no ring, inside `0 8 10 −9 rgba(202,235,255,.35)` (owner, 26 Dec) |
-| 8 | Panel shadow (owner, 27 Dec) | Today `−3.3 −3 10 rgba(24,46,106,.34)` and `−7.1 −10 22 rgba(17,67,132,.26)`; secondary screens .30 and .22; Projects and Spheres `0 −5 16 rgba(17,67,132,.21)` |
+| 8 | Panel shadow (owner, 27 Dec) | Today `−3.3 −3 10 rgba(37,50,82,.34)` and `−7.1 −10 22 rgba(45,70,104,.26)`; secondary screens .30 and .22; Projects and Spheres `0 −5 16 rgba(45,70,104,.21)` |
 | 9 | List edges | the text itself fades. Today: 6–32 px at the top, 22 px at the bottom. Projects and Spheres: 0–14 px at the top only. Project screen: 0–14 and 18 px. A painted 32 px strip lies above the bottom bar; on `Timeline` it is 76 tall while the pill `↓ Now` stands on it |
 | 10 | Bottom bar | opaque, top line `rgba(255,255,255,.15)`, Today `.16` |
 
@@ -333,7 +333,7 @@ Fills are in [Colors](#colors). A top line is the first 1 px of the part itself,
 | Project cover | `−3.3 6 18 rgba(10,22,42,.36)`; the lower 70 % darkens to `rgba(12,24,42,.82)` | same |
 | `↓ Now` | `rgba(48,72,104,.94)`, frame `rgba(240,249,255,.36)`, `0 4 14 rgba(12,24,44,.32)` | `#283d51`, frame `#ffdfb062`, `0 2 10 #030e1e88` |
 | Star of "Now" | glow 7 px `rgba(255,214,166,.88)` | glow 5 px `#fabe66ad` |
-| Bottom sheet | outside `0 −3 14 rgba(24,46,106,.19)` and `0 −16 42 rgba(17,67,132,.34)`. Inside top line `rgba(245,248,255,.38)`, light bevel `0 6 7 −6 rgba(202,235,255,.36)`, dark line `0 10 9 −8 rgba(24,46,106,.24)` (owner, 26 Dec), screen behind `rgba(6,14,28,.54)` | `0 −14 44 rgba(4,12,24,.48)`; screen behind the same |
+| Bottom sheet | outside `0 −3 14 rgba(37,50,82,.19)` and `0 −16 42 rgba(45,70,104,.34)`. Inside top line `rgba(245,248,255,.38)`, light bevel `0 6 7 −6 rgba(202,235,255,.36)`, dark line `0 10 9 −8 rgba(37,50,82,.24)` (owner, 26 Dec), screen behind `rgba(6,14,28,.54)` | `0 −14 44 rgba(4,12,24,.48)`; screen behind the same |
 | Toast | `0 12 30 rgba(4,12,24,.45)`, top line `rgba(246,252,255,.22)` | same |
 | Active tab | glow 12 px `rgba(176,220,252,.55)` | none |
 | Text over the picture | Today header `0 2 10 rgba(20,36,60,.36)`, the years of Projects also `0 1 3 rgba(20,36,60,.50)` (owner, 26 Dec), list `0 1 4 rgba(18,34,56,.34)`; titles of Projects and Spheres `0 2 12 rgba(24,40,66,.26)` | titles of Projects and Spheres `0 1 8 rgba(8,18,34,.45)` |
@@ -2116,7 +2116,7 @@ The fourth tab: a door to the parts that have no tab of their own. Everything th
 | Items hidden in [Menu items](#menu-items) | the tiles close up, an odd last tile keeps its width; the number after `Coming soon` counts only what is shown; an empty group and an empty `Coming soon` disappear |
 | Everything hidden | one card 350 wide, r F 18 · A 10, 24 below the title: `All items are hidden` 16/21, `Open Settings to show them again.` 14/20, secondary button `Open Settings` 44 tall (owner, 24 Dec) |
 
-**Look** (owner, 24 Dec). Frosted Light: the colour of the underlying lake continues across all four tiles as the list scrolls. Soften it with blur 17 and saturation 1.19 beneath the tint. Every tile is lit from the sun on the horizon (owner, 26 Dec): body `rgba(35,58,87,.43)` to `rgba(32,54,81,.62)`, glow r 190 from the upper inner corner `rgba(255,239,214,.26)`, `rgba(220,241,255,.075)` at 46 %, gone at 78 %, in the second row at 48 % strength. Rim 1 px, r 150 at the same corner, `rgba(255,250,237,.68)` to `rgba(230,250,255,.11)` at 60 %, then transparent. Inside: top line `rgba(237,249,255,.42)`, bevel `0 5 6 −5 rgba(216,236,255,.26)`, bottom line `rgba(193,224,255,.10)`. Shadow `3 6 15 rgba(17,67,132,.20)` falls away from the sun. The lake of [Spheres](#spheres) moved up so that the horizon is at y 80, between the title and the tiles, with its slow movement. Celestial Atlas: night paper with the astrolabe arcs and gold dust of Spheres, without a figure. Tiles are the dark card of [Colors](#colors).
+**Look** (owner, 24 Dec). Frosted Light: the colour of the underlying lake continues across all four tiles as the list scrolls. Soften it with blur 17 and saturation 1.19 beneath the tint. Every tile is lit from the sun on the horizon (owner, 26 Dec): body `rgba(35,58,87,.43)` to `rgba(32,54,81,.62)`, glow r 190 from the upper inner corner `rgba(255,239,214,.26)`, `rgba(220,241,255,.075)` at 46 %, gone at 78 %, in the second row at 48 % strength. Rim 1 px, r 150 at the same corner, `rgba(255,250,237,.68)` to `rgba(230,250,255,.11)` at 60 %, then transparent. Inside: top line `rgba(237,249,255,.42)`, bevel `0 5 6 −5 rgba(216,236,255,.26)`, bottom line `rgba(193,224,255,.10)`. Shadow `3 6 15 rgba(45,70,104,.20)` falls away from the sun. The lake of [Spheres](#spheres) moved up so that the horizon is at y 80, between the title and the tiles, with its slow movement. Celestial Atlas: night paper with the astrolabe arcs and gold dust of Spheres, without a figure. Tiles are the dark card of [Colors](#colors).
 
 **Motion.** A pressed tile shrinks to .96 in 140 ms. With Reduce Motion only its fill changes (owner, 24 Dec). **Phones.** Tiles and columns stretch; up to 345 px wide the title is 32 and the names in tiles 15.
 
