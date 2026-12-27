@@ -29,17 +29,6 @@
 [data-slot="day-summary"]:not(:has([data-slot="sum-rows"])) {
   padding-bottom: var(--sum-end-empty);
 }
-/* Soft shade on the left: light text over the dawn stays readable, the right side stays open */
-:root:not([data-skin="atlas"]) [data-slot="day-summary"]::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: var(--sum-veil);
-  -webkit-mask-image: var(--sum-veil-mask);
-  mask-image: var(--sum-veil-mask);
-  pointer-events: none;
-}
 [data-slot="day-summary"] > h2 {
   position: absolute;
   top: var(--sum-caps-y);
@@ -362,7 +351,14 @@ button[data-slot="sum-total"]::after {
 }
 @media (prefers-reduced-transparency: reduce) {
   :root:not([data-skin="atlas"]) [data-slot="day-summary"]::before {
+    /* Reduced transparency hides sky-air. Keep the solid fallback inside the summary. */
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
     background: var(--sum-veil-solid);
+    mask-image: var(--sum-veil-mask);
+    pointer-events: none;
   }
 }
 

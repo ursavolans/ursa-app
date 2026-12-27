@@ -170,6 +170,46 @@ const edgeLight = () =>
     return count ? sum / count : null;
   });
 
+test("the Today shade continues past the top line outside the left arc (#734)", async () => {
+  await page.goto(E2E_URL + "/");
+  await page.waitForLoadState("networkidle");
+  const grip = page.locator('[data-slot="summary-grip"]');
+  await grip.click();
+  await page.waitForFunction(
+    () =>
+      document.querySelector('[data-slot="summary-grip"]')?.getAttribute("aria-expanded") ===
+        "true" && !document.querySelector("[data-moving]"),
+  );
+  const box = (await page.locator('[data-slot="panel"]').boundingBox())!;
+  // Sample the exposed sky above and below the tangent, outside the curved glass.
+  const clip = { x: Math.round(box.x) + 1, y: Math.round(box.y) - 4, width: 4, height: 8 };
+  const step = async () => {
+    const red = await redChannel(page, clip);
+    const mean = (a: number[]) => a.reduce((sum, v) => sum + v, 0) / a.length;
+    return Math.abs(mean(red.slice(0, 12)) - mean(red.slice(-12)));
+  };
+  expect(await step()).toBeLessThan(12);
+  // A deliberately rectangular cut must be detected even on a nearly uniform lake.
+  const marker = await page.addStyleTag({
+    content:
+      '[data-slot="sky-air"] {--sum-veil:red} [data-slot="panel"] {box-shadow:none!important}',
+  });
+  try {
+    expect(await step()).toBeLessThan(12);
+    const cut = await page.addStyleTag({
+      content: '[data-slot="sky-air"]::after {clip-path:inset(0 0 var(--main-r) 0)}',
+    });
+    try {
+      expect(await step()).toBeGreaterThan(30);
+    } finally {
+      await cut.evaluate((el) => el.parentNode?.removeChild(el));
+    }
+  } finally {
+    await marker.evaluate((el) => el.parentNode?.removeChild(el));
+  }
+  await grip.click();
+}, 30000);
+
 test("the list reflection stays at the shore and the summary mask follows both corners (#725)", async () => {
   for (const [path, y] of [
     ["/projects", 128],

@@ -267,10 +267,13 @@
       rgba(40, 61, 90, 0.91) 37%,
       rgba(34, 54, 82, 0.95)
     );
+  /* Cold light passes through Frosted glass: indigo at contact, lake blue further out. */
+  --glass-contact: 24 46 106;
+  --glass-cast: 17 67 132;
   --sheet-sh:
     inset 0 1px rgba(245, 248, 255, 0.38), inset 0 6px 7px -6px rgba(202, 235, 255, 0.36),
-    inset 0 10px 9px -8px rgba(18, 34, 56, 0.24), 0 -3px 14px rgba(11, 25, 48, 0.19),
-    0 -16px 42px rgba(5, 16, 34, 0.34);
+    inset 0 10px 9px -8px rgb(var(--glass-contact) / 0.24),
+    0 -3px 14px rgb(var(--glass-contact) / 0.19), 0 -16px 42px rgb(var(--glass-cast) / 0.34);
   --menu-bg: rgba(56, 80, 114, 0.97);
   --menu-edge: transparent;
   --menu-sh: 0 14px 34px rgba(4, 12, 24, 0.5), inset 0 1px rgba(246, 252, 255, 0.16);
@@ -469,8 +472,8 @@
   --frost-panel-edge: rgba(246, 252, 255, 0.16);
   --frost-panel-sh:
     inset 0 1px 0 rgba(246, 252, 255, 0.2),
-    calc(var(--wl-cast) * 0.35) -3px 16px rgba(12, 26, 48, 0.22),
-    calc(var(--wl-cast) * 0.75) -8px var(--wl-penumbra) rgba(10, 22, 42, 0.18);
+    calc(var(--wl-cast) * 0.35) -3px 16px rgb(var(--glass-contact) / 0.22),
+    calc(var(--wl-cast) * 0.75) -8px var(--wl-penumbra) rgb(var(--glass-cast) / 0.18);
   --frost-ctrl-fill: rgba(238, 248, 255, 0.11);
   --frost-ctrl-edge: rgba(246, 252, 255, 0.16);
   --frost-drag-fill: rgba(44, 66, 96, 0.88);
@@ -1096,9 +1099,9 @@
   /* Thickness of the glass: lit bevel, dark line where the edge ends, contact shadow and far shadow */
   --today-panel-sh:
     inset 0 1px rgba(255, 250, 240, 0.34), inset 0 7px 9px -6px rgba(255, 244, 226, 0.42),
-    inset 0 17px 16px -13px rgba(14, 28, 52, 0.5),
-    calc(var(--wl-cast) * 0.35) -3px 10px rgba(12, 26, 48, 0.34),
-    calc(var(--wl-cast) * 0.75) -10px 22px rgba(10, 22, 42, 0.26);
+    inset 0 17px 16px -13px rgb(var(--glass-contact) / 0.5),
+    calc(var(--wl-cast) * 0.35) -3px 10px rgb(var(--glass-contact) / 0.34),
+    calc(var(--wl-cast) * 0.75) -10px 22px rgb(var(--glass-cast) / 0.26);
   --today-sheen: radial-gradient(
     ellipse 68% 24% at var(--wl-source) 0%,
     rgba(255, 244, 228, 0.16),
@@ -1124,7 +1127,7 @@
   );
   --lists-panel-sh:
     inset 0 1px rgba(245, 248, 255, 0.34), inset 0 8px 10px -9px rgba(202, 235, 255, 0.35),
-    0 -5px 16px rgba(11, 25, 48, 0.21);
+    0 -5px 16px rgb(var(--glass-cast) / 0.21);
   /* Strip along the edge of the panel where the glass bends the lake (components/shell/glass-edge.tsx) */
   --edge-h: 30px;
   /* Finer grain over the whole of Today: specks of .67 px, 0-5.1 %, 2.5 % on average */
@@ -1210,9 +1213,9 @@
   --sec-panel-solid: #385174;
   --sec-panel-sh:
     inset 0 1px rgba(255, 250, 240, 0.34), inset 0 7px 9px -6px rgba(255, 244, 226, 0.42),
-    inset 0 17px 16px -13px rgba(14, 28, 52, 0.45),
-    calc(var(--wl-cast) * 0.35) -3px 10px rgba(12, 26, 48, 0.3),
-    calc(var(--wl-cast) * 0.75) -10px 22px rgba(10, 22, 42, 0.22);
+    inset 0 17px 16px -13px rgb(var(--glass-contact) / 0.45),
+    calc(var(--wl-cast) * 0.35) -3px 10px rgb(var(--glass-contact) / 0.3),
+    calc(var(--wl-cast) * 0.75) -10px 22px rgb(var(--glass-cast) / 0.22);
   --sec-pearl: conic-gradient(
     from var(--wl-edge-light) at 50% 18%,
     rgba(255, 250, 240, 0.92) 0deg,
@@ -1437,7 +1440,7 @@
   --auth-title-ls: -0.6px;
   --auth-card-gap: 136px;
   --auth-card-sh: 0 18px 44px rgba(4, 12, 24, 0.34), inset 0 1px rgba(246, 252, 255, 0.18);
-  --auth-sheet-sh: 0 -14px 44px rgba(4, 12, 24, 0.34);
+  --auth-sheet-sh: 0 -14px 44px rgb(var(--glass-cast) / 0.34);
   --consent-top: 182px;
   --consent-mark-y: 30px;
   --consent-title-fs: 25px;
@@ -1540,7 +1543,7 @@
   --mn-tile-in:
     inset 0 1px rgba(237, 249, 255, 0.42), inset 0 5px 6px -5px rgba(216, 236, 255, 0.26),
     inset 0 -1px rgba(193, 224, 255, 0.1);
-  --mn-tile-far: 6px 15px rgba(11, 25, 48, 0.2);
+  --mn-tile-far: 6px 15px rgb(var(--glass-cast) / 0.2);
   --mn-soon-h: 50px;
   --mn-soon-fs: 16px;
   --mn-gh-top: 22px;
@@ -1878,6 +1881,7 @@
   --frost-sheet-fill: linear-gradient(155deg, #1e3042, #132130 82%);
   --sheet-fill: var(--frost-sheet-fill);
   --sheet-sh: 0 -14px 44px rgba(4, 12, 24, 0.48);
+  --auth-sheet-sh: 0 -14px 44px rgba(4, 12, 24, 0.34);
   --frost-toast-fill: #22364a;
   --frost-fallback-panel: #18293b;
   --frost-fallback-chrome: #101d2d;
