@@ -214,7 +214,7 @@ jobs:
             -e DATABASE_URL -e URSA_PASSWORD ursa-platform
           curl -fsS --retry 20 --retry-delay 2 --retry-connrefused http://127.0.0.1:3000/healthz
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/)" = 303
-          # Both halves of a build carry one version: otherwise every return would reload (#744)
+          # Both halves of a build carry one version, or the application would reload for nothing (#744)
           version=$(curl -fsS http://127.0.0.1:3000/version)
           test "${#version}" -ge 8
           docker exec ursa grep -rqF "$version" dist/client/assets
