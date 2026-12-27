@@ -41,6 +41,10 @@
 }
 [data-slot="sky-air"][data-screen="today"] {
   --air-end: var(--today-top);
+  --veil: var(--sum-veil);
+  --veil-mask: var(--sum-veil-mask);
+  --veil-over: 0px;
+  --veil-progress: clamp(0, (var(--pull, 0) - 0.06) / 0.62, 1);
 }
 [data-slot="sky-air"][data-screen="projects"] {
   --air-end: var(--projects-top);
@@ -60,14 +64,18 @@
   --veil-mask: var(--sph-veil-mask);
   --veil-over: var(--sph-over);
 }
-[data-slot="sky-air"]:is([data-screen="projects"], [data-screen="spheres"])::after {
+[data-slot="sky-air"]:is(
+    [data-screen="today"],
+    [data-screen="projects"],
+    [data-screen="spheres"]
+  )::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
   height: calc(var(--pull-y, 0px) + var(--veil-over) + var(--main-r));
   background: var(--veil);
   mask-image: var(--veil-mask);
-  --k: clamp(0, var(--pull, 0), 1);
+  --k: var(--veil-progress, clamp(0, var(--pull, 0), 1));
   opacity: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
 }
 /* Menu has no panel */
