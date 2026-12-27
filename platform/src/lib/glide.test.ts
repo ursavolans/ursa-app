@@ -54,6 +54,16 @@ describe("glide", () => {
     }
   });
 
+  test("let go over a long way, it hardly speeds up", () => {
+    for (const way of [260, 480, 620])
+      for (const v of [1, 1.6, 2.4, 3.5]) {
+        const g = glide(0, way, v);
+        const top = Math.max(...places(g).map((_, t) => g.speedAt(t)));
+        // The slowest answer keeps a throw from crawling: a weak one over a long way still gathers speed
+        expect(top).toBeLessThan(Math.max(1.15 * v, (way * 2 * Math.PI) / 520 / 2));
+      }
+  });
+
   test("out of sight: ends on arrival and slows down before it", () => {
     for (const v of [0, 0.6, 2, 4]) {
       const g = glide(80, 420, v, { rest: 8, once: true });

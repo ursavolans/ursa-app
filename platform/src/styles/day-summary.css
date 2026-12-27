@@ -5,15 +5,15 @@
 
 /* Celestial Atlas: the paper starts under the risen strip and follows it down while the panel closes */
 [data-skin="atlas"] [data-main="today"] > [data-slot="summary-box"] {
-  --k: clamp(0, var(--pull, 0) / 0.14, 1);
+  --k: clamp(0, var(--way) / 0.14, 1);
   top: calc(var(--main-top) - var(--today-rise));
   background: var(--lines-summary), var(--grain), var(--sum-paper);
   box-shadow: inset 0 1px var(--sum-paper-line);
-  transform: translate3d(0, calc((1 - var(--pull, 0)) * var(--today-rise)), 0);
+  transform: translate3d(0, calc((1 - var(--way)) * var(--today-rise)), 0);
 }
 @media (prefers-reduced-motion: reduce) {
   [data-skin="atlas"] [data-main="today"] > [data-slot="summary-box"] {
-    --k: clamp(0, var(--pull, 0) * 999, 1);
+    --k: clamp(0, var(--way) * 999, 1);
   }
 }
 

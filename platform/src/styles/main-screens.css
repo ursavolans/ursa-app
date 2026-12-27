@@ -406,6 +406,23 @@ html:has([data-main]) [data-slot="navdock"]::before {
 }
 
 /* ── Summary behind the panel ───────────────────────────────────────────── */
+/* These change in every frame of the panel. Inherited, they would make Safari paint again everything
+   inside the element: the stars with their glow, the weeks of the strip */
+@property --way {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --shown {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --k {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
 [data-slot="summary-box"] {
   position: absolute;
   z-index: 3;
@@ -419,7 +436,7 @@ html:has([data-main]) [data-slot="navdock"]::before {
   --under: calc(var(--main-r) + var(--give));
   padding-bottom: var(--under);
   color: var(--frost-on-sky-ink);
-  --k: clamp(0, var(--pull, 0), 1);
+  --k: clamp(0, var(--way), 1);
   opacity: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
 }
 [data-main][data-pulled] > [data-slot="summary-box"] {
@@ -431,16 +448,15 @@ html:has([data-main]) [data-slot="navdock"]::before {
 /* Glass shows only the picture behind it: the summary ends where the panel begins */
 :root:not([data-skin="atlas"]) [data-slot="summary-box"] {
   /* Continue the summary outside both arcs, stopping exactly at the glass. */
-  --limit: var(--shown, 0px);
   mask:
-    linear-gradient(black, black) 0 0/100% var(--limit) no-repeat,
+    linear-gradient(black, black) 0 0/100% var(--shown) no-repeat,
     radial-gradient(circle var(--main-r) at 100% 100%, transparent 98%, black) left 0 top
-      var(--limit)/var(--main-r) var(--main-r) no-repeat,
+      var(--shown)/var(--main-r) var(--main-r) no-repeat,
     radial-gradient(circle var(--main-r) at 0 100%, transparent 98%, black) right 0 top
-      var(--limit)/var(--main-r) var(--main-r) no-repeat;
+      var(--shown)/var(--main-r) var(--main-r) no-repeat;
 }
 :root:not([data-skin="atlas"]) [data-main="today"] > [data-slot="summary-box"] {
-  --k: clamp(0, (var(--pull, 0) - 0.06) / 0.62, 1);
+  --k: clamp(0, (var(--way) - 0.06) / 0.62, 1);
 }
 
 /* ── Today: header ──────────────────────────────────────────────────────── */
@@ -487,7 +503,7 @@ html:has([data-main]) [data-slot="navdock"]::before {
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
-  transform: translate3d(0, calc(var(--pull, 0) * -1 * var(--today-rise)), 0);
+  transform: translate3d(0, calc(var(--way) * -1 * var(--today-rise)), 0);
 }
 [data-slot="days"]::-webkit-scrollbar {
   display: none;

@@ -11,7 +11,7 @@ export async function waitPanel(page: Page, open: boolean): Promise<void> {
       !!panel &&
       !main!.hasAttribute("data-moving") &&
       grip?.getAttribute("aria-expanded") === String(open) &&
-      (panel.style.transform !== "") === open
+      panel.parentElement!.hasAttribute("data-pulled") === open
     );
   }, open);
 }

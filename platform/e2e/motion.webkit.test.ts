@@ -115,7 +115,9 @@ async function touchHandle(steps: [number, number][], lift = true) {
 const stands = () =>
   page.waitForFunction(() => {
     const el = document.querySelector<HTMLElement>('[data-slot="sheet"]');
-    return el && el.getAnimations().length === 0 && el.style.transform === "";
+    return (
+      el && el.getAnimations().length === 0 && new DOMMatrix(getComputedStyle(el).transform).f === 0
+    );
   });
 
 test("a sheet is caught while it comes in and goes on from there (#723)", async () => {

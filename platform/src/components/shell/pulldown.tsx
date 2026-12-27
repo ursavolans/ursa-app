@@ -3,7 +3,9 @@
 // grouping row and a list that stands at its top pull the panel down over the summary; a tap on the
 // handle does the same. A screen always opens with the summary closed (#722).
 // Only the panel moves (translate3d): everything that answers to the movement (caption, summary, day
-// strip, sky) carries data-pull and gets the progress 0–1 as --pull and the way in px as --pull-y.
+// strip, sky) carries data-pull and gets the progress 0–1 as --pull and the way in px as --pull-y; with
+// data-pull="self" only the element itself gets the progress, as --way, and what is inside is not painted
+// again.
 // Geometry and look: styles/main-screens.css, movement: lib/glide.ts, gestures: lib/pulldown.ts.
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -32,10 +34,11 @@ const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** One frame, in ms */
 const FRAME = 16;
+/** A late frame moves the panel no further than two: it slows down and does not jump */
+const LATE = FRAME * 2;
 
-/** y0 and from: where the finger and the panel were when the pull began, in px; seen: when the panel
- *  was last put under the finger */
-type Drag = { y0: number; from: number; finger: Finger; moved: boolean; seen: number };
+/** y0 and from: where the finger and the panel were when the pull began, in px */
+type Drag = { y0: number; from: number; finger: Finger; moved: boolean };
 
 export function Pulldown({
   screen,
@@ -67,10 +70,12 @@ export function Pulldown({
   const goal = useRef<0 | 1>(0);
   const span = useRef(0);
   const pad = useRef(0);
+  /** Way added under the list so that its end scrolls into view while the panel is open */
+  const under = useRef(0);
   /** From the top of the summary to the closed panel */
   const above = useRef(0);
   const anim = useRef(0);
-  const run = useRef<{ glide: Glide; start: number } | null>(null);
+  const run = useRef<{ glide: Glide; t: number } | null>(null);
   const drag = useRef<Drag | null>(null);
   const tapped = useRef(false);
   const [open, setOpen] = useState(false);
@@ -84,7 +89,7 @@ export function Pulldown({
     const panel = panelRef.current;
     if (!scroll || !panel) return;
     const hidden = clamp(at.current) * span.current;
-    const below = scroll.scrollHeight - pad.current - scroll.scrollTop;
+    const below = scroll.scrollHeight - pad.current - under.current - scroll.scrollTop;
     const more = below > scroll.clientHeight - hidden - 6 && !(whole && at.current > 0.05);
     panel.toggleAttribute("data-scrolled", scroll.scrollTop > 2);
     panel.parentElement?.toggleAttribute("data-more", more);
@@ -98,25 +103,39 @@ export function Pulldown({
       if (!panel || !scroll) return;
       const y = soften(p * span.current, 0, span.current);
       const inside = clamp(y, 0, span.current);
-      // The list reaches under the bottom bar by the way the panel went: let its end scroll into view.
-      // Sizes are read before anything is written, so that a frame does not lay out the list twice
-      if (!whole) {
-        if (p) scroll.style.setProperty("--reach", `${span.current}px`);
-        const end = scroll.scrollHeight - scroll.clientHeight - span.current + inside;
-        if (p && scroll.scrollTop > end) scroll.scrollTop = Math.max(0, end);
-        if (!p) scroll.style.removeProperty("--reach");
+      // The end of the list goes back with the panel. Sizes are read before anything is written, so that a
+      // frame does not lay out the list twice
+      if (under.current) {
+        const end = scroll.scrollHeight - scroll.clientHeight - under.current + inside;
+        if (scroll.scrollTop > end) scroll.scrollTop = Math.max(0, end);
       }
       fades();
-      panel.style.transform = p ? `translate3d(0,${y.toFixed(1)}px,0)` : "";
+      // Also at rest: without a transform Safari builds the layer anew on the first move and stands still
+      // for several frames
+      panel.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
       panel.parentElement?.toggleAttribute("data-pulled", p > 0);
       boxRef.current?.style.setProperty("--shown", `${(above.current + y).toFixed(1)}px`);
       for (const el of document.querySelectorAll<HTMLElement>("[data-pull]")) {
+        if (el.dataset.pull === "self") {
+          el.style.setProperty("--way", clamp(p).toFixed(4));
+          continue;
+        }
         el.style.setProperty("--pull", clamp(p).toFixed(4));
         el.style.setProperty("--pull-y", `${y.toFixed(1)}px`);
       }
     },
-    [fades, whole],
+    [fades],
   );
+
+  /** At rest the list reaches under the bottom bar by the way the panel went: its end can be scrolled into
+   *  view. It lays the list out anew, so it waits until the panel stands. */
+  const rest = useCallback(() => {
+    under.current = at.current && !whole ? span.current : 0;
+    const scroll = scrollRef.current;
+    if (under.current) scroll?.style.setProperty("--reach", `${under.current}px`);
+    else scroll?.style.removeProperty("--reach");
+    fades();
+  }, [fades, whole]);
 
   /** Full travel: to the end of the summary, but the handle and its row stay above the bottom bar. */
   const measure = useCallback(() => {
@@ -130,7 +149,7 @@ export function Pulldown({
       const under = main.getBoundingClientRect().bottom - dock.getBoundingClientRect().top;
       main.style.setProperty("--under-dock", `${Math.round(under)}px`);
     }
-    pad.current = parseFloat(getComputedStyle(scroll).paddingBottom) || 0;
+    pad.current = (parseFloat(getComputedStyle(scroll).paddingBottom) || 0) - under.current;
     const room = scroll.offsetHeight;
     const box = boxRef.current;
     const inner = innerRef.current;
@@ -148,13 +167,12 @@ export function Pulldown({
     cancelAnimationFrame(anim.current);
     const was = run.current;
     run.current = null;
-    return was ? was.glide.speedAt(performance.now() - was.start) : 0;
+    return was ? was.glide.speedAt(was.t) : 0;
   }, []);
 
-  /** To one of the ends, going on with the speed of the finger, or of the movement it turns back.
-   *  `start` is when the panel was at its present place: a throw loses no frame between the two. */
+  /** To one of the ends, going on with the speed of the finger, or of the movement it turns back. */
   const settle = useCallback(
-    (to: 0 | 1, speed?: number, start = performance.now()) => {
+    (to: 0 | 1, speed?: number) => {
       const had = halt();
       const main = panelRef.current?.parentElement;
       goal.current = to;
@@ -165,24 +183,29 @@ export function Pulldown({
       const move = glide(at.current * way, to * way, speed ?? had);
       if (reduced() || !move.ms) {
         main?.removeAttribute("data-moving");
-        return apply(to);
+        apply(to);
+        return rest();
       }
-      run.current = { glide: move, start };
+      const now = { glide: move, t: 0 };
+      run.current = now;
       main?.setAttribute("data-moving", "");
-      const step = (now: number) => {
-        const t = now - start;
-        if (t < move.ms) {
-          apply(move.at(t) / way);
+      let last = 0;
+      const step = (time: number) => {
+        now.t += last ? Math.min(LATE, time - last) : FRAME;
+        last = time;
+        if (now.t < move.ms) {
+          apply(move.at(now.t) / way);
           anim.current = requestAnimationFrame(step);
           return;
         }
         run.current = null;
         apply(to);
+        rest();
         main?.removeAttribute("data-moving");
       };
       anim.current = requestAnimationFrame(step);
     },
-    [apply, halt, qc],
+    [apply, halt, qc, rest],
   );
 
   const grab = useCallback(
@@ -190,7 +213,7 @@ export function Pulldown({
       halt();
       const finger = fingerSpeed();
       finger.move(y, time);
-      return { y0: y, from: at.current * span.current, finger, moved, seen: performance.now() };
+      return { y0: y, from: at.current * span.current, finger, moved };
     },
     [halt],
   );
@@ -199,7 +222,6 @@ export function Pulldown({
   const follow = useCallback(
     (d: Drag, y: number, time: number) => {
       d.finger.move(y, time);
-      d.seen = performance.now();
       apply(reach(d.from + y - d.y0, 0, span.current) / Math.max(1, span.current));
     },
     [apply],
@@ -209,29 +231,26 @@ export function Pulldown({
     (d: Drag, time: number) => {
       const speed = d.finger.at(time);
       const place = at.current * span.current;
-      settle(
-        releaseGoal(at.current, speed),
-        speedPast(speed, place, 0, span.current),
-        Math.max(d.seen, performance.now() - FRAME),
-      );
+      settle(releaseGoal(at.current, speed), speedPast(speed, place, 0, span.current));
     },
     [settle],
   );
 
-  useLayoutEffect(() => {
+  /** The sizes changed: an open panel keeps to the summary, a moving one goes on */
+  const fit = useCallback(() => {
     measure();
     apply(at.current);
-  }, [apply, has, measure]);
+    if (!run.current && !drag.current) rest();
+  }, [apply, measure, rest]);
+
+  useLayoutEffect(fit, [fit, has]);
 
   // Data arrived, a row unfolded, the window or the theme changed: an open panel keeps to the summary
   useEffect(() => {
     const panel = panelRef.current;
     const scroll = scrollRef.current;
     if (!panel || !scroll) return;
-    const ro = new ResizeObserver(() => {
-      measure();
-      apply(at.current);
-    });
+    const ro = new ResizeObserver(fit);
     const seen = [panel, innerRef.current, document.querySelector('[data-slot="navdock"]')];
     for (const el of seen) if (el) ro.observe(el);
     // The list has no box of its own size: watch what is inside it
@@ -243,7 +262,7 @@ export function Pulldown({
       mo.disconnect();
       scroll.removeEventListener("scroll", fades);
     };
-  }, [apply, fades, has, measure]);
+  }, [fades, fit, has]);
 
   useEffect(() => () => cancelAnimationFrame(anim.current), []);
 
@@ -337,7 +356,7 @@ export function Pulldown({
           ref={boxRef}
           id={summaryId}
           data-slot="summary-box"
-          data-pull=""
+          data-pull="self"
           data-open={open ? "" : undefined}
           aria-hidden={!open}
           inert={!open}

@@ -27,7 +27,9 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 /** The backdrop of a sheet that leaves goes out no faster than this, in ms */
 const DIM = 240;
 
-const look = (place: number) => `translateY(${soften(place, 0, Infinity).toFixed(2)}px)`;
+/** Also at rest: without a transform Safari builds the layer anew on the first move and stands still for
+ *  several frames. */
+const look = (place: number) => `translate3d(0, ${soften(place, 0, Infinity).toFixed(2)}px, 0)`;
 
 /** Moves one sheet and its backdrop; place 0 is the open sheet, further places lie below it. */
 function mover(sheet: HTMLElement, backdrop: () => HTMLElement | null) {
@@ -43,7 +45,7 @@ function mover(sheet: HTMLElement, backdrop: () => HTMLElement | null) {
 
   const put = (y: number) => {
     place = y;
-    sheet.style.transform = y ? look(y) : "";
+    sheet.style.transform = look(y);
     const el = backdrop();
     if (el) el.style.opacity = y > 0 ? String(light(y, away())) : "";
   };

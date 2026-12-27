@@ -13,9 +13,12 @@ export const SLOP = 6;
 export const FLICK = 0.35;
 
 /** How fast the spring answers, in ms: after a tap or a slow pull any way looks finished after about
- *  320 ms, after a throw it slows down longer */
+ *  320 ms. After a throw it answers the slower the longer the way is for its speed: a spring that is too
+ *  quick speeds the thing up after the finger has let it go, as if it fell */
 const CALM = 300;
 const THROWN = 360;
+const THROWN_FAR = 520;
+const rateOf = (response: number) => (2 * Math.PI) / response;
 /** So far beyond its goal, in ms of the spring, a throw may aim: it passes the goal by 2 or 3 px */
 const AIM = 10;
 /** The fastest throw, in px/ms */
@@ -44,7 +47,11 @@ export function glide(
   { rest = 0.5, once = false }: { rest?: number; once?: boolean } = {},
 ): Glide {
   const way = from - to;
-  const rate = (2 * Math.PI) / (Math.abs(speed) > FLICK ? THROWN : CALM);
+  // At 2 · speed / way a thrown thing only slows down
+  const rate =
+    Math.abs(speed) > FLICK
+      ? clamp((2 * Math.abs(speed)) / Math.abs(way || 1), rateOf(THROWN_FAR), rateOf(THROWN))
+      : rateOf(CALM);
   const most = Math.min(FASTEST, rate * (Math.abs(way) * 1.45 + AIM));
   const start = clamp(speed, -most, most);
   const push = start + rate * way;
