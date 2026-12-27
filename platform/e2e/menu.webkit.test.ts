@@ -1,10 +1,10 @@
 // Menu (#332, #661): tiles of what works and a list of what is planned, directly on the sky;
 // hidden items close up, and with everything hidden one card leads to Settings.
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { type Page } from "playwright";
+import { chromium, type Page } from "playwright";
 import { redChannel } from "./support/pixels";
 import { copy } from "./support/copy";
-import { type AppSession, E2E_URL, openApp } from "./support/session";
+import { type AppSession, E2E_URL, openApp, signIn } from "./support/session";
 
 const HIDDEN_KEY = "ursa.menu-hidden";
 const SOON = ["events", "shopping", "subscriptions", "medicine", "pets", "breathing"];
@@ -100,10 +100,11 @@ test("tiles blur the lake; the list fades only where there is something to scrol
         getComputedStyle(el, pseudo) as CSSStyleDeclaration & {
           webkitMaskImage: string;
         };
-      const tile = css(document.querySelector('[data-slot="tile-lake"]')!, "::before");
-      const mask = css(list).maskImage || css(list).webkitMaskImage;
+      const tile = css(document.querySelector('[data-slot="menu-grid"] > *')!);
+      const fade = list.hasAttribute("data-grid-visible") ? tile : css(list);
+      const mask = fade.maskImage || fade.webkitMaskImage;
       return {
-        blur: tile.filter,
+        blur: tile.backdropFilter,
         top: mask !== "none",
         bottom: css(list.parentElement!, "::after").opacity === "1",
       };
@@ -124,34 +125,97 @@ test("tiles blur the lake; the list fades only where there is something to scrol
   await page.setViewportSize({ width: 390, height: 844 });
 }, 45_000);
 
-test("Menu transmits a colour boundary and softens it in the rendered tile (#730)", async () => {
-  await openMenu();
-  const box = (await tiles().first().boundingBox())!;
-  const clip = {
-    x: Math.round(box.x + box.width / 2) - 48,
-    y: Math.round(box.y) + 12,
-    width: 96,
-    height: 1,
-  };
-  // A sharp black/white edge under the tint. Test with and without the real filter.
-  const edge = await page.addStyleTag({
-    content:
-      '[data-slot="tile-lake"]::before {background:linear-gradient(to right,black 50%,white 50%)!important}',
-  });
-  try {
-    const soft = await redChannel(page, clip);
-    const off = await page.addStyleTag({
-      content: '[data-slot="tile-lake"]::before {filter:none!important}',
+// Feed the scene, never the material. Reverse both boundaries without moving the tiles:
+// a static substitute can blur its own image but cannot follow this change (#739).
+async function probeGlass(target: Page, scroll: number, override = "") {
+  const list = target.locator('[data-slot="menu-sections"]');
+  await list.evaluate((el, y) => el.scrollTo(0, y), scroll);
+  await target.waitForFunction(
+    (scrolled) =>
+      document.querySelector('[data-slot="menu-sections"]')?.hasAttribute("data-scrolled") ===
+      scrolled,
+    scroll > 0,
+  );
+  const grid = target.locator('[data-slot="menu-grid"] > [data-menu-tile]');
+  const boxes = await grid.evaluateAll((els) =>
+    els.map((el) => {
+      const rect = el.getBoundingClientRect();
+      return { x: Math.round(rect.left + rect.width / 2), y: Math.round(rect.top) + 18 };
+    }),
+  );
+  expect(boxes).toHaveLength(4);
+  const clip = { x: 0, y: boxes[0]!.y, width: 390, height: boxes[3]!.y - boxes[0]!.y + 1 };
+  const folder = process.env.MENU_GLASS_SHOTS;
+  const engine = target.context().browser()!.browserType().name();
+  const shot = folder && !override ? `${folder}/${engine}-${scroll}` : undefined;
+  if (shot) await target.screenshot({ path: `${shot}-menu.png` });
+  const read = async (a: string, b: string) => {
+    const style = await target.addStyleTag({
+      content: `
+      [data-slot="landscape"][data-screen="menu"] {
+        background: linear-gradient(to right, ${a} ${boxes[0]!.x}px, ${b} ${boxes[0]!.x}px ${boxes[1]!.x}px, ${a} ${boxes[1]!.x}px) !important;
+      }
+      ${override}
+    `,
     });
     try {
-      const sharp = await redChannel(page, clip);
-      expect(soft[90]! - soft[5]!).toBeGreaterThan(50);
-      expect(sharp[51]! - sharp[44]!).toBeGreaterThan(70);
-      expect(soft[51]! - soft[44]!).toBeLessThan(45);
+      if (shot) await target.screenshot({ path: `${shot}-${a}.png` });
+      return await redChannel(target, clip);
     } finally {
-      await off.evaluate((el) => el.parentNode?.removeChild(el));
+      await style.evaluate((el) => el.parentNode?.removeChild(el));
+    }
+  };
+  const first = await read("black", "white");
+  const second = await read("white", "black");
+  const delta = (i: number) => first[i]! - second[i]!;
+  // The gap sees the input directly. Each tile must transmit it with opposite signs
+  // on the two sides. A blurred edge changes much less near its centre.
+  expect(Math.abs(delta(195))).toBeGreaterThan(150);
+  return boxes.map(({ x, y }, index) => {
+    const i = (y - clip.y) * clip.width + x;
+    const direction = index % 2 ? -1 : 1;
+    return {
+      transmits: direction * delta(i - 42) < -50 && direction * delta(i + 42) > 50,
+      soft: Math.abs(delta(i + 3) - delta(i - 4)) < 90,
+    };
+  });
+}
+
+test("all four tiles transmit the changing scene at rest and on scroll in WebKit (#739)", async () => {
+  await page.setViewportSize({ width: 390, height: 568 });
+  try {
+    await openMenu();
+    for (const scroll of [0, 20]) {
+      const tiles = await probeGlass(page, scroll);
+      expect(tiles.map((t) => t.transmits)).toEqual([true, true, true, true]);
     }
   } finally {
-    await edge.evaluate((el) => el.parentNode?.removeChild(el));
+    await page.setViewportSize({ width: 390, height: 844 });
   }
-});
+}, 45_000);
+
+// Headless macOS WebKit can capture even an isolated native backdrop blur as sharp.
+// Require the full optical check in Chromium in addition to WebKit transmission.
+test("Menu glass both transmits and softens the scene in Chromium (#739)", async () => {
+  const browser = await chromium.launch();
+  try {
+    const target = await browser.newPage({
+      viewport: { width: 390, height: 568 },
+      reducedMotion: "reduce",
+    });
+    await signIn(target);
+    await target.goto(E2E_URL + "/menu");
+    await target.waitForLoadState("networkidle");
+    for (const scroll of [0, 20]) {
+      expect(await probeGlass(target, scroll)).toEqual(
+        Array(4).fill({ transmits: true, soft: true }),
+      );
+    }
+    const blocked = await probeGlass(target, 20, "[data-menu-tile]{background:black!important}");
+    expect(blocked.every((t) => !t.transmits)).toBe(true);
+    const sharp = await probeGlass(target, 20, "[data-menu-tile]{backdrop-filter:none!important}");
+    expect(sharp).toEqual(Array(4).fill({ transmits: true, soft: false }));
+  } finally {
+    await browser.close();
+  }
+}, 45_000);

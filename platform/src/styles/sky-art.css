@@ -229,8 +229,7 @@ html[data-cloud="off"] [data-art="foil"] > i::after {
   --lake-up: 274;
 }
 /* Menu: the lake of Spheres, moved up to the line between the title and the tiles */
-[data-screen="menu"],
-[data-slot="tile-lake"] {
+[data-screen="menu"] {
   --water: var(--art-menu-horizon);
   --lake: url("/art/frosted-lake-spheres.webp");
   --lake-up: 274;
