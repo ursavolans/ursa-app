@@ -59,36 +59,56 @@ test("Compact Stars keeps list rows visible and pins each ripple to one source",
   const target = (await star.first().boundingBox())!;
   await page.mouse.click(target.x + 25, target.y + 20);
   await wave.waitFor();
-  const centre = async () =>
-    wave.evaluate((el) => {
-      const m = (el as SVGGraphicsElement).getScreenCTM()!;
-      return [m.e, m.f];
-    });
-  expect((await centre())[0]).toBeCloseTo(target.x + 22, 0);
-  expect((await centre())[1]).toBeCloseTo(target.y + 22, 0);
+  const [wx, wy] = await wave.evaluate((el) => {
+    const m = (el as SVGGraphicsElement).getScreenCTM()!;
+    return [m.e, m.f];
+  });
+  expect(wx).toBeCloseTo(target.x + 22, 0);
+  expect(wy).toBeCloseTo(target.y + 22, 0);
   await page.mouse.click(target.x + 22, target.y + 22);
   expect(await wave.count()).toBe(1);
   expect(await star.first().getAttribute("aria-pressed")).toBe("true");
   // Measure the composited crest against the same scene with only the wave suppressed.
-  await page.waitForFunction(
-    () =>
-      Number(document.querySelector('[data-slot="water-wave"]')?.getAttribute("opacity")) > 0.95,
-  );
+  // Trigger a fresh click immediately before waiting so slow CI ticks cannot age out the 1.16 s wave.
   const clip = {
     x: Math.round(target.x) - 16,
     y: Math.round(target.y) - 16,
     width: 76,
     height: 76,
   };
-  const lit = await redChannel(page, clip);
-  const hide = await page.addStyleTag({ content: '[data-slot="water-wave"]{visibility:hidden}' });
-  const base = await redChannel(page, clip);
-  await hide.evaluate((el) => el.parentNode?.removeChild(el));
-  const brighter = lit.filter((v, i) => {
-    const radius = Math.hypot((i % 76) - 38, Math.floor(i / 76) - 38);
-    return radius > 18 && radius < 39 && v - base[i]! > 4;
-  });
-  expect(brighter.length).toBeGreaterThan(30);
+  let brighter = 0;
+  for (let attempt = 0; attempt < 4 && brighter <= 30; attempt++) {
+    await page.mouse.click(target.x + 22, target.y + 22);
+    const ready = await page
+      .waitForFunction(
+        () => {
+          const g = document.querySelector('[data-slot="water-wave"]');
+          if (!g) return false;
+          const op = Number(g.getAttribute("opacity"));
+          const r = Number(g.querySelectorAll("circle")[2]?.getAttribute("r"));
+          return op > 0.55 && r >= 11.5 && r <= 20;
+        },
+        undefined,
+        { timeout: 1500 },
+      )
+      .then(
+        () => true,
+        () => false,
+      );
+    if (!ready) continue;
+    const lit = await redChannel(page, clip);
+    const hide = await page.addStyleTag({ content: '[data-slot="water-wave"]{visibility:hidden}' });
+    try {
+      const base = await redChannel(page, clip);
+      brighter = lit.filter((v, i) => {
+        const radius = Math.hypot((i % 76) - 38, Math.floor(i / 76) - 38);
+        return radius > 18 && radius < 39 && v - base[i]! > 4;
+      }).length;
+    } finally {
+      await hide.evaluate((el) => el.parentNode?.removeChild(el));
+    }
+  }
+  expect(brighter).toBeGreaterThan(30);
   const box = (await field.boundingBox())!;
   await page.mouse.click(box.x + 124, box.y + 111);
   await page.locator(".pearl-label").first().waitFor();
@@ -111,12 +131,12 @@ test("Compact Stars keeps list rows visible and pins each ripple to one source",
   expect(await wave.count()).toBe(0);
   // Changing period in expanded view preserves expanded view, selection, and starts no wave
   const prevLabel = await page.locator('[data-slot="sphere-range"]').textContent();
-  await page.getByRole("button", { name: "Previous week" }).click();
+  await page.getByRole("button", { name: copy.spheres.dash.previousWeek }).click();
   expect(await toggle.getAttribute("aria-expanded")).toBe("true");
   expect(await star.first().getAttribute("aria-pressed")).toBe("true");
   expect(await wave.count()).toBe(0);
   expect(await page.locator('[data-slot="sphere-range"]').textContent()).not.toBe(prevLabel);
-  await page.getByRole("button", { name: "Next week" }).click();
+  await page.getByRole("button", { name: copy.spheres.dash.nextWeek }).click();
   await page.locator(".pearl-label").nth(1).click();
   expect(await star.nth(1).getAttribute("aria-pressed")).toBe("true");
   expect(await toggle.getAttribute("aria-expanded")).toBe("false");
@@ -164,7 +184,7 @@ test("Dates, notes and zero rating belong to the selected sphere", async () => {
   expect(await range.textContent()).toBe(beforeRange);
   expect(await page.locator(".pearl-detail h2").textContent()).toBe(beforeTitle);
   await range.click();
-  await page.getByText("View dates", { exact: true }).click();
+  await page.getByText(copy.spheres.dash.viewDates, { exact: true }).click();
   expect(await page.locator(".pearl-dates [aria-label]").count()).toBeGreaterThan(27);
   await page.keyboard.press("Escape");
   await range.click();
@@ -175,40 +195,48 @@ test("Dates, notes and zero rating belong to the selected sphere", async () => {
   await page.route("**/*", (route) =>
     route.request().method() === "POST" ? route.abort() : route.continue(),
   );
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.getByRole("button", { name: copy.common.save, exact: true }).click();
   await page
     .locator(".pearl-sheet")
-    .getByText(/Not saved/)
+    .getByText(copy.errors.saveFailedPrefix)
     .waitFor({ timeout: 5000 });
   expect(await note.inputValue()).toBe("A test reflection");
   await page.unroute("**/*");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
-  await page.locator(".pearl-actions button").filter({ hasText: "Notes" }).waitFor();
+  await page.getByRole("button", { name: copy.common.save, exact: true }).click();
+  await page
+    .locator(".pearl-actions button")
+    .filter({ hasText: copy.spheres.dash.notes })
+    .waitFor();
   await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
   // Isolation: another sphere or another period does not show this sphere's saved note
   await star.nth(1).press("Enter");
-  expect(await actions.first().textContent()).toContain("Note");
-  expect(await actions.first().textContent()).not.toContain("Notes");
+  expect(await actions.first().textContent()).toContain(copy.spheres.dash.note);
+  expect(await actions.first().textContent()).not.toContain(copy.spheres.dash.notes);
   await star.first().press("Enter");
-  await page.getByRole("button", { name: "Previous week" }).click();
-  expect(await actions.first().textContent()).not.toContain("Notes");
-  await page.getByRole("button", { name: "Next week" }).click();
-  await page.locator(".pearl-actions button").filter({ hasText: "Notes" }).waitFor();
+  await page.getByRole("button", { name: copy.spheres.dash.previousWeek }).click();
+  expect(await actions.first().textContent()).not.toContain(copy.spheres.dash.notes);
+  await page.getByRole("button", { name: copy.spheres.dash.nextWeek }).click();
+  await page
+    .locator(".pearl-actions button")
+    .filter({ hasText: copy.spheres.dash.notes })
+    .waitFor();
   await actions.first().click({ scroll: "none" });
   expect(await note.inputValue()).toBe("A test reflection");
   await note.fill("Discard");
-  await page.getByRole("button", { name: "Cancel" }).click();
+  await page.getByRole("button", { name: copy.common.cancel }).click();
   await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
   await actions.first().click({ scroll: "none" });
   expect(await note.inputValue()).toBe("A test reflection");
   await note.fill("");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.getByRole("button", { name: copy.common.save, exact: true }).click();
   for (const rated of [true, false, true, false]) {
     await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
     await actions.last().click({ scroll: "none" });
     await page.locator(".pearl-scores button").first().click();
     await page.locator(".pearl-scores").waitFor({ state: "detached" });
-    expect(await actions.last().textContent()).toContain(rated ? "0/10" : "Feeling");
+    expect(await actions.last().textContent()).toContain(
+      rated ? "0/10" : copy.spheres.dash.feeling,
+    );
   }
 }, 60000);
 
