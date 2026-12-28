@@ -2,13 +2,14 @@
    projects-dash.tsx, goals-gauge.tsx. No tiles: the text lies on the landscape or on the chart paper. */
 
 /* ── Quiet choice: years and "7 d / 30 d". Words with a line in Frosted Light, an engraved frame with a
-   filled cell in Celestial Atlas ── */
-[data-quiet] {
+   filled cell in Celestial Atlas. Scoped with :where(...) to keep base specificity without leaking to
+   unrelated [data-quiet] elements on other screens (#760). ── */
+:where([data-slot="years"], [data-slot="pd-window"])[data-quiet] {
   display: flex;
   gap: var(--sp-7);
   width: fit-content;
 }
-[data-quiet] button {
+:where([data-slot="years"], [data-slot="pd-window"])[data-quiet] button {
   position: relative;
   flex: none;
   height: var(--sp-9);
@@ -16,33 +17,39 @@
   white-space: nowrap;
 }
 /* Low buttons: the touch area reaches past them */
-[data-quiet] button::after {
+:where([data-slot="years"], [data-slot="pd-window"])[data-quiet] button::after {
   content: "";
   position: absolute;
   inset: calc(-1 * var(--sp-5)) calc(-1 * var(--sp-2));
 }
-[data-quiet] button[aria-pressed="true"] {
+:where([data-slot="years"], [data-slot="pd-window"])[data-quiet] button[aria-pressed="true"] {
   font-weight: 500;
   color: var(--frost-on-sky-ink);
 }
-:root:not([data-skin="atlas"]) [data-quiet] button {
+:root:not([data-skin="atlas"])
+  :where([data-slot="years"], [data-slot="pd-window"])[data-quiet]
+  button {
   border-bottom: var(--quiet-line-w) solid transparent;
 }
-:root:not([data-skin="atlas"]) [data-quiet] button[aria-pressed="true"] {
+:root:not([data-skin="atlas"])
+  :where([data-slot="years"], [data-slot="pd-window"])[data-quiet]
+  button[aria-pressed="true"] {
   border-bottom-color: currentColor;
 }
-[data-skin="atlas"] [data-quiet] {
+[data-skin="atlas"] :where([data-slot="years"], [data-slot="pd-window"])[data-quiet] {
   gap: var(--sp-1);
   padding: var(--sp-1);
   border: 1px solid var(--quiet-line);
   border-radius: var(--r-xs);
   background: var(--quiet-bg);
 }
-[data-skin="atlas"] [data-quiet] button {
+[data-skin="atlas"] :where([data-slot="years"], [data-slot="pd-window"])[data-quiet] button {
   padding: 0 var(--quiet-pad);
   border-radius: var(--sp-4);
 }
-[data-skin="atlas"] [data-quiet] button[aria-pressed="true"] {
+[data-skin="atlas"]
+  :where([data-slot="years"], [data-slot="pd-window"])[data-quiet]
+  button[aria-pressed="true"] {
   background: var(--quiet-on);
 }
 

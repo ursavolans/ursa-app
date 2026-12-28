@@ -28,10 +28,13 @@ rules:
   tasks:
     - Cover every scenario with a test, a unit test next to the logic or a screen test in platform/e2e/.
     - Include the update of every docs/ section the proposal names.
-    - For a visible change, include screenshots at 390 px in both themes for the pull request.
+    - For a visible, animated, or touch-interactive change, include the Visual acceptance checks from AGENTS.md (1:1 layer/hit-target/motion parity against any approved study, touch-mode E2E + rendered-pixel checks, enlarged and mid-motion crops in Chromium and WebKit, and scoped data-* CSS) and 390 px screenshots in both themes for the pull request.
     - Mark every tracked task `- [x]` before archiving; CI runs `openspec validate --archived` and fails on incomplete tasks.
 
 operations:
+  apply:
+    guidance:
+      - "Before implementing any visible, animated, or touch-interactive change, follow the Visual acceptance checklist in AGENTS.md: verify 1:1 layer, hit-target and motion parity against any approved study, test in WebKit with hasTouch enabled and rendered-pixel checks, inspect enlarged and mid-motion crops in Chromium and WebKit, and scope data-* CSS selectors to their owning data-slot."
   archive:
     guidance:
       - "Archive the change in the same pull request that implements it, as its last commit, once the review has no remarks. Never leave an unarchived change on `main` or defer archiving to a follow-up pull request: CI fails while any unarchived directory remains in `openspec/changes/`."
