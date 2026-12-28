@@ -1,6 +1,6 @@
 // #110: month calendar on Today. WebKit, iPhone 390×844. Data from db:seed (fictitious).
 // Tap the date — screen slides right, calendar slides in from left; tap day — switches to that day;
-// "Today" keeps the calendar open, "Close" changes nothing; plan dots, past days too; Monday first;
+// "Today" keeps the calendar open, "Close" changes nothing; no plan dots on month days; Monday first;
 // month feed: opens on the selected day's month without a jump, days render while scrolling.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
@@ -9,7 +9,7 @@ import { addMonths, monthGrid } from "../src/lib/calendar";
 import { addDays, monthOf, today, weekday } from "../src/lib/dates";
 import { dayTitle } from "../src/lib/format";
 import { copy } from "./support/copy";
-import { signIn } from "./support/session";
+import { pickTheme, showToday, signIn } from "./support/session";
 
 const SHOTS = process.env.E2E_SHOTS;
 
@@ -219,26 +219,52 @@ test("week starts on Monday: labels and day columns", async () => {
   for (const d of days) expect(cols[d]).toBe(weekday(d));
 }, 30_000);
 
-test("plan dot: tomorrow and today have one (seed), a day to come without tasks has none", async () => {
+test("a month day has no plan dot, even when it has plans", async () => {
   const now = today();
   const tomorrow = addDays(now, 1);
+  const db = postgres(process.env.DATABASE_URL ?? "", { max: 1, onnotice: () => {} });
+  try {
+    const [tomorrowTask] = await db`select date::text as date, status from ursa.tasks
+      where id = 'seed-task-4' and deleted_at is null`;
+    expect(tomorrowTask?.date).toBe(tomorrow);
+    expect(tomorrowTask?.status).toBe("open");
+    const todayOpen = await db`select id from ursa.tasks
+      where deleted_at is null and status = 'open' and date = ${now}`;
+    expect(todayOpen.length).toBeGreaterThan(0);
+  } finally {
+    await db.end();
+  }
   await monthBlock(monthOf(tomorrow)).scrollIntoViewIfNeeded();
   await calDay(tomorrow).waitFor();
-  const dot = (d: string) =>
-    calDay(d)
-      .locator('[data-slot="cal-dot"]')
-      .evaluate((el) => Number(getComputedStyle(el).opacity));
-  expect(await dot(tomorrow)).toBeGreaterThan(0);
-  expect(await dot(now)).toBe(1);
-  expect(await dot(addDays(now, 40))).toBe(0);
+  expect(await page.locator('[data-slot="cal"] [data-slot="cal-dot"]').count()).toBe(0);
+  expect(await calDay(tomorrow).locator('[data-slot="cal-dot"]').count()).toBe(0);
+  expect(await calDay(now).locator('[data-slot="cal-dot"]').count()).toBe(0);
   if (SHOTS) {
     await scrollToMonth(monthOf(now));
     await page.waitForTimeout(100);
     await page.screenshot({ path: `${SHOTS}/calendar-open.png` });
+    await page.screenshot({ path: `${SHOTS}/calendar-frosted.png` });
+    const cal = page.getByRole("dialog", { name: copy.calendar.dialogLabel });
+    await cal.getByRole("button", { name: copy.calendar.closeButton }).tap();
+    await waitClosed();
+    await pickTheme(page, copy.settings.themeAtlas);
+    await showToday(page);
+    await dateBtn().tap();
+    await waitOpened();
+    await page.screenshot({ path: `${SHOTS}/calendar-atlas.png` });
+    await page
+      .getByRole("dialog", { name: copy.calendar.dialogLabel })
+      .getByRole("button", { name: copy.calendar.closeButton })
+      .tap();
+    await waitClosed();
+    await pickTheme(page, copy.settings.themeFrosted);
+    await showToday(page);
+    await dateBtn().tap();
+    await waitOpened();
   }
 }, 30_000);
 
-test("a day in the past with a done task keeps its dot and gives the range its first month", async () => {
+test("a day in the past with a done task gives the range its first month; the strip keeps its dot", async () => {
   const past = addDays(today(), -40);
   const db = postgres(process.env.DATABASE_URL ?? "", { max: 1, onnotice: () => {} });
   await db`insert into ursa.tasks (id, title, date, status, done_at)
@@ -250,11 +276,11 @@ test("a day in the past with a done task keeps its dot and gives the range its f
     await waitOpened();
     await scrollToMonth(monthOf(past));
     await calDay(past).waitFor();
-    expect(await calDay(past).evaluate((el) => el.classList.contains("planned"))).toBe(true);
+    expect(await calDay(past).locator('[data-slot="cal-dot"]').count()).toBe(0);
     expect(await page.locator('[data-slot="cal-month"]').first().getAttribute("data-month")).toBe(
       monthOf(past),
     );
-    // The strip on Today follows the same rule
+    // The strip on Today still marks a past planned day
     await calDay(past).tap();
     const stripDay = page.locator(`[data-slot="days"] [data-d="${past}"].sel`);
     await stripDay.waitFor();

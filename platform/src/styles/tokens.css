@@ -1256,8 +1256,6 @@
   --cal-cell-h: 46px;
   --cal-day: 36px;
   --cal-num-line: 22px;
-  --cal-dot: 4px;
-  --cal-dot-gap: 3px;
   --cal-today-sh: inset 0 0 0 1.5px var(--goal);
   --cal-today-photo-sh: inset 0 0 0 2px var(--goal);
   --cal-sel-sh:

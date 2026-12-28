@@ -1718,7 +1718,7 @@ A panel over the list with the running timer, on every screen with the bottom ba
 
 ### Calendar
 
-The whole-screen month calendar, opened from the date on Today. Tapping a day shows that day on Today. The layout is approved; the theme mockups do not draw this screen, so its look was drawn anew and accepted (owner, 24 Dec).
+The whole-screen month calendar, opened from the date on Today. Tapping a day shows that day on Today. The layout is approved; the theme mockups do not draw this screen, so its look was drawn anew and accepted (owner, 24 Dec). A day has no plan dot (owner, 28 Dec 2026).
 
 **Structure, top to bottom:** title, `Today` and `Close` · `Week | Month` · weekday initials · panel with the months one under another. The header, the switch and the initials stay in place, only the months scroll. There is no bottom bar.
 
@@ -1732,14 +1732,12 @@ The whole-screen month calendar, opened from the date on Today. Tapping a day sh
 | Month | name 19/21 at x 20, 8 to the first week, 22 after the last one |
 | Columns | seven equal, from x 14 to x 376, pitch 52; week pitch 52 |
 | Day | circle 36, number 15/22; touch area the whole cell, 50 × 46 |
-| Plan dot | 4, 3 below the circle |
 
 **States of a day**
 
 | State | Look |
 | --- | --- |
 | Usual | number without a circle, main text |
-| Has plans | the dot, past days included; 75 %, on the selected day 100 % |
 | Today | ring 1.5 inside the circle, progress color; number w600 in the same color |
 | Selected | as in the day strip: F smoky circle with a light frame, A brass coin with a dark ring; number w600 |
 | Has a photo | the photo fills the circle under a veil `rgba(12,22,36,.47)`; number white w600 with a shadow `0 1 3 rgba(0,0,0,.66)` |

@@ -1,4 +1,4 @@
-// Days with a plan dot, for the day strip and the month calendar. Rules: lib/day-plan.ts.
+// Days with a plan dot, for the day strip. Rules: lib/day-plan.ts.
 import { useMemo } from "react";
 import { useCollection } from "~/data/use-data";
 import type { Day } from "~/lib/dates";
