@@ -30,6 +30,7 @@ const px = (value: string) => parseFloat(value) || 0;
 
 export function Pulldown({
   screen,
+  whole = false,
   head,
   air,
   summary,
@@ -38,6 +39,7 @@ export function Pulldown({
   glass,
   children,
 }: {
+  whole?: boolean;
   screen: "today" | "projects" | "spheres";
   /** Header of the screen: it stands over the summary and goes under a panel that rises past its place */
   head: ReactNode;
@@ -72,8 +74,6 @@ export function Pulldown({
   const start = useRef<() => void>(undefined);
   const [open, setOpen] = useState(false);
   const has = summary != null;
-  // On Spheres the summary takes the whole screen and only the handle stays
-  const whole = screen === "spheres";
 
   /** While the summary is open the list does not scroll: a finger on it moves the panel. It changes only
    *  between two gestures. */

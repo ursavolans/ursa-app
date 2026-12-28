@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { ListGate } from "~/components/cloud-notice";
 import { GlassEdge } from "~/components/shell/glass-edge";
 import { Pulldown } from "~/components/shell/pulldown";
@@ -29,7 +29,18 @@ export const Route = createFileRoute("/_app/spheres/")({
   component: Spheres,
 });
 
+function observeTheme(change: () => void) {
+  const observer = new MutationObserver(change);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-skin"] });
+  return () => observer.disconnect();
+}
 function Spheres() {
+  const { skin } = Route.useRouteContext();
+  const compact = useSyncExternalStore(
+    observeTheme,
+    () => document.documentElement.dataset.skin !== "atlas",
+    () => skin !== "atlas",
+  );
   const { data, isSuccess } = useCollection("spheres");
   const settingsQ = useCollection("settings");
   const { data: projectsData } = useCollection("projects");
@@ -53,6 +64,7 @@ function Spheres() {
       <SkyArt screen="spheres" front={front} />
       <Pulldown
         screen="spheres"
+        whole={!compact}
         head={
           <>
             <h1>Spheres</h1>
@@ -65,7 +77,7 @@ function Spheres() {
                   onKind={sky.setKind}
                   onShift={sky.shift}
                 />
-                <SphereHairline bands={sky.bands} />
+                {!compact && <SphereHairline bands={sky.bands} />}
               </>
             ) : null}
           </>
@@ -85,7 +97,13 @@ function Spheres() {
         }}
         summary={
           has ? (
-            <SphereDash rows={sky.rows} kind={sky.kind} from={sky.range.from} to={sky.range.to} />
+            <SphereDash
+              compact={compact}
+              rows={sky.rows}
+              kind={sky.kind}
+              from={sky.range.from}
+              to={sky.range.to}
+            />
           ) : null
         }
       >

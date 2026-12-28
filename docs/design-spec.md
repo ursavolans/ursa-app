@@ -210,7 +210,7 @@ Rules: computed from task/habit `sphereIds`; every habit counts toward the balan
 - Initially select the sphere with the most active days. Break ties in list order, including a period with no activity. Keep activity, optional feelings and notes independent. A rating changes warmth only. Zero has its own ring. An unanswered rating has no warm mark. Notes and ratings belong to the sphere and period, with no carryover.
 - Follow the [shared panel rules](#35-pull-down-dashboards-and-sheets) for opening, closing, scrolling and restoring the list. The [design reference](design-reference.md#spheres) defines the open position for each theme.
 
-#### Compact Stars in Frosted Light (planned)
+#### Compact Stars in Frosted Light
 
 The summary has two views within **one open panel position**. Opening it reveals the constellation beside the selected sphere's details and keeps the first part of the list visible. The expanded view uses that same space for the map and its labels. Neither view changes the panel height when the data changes.
 
@@ -224,6 +224,8 @@ The summary has two views within **one open panel position**. Opening it reveals
 | Either view → change period | Keep the selected sphere and view. Update distances, counts, marks, note and feeling for the new period. |
 | Either view → tap the handle | Close the summary. |
 | Tap a visible list row | Open the [sphere screen](design-reference.md#sphere-screen). Its `···` menu remains a separate action. |
+
+Only direct star and constellation taps start [tap ripples](design-reference.md#tap-ripples). Resolve star targets before testing the pearl boundary. A tap outside the shape can still toggle the view silently.
 
 **Details.** Show the full sphere name, active day count and denominator, followed by the days and two actions. Use `6 / 7` for six active days in a finished week and `2 / 2` for both elapsed days on Tuesday. The seven Monday-first marks are read-only. Dragging over them never scrubs the chart or changes the period. For a month, `View dates` opens a read-only calendar with active dates in seven columns. A period with no records keeps the selector and both actions available.
 

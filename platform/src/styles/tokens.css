@@ -2347,3 +2347,78 @@
 :root:not([data-skin="atlas"]) {
   --sheet-grain: var(--quiet-grain);
 }
+
+/* Compact Stars */
+:root {
+  --pearl-zoom-bg: #c9e6ff10;
+  --pearl-handle: 48px;
+  --pearl-date: 300ms;
+  --pearl-width: 390px;
+  --pearl-inset: 14px;
+  --pearl-hit: 44px;
+  --pearl-warm-core: #fff0d4ad;
+  --pearl-warm-edge: #ffbb7c78;
+  --pearl-warmth: 480ms;
+  --pearl-disc: 32px;
+  --pearl-focus: 335ms;
+  --pearl-selection: 310ms;
+  --pearl-spark: 24px;
+  --pearl-blur: 5px;
+  --pearl-halo: #dcfcff;
+  --pearl-reflection: #e0faff77;
+  --pearl-disc-top: #547797;
+  --pearl-disc-bottom: #243f60;
+  --pearl-rim: #dcfcffaa;
+  --pearl-rise: 9px;
+  --pearl-shadow: #dcfcff55;
+  --pearl-zero: #ffd3a0;
+  --pearl-toggle: 36px;
+  --pearl-pad: 8px;
+  --pearl-gap: 4px;
+  --pearl-captions: 267ms;
+  --pearl-caption-delay: 213ms;
+  --pearl-fade: 155ms;
+  --pearl-enter: 295ms;
+  --pearl-name-delay: 115ms;
+  --pearl-count-delay: 131ms;
+  --pearl-marks-delay: 147ms;
+  --pearl-actions-delay: 163ms;
+  --pearl-inactive: #c9e6ff47;
+  --pearl-divider: #ecfaff47;
+  --pearl-feeling: #ffdeb1;
+  --pearl-sheet-pad: 18px;
+  --pearl-field-pad: 12px;
+  --pearl-field: #18375444;
+  --pearl-active: #dcfcff44;
+  --pearl-glint: 620ms;
+  --water-trough: #173856;
+  --water-pearl-1: #ffefe4;
+  --water-pearl-2: #dbc7f9;
+  --water-pearl-3: #9bceef;
+  --water-pearl-4: #88f8ea;
+  --water-pearl-5: #b1cef9;
+  --water-edge-1: #fff4e8;
+  --water-edge-2: #f2f4ff;
+  --water-edge-3: #c7eafa;
+  --water-edge-4: #edffff;
+  --water-edge-5: #a6f1e9;
+  --water-ripple-1: #f5faff;
+  --water-ripple-2: #e4f6ff;
+  --water-ripple-3: #e8f7ff;
+  --water-ripple-4: #cbf3f8;
+  --water-ripple-5: #d9ffff;
+  --water-ripple-6: #c0f1f8;
+  --water-drift-1: #e4f4ff;
+  --water-drift-2: #dcefff;
+  --water-drift-3: #dcefff;
+  --water-drift-4: #dcefff;
+  --water-drift-5: #cdf7f9;
+  --water-drift-6: #e1fcff;
+  --water-light-1: #fbfeff;
+  --water-light-2: #e5f4ff;
+  --water-light-3: #d7f2ff;
+  --water-light-4: #cef7f8;
+  --water-light-5: #e9ffff;
+  --water-light-6: #e1fbff;
+  --water-haze-ink: #9df5fa;
+}
