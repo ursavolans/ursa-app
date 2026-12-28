@@ -8,7 +8,7 @@ A day in the month view of the Calendar SHALL show no plan dot. Source: `docs/de
 #### Scenario: A day with plans
 - **GIVEN** a day that has an open task
 - **WHEN** the month is shown
-- **THEN** that day has no plan dot; a new day starts at 04:00 in Finland
+- **THEN** that day has no plan dot
 
 #### Scenario: Today in the month
 - **WHEN** the month is shown

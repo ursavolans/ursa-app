@@ -222,11 +222,23 @@ test("week starts on Monday: labels and day columns", async () => {
 test("a month day has no plan dot, even when it has plans", async () => {
   const now = today();
   const tomorrow = addDays(now, 1);
+  const db = postgres(process.env.DATABASE_URL ?? "", { max: 1, onnotice: () => {} });
+  try {
+    const [tomorrowTask] = await db`select date::text as date, status from ursa.tasks
+      where id = 'seed-task-4' and deleted_at is null`;
+    expect(tomorrowTask?.date).toBe(tomorrow);
+    expect(tomorrowTask?.status).toBe("open");
+    const todayOpen = await db`select id from ursa.tasks
+      where deleted_at is null and status = 'open' and date = ${now}`;
+    expect(todayOpen.length).toBeGreaterThan(0);
+  } finally {
+    await db.end();
+  }
   await monthBlock(monthOf(tomorrow)).scrollIntoViewIfNeeded();
   await calDay(tomorrow).waitFor();
   expect(await page.locator('[data-slot="cal"] [data-slot="cal-dot"]').count()).toBe(0);
-  expect(await calDay(tomorrow).evaluate((el) => el.classList.contains("planned"))).toBe(false);
-  expect(await calDay(now).evaluate((el) => el.classList.contains("planned"))).toBe(false);
+  expect(await calDay(tomorrow).locator('[data-slot="cal-dot"]').count()).toBe(0);
+  expect(await calDay(now).locator('[data-slot="cal-dot"]').count()).toBe(0);
   if (SHOTS) {
     await scrollToMonth(monthOf(now));
     await page.waitForTimeout(100);
