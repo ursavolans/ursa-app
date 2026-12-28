@@ -165,7 +165,7 @@ Specialized geometry tokens kept in `tokens.css` so no raw pixel numbers appear 
 | — | `--sw-*` | 46 × 26, knob 20, inset 3, shift 20 px | switch |
 | `max-h-sheet-task`, `h-sheet-inbox` | `--sheet-task-max-h`, `--sheet-inbox-h`, `--sheet-bottom`, `--sheet-foot` | top at 30 and 98 px | height of a tall form and of Inbox; where a sheet stands, the keyboard included |
 | — | `--ts-*` | see `tokens.css` | task sheet, month and repeat settings (`src/styles/sheets.css`) |
-| — | `--ib-*`, `--qa-*` | row 57, footer 61; field 126, buttons 59 px | Inbox; Quick add |
+| — | `--ib-*`, `--qa-*` | row 57, footer 61; field 76, light place 36 px | Inbox; Quick add |
 | — | `--tp-*`, `--timer-room` | panel 52, buttons 46, row of the list 64 px | floating timer; the room it takes above the bottom bar |
 | — | `--sec-*` | see `tokens.css` | sky, beam and panel of a secondary screen: Calendar and Notes (`src/styles/secondary.css`) |
 | — | `--cal-*` | cell 46, day circle 36 px | month calendar (`src/styles/calendar.css`) |

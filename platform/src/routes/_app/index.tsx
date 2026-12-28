@@ -7,7 +7,7 @@ import { DayPhotoSheet } from "~/components/today/day-photo-sheet";
 import { DayStrip } from "~/components/today/day-strip";
 import { DaySummary } from "~/components/today/day-summary";
 import { GroupModes, useDayFilter } from "~/components/today/group-modes";
-import { InboxSheet } from "~/components/today/inbox-sheet";
+import { FromInbox, InboxSheet } from "~/components/today/inbox-sheet";
 import type { TaskSheetTarget } from "~/components/today/task-sheet";
 import { type DayRowActions, TodayGroups } from "~/components/today/today-groups";
 import { TodayTimeline } from "~/components/today/today-timeline";
@@ -26,7 +26,13 @@ import { useCollection } from "~/data/use-data";
 import { useTodayActions, useTodayBoard } from "~/data/use-today-board";
 import { type Day, today } from "~/lib/dates";
 import { effectiveDayFilter } from "~/lib/day-filter";
-import { forgetWantedDay, onShowToday, peekWantedDay, takeWantedRow } from "~/lib/show-today";
+import {
+  forgetWantedDay,
+  onShowToday,
+  peekWantedDay,
+  setShownDay,
+  takeWantedRow,
+} from "~/lib/show-today";
 import { type BoardHabit, type BoardTask, habitRecord } from "~/lib/today-board";
 
 // Today: header, day strip (P5.3), groupings & drag (P5.6), task sheet (P5.5),
@@ -46,6 +52,11 @@ function Today() {
   );
   useEffect(() => kept.set("day", selected === today() ? undefined : selected), [kept, selected]);
   useEffect(forgetWantedDay, []);
+  // Quick add saves a task to the day that is open
+  useEffect(() => {
+    setShownDay(selected);
+    return () => setShownDay(null);
+  }, [selected]);
   const [motionNonce, setMotionNonce] = useState(0);
   const [sheet, setSheet] = useState<TaskSheetTarget>(null);
   const [noteSheet, setNoteSheet] = useState<DayLogTarget>(null);
@@ -152,7 +163,6 @@ function Today() {
                 today={now}
                 calendarOpen={calendar.phase === "enter" || calendar.phase === "open"}
                 onOpenCalendar={calendar.open}
-                onOpenInbox={() => setInboxOpen(true)}
               />
               <DayStrip selected={selected} motionNonce={motionNonce} onSelect={selectDay} />
             </>
@@ -219,6 +229,9 @@ function Today() {
                   {...rows}
                 />
               )}
+              {ready && (activeFilter === "all" || activeFilter === "tasks") ? (
+                <FromInbox onOpen={() => setInboxOpen(true)} />
+              ) : null}
               {ready &&
               mode !== "timeline" &&
               (activeFilter === "all" || activeFilter === "notes") ? (

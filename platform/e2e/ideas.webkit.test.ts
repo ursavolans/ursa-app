@@ -173,10 +173,10 @@ test("→ Project fills in New project; Cancel leaves the idea, Create moves it 
 
 test("+ saves one idea per line, the first on top; the search finds them", async () => {
   await open();
-  await press(copy.nav.quickAddButton);
+  await press(ideas.new);
   await page.getByLabel(copy.quickAdd.text, { exact: true }).fill("Dummy first\nDummy second");
   await page.getByRole("switch", { name: copy.quickAdd.split }).tap();
-  await press(copy.quickAdd.saveIdeasPattern(2));
+  await press(copy.quickAdd.toIdea);
   await page.getByText(copy.quickAdd.savedIdeas(2)).waitFor();
   await closed();
   await waitTitles(["Dummy first", "Dummy second", OLD_TITLE]);
@@ -223,5 +223,7 @@ test("Delete has Undo; without ideas the screen invites to catch one", async () 
   await db`delete from ursa.ideas`;
   await open();
   await page.getByText(ideas.empty, { exact: true }).waitFor();
+  await press(ideas.new);
+  await page.getByRole("dialog", { name: copy.quickAdd.title }).waitFor();
   expect(app.errors).toEqual([]);
 }, 45_000);

@@ -18,7 +18,13 @@ export function useIdeaGrowth(): (id: string) => Promise<boolean> {
     // Read now: the text may have been saved a moment ago
     const idea = qc.getQueryData(collectionQuery("ideas").queryKey)?.find((i) => i.id === id);
     if (!idea) return false;
-    const record = quickTaskDraft({ text: idea.text, id: newId(), tasks, day: today() });
+    const record = quickTaskDraft({
+      text: idea.text,
+      id: newId(),
+      tasks,
+      date: null,
+      day: today(),
+    });
     return turn(
       {
         kind: "idea",

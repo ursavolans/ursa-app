@@ -656,11 +656,12 @@
   --ib-fade: linear-gradient(#000 calc(100% - 18px), transparent);
   /* Quick add */
   --fs-qa-line: 15.5px;
-  --qa-field-h: 126px;
+  --qa-field-h: 76px;
   --qa-pad: 14px;
   --qa-line-h: 48px;
   --qa-line-top: 9px;
-  --qa-btn-h: 59px;
+  --qa-place-h: 36px;
+  --qa-icon: block;
   /* Floating timer */
   --tp-h: 52px;
   --tp-pad: 18px;
@@ -1154,8 +1155,6 @@
   --fs-date: 13.5px;
   --date-ink: #e4f0fb;
   --date-chev: #d0e8fc;
-  --inbox-y: 23px;
-  --inbox-ink: #e2ebf6;
   --strip-y: 122px;
   /* How far the strip rises when the summary opens (Celestial Atlas) */
   --today-rise: 0px;
@@ -2158,6 +2157,7 @@
 @media (max-width: 345px) {
   :root,
   [data-skin="atlas"] {
+    --qa-icon: none; /* A date in the first place needs the room */
     --form-title-end: 24px; /* The title keeps clear of the button that saves */
     --hab-seg-px: 8px;
     --hf-day: 38px;
@@ -2210,7 +2210,6 @@
     --fs-today: 36px;
     --title-y-today: 10px;
     --date-y: 52px;
-    --inbox-y: 14px;
     --today-grip: 34px;
     --modes-h: 34px;
     --tl-label-m: 7px 0 0;

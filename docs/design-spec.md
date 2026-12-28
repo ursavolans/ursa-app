@@ -23,7 +23,7 @@
 - **Core + Light Modules architecture:**
   - The three primary tabs form one coherent horizon family: **Today** (daily execution and pulse) → **Projects** (goals and trajectory) → **Spheres** (life balance and perspective).
   - **Menu** houses live utilities (**Habits**, **Inbox**, **Idea catcher**, **Notes**) plus planned specialized life modules (`Events & Trips`, `Shopping`, `Subscriptions`, `Medicine`, `Pets`, `Breathing`). Modules store their own domain data in Menu without duplicating the task/habit engine, surfacing gently on Today only when relevant on that day.
-- **Top bar of Today:** the day title with the date line and Inbox, then the day strip; the grouping row sits under the panel handle (§3.1). Settings opens from the gear in the Menu header.
+- **Top bar of Today:** the day title with the date line, then the day strip; the grouping row sits under the panel handle (§3.1). Settings opens from the gear in the Menu header.
 - **Global Search:** a quiet search button in the header of Menu opens one field over tasks, habits, projects, ideas, project notes and day notes; the other parts of Menu join it when they are built.
   - Every word must be found, in any order, in the name or in the text; case and accents do not matter. Search begins with two letters. Undated and completed tasks and archived habits are found too, cancelled and deleted ones are not.
   - Results stand by section, current entries before completed ones. A task, a day note and an idea open their sheet over the results; a habit and a project open their page, a project note opens `History` of its project. `Back` returns to the same results. Look: [Search](design-reference.md#search).
@@ -35,14 +35,14 @@
 - **Inbox:** open tasks without a project that have no date or no sphere. **Someday** is not a separate view: a task without a date waits in Inbox, or in its project when it has one. Opening and closing Inbox never changes the list.
 - Non-actionable sparks (future project ideas, gift ideas, places to try) belong in the [Idea catcher](#63-idea-catcher) rather than Inbox, keeping Inbox strictly actionable.
 - Adding a project moves a task out of Inbox. A task with a date but without a sphere stays in Inbox with the label of its day and is also shown on that day.
-- Tasks are grouped by the day of capture: `Added <day>` for today, `Earlier` for the rest, newest first; there is no sorting. A tap on a row opens `+ Today`, `✓ Done` and `Edit`; `+ Today` is off for a repeating task and for one that is already on today. The footer names the last action, with `Undo` after `✓ Done`. The sheet has no field for adding. The Inbox icon has no counter badge: paler when empty, brighter when non-empty. Look and states: [Inbox](design-reference.md#inbox).
+- Tasks are grouped by the day of capture: `Added <day>` for today, `Earlier` for the rest, newest first; there is no sorting. A tap on a row opens `+ Today`, `✓ Done` and `Edit`; `+ Today` is off for a repeating task and for one that is already on today. The footer names the last action, with `Undo` after `✓ Done`. The sheet has no field for adding. On Today it is opened with `From Inbox ›` at the end of the list, which has no counter and is absent while Inbox is empty. Look and states: [Inbox](design-reference.md#inbox).
 - `Edit` opens the task sheet over Inbox; saving, cancelling and deleting return to Inbox.
 - The file-import confirmation button reads "Upload", not "Merge".
 
 ### 2.2 Quick entry
 
 - **On Today:** new tasks and notes come from `+`; the headings of the parts of the day have no buttons of their own. A task of a project is added with `+ Add task` on that project, which chooses the project and its spheres. A habit is added from Habits, from a sphere or from a project.
-- **Quick add:** the round button at the right end of the bottom bar opens one input field with three buttons: `Save task` sends it to Inbox, `Save note` adds it to today’s day notes, `Save idea` to the Idea catcher, where it is the main button. With two or more non-empty lines a `One per line` switch appears (off by default): off, the first line is the title and the rest goes under it; on, every line becomes a task or an idea of its own, and a note keeps all lines together. After saving, the screen stays where it was; closing without saving keeps the text for the next opening. Look and states: [Quick add](design-reference.md#quick-add).
+- **Quick add:** the round button at the right end of the bottom bar opens one input field with four places in a row; a tap on a place saves the text there. `Today` makes a task of today, or of the later day that Today shows, and then carries its date; `Inbox` a task without a date; `Note` a note of today; `Idea` an idea in the Idea catcher. The places keep their order, and the main one follows the screen: `Today` on Today, `Idea` in the Idea catcher, `Inbox` elsewhere. With two or more non-empty lines a `One per line` switch appears (off by default): off, the first line is the title and the rest goes under it; on, every line becomes a task or an idea of its own, and a note keeps all lines together. After saving, the screen stays where it was; closing without saving keeps the text for the next opening; a text whose saving failed is not made twice when it is saved again. Look and states: [Quick add](design-reference.md#quick-add).
 
 ### 2.3 First run
 
@@ -83,7 +83,7 @@ The application on the Home Screen keeps itself current; the owner does nothing 
 ### 3.1 Parts of the day and view modes
 
 - Default grouping: **Morning / Day / Evening / Any time** under plain headings. New tasks come from the common `+` of the bottom bar.
-- **Header:** a large light day title (Georgia in Celestial Atlas), the date line `Sat, 19 Dec ⌄` under it, which opens the month calendar, and Inbox on the right. On another day the title reads Yesterday, Tomorrow or the weekday, and a tap on `Today` in the bottom bar returns to today.
+- **Header:** a large light day title (Georgia in Celestial Atlas), the date line `Sat, 19 Dec ⌄` under it, which opens the month calendar. On another day the title reads Yesterday, Tomorrow or the weekday, and a tap on `Today` in the bottom bar returns to today.
 - **Grouping row:** directly under the panel handle, five icons switch the mode in one tap; the current one shows its label. A compact filter icon on the right opens `All / Tasks / Habits / Notes` (hidden in Timeline, which always shows the complete day story). The handle is captioned `Day summary`, and `Back to timeline` or `Back to the day` while the summary is open.
 - **Five modes:**
   1. **Parts of the day** (default every morning)
@@ -268,7 +268,7 @@ The activity hairline stays under the period. Opening Stars leaves the handle ab
 
 ### 6.3 Idea catcher
 
-- An idea is a text with the day it was caught. It is written with `Save idea` of Quick add and waits in the list by month; there is no state, tag, folder or counter to keep, and an idea never appears on Today by itself.
+- An idea is a text with the day it was caught. It is written with `Idea` of Quick add, which `+ Idea` beside the first heading opens too, and waits in the list by month; there is no state, tag, folder or counter to keep, and an idea never appears on Today by itself.
 - **`Remember this?`:** once a day the screen shows one idea older than a month with `→ Task`, `→ Project` and `Keep`. The choice is the same on every device and does not change during the day; any answer closes the block until tomorrow. A kept idea is not shown again for another month.
 - **Growing:** `→ Task` makes a task in Inbox at once and offers `Undo`; `→ Project` opens the form of a new project filled in with the text, and nothing changes before `Create`. The kind switch of the sheet turns an idea into a habit or a day note as well. An idea that has become something stands folded under `Grown`, and its row opens what it has become.
 - Saving from the iPhone Share sheet, links and pictures as parts of an idea, and handing ideas over to the vault are planned. Look and states: [Idea catcher](design-reference.md#idea-catcher).

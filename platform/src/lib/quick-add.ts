@@ -1,11 +1,25 @@
-// Quick add (#494): records built from the one-field sheet behind the round button next to the bottom bar.
-// A task goes to the Inbox (no date, project or sphere); a note goes to today's day notes.
+// Quick add (#494, #706): records built from the one-field sheet behind the round button next to the
+// bottom bar, and the places they go to. A task goes to a day or to Inbox (no date), always without
+// a project and a sphere; a note goes to today's day notes.
 import type { Draft } from "~/data/collections";
 import type { Day } from "./dates";
 import { taskDraft } from "./task-save";
 
 /** Longest title a task record accepts; longer text keeps the rest in the task note. */
 export const QUICK_TITLE_MAX = 200;
+
+/** Where a tap in Quick add saves the text, in the order of the row. */
+export type QuickPlace = "day" | "inbox" | "note" | "idea";
+
+/** The light place of the row: what is new belongs to the open screen. */
+export function quickMainPlace(pathname: string): QuickPlace {
+  return pathname === "/" ? "day" : pathname === "/ideas" ? "idea" : "inbox";
+}
+
+/** Day of the first place: a later day shown on Today, otherwise today, where an open task of a past day would be carried over anyway. */
+export function quickDay(shown: Day | null, now: Day): Day {
+  return shown && shown > now ? shown : now;
+}
 
 /** Splits entered text into a task title (first line) and a note (remaining lines or overflow). */
 export function splitQuickText(text: string): { title: string; note: string } {
@@ -20,23 +34,25 @@ export function splitQuickText(text: string): { title: string; note: string } {
   return { title, note };
 }
 
-/** New open Inbox task: dateless, outside any project, "any time" part. */
+/** New open task outside any project, "any time" part; without a date it waits in Inbox. */
 export function quickTaskDraft({
   text,
   id,
   tasks,
+  date,
   day,
 }: {
   text: string;
   id: string;
   tasks: Parameters<typeof taskDraft>[0]["tasks"];
+  date: Day | null;
   /** Today, used only as the anchor taskDraft expects. */
   day: Day;
 }): Draft<"tasks"> {
   const { title, note } = splitQuickText(text);
   return taskDraft({
     editing: null,
-    form: { title, note, part: "any", time: null, date: null, projectId: null, repeat: null },
+    form: { title, note, part: "any", time: null, date, projectId: null, repeat: null },
     id,
     tasks,
     day,
@@ -52,30 +68,32 @@ export function quickTaskLines(text: string): string[] {
 }
 
 /**
- * Builds one Inbox task (first line = title, rest = note) or, when `splitLines` is enabled with
- * 2+ non-empty lines, one Inbox task per line with sequential order values.
+ * Builds one task (first line = title, rest = note) or, when `splitLines` is enabled with
+ * 2+ non-empty lines, one task per line with sequential order values.
  */
 export function quickTaskDrafts({
   text,
   splitLines,
   makeId,
   tasks,
+  date,
   day,
 }: {
   text: string;
   splitLines: boolean;
   makeId: () => string;
   tasks: Parameters<typeof taskDraft>[0]["tasks"];
+  date: Day | null;
   day: Day;
 }): Draft<"tasks">[] {
   const lines = quickTaskLines(text);
   if (!splitLines || lines.length < 2) {
-    return [quickTaskDraft({ text, id: makeId(), tasks, day })];
+    return [quickTaskDraft({ text, id: makeId(), tasks, date, day })];
   }
   const acc = [...tasks];
   const drafts: Draft<"tasks">[] = [];
   for (const line of lines) {
-    const draft = quickTaskDraft({ text: line, id: makeId(), tasks: acc, day });
+    const draft = quickTaskDraft({ text: line, id: makeId(), tasks: acc, date, day });
     drafts.push(draft);
     acc.push({
       id: draft.id,

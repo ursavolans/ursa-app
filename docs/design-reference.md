@@ -95,7 +95,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 25 Dec | A task, a habit and a day note turn into each other: the title of the sheet of an existing entry is the switch, with its own icon |
 | 26 Dec | The look of `Idea catcher` in both themes: a list on the glass panel of the notes, not on the open sky |
 | 26 Dec | One old idea a day stands above the list under `Remember this?`; there are no tags, folders and counters |
-| 26 Dec | `+` has a third button, `Save idea`; the kinds an entry can turn into include an idea |
+| 26 Dec | `+` saves an idea too; the kinds an entry can turn into include an idea |
 | 26 Dec | Menu has no `Idea or bug`: its tiles are `Habits`, `Inbox`, `Idea catcher` and `Notes` |
 | 26 Dec | Frosted Light: every screen has one source of light and everything follows from it; the glass has a thickness with a bent edge; denser glass, lighter captions and a quieter nearest stem under the text; the bottom sheet has an edge and a highlight; one "+" on every tab. No shade under the day strip |
 | 26 Dec | Frosted Light, Today, Projects and Spheres — Diffuse reflected light on the lake, no added glints. “Too many small details break up the image and distract the eye from the information” (owner, translated). Shimmer remains an idea for a future motion review. |
@@ -112,6 +112,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 27 Dec | Spheres, Frosted Light — “I don’t like the colored strip either”, “The finger mode overloads the diagram” and “It would be better if an icon appeared in its place when you tap a star”, followed by “I agree, better if they stay” (owner, translated). Keep one selected icon. |
 | 27 Dec | Spheres, Frosted Light — “The pearly one in particular needs clearer boundaries”, “Bring all the graphics into the style of this theme”, “Tone down the glow a little”, “Make elegant little stars” and “Mark the boundary of the circle they move toward, like ripples on water” (owner, translated). |
 | 28 Dec | Spheres, Frosted Light (owner, translated) — “The entire compact Frosted Light summary with its dimensions, expansion, data and waves. Leave the list and the sphere page as they are.” “Let’s keep only the waves connected to the constellation — the stars and the constellation — and make them all softer.” “And centre them correctly.” See [Compact Stars](#compact-stars). |
+| 28 Dec | Quick entry, both themes — “Option 2, the idea and Inbox are fine” (owner, translated, after mockups on the running interface). `+` has four places in one row, only the main one a light pill and the others without a frame; `From Inbox ›` stands at the end of the day instead of the icon in the header; `+ Idea` stands beside the first heading of the Idea catcher. It replaces the three buttons of `+` |
 
 ## How to read the tables
 
@@ -379,14 +380,13 @@ Screens measured element by element. A section is complete when it answers all o
 
 One day: what is planned, what is done, and a summary behind the list. The header, the day strip, Timeline and the summary come from the theme mockups. The other four groupings come from the layouts; the theme mockups do not draw them, so their look was drawn anew and accepted (owner, 24 Dec).
 
-**Structure, top to bottom:** title and Inbox, date · day strip · panel with the handle, the grouping row and the list · bottom bar. When the panel is pulled down, the day summary appears between the strip and the panel.
+**Structure, top to bottom:** title, date · day strip · panel with the handle, the grouping row and the list · bottom bar. When the panel is pulled down, the day summary appears between the strip and the panel.
 
 **Header and day strip**
 
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
 | Date line | y 64, 13.5/18, chevron after it | y 69, 13/18 |
-| Inbox icon | 20 × 20, x 350, y 23, stroke 1.55 | same |
 | Day strip, closed | y 122, x 16, width 359; weekday 12/16 | y 160 |
 | Day strip, summary open | does not move | rises to y 122 |
 | Week | Monday to Sunday, always one whole week; the selected day does not move to the centre (owner, 24 Dec) | same |
@@ -451,6 +451,14 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Week of a habit | 4 below the name: for yes/no the icon 17 first, then seven dots 7, gap 5. Today has a ring 1 px, 2 px outside |
 | `Now` | the card of the theme, 8 wider than the list on each side, padding 12 / 12 / 6, 18 below; scrolls inside when taller than 160; grip of six dots 16 × 18 at the right |
 | `Later` | titles at 69 % |
+
+**`From Inbox ›`.** A quiet line after the last row of the day and above the day notes, in every grouping, in Timeline after its last entry (owner, 28 Dec).
+
+| Element | Geometry |
+| --- | --- |
+| Line | 44 tall, 4 below the list; icon of Inbox 16 at x 20, stroke 1.55, gap 8, text 14; secondary text |
+
+- With an empty Inbox there is no line. The filters `Habits` and `Notes` hide it (proposed).
 
 **Day notes.** The last block of the list in every grouping except Timeline, where notes stand in the stream.
 
@@ -539,7 +547,7 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 | --- | --- |
 | Handle: pull or tap | the summary opens and closes |
 | Date | the month [calendar](#calendar) |
-| Inbox icon | the Inbox sheet |
+| `From Inbox ›` | the [Inbox](#inbox) sheet |
 | Day of the strip | that day; a swipe moves by a whole week |
 | Photo or `+ Photo` | the sheet of the [photo of the day](#photo-of-the-day); the photo is managed only here |
 | Mood and energy | the sheet of the day state |
@@ -1614,7 +1622,7 @@ On phones up to 345 px wide nothing gets smaller: chips wrap, the note of a choi
 
 ### Inbox
 
-A sheet over the current screen, opened from the header of Today and from Menu. It is for deciding, not for storing: every row can be sent to today, finished or opened.
+A sheet over the current screen, opened with `From Inbox ›` at the end of the list on Today and from Menu. It is for deciding, not for storing: every row can be sent to today, finished or opened.
 
 **What is in the list.** Open tasks without a project (owner, 17 Dec) that have no date or no sphere. Opening and closing the sheet never changes the list. There is no sorting, no counter and no field for adding: tasks are added with `+`.
 
@@ -1650,35 +1658,37 @@ A sheet over the current screen, opened from the header of Today and from Menu. 
 
 ### Quick add
 
-Opened with `+` of the bottom bar on every screen; closes back to the same screen at the same place. One field for everything, and the choice between a task, a note and an idea is made by the button (owner, 26 Dec).
+Opened with `+` of the bottom bar on every screen; closes back to the same screen at the same place. One field for everything, and a tap on one of four places saves the text there (owner, 28 Dec).
 
-**Structure:** handle · title and close button · text field · `One per line` · hint · three buttons.
+**Structure:** handle · title and close button · text field · `One per line` · hint · four places.
 
 | Element | Geometry |
 | --- | --- |
 | Title, close button | 22 in a row 44 tall; 32 × 32 |
-| Field | 350 wide, at least 126 tall, 6 below the title row; text 16/24, padding 14, r as a field; grows by lines |
+| Field | 350 wide, at least 76 tall, 6 below the title row; text 16/24, padding 14, r as a field; grows by lines |
 | `One per line` | row 48 tall, 9 below the field: switch 46 × 26, then text 15.5, gap 12 |
-| Hint | 14/19, secondary text; 8 above, 16 below |
-| Buttons | three in a row, equal, 59 tall, gap 12: name 16 w600, destination 13 below it |
+| Hint | 14/19, secondary text; 8 above, 12 below |
+| Places | one row over the whole width, 8 below the field, spread evenly, touch area 44 tall: icon 18, stroke 1.55, gap 6, name 14. The main place is a pill 36 tall, name w500, padding 12 on the left and 14 on the right; the others have no frame |
+| Places at 345 and narrower | only the main one keeps its icon (proposed) |
 
 **Labels and behavior**
 
-| State | Switch | Hint | Buttons |
+| State | Switch | Hint | Places |
 | --- | --- | --- | --- |
-| Empty | hidden | `Tasks go to Inbox, notes to Today. Ideas wait.` | cannot be used |
-| One line | hidden | same | `Save task` · `Inbox`, `Save note` · `Today`, `Save idea` · `Idea catcher` |
+| Empty | hidden | none | cannot be used |
+| One line | hidden | none | `Today` with a sun, `Inbox`, `Note`, `Idea` with a light bulb |
 | Two or more lines with text | off | `The first line is the title. The rest goes under it.` | same |
-| Same, switch on | on | `Blank lines are skipped.` | `3 tasks` · `Inbox`, `1 note` · `Today`, `3 ideas` · `Idea catcher` |
+| Same, switch on | on | `3 tasks or ideas. A note keeps the lines together.` (proposed) | same |
 
 - The keyboard opens with the sheet, and the sheet stands on it. Placeholder: `What’s on your mind?`
 - The switch is off every time; when fewer than two lines remain it turns off and disappears.
-- `Save task` creates a task without a date, project and sphere. `Save note` adds a note to the current day with the current time. `Save idea` adds an idea to the [Idea catcher](#idea-catcher).
-- After saving the sheet closes and a toast says `Task saved · Inbox`, `3 tasks saved · Inbox`, `Note saved · Today`, `Idea saved · Idea catcher` or `3 ideas saved · Idea catcher`.
+- The order of the places never changes. The main one is `Today` on Today, `Idea` in the [Idea catcher](#idea-catcher) and `Inbox` on every other screen.
+- `Today` makes a task of today in `Any time`. While Today shows a later day, the place carries its date, `Wed, 30 Dec`, and the task goes there; with a past day it stays `Today` (proposed), because an open task of a past day is carried over. `Inbox` makes a task without a date. Neither has a project or a sphere. `Note` adds a note to the current day with the current time, `Idea` an idea to the Idea catcher.
+- After saving the sheet closes and a toast says `Task saved · Today`, `Task saved · Wed, 30 Dec`, `3 tasks saved · Inbox`, `Note saved · Today`, `Idea saved · Idea catcher` or `3 ideas saved · Idea catcher`.
 - Closing without saving keeps the text until the next opening.
 - A tap on `+` inside a project does the same. A task for the project is added with its own `+ Add task`.
 
-**Look.** `Save task` is the primary button and the others are secondary; on the screen of the Idea catcher the primary one is `Save idea`. The field is the common field; the switch as in [Controls](#bottom-sheet-and-controls).
+**Look.** The main place has the fill of the primary button, the others are main text without a fill. The field is the common field; the switch as in [Controls](#bottom-sheet-and-controls).
 
 ### Floating timer
 
@@ -1809,7 +1819,7 @@ All day notes in one list, opened from Menu. Reading and editing only: a new not
 
 ### Idea catcher
 
-Everything that is not a task yet: an idea is written down in a second and waits as long as it likes (owner, 26 Dec). Opened from Menu; a new idea comes from [`+`](#quick-add). There are no tags, folders and counters, and nothing here reminds of itself on Today.
+Everything that is not a task yet: an idea is written down in a second and waits as long as it likes (owner, 26 Dec). Opened from Menu; a new idea comes from [`+`](#quick-add) and from `+ Idea`, which opens the same sheet (owner, 28 Dec). There are no tags, folders and counters, and nothing here reminds of itself on Today.
 
 **Structure, top to bottom:** Back, title and Search in one line · panel: `Remember this?` with one old idea · the months with their ideas · `Grown`, folded · bottom bar with `Menu` active.
 
@@ -1818,6 +1828,7 @@ Everything that is not a task yet: an idea is written down in a second and waits
 | Back, title, panel | as in [Notes](#notes) |
 | Search button | circle 44 × 44 at the right edge x 332, y 6; icon 21; the look of Back |
 | Heading of a month | name 19/24, year 14/20 beside it on the same baseline, gap 9; 24 above, 2 below |
+| `+ Idea` | on the line of the first heading at the right edge, 14, accent color, touch area 44 tall; without ideas 16 below the text in the middle (proposed) |
 | Idea | the first line 16/21, up to two rows; under it one row of the rest 13/17 in secondary text, cut with an ellipsis; chevron 19 at the right edge; at least 57 tall, rule 1 px between the ideas of a month |
 | `Remember this?` | heading as a month, with the day beside it; the idea is the open card of [Inbox](#inbox) with three buttons 44 tall, gap 6, text 13 |
 | `Grown · 3` | 44 tall under a rule, 15, secondary text, chevron 16; its rows in secondary text, on the right 13 what the idea has become |

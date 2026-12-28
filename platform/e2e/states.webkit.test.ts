@@ -51,7 +51,7 @@ test("a failed save keeps the sheet and the text", async () => {
   const field = page.getByLabel(copy.quickAdd.text, { exact: true });
   await field.fill(TEXT);
   await page.route(SERVER, (route) => route.abort());
-  await page.getByRole("button", { name: copy.quickAdd.saveTaskPattern }).click();
+  await page.getByRole("button", { name: copy.quickAdd.toInbox, exact: true }).click();
   await page.getByText(copy.states.notSaved).waitFor();
   expect(await field.inputValue()).toBe(TEXT);
   await noCodes();

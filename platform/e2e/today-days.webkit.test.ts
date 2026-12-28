@@ -92,10 +92,9 @@ async function stripSettled() {
   await waitEdgesInside();
 }
 
-test("header: title, date line, Inbox and one-tap groupings", async () => {
+test("header: title, date line and one-tap groupings", async () => {
   expect(await page.getByRole("heading", { level: 1 }).textContent()).toBe(copy.today.title);
   expect(await page.locator('[data-slot="date-btn"]').textContent()).toBe(dayDateLine(today()));
-  expect(await page.locator('[data-slot="inbox-btn"]').count()).toBe(1);
   const modes = page.getByRole("group", { name: copy.today.groupingsLabel }).getByRole("button");
   expect(await modes.count()).toBe(5);
   // Settings live in the Menu header (#536)

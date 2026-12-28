@@ -22,6 +22,15 @@ export function takeWantedRow(): string | null {
   return id;
 }
 
+let shownDay: string | null = null;
+
+/** The day that Today shows now, for Quick add in the bottom bar (#706); null when Today is closed. */
+export function setShownDay(day: string | null) {
+  shownDay = day;
+}
+
+export const peekShownDay = (): string | null => shownDay;
+
 let wantedDay: string | null = null;
 
 /** The next time Today opens, it opens on this day (a day of the activity of a sphere). */

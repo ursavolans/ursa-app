@@ -454,6 +454,18 @@
     margin-left: var(--sp-5);
   }
 
+  /* ── The way into Inbox at the end of the day (#706) ────────────────── */
+  [data-slot="from-inbox"] {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    height: var(--btn-l);
+    margin-top: var(--sp-2);
+    padding: 0;
+    font-size: var(--fs-body);
+    color: var(--ink2);
+  }
+
   /* ── Day notes ──────────────────────────────────────────────────────── */
   [data-slot="daylogs"]:not(:first-child) {
     margin-top: var(--daylogs-y);

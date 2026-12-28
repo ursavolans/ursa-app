@@ -1,21 +1,34 @@
-// Quick add (#494, #655), opened by the round button of the bottom bar on every screen: one field,
-// and the button decides what it becomes. Task → Inbox (no date, project or sphere); note → the
-// notes of today; idea → the Idea catcher (#625). Closing keeps the text until the next opening. Look: styles/sheets.css.
+// Quick add (#494, #655, #706), opened by the round button of the bottom bar on every screen: one
+// field and four places in a row, a tap on a place saves there. A task goes to the shown day or to
+// Inbox (no date), always without a project and a sphere; a note to the notes of today; an idea to the
+// Idea catcher (#625). The light place depends on the screen. Closing keeps the text until the next
+// opening. Rules: lib/quick-add.ts. Look: styles/sheets.css.
 import { SaveErrorStrip } from "~/components/ui/state";
 import { useSheetSave } from "~/components/ui/use-sheet-save";
 import { useBlocker, useLocation } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Icon } from "~/components/icons/icon";
+import type { UiIconName } from "~/components/icons/paths";
 import { Button } from "~/components/ui/button";
 import { GrowText } from "~/components/ui/field";
 import { Sheet } from "~/components/ui/sheet";
 import { useSheetGrow } from "~/components/ui/sheet-motion";
 import { toast } from "~/components/ui/toast";
 import { useCollection, useOffline, useRecords } from "~/data/use-data";
-import { clockTime, today } from "~/lib/dates";
+import { clockTime, type Day, today } from "~/lib/dates";
 import { draftStore } from "~/lib/drafts";
+import { dayDateLine } from "~/lib/format";
 import { newId } from "~/lib/id";
 import { quickIdeaDrafts } from "~/lib/ideas";
-import { quickNoteDraft, quickTaskDrafts, quickTaskLines } from "~/lib/quick-add";
+import {
+  quickDay,
+  quickMainPlace,
+  quickNoteDraft,
+  type QuickPlace,
+  quickTaskDrafts,
+  quickTaskLines,
+} from "~/lib/quick-add";
+import { peekShownDay } from "~/lib/show-today";
 
 /** The text of the closed sheet */
 const drafts = draftStore<string>("quick-add");
@@ -65,8 +78,10 @@ function QuickAddForm({
   const tasks = useRecords("tasks");
   const logs = useRecords("dayLogs");
   const ideas = useRecords("ideas");
-  // In the Idea catcher "+" is for an idea first
-  const inIdeas = useLocation({ select: (l) => l.pathname === "/ideas" });
+  const main = quickMainPlace(useLocation({ select: (l) => l.pathname }));
+  const now = today();
+  const day = quickDay(peekShownDay(), now);
+  const dayName = day === now ? "Today" : dayDateLine(day);
   const form = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
   const empty = !text.trim();
@@ -92,52 +107,59 @@ function QuickAddForm({
   const sheetSave = useSheetSave();
   const offline = useOffline();
   const off = empty || offline || sheetSave.busy;
-  // What was made of this text is kept, so that trying again cannot make it twice
-  const made = useRef<{ key: string; drafts: ReturnType<typeof quickTaskDrafts> } | null>(null);
-  const madeIdeas = useRef<{ key: string; drafts: ReturnType<typeof quickIdeaDrafts> } | null>(
-    null,
-  );
-  const noteId = useRef(newId());
-  const saveTask = async () => {
-    if (off) return;
-    const key = `${split}:${text}`;
-    if (made.current?.key !== key) {
-      const drafts = quickTaskDrafts({
-        text,
-        splitLines: split,
-        makeId: newId,
-        tasks: tasksQ.data ?? [],
-        day: today(),
-      });
-      made.current = { key, drafts };
-    }
-    const { drafts } = made.current;
+  // One set of ids belongs to one text, so that trying again, here or at another place for tasks,
+  // cannot make it twice
+  const made = useRef<Record<string, string[]>>({});
+  const idsOf = (kind: "task" | "note" | "idea") => {
+    const ids = (made.current[`${kind}:${split}:${text}`] ??= []);
+    let i = 0;
+    return () => (ids[i++] ??= newId());
+  };
+  const saveTask = async (date: Day | null) => {
+    const drafts = quickTaskDrafts({
+      text,
+      splitLines: split,
+      makeId: idsOf("task"),
+      tasks: tasksQ.data ?? [],
+      date,
+      day: now,
+    });
     const ok = await sheetSave.run(async () =>
       (await Promise.all(drafts.map((d) => tasks.saveAsync(d, { silent: true })))).every(Boolean),
     );
-    if (ok) saved(`${drafts.length > 1 ? `${drafts.length} tasks` : "Task"} saved · Inbox`);
+    const what = drafts.length > 1 ? `${drafts.length} tasks` : "Task";
+    if (ok) saved(`${what} saved · ${date ? dayName : "Inbox"}`);
   };
   const saveNote = async () => {
-    if (off) return;
-    const draft = quickNoteDraft({ text, id: noteId.current, day: today(), time: clockTime() });
+    const draft = quickNoteDraft({ text, id: idsOf("note")(), day: now, time: clockTime() });
     if (await sheetSave.run(() => logs.saveAsync(draft, { silent: true }))) {
       saved("Note saved · Today");
     }
   };
   const saveIdea = async () => {
-    if (off) return;
-    const key = `${split}:${text}`;
-    if (madeIdeas.current?.key !== key)
-      madeIdeas.current = {
-        key,
-        drafts: quickIdeaDrafts({ text, splitLines: split, makeId: newId, day: today() }),
-      };
-    const { drafts } = madeIdeas.current;
+    const drafts = quickIdeaDrafts({
+      text,
+      splitLines: split,
+      makeId: idsOf("idea"),
+      day: now,
+    });
     const ok = await sheetSave.run(async () =>
       (await Promise.all(drafts.map((d) => ideas.saveAsync(d, { silent: true })))).every(Boolean),
     );
     if (ok) saved(`${drafts.length > 1 ? `${drafts.length} ideas` : "Idea"} saved · Idea catcher`);
   };
+  const save = (place: QuickPlace) => {
+    if (off) return;
+    if (place === "note") void saveNote();
+    else if (place === "idea") void saveIdea();
+    else void saveTask(place === "day" ? day : null);
+  };
+  const places: { place: QuickPlace; icon: UiIconName; name: string; label: string }[] = [
+    { place: "day", icon: "sun", name: dayName, label: `Save task: ${dayName}` },
+    { place: "inbox", icon: "tray", name: "Inbox", label: "Save task: Inbox" },
+    { place: "note", icon: "note", name: "Note", label: "Save note" },
+    { place: "idea", icon: "menuIdeas", name: "Idea", label: "Save idea" },
+  ];
 
   return (
     <div ref={form} data-slot="quick-add">
@@ -154,10 +176,10 @@ function QuickAddForm({
           if (quickTaskLines(e.target.value).length < 2) setSplit(false);
         }}
         onKeyDown={(e) => {
-          // Cmd/Ctrl+Enter presses the main button; plain Enter keeps adding lines.
+          // Cmd/Ctrl+Enter saves to the light place; plain Enter keeps adding lines.
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
             e.preventDefault();
-            void (inIdeas ? saveIdea() : saveTask());
+            save(main);
           }
         }}
       />
@@ -174,40 +196,41 @@ function QuickAddForm({
           One per line
         </button>
       ) : null}
-      <p data-slot="quick-hint">
-        {!lines
-          ? "Tasks go to Inbox, notes to Today. Ideas wait."
-          : split
-            ? "Blank lines are skipped."
+      {lines ? (
+        <p data-slot="quick-hint">
+          {split
+            ? `${count} tasks or ideas. A note keeps the lines together.`
             : "The first line is the title. The rest goes under it."}
-      </p>
-      <div data-slot="quick-save">
-        <Button
-          variant={inIdeas ? "ghost" : undefined}
-          disabled={off}
-          onClick={() => void saveTask()}
-        >
-          <span>
-            {split ? `${count} tasks` : "Save task"}
-            <small>Inbox</small>
-          </span>
-        </Button>
-        <Button variant="ghost" disabled={off} onClick={() => void saveNote()}>
-          <span>
-            {split ? "1 note" : "Save note"}
-            <small>Today</small>
-          </span>
-        </Button>
-        <Button
-          variant={inIdeas ? undefined : "ghost"}
-          disabled={off}
-          onClick={() => void saveIdea()}
-        >
-          <span>
-            {split ? `${count} ideas` : "Save idea"}
-            <small>Idea catcher</small>
-          </span>
-        </Button>
+        </p>
+      ) : null}
+      <div data-slot="quick-places">
+        {places.map(({ place, icon, name, label }) => {
+          const inner = (
+            <>
+              <Icon name={icon} size={18} stroke={1.55} />
+              {name}
+            </>
+          );
+          return (
+            <button
+              key={place}
+              type="button"
+              data-slot="quick-place"
+              data-place={place}
+              aria-label={label}
+              disabled={off}
+              onClick={() => save(place)}
+            >
+              {place === main ? (
+                <Button asChild>
+                  <span>{inner}</span>
+                </Button>
+              ) : (
+                <span data-slot="quick-plain">{inner}</span>
+              )}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

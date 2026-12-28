@@ -1,5 +1,6 @@
 // Idea catcher (#625): waiting ideas by month, one old idea a day under "Remember this?" and those
-// that have become something under "Grown". Opened from Menu; new ideas come from "+".
+// that have become something under "Grown". Opened from Menu; new ideas come from "+" and
+// "+ Idea" (#706).
 // Rules: lib/ideas.ts. Target: docs/design-reference.md, "Idea catcher". Look: styles/ideas.css.
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
@@ -13,11 +14,12 @@ import { DayLogSheet, IdeaSheet, TaskSheet } from "~/components/today/entry-shee
 import type { TaskSheetTarget } from "~/components/today/task-sheet";
 import { Button, Round } from "~/components/ui/button";
 import type { Row } from "~/data/collections";
-import { toastNotSaved, useCollection, useRecords } from "~/data/use-data";
+import { toastNotSaved, useCollection, useOffline, useRecords } from "~/data/use-data";
 import { type Day, today } from "~/lib/dates";
 import { dayMonth, dayMonthYear } from "~/lib/format";
 import { grownIdeas, ideaMonthHeading, ideaMonths, rememberedIdea } from "~/lib/ideas";
 import { splitQuickText } from "~/lib/quick-add";
+import { openQuickAdd } from "~/lib/quick-open";
 import { currentOccurrence } from "~/lib/repeat";
 import { KIND_COLL, KIND_NAMES } from "~/lib/turn-into";
 
@@ -71,8 +73,11 @@ export function IdeasScreen() {
               <div data-slot="notes-empty">
                 <p>No ideas yet</p>
                 <small>Catch one with +. It can wait here as long as it likes.</small>
+                <NewIdea />
               </div>
-            ) : null}
+            ) : (
+              <NewIdea />
+            )}
             {old ? (
               <section data-slot="notes-day" data-remember="">
                 <h2>
@@ -128,6 +133,16 @@ export function IdeasScreen() {
       />
       <IdeaProject idea={project} onClose={() => setProject(null)} />
     </section>
+  );
+}
+
+/** Beside the first heading of the list, or under the text of the empty one. */
+function NewIdea() {
+  const offline = useOffline();
+  return (
+    <button type="button" data-slot="idea-new" disabled={offline} onClick={openQuickAdd}>
+      + Idea
+    </button>
   );
 }
 
