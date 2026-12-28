@@ -168,16 +168,86 @@ export function starVeil(points: readonly StarPoint[]): string {
 }
 
 type Point = { x: number; y: number };
+
+const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
+const smooth01 = (x: number) => {
+  const c = clamp01(x);
+  return c * c * (3 - 2 * c);
+};
+
+/** Windowed smoothstep over [a, b]. */
+export const pearlWindow = (a: number, b: number, t: number) => smooth01((t - a) / (b - a));
+
+/** Critically damped spring used for selection, emblem reveal, and period transitions. */
+export function pearlSpring(t: number, n = 7.6): number {
+  const c = clamp01(t);
+  return (
+    1 - ((1 + n * c) * Math.exp(-n * c) - (1 + n) * Math.exp(-n)) / (1 - (1 + n) * Math.exp(-n))
+  );
+}
+
+/** Expand/collapse map easing curve matching the approved study. */
+export const pearlMapEase = (t: number) => {
+  const c = clamp01(t);
+  return 1 - (1 - c) ** 3 * (1 + 2.15 * c);
+};
+
+/** Continuous morph path for the expand/collapse diagonal arrows as phase moves 0 → 1. */
+export function pearlZoomPath(phase: number): string {
+  const p = clamp01(phase);
+  const tail = 7 - 14 * p;
+  const f = (n: number) => Number(n.toFixed(2));
+  return `M14 10l7-7m${f(-7 * p)} ${f(7 * p)}h${f(-tail)}m${f(tail)} 0v${f(tail)}M10 14l-7 7m${f(7 * p)} ${f(-7 * p)}h${f(tail)}m${f(-tail)} 0v${f(-tail)}`;
+}
+
 export function pearlPoints(fractions: number[]) {
   return fractions.map((fraction, i) => {
     const angle = (2 * Math.PI * i) / fractions.length;
-    const radius = 23 + 31 * Math.min(1, Math.max(0, fraction));
+    const radius = 23 + 31 * clamp01(fraction);
     return { x: Math.sin(angle) * radius, y: -Math.cos(angle) * radius };
   });
 }
 
+const LABELS_8: readonly (readonly [number, number])[] = [
+  [195, 14],
+  [301, 48],
+  [327, 110],
+  [301, 172],
+  [195, 205],
+  [89, 172],
+  [63, 110],
+  [89, 48],
+];
+
+/** Target position in 390×218 field coordinates for an expanded constellation label. */
+export function pearlLabelPosition(index: number, count: number, fraction: number): Point {
+  const push = 1 - pearlWindow(0.65, 1, fraction);
+  if (count === 8) {
+    const [lx, baseY] = LABELS_8[index]!;
+    const shift = (index === 0 ? 1 : index === 4 ? -1 : 0) * 5 * push;
+    return { x: lx, y: baseY + shift };
+  }
+  const a = (2 * Math.PI * index) / Math.max(1, count);
+  const sx = Math.sin(a);
+  const sy = -Math.cos(a);
+  const rx = 132 + 18 * Math.abs(Math.sin(2 * a));
+  const ry = 91;
+  const shift = Math.abs(sy) > 0.85 ? Math.sign(sy) * 5 * (1 - push) : 0;
+  return {
+    x: Math.max(44, Math.min(346, 195 + sx * rx)),
+    y: Math.max(14, Math.min(205, 110 + sy * ry + shift)),
+  };
+}
+
 // Work in the painted map's coordinates, including intermediate frames.
-export function pearlHit(points: Point[], { x, y }: Point, half: number, active: boolean) {
+// Star hit targets are circular (radius = 22 screen px mapped into local units) so diagonal
+// squares never steal taps from the constellation center.
+export function pearlHit(
+  points: Point[],
+  { x, y }: Point,
+  radius: number,
+  active: boolean,
+): number | "center" | null {
   let nearest = -1,
     distance = Infinity,
     inside = false;
@@ -185,7 +255,7 @@ export function pearlHit(points: Point[], { x, y }: Point, half: number, active:
     const dx = x - p.x,
       dy = y - p.y,
       d = Math.hypot(dx, dy);
-    if (Math.max(Math.abs(dx), Math.abs(dy)) <= half && d < distance) {
+    if (d <= radius && d < distance) {
       nearest = i;
       distance = d;
     }
@@ -200,7 +270,7 @@ export function pearlHit(points: Point[], { x, y }: Point, half: number, active:
       dy = q.y - p.y,
       lenSq = dx * dx + dy * dy;
     if (lenSq === 0) return false;
-    const t = Math.max(0, Math.min(1, ((x - p.x) * dx + (y - p.y) * dy) / lenSq));
+    const t = clamp01(((x - p.x) * dx + (y - p.y) * dy) / lenSq);
     return Math.hypot(p.x + t * dx - x, p.y + t * dy - y) <= 0.5;
   });
   return edge || inside ? "center" : null;

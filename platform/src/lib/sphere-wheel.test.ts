@@ -17,6 +17,11 @@ import {
   wheelRows,
   pearlPoints,
   pearlHit,
+  pearlLabelPosition,
+  pearlMapEase,
+  pearlSpring,
+  pearlWindow,
+  pearlZoomPath,
 } from "./sphere-wheel";
 
 const spheres = [
@@ -172,6 +177,43 @@ test("pearl scale and hit priority follow visible geometry", () => {
       true,
     ),
   ).toBe(1);
+  // Circular star target: diagonal corner outside radius=14 does NOT steal a center tap (#758)
+  const quiet8 = pearlPoints([0, 0, 0, 1, 1, 1, 0, 0]);
+  // Diagonal quiet star at i=1 sits at (16.26, -16.26); point (4, -4) is 17.34 > 14 away
+  // (would have been caught by a square target, must resolve to "center" under circular target)
+  expect(pearlHit(quiet8, { x: 4, y: -4 }, 14, true)).toBe("center");
+  expect(pearlHit(quiet8, { x: 0, y: 0 }, 14, true)).toBe("center");
+  expect(pearlHit(quiet8, { x: 16.26 - 9, y: -16.26 + 9 }, 14, true)).toBe(1);
+});
+
+test("pearl label positions, easing curves, and morphing zoom arrows match the study", () => {
+  // 8-sphere exact coordinates: top moves from 19 (quiet) to 14 (full); bottom 200 → 205
+  expect(pearlLabelPosition(0, 8, 0)).toEqual({ x: 195, y: 19 });
+  expect(pearlLabelPosition(0, 8, 1)).toEqual({ x: 195, y: 14 });
+  expect(pearlLabelPosition(1, 8, 0.5)).toEqual({ x: 301, y: 48 });
+  expect(pearlLabelPosition(2, 8, 0.5)).toEqual({ x: 327, y: 110 });
+  expect(pearlLabelPosition(4, 8, 0)).toEqual({ x: 195, y: 200 });
+  expect(pearlLabelPosition(4, 8, 1)).toEqual({ x: 195, y: 205 });
+  // Arbitrary sphere counts stay within field bounds
+  for (const count of [1, 2, 3, 5, 6, 10]) {
+    for (let i = 0; i < count; i++) {
+      const pos = pearlLabelPosition(i, count, 1);
+      expect(pos.x).toBeGreaterThanOrEqual(44);
+      expect(pos.x).toBeLessThanOrEqual(346);
+      expect(pos.y).toBeGreaterThanOrEqual(14);
+      expect(pos.y).toBeLessThanOrEqual(205);
+    }
+  }
+  expect(pearlMapEase(0)).toBe(0);
+  expect(pearlMapEase(1)).toBe(1);
+  expect(pearlSpring(0)).toBeCloseTo(0, 6);
+  expect(pearlSpring(1)).toBeCloseTo(1, 6);
+  expect(pearlWindow(0.43, 0.97, 0.43)).toBe(0);
+  expect(pearlWindow(0.43, 0.97, 0.97)).toBe(1);
+  // Zoom arrows morph smoothly between expand (0) and collapse (1)
+  expect(pearlZoomPath(0)).not.toBe(pearlZoomPath(0.5));
+  expect(pearlZoomPath(0.5)).not.toBe(pearlZoomPath(1));
+  expect(pearlZoomPath(0)).not.toBe(pearlZoomPath(1));
 });
 
 test("Finland 04:00 boundary, duplicate events on one day, and elapsed vs completed months", () => {
