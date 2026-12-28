@@ -15,7 +15,8 @@ Closes #<number>  <!-- Use "Refs #<number>" if the task is only partly done. -->
 ## Checklist
 
 - [ ] `bun run lint`, `bun run typecheck` and the relevant tests pass
-- [ ] Sizes and colors come only from design tokens
+- [ ] Sizes and colors come only from design tokens, and CSS `data-*` selectors are scoped to their owning `data-slot`
+- [ ] For visual, animated, or touch-interactive changes: [Visual acceptance](../AGENTS.md#visual-acceptance) followed (1:1 layer/hit-target/motion parity against reference, touch E2E + rendered-pixel checks, enlarged and mid-motion crops in Chromium and WebKit)
 - [ ] If behavior, UI, or schema changed, the relevant spec in `docs/` is updated in place (no duplicate facts, historical notes, or reference images)
 - [ ] A feature or a change of documented behavior has its OpenSpec change with `x-issue`, archived in the last commit of this pull request, and `bun run check:specs:ci` passes (otherwise: not applicable)
 - [ ] No secrets and no real personal data

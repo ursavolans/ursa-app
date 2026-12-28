@@ -105,6 +105,7 @@ The code is in `platform/` (TanStack Start + React, Bun, PostgreSQL through Driz
 ### Naming
 
 - **`id`, class and `data-…` names must not be hidden by content blockers.** Do not start a name with `ad` (`addX`, `ad-`, `ads`) and do not use `banner`, `sponsor`, `promo`, `popup-ad` or similar advertising words. Use `newX` or `createX` instead; a message strip is called `notice`.
+- **Scope CSS `data-…` rules to their component.** Never write an unscoped global attribute selector such as `[data-quiet]` across stylesheets; qualify it with the owning `[data-slot="…"]` (use `:where([data-slot="…"])` when preserving base specificity) and `grep` existing CSS before introducing a new state attribute.
 - A new screen or a major part gets a new file in the appropriate folder. A new folder or a notable file gets a row in the code map above.
 
 ## Labels
@@ -123,7 +124,7 @@ Every task that is ready for work carries a status label and a priority label.
 1. Take an issue labeled `status: ready`. When several are available, take the one with the higher priority. Skip an issue that says "Start after #N" while #N is still open, an issue labeled `needs owner`, and an issue explicitly assigned to someone else.
 2. Check what is currently `status: in progress`. Do not take a task from the same zone (see below); pick another.
 3. Right away set the label `status: in progress` and comment "Taking this — <your tool or model name>", so that it is visible who is working on it.
-4. Read the issue and the related specifications completely. If something is unclear, do not guess: comment with the question, replace `status: in progress` with `needs owner`, and stop. The owner restores `status: ready` after answering.
+4. Read the issue and the related specifications completely. For any visual, animated, or touch-interactive task, also read [Visual acceptance](#visual-acceptance) before writing code. If something is unclear, do not guess: comment with the question, replace `status: in progress` with `needs owner`, and stop. The owner restores `status: ready` after answering.
 
 ## Planning a feature with OpenSpec
 
@@ -165,11 +166,17 @@ The owner may switch between contributors at any moment. Leave every task in a s
 
 ## Visual acceptance
 
-Apply these checks to every visual change, including corrections to an approved design.
+Apply this checklist to every visual, animated, or touch-interactive change, including corrections to an approved design. Consult it before writing code, before opening a pull request, and during review.
 
-1. **Before implementation**, map each owner decision to the design reference section, screens, layers, states, exceptions and observable result. Verify that the approved study actually applies its rules to each target. Keep reference captures outside Git and use synthetic data.
-2. **Before merge**, compare the approved frame with the production build on identical fixtures in Chromium and WebKit. Include the 390 px review frame and the target phone profile with its scale and safe areas. Record commit, viewport, engine, motion and transparency settings. Provide full frames and enlarged crops for review. Inspect both corners of moving panels closed, partway and fully open, with short and long content. Check other themes and accessibility fallbacks.
-3. **Test rendered output.** A computed filter or mask alone cannot prove a visual effect. For glass, change a sharp colour boundary on the actual scene behind the component, leaving the material untouched. Reverse the colours and sample the gap and both sides of the edge inside each surface at rest and after scrolling. Require separate negative controls for an opaque obstruction and for missing blur. An input painted inside the component cannot prove transmission. Reproduce the defect on the previous build and keep the regression test in required CI. If an engine cannot capture an effect on an isolated control, document that limit and require a rendering check in a capable engine. Keep device verification pending. For masks, test pixels on both sides of each arc. For grain, compare a smooth patch and text at native scale. Include a negative control that fails when the effect is disabled. Resolve mismatches or describe them explicitly for an owner decision.
+1. **Before implementation — 1:1 parity checklist.** Map each owner decision to the design reference section, screens, layers, states, exceptions and observable result. Verify that the approved study actually applies its rules to each target. When porting an approved interactive HTML study, work directly from its DOM/SVG, CSS and script rather than rewriting layers or choreography from a prose summary alone:
+   - **Layers & drawing order:** account for every visual layer (masks, gradients, glows, crests, shadows, icon and orb treatments) without dropping or simplifying details.
+   - **Hit-targets & touch geometry:** match target shapes (circular vs rectangular) and place an interactive `<button>` over non-control tap zones so iOS Safari touch fuzzing never retargets interior taps onto nearby buttons.
+   - **Motion & React separation:** isolate `requestAnimationFrame`-driven attributes and styles from React re-render props (repaint synchronously in `useLayoutEffect` on commit) and preserve proportional mid-flight interruption/reversal.
+   - **SVG filter bounds:** give `<filter>` elements on zero-radius or degenerate-axis shapes explicit `filterUnits="userSpaceOnUse"` bounds (`x`, `y`, `width`, `height`) so WebKit never clips them to `0×0`.
+   - **Scoped state attributes:** `grep` stylesheets for any new `data-…` attribute before using it and keep CSS attribute selectors scoped to their owning `[data-slot="…"]`.
+   Keep reference captures outside Git and use synthetic data.
+2. **Before merge — resting, mid-motion and enlarged crops in both engines.** Compare the approved frame with the production build on identical fixtures in Chromium and WebKit. Include the 390 px review frame and the target phone profile with its scale and safe areas. Record commit, viewport, engine, motion and transparency settings. Provide full frames, **enlarged crops of centerpiece artwork** side-by-side against the reference, and **mid-motion frames (~35–50% through each key transition)**—not settled frames alone. Inspect both corners of moving panels closed, partway and fully open, with short and long content, plus boundary data states (quiet/empty periods, tight low-activity layouts, full activity). Check other themes and accessibility fallbacks.
+3. **Test rendered output and real touch input.** For mobile touch gestures, hit-testing and tap-driven animations, run WebKit E2E tests with `hasTouch: true` and `page.touchscreen.tap(…)` (desktop mouse clicks miss iOS Safari touch-fuzzing on tight layouts) and assert rendered pixels for every distinct animated effect (not only one variant). A computed filter or mask alone cannot prove a visual effect. For glass, change a sharp colour boundary on the actual scene behind the component, leaving the material untouched. Reverse the colours and sample the gap and both sides of the edge inside each surface at rest and after scrolling. Require separate negative controls for an opaque obstruction and for missing blur. An input painted inside the component cannot prove transmission. Reproduce the defect on the previous build and keep the regression test in required CI. If an engine cannot capture an effect on an isolated control, document that limit and require a rendering check in a capable engine. Keep device verification pending. For masks, test pixels on both sides of each arc. For grain, compare a smooth patch and text at native scale. Include a negative control that fails when the effect is disabled. Resolve mismatches or describe them explicitly for an owner decision.
 4. **After deployment**, verify the public build and replay key states in the installed app on the target device. Record the model, OS, browser or Home Screen mode, accessibility settings and observed result. Report delivery, browser verification and physical-device acceptance separately. Keep missing evidence pending, including when attachments or device access are unavailable. A green build, merge or resource hash alone never closes visual acceptance.
 
 ## Review and merge
@@ -180,6 +187,8 @@ Apply these checks to every visual change, including corrections to an approved 
   - sizes come only from design-system tokens; raw `px` values are limited to the `0px`, `1px` and `2px` exceptions (borders and focus outlines);
   - input fields are at least 16 px;
   - names do not start with `ad…` and do not contain `banner`;
+  - CSS `data-…` selectors are scoped to their owning `[data-slot="…"]` and do not collide across screens;
+  - for visual, animated, or touch-interactive changes, the [Visual acceptance](#visual-acceptance) checklist was followed (1:1 layer/hit-target/motion parity against the reference, touch-mode E2E + rendered-pixel checks, enlarged and mid-motion crops in Chromium and WebKit, and `userSpaceOnUse` SVG filter bounds where needed);
   - there are no secrets and no real personal data of the owner;
   - if behavior, UI, or schema changed, the matching specification in `docs/` was updated in place (no duplicate facts, historical caveats, extra files in `docs/`, or reference images in git);
   - a feature or a change of documented behavior has its OpenSpec change with `x-issue`, archived in the last commit of the same pull request, and `openspec-check` CI passes;
