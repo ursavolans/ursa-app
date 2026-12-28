@@ -4,6 +4,30 @@
 [data-sec-page="ideas"] h1 {
   flex: 1;
 }
+/* Like "+ Note" on Today; the first heading stands beside it */
+[data-slot="idea-new"] {
+  position: relative;
+  flex: none;
+  align-self: flex-end;
+  height: var(--sp-9);
+  margin-bottom: calc(-1 * var(--sp-9));
+  padding: 0;
+  font-size: var(--fs-body);
+  line-height: var(--sp-9);
+  color: var(--accent);
+}
+[data-slot="idea-new"]::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--sp-5));
+}
+[data-slot="idea-new"]:disabled {
+  opacity: 0.34;
+}
+[data-slot="notes-empty"] > [data-slot="idea-new"] {
+  justify-self: center;
+  margin: var(--sp-7) 0 0;
+}
 /* The rule under the last row of a group would double the space or the line of the next one */
 [data-slot="notes-day"] > [data-slot="ib-row"]:last-child > div::after,
 [data-slot="habit-ended"] [data-slot="ib-row"]:last-child > div::after {

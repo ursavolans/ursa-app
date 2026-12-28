@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "~/components/icons/icon";
 import { QuickAddSheet } from "~/components/shell/quick-add-sheet";
 import { useOffline } from "~/data/use-data";
+import { onOpenQuickAdd } from "~/lib/quick-open";
 import { showToday } from "~/lib/show-today";
 
 const TABS: { to: "/" | "/projects" | "/spheres" | "/menu"; label: string }[] = [
@@ -38,6 +39,9 @@ export function NavDock() {
     };
   }, []);
 
+  // "+ Idea" of the Idea catcher
+  useEffect(() => onOpenQuickAdd(() => setQuickOpen(true)), []);
+
   /** One-shot interruptible Living Glass rim glint on tap (safe under rapid repeat taps). */
   function triggerQuickGlint() {
     if (glintTimer.current) clearTimeout(glintTimer.current);
@@ -70,7 +74,7 @@ export function NavDock() {
           </Link>
         ))}
       </nav>
-      {/* Quick add: task to Inbox or note for today (#494) */}
+      {/* Quick add: a task, a note or an idea (#494, #706) */}
       <button
         type="button"
         data-slot="quick-launch"

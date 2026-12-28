@@ -25,7 +25,13 @@
 }
 
 /* ── Press feedback for round, pill and full-width buttons ─────────────── */
-:is([data-slot="round"], [data-slot="pill"], [data-slot="button"], [data-slot="quick-launch"]) {
+:is(
+  [data-slot="round"],
+  [data-slot="pill"],
+  [data-slot="button"],
+  [data-slot="quick-launch"],
+  [data-slot="quick-plain"]
+) {
   transition:
     scale 0.14s var(--press),
     background-color 0.2s,
@@ -35,7 +41,8 @@
     [data-slot="round"],
     [data-slot="pill"],
     [data-slot="button"],
-    [data-slot="quick-launch"]
+    [data-slot="quick-launch"],
+    [data-slot="quick-plain"]
   ):active:not(:disabled) {
   scale: var(--press-scale);
 }
@@ -75,7 +82,13 @@
   [data-slot="toast"],
   [data-slot="toast"][data-on],
   [data-slot="sheet"]::after,
-  :is([data-slot="round"], [data-slot="pill"], [data-slot="button"], [data-slot="quick-launch"]) {
+  :is(
+    [data-slot="round"],
+    [data-slot="pill"],
+    [data-slot="button"],
+    [data-slot="quick-launch"],
+    [data-slot="quick-plain"]
+  ) {
     transition: none;
   }
   [data-pop] > i,
@@ -88,7 +101,8 @@
       [data-slot="pill"],
       [data-slot="button"],
       [data-slot="chip"],
-      [data-slot="quick-launch"]
+      [data-slot="quick-launch"],
+      [data-slot="quick-plain"]
     ):active:not(:disabled),
   [data-slot="stepper"] > button:active:not(:disabled) {
     scale: none;

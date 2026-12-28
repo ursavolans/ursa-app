@@ -185,11 +185,11 @@ export async function saveHabit(form: Locator): Promise<void> {
 /** Task sheet: the open one. */
 export const taskForm = (page: Page): Locator => page.locator('[data-slot="task-ed"]');
 
-/** Text of a task saved with "+": it lands in Inbox. */
+/** Text of a task saved with "+" to Inbox. */
 export async function quickTask(page: Page, title: string): Promise<void> {
   await page.getByRole("button", { name: copy.nav.quickAddButton, exact: true }).click();
   await page.getByLabel(copy.quickAdd.text, { exact: true }).fill(title);
-  await page.getByRole("button", { name: copy.quickAdd.saveTaskPattern }).click();
+  await page.getByRole("button", { name: copy.quickAdd.toInbox, exact: true }).click();
   await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
 }
 
@@ -197,9 +197,9 @@ export async function quickTask(page: Page, title: string): Promise<void> {
 export const inboxRow = (page: Page, title: string): Locator =>
   page.locator('[data-slot="ib-row"]').filter({ hasText: title });
 
-/** Opens Inbox from the header of Today and waits until it stands in its place. */
+/** Opens Inbox from the end of the list on Today and waits until it stands in its place. */
 export async function openInbox(page: Page): Promise<Locator> {
-  await page.locator('[data-slot="inbox-btn"]').click();
+  await page.locator('[data-slot="from-inbox"]').click();
   const inbox = page.getByRole("dialog", { name: copy.inbox.title });
   await inbox.waitFor();
   await sheetSettled(inbox);

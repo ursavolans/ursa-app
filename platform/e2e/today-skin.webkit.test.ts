@@ -93,7 +93,7 @@ test("aurora, plants and lights are separate layers; they rest under a sheet (#5
   expect(await drawn("sky-aurora")).not.toBe(aurora);
   expect(await drawn("sky-lights")).not.toBe(lights);
 
-  await page.locator('[data-slot="inbox-btn"]').click();
+  await page.locator('[data-slot="from-inbox"]').click();
   await page.locator('[data-slot="sheet"]').waitFor();
   await page.waitForTimeout(200);
   const covered = await drawn("sky-aurora");

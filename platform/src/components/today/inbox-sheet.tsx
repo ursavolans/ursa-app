@@ -39,9 +39,16 @@ function useInboxItems(day: Day) {
   return { tasks: board.tasks, items, spheres };
 }
 
-/** Count of tasks in Inbox — used to dim the inbox icon when empty. */
-export function useInboxCount(): number {
-  return useInboxItems(today()).items.length;
+/** The way into Inbox at the end of the day (#706), while something waits there. */
+export function FromInbox({ onOpen }: { onOpen: () => void }) {
+  const { items } = useInboxItems(today());
+  if (!items.length) return null;
+  return (
+    <button type="button" data-slot="from-inbox" onClick={onOpen}>
+      <Icon name="tray" size={16} stroke={1.55} />
+      From Inbox ›
+    </button>
+  );
 }
 
 export function InboxSheet({

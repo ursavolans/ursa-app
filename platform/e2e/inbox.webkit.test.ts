@@ -2,6 +2,7 @@
 // or edited.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import type { Page } from "playwright";
+import postgres from "postgres";
 import { addDays, today } from "../src/lib/dates";
 import { copy } from "./support/copy";
 import {
@@ -16,6 +17,7 @@ import {
   taskForm,
 } from "./support/session";
 
+const db = postgres(process.env.DATABASE_URL ?? "", { max: 1, onnotice: () => {} });
 const STAMP = Date.now().toString(36);
 const FIRST = `Dummy catch one ${STAMP}`;
 const SECOND = `Dummy catch two ${STAMP}`;
@@ -38,6 +40,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await app?.close();
+  await db.end();
 });
 
 test("today's catch stands first and folds; the newest is on top", async () => {
@@ -118,5 +121,48 @@ test("the footer leads to Today; every opening starts anew", async () => {
   expect(await foot().locator("p").textContent()).toBe("");
   expect(await inbox().locator('[data-slot="ib-row"][data-open]').count()).toBe(0);
   await closeInbox(page);
-  expect(app.errors).toEqual([]);
 }, 45_000);
+
+test("the way in ends every grouping; it is gone under Habits and Notes and with an empty Inbox", async () => {
+  const entry = page.locator('[data-slot="from-inbox"]');
+  const modes = page.getByRole("group", { name: copy.today.groupingsLabel }).getByRole("button");
+  const count = await modes.count();
+  expect(count).toBe(5);
+  for (let i = 0; i < count; i++) {
+    await modes.nth(i).click();
+    await entry.waitFor();
+    expect(
+      await entry.evaluate((el) => {
+        const next = el.nextElementSibling;
+        return next === null || next.matches('[data-slot="daylogs"]');
+      }),
+    ).toBe(true);
+  }
+  await modes.first().click();
+
+  const reopen = async (filter: string) => {
+    await page.evaluate((f) => sessionStorage.setItem("ursa.today-filter", f), filter);
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await page.locator('[data-slot="day-list"] > *').first().waitFor();
+  };
+  for (const [filter, shown] of [
+    ["tasks", 1],
+    ["habits", 0],
+    ["notes", 0],
+  ] as const) {
+    await reopen(filter);
+    expect(await entry.count()).toBe(shown);
+  }
+
+  const hidden = await db`update ursa.tasks set deleted_at = now()
+    where deleted_at is null and project_id is null returning id`;
+  try {
+    await reopen("all");
+    await page.locator('[data-slot="daylogs"]').waitFor();
+    expect(await entry.count()).toBe(0);
+  } finally {
+    await db`update ursa.tasks set deleted_at = null where id in ${db(hidden.map((r) => r.id))}`;
+  }
+  expect(app.errors).toEqual([]);
+}, 60_000);

@@ -738,18 +738,36 @@
     line-height: 1.358;
     color: var(--ink2);
   }
-  .qa-field + [data-slot="quick-hint"] {
-    margin-top: var(--qa-pad);
-  }
-  [data-slot="quick-save"] {
+  /* Four places in a row: only the main one is a light pill, the others are an icon with a name */
+  [data-slot="quick-places"] {
     display: flex;
-    gap: var(--sp-6);
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--sp-4);
   }
-  [data-slot="quick-save"] small {
-    display: block;
-    font-size: var(--fs-ui);
-    font-weight: 400;
-    line-height: 1.31;
+  [data-slot="quick-hint"] + [data-slot="quick-places"] {
+    margin-top: calc(-1 * var(--sp-2));
+  }
+  [data-slot="quick-place"] {
+    display: grid;
+    align-items: center;
+    height: var(--btn-l);
+    padding: 0;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  [data-slot="quick-place"]:disabled {
+    opacity: 0.34;
+    pointer-events: none;
+  }
+  [data-slot="quick-plain"] {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-size: var(--fs-body);
+  }
+  [data-slot="quick-plain"] svg {
+    display: var(--qa-icon);
   }
 }
 
@@ -770,13 +788,12 @@
   font-weight: 400;
   white-space: nowrap;
 }
-[data-slot="quick-save"] > [data-slot="button"] {
-  flex: 1;
-  min-height: var(--qa-btn-h);
-  padding: 0 var(--sp-4);
-  font-size: var(--fs-input);
-  font-weight: 600;
-  line-height: 1.25;
+[data-slot="quick-place"] > [data-slot="button"] {
+  height: var(--qa-place-h);
+  min-height: 0;
+  padding: 0 calc(var(--qa-pad) - var(--frame-w)) 0 calc(var(--sp-6) - var(--frame-w));
+  border-radius: var(--r-pill);
+  font-size: var(--fs-body);
 }
 
 /* The time in the header of the note editor: in place of the title, and it can be tapped */

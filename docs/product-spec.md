@@ -48,7 +48,7 @@
 1. **Today** — daily execution and daily pulse:
    - Tasks, habits, and day notes in one calm list.
    - Five view/grouping modes: **Parts of day**, **Projects**, **Spheres**, **Now and Later**, and **Timeline** (chronological story of the day placing completed tasks, day notes, and habits in real time order around a "Now" marker).
-   - **Quick add:** round button in the bottom bar for fast capture of a task (to Inbox), a note (for today) or an idea (to the Idea catcher); `+ Add task` on a project for a task of that project.
+   - **Quick add:** round button in the bottom bar for fast capture of a task (to the shown day or to Inbox), a note (for today) or an idea (to the Idea catcher); `+ Add task` on a project for a task of that project.
    - **Day state:** **Photo of the day**, timestamped **Day notes**, and a lightweight **Mood & energy** check-in (calm word + `1–10` energy) are live inside Today (replacing the retired standalone Diary).
    - **Calendar (`Week | Month`):** month grid and a **Week overview** of 7 scrollable day cards with the tasks and the load of each day; events join them later (planned).
    - **Inbox:** quick triage sheet for tasks without a project that have no date or no sphere. Undated tasks of a project wait in the project.
