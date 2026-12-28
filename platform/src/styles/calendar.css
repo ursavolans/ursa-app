@@ -1,4 +1,4 @@
-/* Month calendar (#110, #656): a whole screen that comes in from the left while Today moves right.
+/* Month calendar (#110): a whole screen that comes in from the left while Today moves right.
    Sky and panel: secondary.css. Target: docs/design-reference.md, "Calendar". */
 @layer components {
   [data-slot="today-screen"][data-cal] {
@@ -165,21 +165,6 @@
     font-weight: 400;
     line-height: var(--cal-num-line);
     font-variant-numeric: tabular-nums;
-  }
-  [data-slot="cal-dot"] {
-    flex: none;
-    width: var(--cal-dot);
-    height: var(--cal-dot);
-    margin-top: var(--cal-dot-gap);
-    border-radius: 50%;
-    background: var(--strip-dot-bg);
-    opacity: 0;
-  }
-  [data-slot="cal"] .day.planned [data-slot="cal-dot"] {
-    opacity: 0.75;
-  }
-  [data-slot="cal"] .day.planned.sel [data-slot="cal-dot"] {
-    opacity: 1;
   }
 
   /* Today, then the selected day over it, as in the day strip */

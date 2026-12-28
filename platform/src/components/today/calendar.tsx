@@ -8,7 +8,6 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import { createPortal } from "react-dom";
 import { SecondarySky } from "~/components/shell/secondary-sky";
 import { Segmented } from "~/components/ui/segmented";
-import { usePlanDays } from "~/data/planned-days";
 import { useCollection } from "~/data/use-data";
 import { useDayPhotoMap } from "~/data/use-day-photos";
 import { addMonths, type Month, calendarMonths, earliestDay, monthGrid } from "~/lib/calendar";
@@ -141,8 +140,6 @@ function CalendarPanel({
     () => calendarMonths({ earliest, today, selected }),
     [earliest, today, selected],
   );
-  const planned = usePlanDays(today);
-
   const [view, setView] = useState<CalendarView>(lastView);
   const [week, setWeek] = useState<Day>(selected);
   const changeView = (next: CalendarView) => {
@@ -298,7 +295,6 @@ function CalendarPanel({
                     drawn={shown.has(m)}
                     today={today}
                     selected={monthOf(selected) === m ? selected : null}
-                    planned={planned}
                     photoMap={photoMap}
                     onPick={onPick}
                   />
@@ -317,7 +313,6 @@ const MonthBlock = memo(function MonthBlock({
   drawn,
   today,
   selected,
-  planned,
   photoMap,
   onPick,
 }: {
@@ -327,7 +322,6 @@ const MonthBlock = memo(function MonthBlock({
   today: Day;
   /** Selected day when inside this month, so untouched months skip re-rendering */
   selected: Day | null;
-  planned: ReadonlySet<Day>;
   photoMap: ReadonlyMap<Day, string>;
   onPick: (day: Day) => void;
 }) {
@@ -355,7 +349,6 @@ const MonthBlock = memo(function MonthBlock({
                 day={d}
                 today={today}
                 selected={d === selected}
-                planned={planned.has(d)}
                 photoId={photoMap.get(d) ?? null}
                 onSelect={() => onPick(d)}
               />

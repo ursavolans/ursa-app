@@ -1,4 +1,4 @@
-// Plan dots of the day strip and the month calendar (#67, #656), past days included.
+// Plan dots of the day strip (#67, #656), past days included.
 // Habits, cancelled and deleted tasks and tasks of inactive projects do not count.
 // Repeating tasks (#84) do not light the dot (owner decision of 2026-12-02).
 import type { Day } from "./dates";
