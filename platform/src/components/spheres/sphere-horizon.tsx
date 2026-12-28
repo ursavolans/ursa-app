@@ -28,6 +28,7 @@ export function useSphereSky(spheres: Row<"spheres">[]) {
         id: s.id,
         title: s.title || "Untitled",
         color: s.color,
+        icon: s.icon,
       })),
     [spheres],
   );
@@ -93,7 +94,9 @@ export function SpherePeriod({
         aria-label={`${label}. ${week ? "Show month" : "Show week"}`}
         onClick={() => onKind(week ? "month" : "week")}
       >
-        <span aria-live="polite">{label}</span>
+        <span key={label} aria-live="polite">
+          {label}
+        </span>
       </button>
       <button
         type="button"

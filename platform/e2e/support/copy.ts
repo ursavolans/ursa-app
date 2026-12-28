@@ -184,6 +184,10 @@ export const copy = {
       nextWeek: "Next week",
       previousMonth: "Previous month",
       feelQuestion: "How did it feel?",
+      viewDates: "View dates",
+      note: "Note",
+      notes: "Notes",
+      feeling: "Feeling",
     },
   },
   menu: {

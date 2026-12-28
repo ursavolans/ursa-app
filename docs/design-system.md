@@ -175,6 +175,7 @@ Specialized geometry tokens kept in `tokens.css` so no raw pixel numbers appear 
 | — | `--pj-*` | cover 132, row of a link 67 px | project screen (`src/styles/project-screen.css`) |
 | — | `--pf-*` | cover 72, in the settings 92 px | New project and Project settings (`src/styles/project-sheets.css`) |
 | — | `--stage-row-h`, `--status-row-h`, `--roll-*` | rows 64, 67, 65 px | Stages, Project status and `Continue into YYYY` (`project-sheets.css`) |
+| — | `--pearl-*`, `--water-*` | handle 48, hit 44, disc 32, toggle 36 px; see `tokens.css` | Compact Stars in Frosted Light (`src/styles/spheres-skin.css`, `compact-stars.tsx`) |
 
 ## Active Themes — Wave 1
 

@@ -201,8 +201,11 @@ export async function saveRecord<C extends CollName>(
     if (current && isNewer(current.updatedAt, knownUpdatedAt)) {
       return { ok: false, code: "conflict", record: current as Row<C> };
     }
-    // Diary (#158): record id is the day itself, so writing to a day whose entry was deleted restores it.
-    const revive = coll === "diary" ? { deletedAt: null } : {};
+    // Date and period records reuse a deterministic ID when saved again after clearing.
+    const revive =
+      coll === "diary" || coll === "sphereRatings" || coll === "spherePeriodNotes"
+        ? { deletedAt: null }
+        : {};
     const [saved] = await tx
       .insert(table)
       .values({ ...draft, createdAt: now, updatedAt: now })

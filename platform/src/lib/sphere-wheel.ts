@@ -5,7 +5,7 @@ import { balanceActiveDays, type BalanceData } from "./balance";
 import { addDays, type Day, diffDays, monthOf, today, weekStart } from "./dates";
 import { MONTHS, dayMonth } from "./format";
 
-export type WheelSphere = { id: string; title: string; color: string };
+export type WheelSphere = { id: string; title: string; color: string; icon?: string | null };
 
 export type WheelRow = WheelSphere & {
   /** Active days in the period, in calendar order */
@@ -165,4 +165,43 @@ export function starVeil(points: readonly StarPoint[]): string {
     d += `C${coord(p.x + hp.x)} ${coord(p.y + hp.y)} ${coord(q.x - hq.x)} ${coord(q.y - hq.y)} ${coord(q.x)} ${coord(q.y)}`;
   }
   return `${d}Z`;
+}
+
+type Point = { x: number; y: number };
+export function pearlPoints(fractions: number[]) {
+  return fractions.map((fraction, i) => {
+    const angle = (2 * Math.PI * i) / fractions.length;
+    const radius = 23 + 31 * Math.min(1, Math.max(0, fraction));
+    return { x: Math.sin(angle) * radius, y: -Math.cos(angle) * radius };
+  });
+}
+
+// Work in the painted map's coordinates, including intermediate frames.
+export function pearlHit(points: Point[], { x, y }: Point, half: number, active: boolean) {
+  let nearest = -1,
+    distance = Infinity,
+    inside = false;
+  for (const [i, p] of points.entries()) {
+    const dx = x - p.x,
+      dy = y - p.y,
+      d = Math.hypot(dx, dy);
+    if (Math.max(Math.abs(dx), Math.abs(dy)) <= half && d < distance) {
+      nearest = i;
+      distance = d;
+    }
+    const q = points[(i + 1) % points.length]!;
+    if (p.y > y !== q.y > y && x < p.x + ((q.x - p.x) * dy) / (q.y - p.y)) inside = !inside;
+  }
+  if (nearest >= 0) return nearest;
+  if (!active || points.length < 2) return null;
+  const edge = points.some((p, i) => {
+    const q = points[(i + 1) % points.length]!,
+      dx = q.x - p.x,
+      dy = q.y - p.y,
+      lenSq = dx * dx + dy * dy;
+    if (lenSq === 0) return false;
+    const t = Math.max(0, Math.min(1, ((x - p.x) * dx + (y - p.y) * dy) / lenSq));
+    return Math.hypot(p.x + t * dx - x, p.y + t * dy - y) <= 0.5;
+  });
+  return edge || inside ? "center" : null;
 }

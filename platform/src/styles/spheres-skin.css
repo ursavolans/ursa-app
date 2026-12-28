@@ -1,6 +1,6 @@
 /* Spheres (docs/design-reference.md, "Spheres"): the period and the activity hairline in the header, the
-   rows of the list, and the Stars summary, which takes the whole screen above the handle. Frosted Light
-   draws the map as a light veil, Celestial Atlas as a star chart. Frame: main-screens.css. */
+   rows of the list, and the Stars summary. Frosted Light
+   draws the compact pearl map, Celestial Atlas as a star chart. Frame: main-screens.css. */
 
 /* Words and layers that belong to one theme */
 [data-skin="atlas"] [data-theme-name="frosted"],
@@ -191,12 +191,12 @@
 }
 
 /* ── Stars summary ──────────────────────────────────────────────────────── */
-[data-main="spheres"] [data-slot="summary-box"] {
+[data-skin="atlas"] [data-main="spheres"] [data-slot="summary-box"] {
   top: calc(var(--main-top) - var(--sph-over));
   height: calc(var(--sph-over) + var(--span, 0px) + var(--under));
   padding-top: var(--sph-over);
 }
-[data-main="spheres"] [data-slot="summary-inner"] {
+[data-skin="atlas"] [data-main="spheres"] [data-slot="summary-inner"] {
   position: relative;
   display: flex;
   min-height: 100%;
@@ -547,5 +547,305 @@
   [data-slot="star-feel-row"] button,
   [data-slot="star-lb"] {
     transition: none;
+  }
+}
+[data-slot="compact-stars"] {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--pearl-width);
+  aspect-ratio: 390/218;
+  color: var(--ink);
+  font-weight: 400;
+  container-type: inline-size;
+}
+:root:not([data-skin="atlas"]) [data-main="spheres"] [data-slot="summary-inner"] {
+  padding-top: var(--pearl-inset);
+}
+.pearl-field,
+.pearl-field > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pearl-field > svg {
+  pointer-events: none;
+}
+.pearl-point,
+.pearl-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pearl-point {
+  width: var(--pearl-hit);
+  height: var(--pearl-hit);
+  color: var(--c);
+}
+.pearl-point:before {
+  content: "";
+  position: absolute;
+  width: var(--reach);
+  height: var(--reach);
+  background: radial-gradient(var(--pearl-warm-core), var(--pearl-warm-edge) 38%, transparent 70%);
+  opacity: var(--heat);
+  transition:
+    opacity var(--pearl-warmth),
+    width var(--pearl-warmth),
+    height var(--pearl-warmth);
+  pointer-events: none;
+}
+.pearl-point span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--pearl-disc);
+  height: var(--pearl-disc);
+  border-radius: 50%;
+  transition:
+    background var(--pearl-focus),
+    box-shadow var(--pearl-focus);
+  pointer-events: none;
+}
+.pearl-point span svg {
+  animation: pearl-show var(--pearl-selection) both;
+}
+.pearl-point[aria-pressed="false"] svg {
+  width: var(--pearl-spark);
+  filter: drop-shadow(0 0 var(--pearl-blur) var(--pearl-halo));
+}
+.pearl-point[aria-pressed="false"] [data-quiet] {
+  opacity: 0.64;
+}
+.pearl-point[aria-pressed="true"] span {
+  background:
+    radial-gradient(ellipse at 42% 0%, var(--pearl-reflection), transparent 58%),
+    linear-gradient(var(--pearl-disc-top), var(--pearl-disc-bottom));
+  box-shadow:
+    inset 0 0 0 1px var(--pearl-rim),
+    0 0 var(--pearl-rise) var(--pearl-shadow);
+}
+.pearl-point [data-zero] {
+  outline: 1px solid var(--pearl-zero);
+  outline-offset: 2px;
+}
+.pearl-toggle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--pearl-toggle);
+  height: var(--pearl-toggle);
+  padding: var(--pearl-pad);
+}
+.pearl-toggle:before {
+  content: "";
+  position: absolute;
+  inset: var(--pearl-blur);
+  border: 1px solid var(--pearl-divider);
+  background: var(--pearl-zoom-bg);
+  border-radius: 50%;
+}
+.pearl-label {
+  font-size: 3.2cqw;
+  line-height: 1.3;
+  gap: var(--pearl-gap);
+  color: var(--c);
+  animation: pearl-show var(--pearl-captions) var(--pearl-caption-delay) both;
+}
+.pearl-label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  opacity: 0.83;
+}
+.pearl-label[aria-pressed="true"] span {
+  opacity: 1;
+  font-weight: 600;
+}
+.pearl-detail {
+  position: absolute;
+  left: 63.08%;
+  width: 32.31%;
+  top: 51%;
+  transform: translateY(-50%);
+  font-size: 4.36cqw;
+  line-height: 1.22;
+  transition: opacity var(--pearl-fade);
+}
+.pearl-detail[inert] {
+  opacity: 0;
+  pointer-events: none;
+}
+.pearl-detail:not([inert]) > * {
+  animation: pearl-rise var(--pearl-enter) var(--pearl-name-delay) both;
+}
+.pearl-detail:not([inert]) > :nth-child(2) {
+  animation-delay: var(--pearl-count-delay);
+}
+.pearl-detail:not([inert]) > :nth-child(3) {
+  animation-delay: var(--pearl-marks-delay);
+}
+.pearl-detail:not([inert]) > :nth-child(4) {
+  animation-delay: var(--pearl-actions-delay);
+}
+.pearl-detail h2 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.29;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pearl-detail h2 + div {
+  margin-top: 1.8cqw;
+  line-height: 1.04;
+  font-weight: 350;
+}
+.pearl-detail strong {
+  font-weight: 300;
+  font-size: 9.74cqw;
+}
+.pearl-detail small {
+  margin-top: 0.77cqw;
+  display: block;
+  font-size: 3.08cqw;
+}
+.pearl-week,
+.pearl-actions {
+  display: flex;
+  justify-content: space-between;
+}
+.pearl-week {
+  font-size: 2.95cqw;
+  margin: 2.6cqw 0;
+}
+.pearl-week span {
+  width: 4cqw;
+  text-align: center;
+}
+.pearl-week span:after {
+  content: "";
+  display: block;
+  width: 1.67cqw;
+  height: 1.67cqw;
+  border-radius: 50%;
+  background: var(--pearl-inactive);
+  margin: 1.1cqw auto 0;
+}
+.pearl-week span[data-active]:after {
+  background: var(--c);
+}
+.pearl-actions {
+  border-top: 1px solid var(--pearl-divider);
+}
+.pearl-detail button {
+  font-size: 3.2cqw;
+  min-height: 8.7cqw;
+  white-space: nowrap;
+}
+.pearl-actions button {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+}
+.pearl-actions button:last-child {
+  color: var(--pearl-feeling);
+}
+.pearl-sheet {
+  padding: var(--pearl-sheet-pad);
+  font-size: var(--fs-input);
+}
+.pearl-sheet textarea {
+  width: 100%;
+  margin-top: var(--pearl-inset);
+  padding: var(--pearl-field-pad);
+  background: var(--pearl-field);
+  border-radius: var(--pearl-inset);
+}
+.pearl-scores,
+.pearl-dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin: var(--pearl-inset) 0;
+}
+.pearl-scores {
+  grid-template-columns: repeat(6, 1fr);
+}
+.pearl-scores button,
+.pearl-dates span {
+  line-height: var(--pearl-hit);
+  border-radius: var(--pearl-inset);
+}
+.pearl-scores [aria-pressed="true"],
+.pearl-dates [data-active] {
+  background: var(--pearl-active);
+}
+.pearl-glint {
+  animation: pearl-glint var(--pearl-glint) both;
+}
+@keyframes pearl-glint {
+  from {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  to {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+@keyframes pearl-show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pearl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--pearl-rise));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="compact-stars"] *,
+  [data-slot="compact-stars"] *:before {
+    transition: none !important;
+    animation: none !important;
+  }
+  .pearl-glint {
+    display: none;
+  }
+}
+
+:root:not([data-skin="atlas"]) [data-main="spheres"] {
+  --grip-box: var(--pearl-handle);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-skin="atlas"]) [data-slot="sphere-range"] span {
+    animation: pearl-show var(--pearl-date) both;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .pearl-point[aria-pressed="true"] span {
+    background: var(--pearl-disc-bottom);
+  }
+  .pearl-point:before {
+    display: none;
   }
 }

@@ -111,7 +111,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 27 Dec | Spheres, Frosted Light — “The panel flies all the way to the bottom”, “Can we tap the constellation so it takes up the whole area?” and “C is better” (owner, translated). Keep the list in view. Give the constellation the larger share and expand it in place. |
 | 27 Dec | Spheres, Frosted Light — “I don’t like the colored strip either”, “The finger mode overloads the diagram” and “It would be better if an icon appeared in its place when you tap a star”, followed by “I agree, better if they stay” (owner, translated). Keep one selected icon. |
 | 27 Dec | Spheres, Frosted Light — “The pearly one in particular needs clearer boundaries”, “Bring all the graphics into the style of this theme”, “Tone down the glow a little”, “Make elegant little stars” and “Mark the boundary of the circle they move toward, like ripples on water” (owner, translated). |
-| 27 Dec | Spheres, Frosted Light — “Make the wave go from inside too” (owner, translated). [Compact Stars](#compact-stars) describes the movement. |
+| 28 Dec | Spheres, Frosted Light (owner, translated) — “The entire compact Frosted Light summary with its dimensions, expansion, data and waves. Leave the list and the sphere page as they are.” “Let’s keep only the waves connected to the constellation — the stars and the constellation — and make them all softer.” “And centre them correctly.” See [Compact Stars](#compact-stars). |
 
 ## How to read the tables
 
@@ -128,7 +128,7 @@ The panel (the sheet with the list) starts at a **different height on each scree
 | --- | --- | --- | --- | --- |
 | Today | F 190 · A 224 | day circles | F 19 · A 15 | F 386 on an empty day, 419 with one sphere, 447 with two, 475 with three or more · A 352, 388, 419, 450 |
 | Projects | 120 | row of years | F 36 · A 26 | F 343 · A 431 |
-| Spheres | 98 | F title and period · A activity hairline | F open sky · A 8 | F 330 (proposed), see [Compact Stars](#compact-stars) · A 738, bottom bar top minus the 42 px handle zone |
+| Spheres | 98 | F title and period · A activity hairline | F open sky · A 8 | F 330, see [Compact Stars](#compact-stars) · A 738, bottom bar top minus the 42 px handle zone |
 | Menu | no panel: tiles lie on the sky (owner, 24 Dec) | — | — | — |
 
 - The panel top is a fixed number per screen and theme. In Frosted Light the summary remains visible outside both rounded corners throughout the pull. The shading on Today, Projects and Spheres follows the arc through the full radius, even at full extension. No horizontal seam crosses the exposed corners.
@@ -144,7 +144,7 @@ The panel (the sheet with the list) starts at a **different height on each scree
 | Screen title, Projects | y 14; F 36 w300 ls −0.6 · A Georgia 37 w400 ls −0.8 |
 | Screen title, Spheres | y 14; F 35 w300 · A Georgia 36 w400 |
 | Panel | full width, bottom at the bottom bar; radius on top only: F 26 · A 16 (Today 17) |
-| Handle zone | Today 38, Projects 36, Spheres F 48 (proposed), A 42 tall. The whole zone answers a tap and a pull |
+| Handle zone | Today 38, Projects 36, Spheres F 48, A 42 tall. The whole zone answers a tap and a pull |
 | Handle | centred pill. Today F 42 × 3.5, A 44 × 4; Projects 42 × 3.5; 8 below the panel top. Spheres 44 × 3.5, 11 below |
 | Handle caption | 12/16 (Spheres 12.5), centred, 16–18 below the panel top |
 | Bottom bar | 64 tall (Today in Atlas 68), 1 px hairline on top, side padding 20; labels 14, active w500 with an underline |
@@ -259,7 +259,7 @@ No shade lies under the day strip of Today: it takes the lightness away from the
 
 Projects, Spheres and Menu have no window light and no Cloud Shadow. The light of Projects and Spheres is the warm glow inside the glass under the sun. A soft shade lies on their sky behind the words of the header: Projects ellipse 200 × 44 at 78 / 94, `rgba(32,50,78,.36)`; Spheres 220 × 52 at 88 / 46, `rgba(32,50,78,.32)`; both gone at 78 %.
 
-**Diffuse lake reflection (owner, 26 Dec).** Frosted Light on Today, Projects and Spheres only. Keep the existing horizon, shore and stems. Soften the lake image below the waterline with blur 4, masked from zero at the shore to full at 16, full through 95, zero at 175. This belongs to the artwork, separate from the single panel blur. Keep the lake reflection itself free of ripple strokes and animated highlights. The [Stars wave](#wave-from-the-centre-proposed-timing) belongs to the chart alone.
+**Diffuse lake reflection (owner, 26 Dec).** Frosted Light on Today, Projects and Spheres only. Keep the existing horizon, shore and stems. Soften the lake image below the waterline with blur 4, masked from zero at the shore to full at 16, full through 95, zero at 175. This belongs to the artwork, separate from the single panel blur. Keep the lake reflection itself free of ripple strokes and animated highlights. The [tap ripples](#tap-ripples) belong to the chart alone.
 
 From front to back over the landscape, below the treeline and window light. Offsets in px from the waterline, positive downward. Ellipse radii in px, fading from the centre to transparent at the edge.
 
@@ -742,9 +742,9 @@ The Stars summary shows active days and an optional feeling for each sphere. The
 
 #### Compact Stars
 
-**Planned for Frosted Light, 27 Dec 2026.** A compact summary leaves room for the list. A tap can give the entire summary area to the constellation. The panel has two stops, closed and open. The map has a distinct pearl edge, fine four-point stars, one persistent pictogram and a ripple from the centre. The [interaction table](design-spec.md#compact-stars-in-frosted-light-planned) defines what each tap does.
+**Frosted Light.** A compact summary leaves room for the list. A tap can give the entire summary area to the constellation. The panel has two stops, closed and open. The map has a distinct pearl edge, fine four-point stars, one persistent pictogram and tap ripples. The [interaction table](design-spec.md#compact-stars-in-frosted-light) defines what each tap does.
 
-**Review frame (proposed).** The following measurements, materials, timings and short labels are proposals. Coordinates use the [standard origin](#how-to-read-the-tables). In a 390 × 844 device frame with a 50 top status inset and a 28 bottom home-indicator inset (92 dock total), panel tops of 98 and 330 land at screen y 148 and 380, leaving 324 between the list start (y 378) and the dock (y 702). Status and home-indicator insets belong to the device.
+**Review frame.** Coordinates use the [standard origin](#how-to-read-the-tables). In a 390 × 844 device frame with a 50 top status inset and a 28 bottom home-indicator inset (92 dock total), panel tops of 98 and 330 land at screen y 148 and 380, leaving 324 between the list start (y 378) and the dock (y 702). Status and home-indicator insets belong to the device.
 
 | Element | Geometry and appearance |
 | --- | --- |
@@ -777,20 +777,19 @@ The Stars summary shows active days and an optional feeling for each sphere. The
 
 | Trigger | Visual result at normal speed |
 | --- | --- |
-| Selection | Spark to icon 310 ms, focus 335 ms, faint local pulse 530 ms. During a 410 ms change the old details rise 8 px and fade over the first 29%. The name, total, day marks and actions start entering at 28%, staggered by about 16 ms, from 9 px below. Repeated taps never stack icons. |
+| Selection | Spark to icon 310 ms, focus 335 ms, local ripple on direct taps. During a 410 ms change the old details rise 8 px and fade over the first 29%. The name, total, day marks and actions start entering at 28%, staggered by about 16 ms, from 9 px below. Repeated taps never stack icons. |
 | Expand / return | 495 / 445 ms. Centre the map as details fade out, then reveal labels from 43% to 97% of the transition. Reverse on return. A single subdued light travels along the edge over 620 ms on expansion or period change. |
 | Period | Date 300 ms, radial movement 425 ms. Interpolate counts and the contour through the same points. Keep the selected icon attached throughout. |
 | Rating | Warmth or the zero ring changes over 480 ms. Distances stay fixed. |
 | Reduce Motion | Apply the final view, icon, data and rating immediately. Keep both resting rings. Skip pulses, traveling highlights and waves. Preserve the shared native behavior under the finger. |
 
-##### Wave from the centre (proposed timing)
+##### Tap ripples
 
-Run once on first reveal, on expansion and on star selection, including a repeat tap. No idle loop. Let `t` run from 0 to 1 over 1,470 ms. All fades use smoothstep between the stated endpoints.
+One tap has one source. Replace the previous wave immediately. Both crests sit above the fill and below the sharp edge. Use a soft blur of 0.49 map units and a fainter trailing line. Over normalized time t, interpolate the radius with 1 − (1 − t)^1.92.
 
-1. Begin at the current map centre. The front follows `r = 66 × (1 − (1 − t)^1.92)`. Fade in during the first 14%, hold through 38%, then fade out by 93%.
-2. Draw a thin ice-blue crest of width 0.71 at 76% over a pale refraction (width 2.15 at 14.5%) and a soft shadow (width 2.2 at 10%). Over the first 28% separate the refraction 0.65 ahead of the front, the shadow 1.42 behind and a faint wake 5.3 behind.
-3. At r 51–58 lift the outer reflection outward by up to 1.55. The front crosses the fixed r 54 boundary at about 0.86 s. Settle the reflection from 68% to the end. Leave the two resting circles exactly where they started.
-4. A new star tap starts a fresh wave immediately. Let the previous one continue and fade within 16% of the duration (about 235 ms). Keep at most these two waves and take the larger displacement of the reflection.
+- A star or its selected icon sends a lightly tinted wave from the exact star centre, radius 8 to 24 over 1,160 ms.
+- The pearl interior or edge away from star targets sends a cool white and aqua wave from the activity circle centre, radius 0 to 66 over 1,650 ms. Follow the moving centre throughout expansion and return.
+- Empty space outside the shape, first reveal, the map control, a label, a period change and a rating produce no wave.
 
 ##### Visual checks for Compact Stars
 

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { BalanceData } from "./balance";
+import { dayOf } from "./dates";
 import {
   constellationScaleDays,
   periodContaining,
@@ -14,6 +15,8 @@ import {
   activityBands,
   brightestRow,
   wheelRows,
+  pearlPoints,
+  pearlHit,
 } from "./sphere-wheel";
 
 const spheres = [
@@ -138,4 +141,65 @@ describe("constellation outlines", () => {
     expect(Math.hypot(n[2]! - n[0]!, n[3]! - n[1]!)).toBeLessThanOrEqual(1.01);
     expect(Math.hypot(n[6]! - n[4]!, n[7]! - n[5]!)).toBeLessThanOrEqual(1.01);
   });
+});
+
+test("pearl scale and hit priority follow visible geometry", () => {
+  const pts = pearlPoints([1, 0.5, 0, 0.25]);
+  expect(pts[0]?.y).toBe(-54);
+  expect(pts[2]?.y).toBe(23);
+  expect(pearlPoints([])).toEqual([]);
+  expect(pearlHit([], { x: 0, y: 0 }, 14, true)).toBeNull();
+  expect(pearlHit(pts, { x: 2, y: 3 }, 14, true)).toBe("center");
+  // Edge tap on asymmetric boundary segment from (0, -54) to (38.5, 0)
+  expect(pearlHit(pts, { x: 19.25, y: -27 }, 14, true)).toBe("center");
+  expect(pearlHit(pts, { x: 30, y: 31 }, 14, true)).toBeNull();
+  expect(pearlHit(pts, { x: 0, y: 0 }, 14, false)).toBeNull();
+  // One active sphere: star target works, away from star has no outline
+  expect(pearlHit(pearlPoints([1]), { x: 0, y: 0 }, 14, true)).toBeNull();
+  expect(pearlHit(pearlPoints([0]), { x: 1, y: -22 }, 14, false)).toBe(0);
+  // Two active spheres: segment between them hits "center", away from segment is null
+  expect(pearlHit(pearlPoints([1, 1]), { x: 0, y: 0 }, 14, true)).toBe("center");
+  expect(pearlHit(pearlPoints([1, 1]), { x: 20, y: 0 }, 14, true)).toBeNull();
+  // Overlapping star targets: nearest centre wins
+  expect(
+    pearlHit(
+      [
+        { x: 0, y: 0 },
+        { x: 8, y: 0 },
+      ],
+      { x: 6, y: 1 },
+      14,
+      true,
+    ),
+  ).toBe(1);
+});
+
+test("Finland 04:00 boundary, duplicate events on one day, and elapsed vs completed months", () => {
+  // 2026-12-22 03:30 EET (+02:00) still belongs to Monday 2026-12-21; 04:30 is Tuesday 2026-12-22
+  const lateMonday = dayOf("2026-12-22T03:30:00+02:00");
+  const tuesday = dayOf("2026-12-22T04:30:00+02:00");
+  expect([lateMonday, tuesday]).toEqual(["2026-12-21", "2026-12-22"]);
+  const dupData: BalanceData = {
+    tasks: [
+      { id: "t1", status: "done", date: lateMonday, sphereIds: ["s1"] },
+      { id: "t2", status: "done", date: lateMonday, sphereIds: ["s1"] },
+      { id: "t3", status: "done", date: tuesday, sphereIds: ["s1"] },
+      { id: "t4", status: "done", date: lateMonday, sphereIds: ["s2"] },
+      { id: "t5", status: "done", date: tuesday, sphereIds: ["s2"] },
+    ],
+    timeEntries: [{ taskId: "t1", day: lateMonday, minutes: 30, deletedAt: null }],
+    habits: [],
+    habitMarks: [],
+    spheres: [{ id: "s1" }, { id: "s2" }],
+    today: tuesday,
+  };
+  const rows = wheelRows(spheres, "2026-12-21", "2026-12-27", dupData);
+  // Multiple qualifying events on Monday count once; tie breaks in sphere list order
+  expect(rows[0]?.active).toEqual(["2026-12-21", "2026-12-22"]);
+  expect(rows[1]?.active).toEqual(["2026-12-21", "2026-12-22"]);
+  expect(brightestRow(rows)?.id).toBe("s1");
+  // Tuesday elapsed week scales to 2, elapsed December scales to 22, completed November to 30
+  expect(constellationScaleDays("2026-12-21", "2026-12-27", rows, tuesday)).toBe(2);
+  expect(constellationScaleDays("2026-12-01", "2026-12-31", rows, tuesday)).toBe(22);
+  expect(constellationScaleDays("2026-11-01", "2026-11-30", rows, tuesday)).toBe(30);
 });

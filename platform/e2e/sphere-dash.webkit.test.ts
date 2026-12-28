@@ -4,7 +4,7 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
 import { copy } from "./support/copy";
 import { tapHandle, waitPanel } from "./support/pulldown";
-import { signIn } from "./support/session";
+import { signIn, pickTheme } from "./support/session";
 
 const BASE = process.env.E2E_URL ?? "http://127.0.0.1:3000";
 
@@ -17,12 +17,17 @@ beforeAll(async () => {
   page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
   page.on("pageerror", (e) => errors.push(e.message));
   await signIn(page);
+  await pickTheme(page, copy.settings.themeAtlas);
   await page.goto(BASE + "/spheres");
   await page.waitForLoadState("networkidle");
 }, 60_000);
 
 afterAll(async () => {
-  await browser?.close();
+  try {
+    await pickTheme(page, copy.settings.themeFrosted);
+  } finally {
+    await browser?.close();
+  }
 });
 
 const dash = () => page.getByRole("region", { name: copy.spheres.dash.regionLabel });
@@ -75,7 +80,10 @@ test("the brightest sphere is shown first; a tap on another star changes the det
   expect(await detail.locator('[data-slot="star-marks"] > span').count()).toBe(7);
   const before = await detail.locator("h2").textContent();
   // Quiet stars rest near the centre and stay pickable
-  await dash().locator('[data-slot="star"][data-quiet] [data-slot="star-core"]').first().click();
+  await dash()
+    .locator('[data-slot="star"][data-quiet] [data-theme-name="atlas"] [data-slot="star-core"]')
+    .first()
+    .click();
   expect(await detail.locator("h2").textContent()).not.toBe(before);
   expect(await detail.locator('[data-slot="star-days"]').textContent()).toBe(
     copy.spheres.dash.noDays,
@@ -116,7 +124,7 @@ test("feeling 0–10 rating adds warm glow and period note persists (#155, #545)
       .locator(`[data-slot="star-feel-row"] button[aria-pressed="${on}"]`)
       .filter({ hasText: new RegExp(`^${stop}$`) })
       .waitFor();
-  await feelBtn.click();
+  await feelBtn.press("Enter");
   await pressed(true);
   await dash().locator('[data-slot="star-warm"]').first().waitFor({ state: "attached" });
 
@@ -127,7 +135,7 @@ test("feeling 0–10 rating adds warm glow and period note persists (#155, #545)
   await dash().locator('[data-slot="star-note"]').getByText(noteText, { exact: true }).waitFor();
 
   // Clean up: clear feeling and note
-  await feelBtn.click();
+  await feelBtn.press("Enter");
   await pressed(false);
   await dash().locator('[data-slot="star-note"]').click();
   await input.fill("");

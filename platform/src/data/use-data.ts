@@ -309,7 +309,17 @@ export function useRecords<C extends CollName>(coll: C) {
     if (current) removeM.mutate({ row: current, opts, retry: () => remove(id, opts) });
   };
 
-  return { save, saveAsync, remove, cloud };
+  const removeAsync = async (id: string, opts?: WriteOpts) => {
+    if (!canWrite(opts?.silent)) return false;
+    const current = rows().find((r) => r.id === id);
+    if (!current) return true;
+    try {
+      return (await removeM.mutateAsync({ row: current, opts, retry: () => remove(id, opts) })).ok;
+    } catch {
+      return false;
+    }
+  };
+  return { save, saveAsync, remove, removeAsync, cloud };
 }
 
 /** Undo of a sphere's removal: the sphere returns with its projects, habits and place in the list. */

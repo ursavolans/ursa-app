@@ -22,14 +22,17 @@ import {
   type PeriodKind,
   type WheelRow,
 } from "~/lib/sphere-wheel";
+import { CompactStars } from "./compact-stars";
 import { Constellation } from "./sphere-constellation";
 
 export function SphereDash({
+  compact,
   rows,
   kind,
   from,
   to,
 }: {
+  compact: boolean;
   rows: WheelRow[];
   kind: PeriodKind;
   from: Day;
@@ -58,6 +61,40 @@ export function SphereDash({
   const note = periodNoteFor(periodNotes, picked.id, from, to);
   const place = `${picked.id}:${from}:${to}`;
 
+  if (compact)
+    return (
+      <CompactStars
+        {...{ rows, picked, feelings, kind, days, rating }}
+        total={constellationScaleDays(from, to, rows)}
+        note={note?.text ?? ""}
+        onPick={setSel}
+        onRate={async (stop) => {
+          if (stop === rating) {
+            for (const r of ratingsInPeriod(ratings, picked.id, from, to))
+              if (!(await ratingRec.removeAsync(r.id, { silent: true }))) return false;
+            return true;
+          }
+          const day = ratingDayForPeriod(from, to);
+          return ratingRec.saveAsync(
+            { id: sphereRatingId(picked.id, day), sphereId: picked.id, day, value: stop },
+            { silent: true },
+          );
+        }}
+        onNote={async (text) =>
+          text.trim()
+            ? noteRec.saveAsync(
+                {
+                  id: spherePeriodNoteId(picked.id, from, to),
+                  sphereId: picked.id,
+                  periodKey: spherePeriodKey(from, to),
+                  text: text.trim(),
+                },
+                { silent: true },
+              )
+            : !note || noteRec.removeAsync(note.id, { silent: true })
+        }
+      />
+    );
   const onRate = (stop: number) => {
     if (rating === stop) {
       // Older ratings of the period would otherwise show up instead
