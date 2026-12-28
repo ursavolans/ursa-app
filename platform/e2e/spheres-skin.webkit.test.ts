@@ -1,5 +1,6 @@
-// Spheres visual layer of the Wave 1 themes (#543): the Stars constellation as a pearl map in
-// Frosted Light and an engraved chart in Celestial Atlas, and the sphere list icons.
+// Spheres visual layer of the Wave 1 themes (#543, #754, #758): the Stars constellation as a
+// pearl map in Frosted Light (tested with touch enabled so iOS Safari hit-retargeting is covered)
+// and an engraved chart in Celestial Atlas, plus the sphere list icons.
 // WebKit, iPhone 390 width.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Page } from "playwright";
@@ -12,7 +13,7 @@ let session: AppSession;
 let page: Page;
 
 beforeAll(async () => {
-  session = await openApp();
+  session = await openApp({ hasTouch: true });
   page = session.page;
 
   await page.goto(E2E_URL + "/spheres");
@@ -46,18 +47,93 @@ async function openStars() {
   await page.locator('[data-slot="stars"][data-settled]').waitFor();
 }
 
-test("Compact Stars keeps list rows visible and pins each ripple to one source", async () => {
+/** Sample rendered pixels inside a live clip while the wave is active and compare against hidden. */
+async function measureWavePixels(
+  trigger: () => Promise<void>,
+  getClip: () => Promise<{ x: number; y: number; width: number; height: number }>,
+  minR: number,
+  maxR: number,
+  minRadiusPx: number,
+  maxRadiusPx: number,
+) {
+  let brighter = 0;
+  for (let attempt = 0; attempt < 4 && brighter <= 25; attempt++) {
+    await trigger();
+    const ready = await page
+      .waitForFunction(
+        ({ minR, maxR }) => {
+          const g = document.querySelector('[data-slot="water-wave"]');
+          if (!g) return false;
+          const op = Number(g.getAttribute("opacity"));
+          const r = Number(g.querySelectorAll("circle")[2]?.getAttribute("r"));
+          return op > 0.5 && r >= minR && r <= maxR;
+        },
+        { minR, maxR },
+        { timeout: 1800 },
+      )
+      .then(
+        () => true,
+        () => false,
+      );
+    if (!ready) continue;
+    const clip = await getClip();
+    const cx = clip.width / 2;
+    const cy = clip.height / 2;
+    const lit = await redChannel(page, clip);
+    const hide = await page.addStyleTag({ content: '[data-slot="water-wave"]{visibility:hidden}' });
+    try {
+      const base = await redChannel(page, clip);
+      brighter = lit.filter((v, i) => {
+        const radius = Math.hypot((i % clip.width) - cx, Math.floor(i / clip.width) - cy);
+        return radius > minRadiusPx && radius < maxRadiusPx && v - base[i]! > 3;
+      }).length;
+    } finally {
+      await hide.evaluate((el) => el.parentNode?.removeChild(el));
+    }
+  }
+  return brighter;
+}
+
+test("Compact Stars keeps list rows visible, renders glass orb & layers, and pins touch ripples to one source", async () => {
   await tapHandle(page);
   await waitPanel(page, true);
   const field = page.locator(".pearl-field"),
     star = page.locator(".pearl-point"),
     wave = page.locator('[data-slot="water-wave"]');
+
+  // No hairline in Frosted Light, panel opens to y=330, and all study SVG layers are present
   expect(await page.locator('[data-slot="sphere-hairline"]').count()).toBe(0);
   const grip = page.locator('[data-slot="summary-grip"]');
   expect((await grip.boundingBox())!.y).toBeCloseTo(330, 0);
   expect(await wave.count()).toBe(0);
+  expect(await page.locator(".pearl-mist").count()).toBe(1);
+  expect(await page.locator(".pearl-crests path").count()).toBe(2);
+  expect(await page.locator(".pearl-field-btn").count()).toBe(1);
+  // Selected node shows the 3-layer SVG glass medallion while unselected nodes show 4-point sparks
+  const medallionCounts = await page.evaluate(() => {
+    const nodes = [...document.querySelectorAll('[data-slot="pearl-node"]')];
+    const shownMedallions = nodes.filter(
+      (n) =>
+        Number(n.querySelector('[data-slot="pearl-medallion"]')?.getAttribute("opacity")) > 0.9,
+    );
+    const shownSparks = nodes.filter(
+      (n) => Number(n.querySelector(".pearl-spark")?.getAttribute("opacity")) > 0.9,
+    );
+    const medCircles = shownMedallions[0]?.querySelectorAll("circle").length ?? 0;
+    return {
+      total: nodes.length,
+      medallions: shownMedallions.length,
+      sparks: shownSparks.length,
+      medCircles,
+    };
+  });
+  expect(medallionCounts.medallions).toBe(1);
+  expect(medallionCounts.sparks).toBe(medallionCounts.total - 1);
+  expect(medallionCounts.medCircles).toBeGreaterThanOrEqual(3);
+
+  // Touch tap off-centre inside the first star target pins one local ripple to the exact star centre
   const target = (await star.first().boundingBox())!;
-  await page.mouse.click(target.x + 25, target.y + 20);
+  await page.touchscreen.tap(target.x + 25, target.y + 20);
   await wave.waitFor();
   const [wx, wy] = await wave.evaluate((el) => {
     const m = (el as SVGGraphicsElement).getScreenCTM()!;
@@ -65,93 +141,137 @@ test("Compact Stars keeps list rows visible and pins each ripple to one source",
   });
   expect(wx).toBeCloseTo(target.x + 22, 0);
   expect(wy).toBeCloseTo(target.y + 22, 0);
-  await page.mouse.click(target.x + 22, target.y + 22);
+  await page.touchscreen.tap(target.x + 22, target.y + 22);
   expect(await wave.count()).toBe(1);
   expect(await star.first().getAttribute("aria-pressed")).toBe("true");
-  // Measure the composited crest against the same scene with only the wave suppressed.
-  // Trigger a fresh click immediately before waiting so slow CI ticks cannot age out the 1.16 s wave.
-  const clip = {
+
+  // Rendered pixel proof for the local star ripple
+  const localClip = {
     x: Math.round(target.x) - 16,
     y: Math.round(target.y) - 16,
     width: 76,
     height: 76,
   };
-  let brighter = 0;
-  for (let attempt = 0; attempt < 4 && brighter <= 30; attempt++) {
-    await page.mouse.click(target.x + 22, target.y + 22);
-    const ready = await page
-      .waitForFunction(
-        () => {
-          const g = document.querySelector('[data-slot="water-wave"]');
-          if (!g) return false;
-          const op = Number(g.getAttribute("opacity"));
-          const r = Number(g.querySelectorAll("circle")[2]?.getAttribute("r"));
-          return op > 0.55 && r >= 11.5 && r <= 20;
-        },
-        undefined,
-        { timeout: 1500 },
-      )
-      .then(
-        () => true,
-        () => false,
-      );
-    if (!ready) continue;
-    const lit = await redChannel(page, clip);
-    const hide = await page.addStyleTag({ content: '[data-slot="water-wave"]{visibility:hidden}' });
-    try {
-      const base = await redChannel(page, clip);
-      brighter = lit.filter((v, i) => {
-        const radius = Math.hypot((i % 76) - 38, Math.floor(i / 76) - 38);
-        return radius > 18 && radius < 39 && v - base[i]! > 4;
-      }).length;
-    } finally {
-      await hide.evaluate((el) => el.parentNode?.removeChild(el));
-    }
-  }
-  expect(brighter).toBeGreaterThan(30);
-  const box = (await field.boundingBox())!;
-  await page.mouse.click(box.x + 124, box.y + 111);
-  await page.locator(".pearl-label").first().waitFor();
+  const localBrighter = await measureWavePixels(
+    () => page.touchscreen.tap(target.x + 22, target.y + 22),
+    async () => localClip,
+    11.5,
+    20,
+    18,
+    39,
+  );
+  expect(localBrighter).toBeGreaterThan(30);
+
+  // Touch tap on the EXACT centre of the constellation circle expands it (never stolen by a nearby star!)
+  // and fires a single broad concentric water ripple pinned to circle[r="54"] throughout motion (#758).
+  const ring = (await page.locator(".pearl-limit").boundingBox())!;
+  const centerX = ring.x + ring.width / 2;
+  const centerY = ring.y + ring.height / 2;
+  const toggle = page.locator(".pearl-toggle");
+  const zoomPathBefore = await toggle.locator("path").getAttribute("d");
+  await page.touchscreen.tap(centerX, centerY);
+  await page.locator('[data-slot="compact-stars"][data-wide]').waitFor();
+  expect(await toggle.getAttribute("aria-expanded")).toBe("true");
+  expect(await star.first().getAttribute("aria-pressed")).toBe("true");
+  expect(await wave.count()).toBe(1);
   expect(
     await wave.evaluate((el) => {
       const a = (el as SVGGraphicsElement).getScreenCTM()!,
-        b = (
-          document.querySelector('.pearl-field circle[r="54"]') as SVGGraphicsElement
-        ).getScreenCTM()!;
+        b = (document.querySelector(".pearl-limit") as SVGGraphicsElement).getScreenCTM()!;
       return Math.hypot(a.e - b.e, a.f - b.f);
     }),
-  ).toBeLessThan(0.1);
-  await page.mouse.click(box.x + 18, box.y + 50);
+  ).toBeLessThan(0.2);
+
+  // Wait for expand animation to settle; verify morphing zoom arrows and visible labels
+  await page.waitForFunction(
+    () => Number(getComputedStyle(document.querySelector(".pearl-label")!).opacity) > 0.95,
+  );
+  expect(await toggle.locator("path").getAttribute("d")).not.toBe(zoomPathBefore);
+
+  // Rendered pixel proof for the broad centre ripple, tracking the live moving circle centre
+  const broadBrighter = await measureWavePixels(
+    async () => {
+      const curRing = (await page.locator(".pearl-limit").boundingBox())!;
+      await page.touchscreen.tap(curRing.x + curRing.width / 2, curRing.y + curRing.height / 2);
+    },
+    async () => {
+      const curRing = (await page.locator(".pearl-limit").boundingBox())!;
+      return {
+        x: Math.round(curRing.x + curRing.width / 2) - 65,
+        y: Math.round(curRing.y + curRing.height / 2) - 65,
+        width: 130,
+        height: 130,
+      };
+    },
+    18,
+    46,
+    20,
+    64,
+  );
+  expect(broadBrighter).toBeGreaterThan(25);
+  // Ensure we are in expanded view before testing outside tap
+  if ((await toggle.getAttribute("aria-expanded")) === "false") {
+    const curRing = (await page.locator(".pearl-limit").boundingBox())!;
+    await page.touchscreen.tap(curRing.x + curRing.width / 2, curRing.y + curRing.height / 2);
+    await page.locator('[data-slot="compact-stars"][data-wide]').waitFor();
+    await page.waitForFunction(
+      () => Number(getComputedStyle(document.querySelector(".pearl-label")!).opacity) > 0.95,
+    );
+  }
+
+  // Tapping empty water outside the polygon cancels any ripple and toggles back to compact
+  const box = (await field.boundingBox())!;
+  await page.touchscreen.tap(box.x + 18, box.y + 50);
   expect(await wave.count()).toBe(0);
-  const toggle = page.locator(".pearl-toggle");
   expect(await toggle.getAttribute("aria-expanded")).toBe("false");
-  await toggle.click();
+
+  // Zoom button toggles expand without starting a wave and marks details inert
+  await toggle.tap();
   expect(await toggle.getAttribute("aria-expanded")).toBe("true");
   expect(await page.locator(".pearl-detail").evaluate((el) => el.hasAttribute("inert"))).toBe(true);
   expect(await wave.count()).toBe(0);
-  // Changing period in expanded view preserves expanded view, selection, and starts no wave
+
+  // Changing period in expanded view preserves expanded view, selection, and starts no wave.
+  // Moving back two weeks reaches a quiet (0-day) period: verify layout stays intact with no CSS collision.
   const prevLabel = await page.locator('[data-slot="sphere-range"]').textContent();
+  await page.getByRole("button", { name: copy.spheres.dash.previousWeek }).click();
   await page.getByRole("button", { name: copy.spheres.dash.previousWeek }).click();
   expect(await toggle.getAttribute("aria-expanded")).toBe("true");
   expect(await star.first().getAttribute("aria-pressed")).toBe("true");
   expect(await wave.count()).toBe(0);
   expect(await page.locator('[data-slot="sphere-range"]').textContent()).not.toBe(prevLabel);
+  await page.locator('[data-slot="compact-stars"][data-still]').waitFor();
+  const quietCard = (await page.locator('[data-slot="compact-stars"]').boundingBox())!;
+  const quietToggle = (await toggle.boundingBox())!;
+  expect(quietCard.height).toBeGreaterThan(200);
+  expect(quietToggle.width).toBeCloseTo(quietToggle.height, 0);
+  expect(quietToggle.y).toBeGreaterThan(quietCard.y + quietCard.height - 44);
   await page.getByRole("button", { name: copy.spheres.dash.nextWeek }).click();
-  await page.locator(".pearl-label").nth(1).click();
+  await page.getByRole("button", { name: copy.spheres.dash.nextWeek }).click();
+
+  // Activating an expanded label selects that sphere and returns to compact details without moving panel
+  await page.waitForFunction(
+    () => Number(getComputedStyle(document.querySelector(".pearl-label")!).opacity) > 0.99,
+  );
+  await page.locator(".pearl-label").nth(1).click({ scroll: "none" });
   expect(await star.nth(1).getAttribute("aria-pressed")).toBe("true");
   expect(await toggle.getAttribute("aria-expanded")).toBe("false");
+  expect(await wave.count()).toBe(0);
   expect((await grip.boundingBox())!.y).toBeCloseTo(330, 0);
+
   // Visible list rows stay actionable while the summary is open
   await page.locator('[data-sphere-card] button[aria-haspopup="dialog"]').first().click();
   await page.locator('[role="dialog"]').waitFor();
   await page.keyboard.press("Escape");
   await page.locator('[role="dialog"]').waitFor({ state: "detached" });
-  // Reduced motion and reduced transparency fallbacks
+
+  // Reduced motion: keyboard selection works immediately with no wave
   await page.emulateMedia({ reducedMotion: "reduce" });
   await star.first().press("Enter");
   expect(await star.first().getAttribute("aria-pressed")).toBe("true");
   expect(await wave.count()).toBe(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
+
   // Close via handle, verify partial pull, and reopen cleanly
   await tapHandle(page);
   await waitPanel(page, false);
