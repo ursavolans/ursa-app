@@ -304,7 +304,10 @@ test("Dates, notes and zero rating belong to the selected sphere", async () => {
   expect(await range.textContent()).toBe(beforeRange);
   expect(await page.locator(".pearl-detail h2").textContent()).toBe(beforeTitle);
   await range.click();
-  await page.getByText(copy.spheres.dash.viewDates, { exact: true }).click();
+  await page.getByRole("button", { name: copy.spheres.dash.previousMonth }).waitFor();
+  const viewDates = page.getByText(copy.spheres.dash.viewDates, { exact: true });
+  await viewDates.waitFor();
+  await viewDates.click({ scroll: "none" });
   expect(await page.locator(".pearl-dates [aria-label]").count()).toBeGreaterThan(27);
   await page.keyboard.press("Escape");
   await range.click();
@@ -405,7 +408,7 @@ test("Celestial Atlas draws the engraved chart and seals in the list", async () 
   expect(tabSh).toContain("inset");
   await page
     .locator('[data-slot="sph-tabs"]')
-    .getByRole("button", { name: "Activity", exact: true })
+    .getByRole("button", { name: copy.spheres.screen.tabs.activity, exact: true })
     .click();
   await page.locator('[data-slot="act-days"]').waitFor();
   const actOn = page.locator('[data-slot="act-days"] > [data-state="on"] i').first();
