@@ -27,6 +27,7 @@ export function NavDock() {
       l.pathname.startsWith("/habits") ||
       l.pathname === "/notes" ||
       l.pathname === "/ideas" ||
+      l.pathname === "/shopping" ||
       l.pathname === "/search" ||
       l.pathname === "/agents" ||
       l.pathname === "/data",

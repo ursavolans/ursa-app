@@ -16,6 +16,7 @@ import {
 import type { HabitDir, HabitKind, HabitPlan } from "~/lib/habits";
 import type { GrownKind } from "~/lib/ideas";
 import type { RepeatRule } from "~/lib/repeat";
+import type { ShoppingList, WishlistCategory } from "~/lib/shopping";
 import { stamp, ursa } from "./pg";
 
 export { ursa };
@@ -288,6 +289,27 @@ export const ideas = ursa.table("ideas", {
   // The last day it was kept in "Remember this?"
   keptDay: day(),
 });
+
+/** Shopping (#72): Buy now checklist and Wishlist slow wants. Not tasks — no date or sphere. */
+export const shoppingItems = ursa.table(
+  "shopping_items",
+  {
+    ...record,
+    list: text().$type<ShoppingList>().notNull().default("buy"),
+    title: text().notNull(),
+    /** Free-form store or aisle section for Buy now (empty string = ungrouped). */
+    section: text().notNull().default(""),
+    /** Category for Wishlist items (home, stationery, clothes, craft, books, courses, joy). */
+    category: text().$type<WishlistCategory>(),
+    checked: boolean().notNull().default(false),
+    checkedAt: stamp(),
+    price: text().notNull().default(""),
+    url: text().notNull().default(""),
+    note: text().notNull().default(""),
+    order: doublePrecision(),
+  },
+  (t) => [index().on(t.list)],
+);
 
 /**
  * Diary (#158): one entry per day; record ID equals the `YYYY-MM-DD` day string.

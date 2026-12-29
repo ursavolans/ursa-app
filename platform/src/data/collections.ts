@@ -17,6 +17,7 @@ import {
   projectNotes,
   dayLogs,
   ideas,
+  shoppingItems,
   type ProjectLink,
   type ProjectStatus,
 } from "~/db/schema";
@@ -24,6 +25,7 @@ import { isDay } from "~/lib/dates";
 import { MOOD_WORDS } from "~/lib/day-state";
 import { GROWN_KINDS } from "~/lib/ideas";
 import { REPEAT_MAX_COUNT, REPEAT_MAX_EVERY } from "~/lib/repeat";
+import { SHOPPING_LISTS, WISHLIST_CATEGORIES } from "~/lib/shopping";
 import { CLOCK_TIME, keptTime } from "~/lib/task-time";
 
 // Record ID format — matches okId in prototype.
@@ -186,6 +188,22 @@ const ideaRecord = createInsertSchema(ideas, {
   .omit(SERVER_FIELDS)
   .strict();
 
+const shoppingItemRecord = createInsertSchema(shoppingItems, {
+  id: recordId,
+  list: z.enum(SHOPPING_LISTS).optional(),
+  title: z.string().trim().min(1).max(200),
+  section: z.string().max(80).optional(),
+  category: z.enum(WISHLIST_CATEGORIES).nullable().optional(),
+  checked: z.boolean().optional(),
+  checkedAt: z.coerce.date().nullable().optional(),
+  price: z.string().max(40).optional(),
+  url: z.string().max(2048).optional(),
+  note: text.optional(),
+  order: z.number().finite().nullable().optional(),
+})
+  .omit(SERVER_FIELDS)
+  .strict();
+
 const weekdays = z.array(z.number().int().min(0).max(6)).min(1).max(7).optional();
 /** Earlier plans of a habit (#657): what it asked for up to a day. */
 export const habitPlans = z
@@ -286,6 +304,7 @@ export const collections = {
   projectNotes: { table: projectNotes, record: projectNoteRecord },
   dayLogs: { table: dayLogs, record: dayLogRecord },
   ideas: { table: ideas, record: ideaRecord },
+  shoppingItems: { table: shoppingItems, record: shoppingItemRecord },
   habits: { table: habits, record: habitRecord },
   habitMarks: { table: habitMarks, record: habitMarkRecord },
   diary: { table: diary, record: diaryRecord },

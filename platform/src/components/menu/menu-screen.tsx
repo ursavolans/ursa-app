@@ -20,13 +20,15 @@ const TILE_ICONS: Record<string, UiIconName> = {
   inbox: "menuInbox",
   notes: "menuNotes",
   ideas: "menuIdeas",
+  shopping: "menuShopping",
 };
 
 /** Tiles that open a screen; Inbox opens its sheet over Menu. */
-const TILE_PAGES: Record<string, "/habits" | "/notes" | "/ideas"> = {
+const TILE_PAGES: Record<string, "/habits" | "/notes" | "/ideas" | "/shopping"> = {
   habits: "/habits",
   notes: "/notes",
   ideas: "/ideas",
+  shopping: "/shopping",
 };
 
 /** Fades at the edges of the list: only where there is something to scroll to. */

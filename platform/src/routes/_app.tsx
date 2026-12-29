@@ -33,6 +33,7 @@ function useView(): string {
 const PULL_VIEWS = new Set([
   "notes",
   "ideas",
+  "shopping",
   "search",
   "habits",
   "habit",
@@ -88,6 +89,7 @@ declare module "@tanstack/react-router" {
       | "menu"
       | "notes"
       | "ideas"
+      | "shopping"
       | "search"
       | "habits"
       | "habit"

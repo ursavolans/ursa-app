@@ -195,6 +195,33 @@ describe("idea validation (#625)", () => {
   });
 });
 
+describe("shopping item validation (#72)", () => {
+  const item = collections.shoppingItems.record;
+  const ok = { id: "fx-shop-1", title: "Oat milk" };
+  test("title alone is enough; Buy now and Wishlist fields validate cleanly", () => {
+    expect(item.safeParse(ok).success).toBe(true);
+    expect(
+      item.safeParse({
+        ...ok,
+        list: "wishlist",
+        category: "home",
+        price: "€35",
+        url: "https://example.com/apron",
+        note: "Linen, olive green",
+      }).success,
+    ).toBe(true);
+    expect(item.safeParse({ ...ok, list: "buy", section: "Dairy", checked: true }).success).toBe(
+      true,
+    );
+  });
+  test("empty title, unknown list/category, and extra fields are rejected", () => {
+    expect(item.safeParse({ ...ok, title: "   " }).success).toBe(false);
+    expect(item.safeParse({ ...ok, list: "groceries" }).success).toBe(false);
+    expect(item.safeParse({ ...ok, category: "gadgets" }).success).toBe(false);
+    expect(item.safeParse({ ...ok, date: "2026-12-29" }).success).toBe(false);
+  });
+});
+
 describe("day note validation (#48)", () => {
   const log = collections.dayLogs.record;
   const ok = { id: "fx-log", day: "2026-12-10", time: "14:32", text: "Выдуманная заметка" };
