@@ -376,7 +376,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 [data-sec-page="project"] [data-list] [data-slot="twrap"] {
@@ -481,7 +481,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 [data-slot="ph-day"] h2 {
@@ -627,7 +627,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 [data-slot="pl-row"] a {

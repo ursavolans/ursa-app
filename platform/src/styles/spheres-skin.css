@@ -110,7 +110,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto var(--sph-rule-x);
-  height: 1px;
+  height: var(--divider-h);
   margin-top: -1px;
   background: var(--sph-rule);
   pointer-events: none;

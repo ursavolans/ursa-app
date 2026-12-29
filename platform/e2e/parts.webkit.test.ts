@@ -100,9 +100,14 @@ const THEMES = {
     track: "rgba(238, 248, 255, 0.1)",
     trackEdge: NONE,
     thumbFill: "rgba(242, 250, 255, 0.22)",
-    knobOn: "rgb(29, 53, 76)",
+    segInk: "rgb(255, 255, 255)",
+    chipOnFill: "rgba(242, 250, 255, 0.22)",
+    switchOn: "rgb(156, 238, 226)",
+    knobOnBg: "rgb(29, 53, 76)",
+    knobOnImage: /^none$/,
     switchOff: "rgba(232, 246, 255, 0.18)",
     sheetFill: /rgba\(52, 79, 111, 0\.84\)/,
+    sheetGrain: "grain.png",
     sheetBlur: "blur(36px) saturate(1.2)",
     sheetEdge: NONE,
     menuFill: "rgba(56, 80, 114, 0.97)",
@@ -127,20 +132,25 @@ const THEMES = {
     dangerFill: "rgba(240, 169, 132, 0.1)",
     dangerEdge: "rgba(240, 169, 132, 0.33)",
     primaryInk: "rgb(22, 34, 53)",
-    primaryFill: /^none$/,
+    primaryFill: /linear-gradient\(.*rgb\(255, 230, 180\)/,
     ghost: "rgb(28, 46, 64)",
     ghostEdge: "rgba(230, 203, 153, 0.22)",
     ghostInk: "rgb(255, 237, 201)",
-    field: "rgb(18, 32, 48)",
+    field: "rgba(16, 34, 52, 0.6)",
     fieldEdge: "rgba(230, 203, 153, 0.28)",
-    track: "rgba(20, 34, 50, 0.83)",
+    track: "rgba(16, 34, 52, 0.6)",
     trackEdge: "rgba(230, 204, 157, 0.26)",
-    thumbFill: "rgb(38, 59, 80)",
-    knobOn: "rgb(22, 34, 53)",
-    switchOff: "rgb(36, 56, 76)",
-    sheetFill: /rgb\(30, 48, 66\)/,
+    thumbFill: "rgb(55, 79, 99)",
+    segInk: "rgb(255, 225, 167)",
+    chipOnFill: "rgb(38, 59, 80)",
+    switchOn: "rgb(55, 79, 99)",
+    knobOnBg: "rgba(0, 0, 0, 0)",
+    knobOnImage: /linear-gradient\(.*rgb\(255, 230, 180\)/,
+    switchOff: "rgb(17, 34, 53)",
+    sheetFill: /rgb\(44, 64, 81\)/,
+    sheetGrain: "grain-fine.png",
     sheetBlur: "none",
-    sheetEdge: "rgba(240, 214, 162, 0.4)",
+    sheetEdge: NONE,
     menuFill: "rgb(30, 48, 66)",
     menuEdge: "rgba(240, 214, 162, 0.4)",
     toast: "rgb(34, 54, 74)",
@@ -225,14 +235,14 @@ for (const skin of ["frosted", "atlas"] as const) {
       ).toMatchObject({
         size: "13px",
         weight: "500",
-        color: "rgb(255, 255, 255)",
+        color: t.segInk,
       });
 
       expect(await look(button(copy.design.chipOn))).toMatchObject({
         h: t.chipH,
         size: "13px",
         color: "rgb(255, 255, 255)",
-        bg: t.thumbFill,
+        bg: t.chipOnFill,
         border: t.goal,
       });
       expect(await look(button(copy.design.chipOff))).toMatchObject({
@@ -258,8 +268,10 @@ for (const skin of ["frosted", "atlas"] as const) {
 
       const sw = page.getByRole("switch", { name: copy.design.switch });
       const inside = sw.locator('[data-slot="sw"]');
-      expect(await look(inside)).toMatchObject({ w: 46, h: 26, bg: t.goal });
-      expect((await look(inside, "::after")).bg).toBe(t.knobOn);
+      expect(await look(inside)).toMatchObject({ w: 46, h: 26, bg: t.switchOn });
+      const knobOn = await look(inside, "::after");
+      expect(knobOn.bg).toBe(t.knobOnBg);
+      expect(knobOn.image).toMatch(t.knobOnImage);
       await sw.click();
       await settled(sw);
       expect((await look(inside)).bg).toBe(t.switchOff);
@@ -290,7 +302,12 @@ for (const skin of ["frosted", "atlas"] as const) {
         blur: t.sheetBlur,
       });
       expect(box.image).toMatch(t.sheetFill);
-      expect(box.image).toContain("grain.png");
+      expect(box.image).toContain(t.sheetGrain);
+      if (skin === "atlas") {
+        expect((await look(sheet(), "::before")).image).toMatch(
+          /linear-gradient\(.*rgb\(255, 225, 166\)/,
+        );
+      }
       expect(await look(sheet().locator('[data-slot="sheet-grab"]'))).toMatchObject({ h: 26 });
       expect(await look(sheet().locator('[data-slot="sheet-grab"] i'))).toMatchObject({
         w: 42,

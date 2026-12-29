@@ -278,6 +278,17 @@ html[data-timing] :is([data-slot="panel"], [data-panel]):not([data-main] *) {
   mask-composite: exclude;
   pointer-events: none;
 }
+/* Celestial Atlas: engraved inner ring struck into the brass disc (#702) */
+[data-skin="atlas"] [data-slot="quick-launch"]::before {
+  inset: var(--sp-2);
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--fab-ring-edge);
+  background: none;
+  box-shadow: var(--fab-ring-sh);
+  -webkit-mask: none;
+  mask: none;
+}
 /* Living Glass one-shot rim glint on tap (leaves center + icon untouched) */
 [data-slot="quick-glint"] {
   position: absolute;

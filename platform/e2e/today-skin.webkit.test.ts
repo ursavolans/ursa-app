@@ -367,7 +367,8 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     "glass-edge",
   ])
     expect(await page.locator(`[data-slot="${slot}"]`).isVisible()).toBe(false);
-  // Engraved lines lie on the grain of the paper, the grain lies on the paper (#678)
+  // Engraved lines lie on fine grain, fine grain lies on top-lit paper (#678, #702)
+  const fabs: Array<{ bg: string; sh: string; ring: string }> = [];
   for (const [path, name] of [
     ["/", "today"],
     ["/projects", "projects"],
@@ -378,12 +379,90 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     const layers = await page
       .locator('[data-main] [data-slot="panel"]')
       .evaluate((el) => getComputedStyle(el).backgroundImage);
-    const order = [`atlas-lines-${name}.svg`, "/art/grain.png", "linear-gradient"].map((layer) =>
-      layers.indexOf(layer),
+    const order = [`atlas-lines-${name}.svg`, "/art/grain-fine.png", "linear-gradient"].map(
+      (layer) => layers.indexOf(layer),
     );
     expect(order[0]).toBeGreaterThanOrEqual(0);
     expect(order).toEqual([...order].sort((a, b) => a - b));
+
+    // Struck brass "+" is identical on every main tab, and active tab has the 2 px brass bar (#702)
+    const chrome = await page.evaluate(() => {
+      const fab = document.querySelector('[data-slot="quick-launch"]')!;
+      const fs = getComputedStyle(fab);
+      const ring = getComputedStyle(fab, "::before");
+      const activeBar = getComputedStyle(
+        document.querySelector('[data-slot="nav"] a[aria-current="page"] span')!,
+        "::after",
+      );
+      const inactiveBar = getComputedStyle(
+        document.querySelector('[data-slot="nav"] a:not([aria-current="page"]) span')!,
+        "::after",
+      );
+      return {
+        fab: { bg: fs.backgroundImage, sh: fs.boxShadow, ring: ring.borderTopColor },
+        barH: activeBar.height,
+        barBg: activeBar.backgroundImage,
+        barOn: activeBar.opacity,
+        barOff: inactiveBar.opacity,
+      };
+    });
+    expect(chrome.fab.bg).toContain("linear-gradient");
+    expect(chrome.fab.sh).not.toBe("none");
+    expect(chrome.fab.ring).not.toBe("rgba(0, 0, 0, 0)");
+    expect(chrome.barH).toBe("2px");
+    expect(chrome.barBg).toContain("linear-gradient");
+    expect(chrome.barOn).toBe("1");
+    expect(chrome.barOff).toBe("0");
+    fabs.push(chrome.fab);
   }
+  expect(fabs[0]).toEqual(fabs[1]);
+  expect(fabs[1]).toEqual(fabs[2]);
+
+  // Bear star halos render warm light over the Bear stars (positive vs negative control)
+  await page.goto(E2E_URL + "/");
+  await page.waitForLoadState("networkidle");
+  expect(await page.locator('[data-art="stars"] > i').count()).toBe(10);
+  const meanRed = async (clip: { x: number; y: number; width: number; height: number }) => {
+    const px = await redChannel(page, clip);
+    return px.reduce((sum, v) => sum + v, 0) / px.length;
+  };
+  const starClip = { x: 140, y: 76, width: 36, height: 36 };
+  const withHalo = await meanRed(starClip);
+  const hideHalo = await page.addStyleTag({ content: '[data-art="stars"] { display: none; }' });
+  const withoutHalo = await meanRed(starClip);
+  await hideHalo.evaluate((el) => el.parentNode?.removeChild(el));
+  expect(withHalo).toBeGreaterThan(withoutHalo + 3);
+
+  // Swift wing shimmer on Projects renders light inside the Swift mask (positive vs negative control)
+  await page.goto(E2E_URL + "/projects");
+  await page.waitForLoadState("networkidle");
+  const swiftClip = { x: 215, y: 20, width: 150, height: 95 };
+  const freezeShimmer = await page.addStyleTag({
+    content:
+      '[data-art="swift-glint"] > i { animation: none !important; transform: translateX(27%) !important; }',
+  });
+  const withShimmer = await meanRed(swiftClip);
+  const hideShimmer = await page.addStyleTag({
+    content: '[data-art="swift-glint"] { display: none; }',
+  });
+  const withoutShimmer = await meanRed(swiftClip);
+  await hideShimmer.evaluate((el) => el.parentNode?.removeChild(el));
+  await freezeShimmer.evaluate((el) => el.parentNode?.removeChild(el));
+  expect(withShimmer).toBeGreaterThan(withoutShimmer + 2);
+
+  // Menu tiles in Atlas carry fine grain and shallow top-lit deboss
+  await page.goto(E2E_URL + "/menu");
+  await page.waitForLoadState("networkidle");
+  const menuTile = await page
+    .locator('[data-slot="menu-grid"] > *')
+    .first()
+    .evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { bg: s.backgroundImage, sh: s.boxShadow };
+    });
+  expect(menuTile.bg).toContain("/art/grain-fine.png");
+  expect(menuTile.sh).toContain("inset");
+
   await pickTheme(page, copy.settings.themeFrosted);
   await page.goto(E2E_URL + "/");
   await page.waitForLoadState("networkidle");
