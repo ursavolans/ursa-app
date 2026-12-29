@@ -36,6 +36,14 @@ afterAll(async () => {
 });
 
 const { subscriptions: subs } = copy;
+const CLOUD_BACKUP = "Cloud backup";
+const DESIGN_SUITE = "Design Suite";
+const VIDEO_STREAM = "Video Stream";
+const EUR_10 = "€10";
+const USD_20 = "$20";
+const COUNTS_LINE = "2 active · 1 trial · 1 paused";
+const ENDS_2_DAYS = "Ends in 2 days";
+const DUE_TRIAL_META = "€15 · Ends in 2 days";
 const press = (name: string | RegExp) =>
   page
     .getByRole("button", { name, exact: typeof name === "string" })
@@ -57,11 +65,11 @@ test("Menu opens Subscriptions; per-currency totals, Trial badge, Mark renewed +
   const ed = page.locator('[data-slot="sub-ed"]');
   await ed.waitFor();
   await sheetSettled(ed);
-  await ed.getByLabel("Service", { exact: true }).fill("Cloud backup");
-  await ed.getByLabel("Price", { exact: true }).fill("120");
-  await ed.getByRole("button", { name: "Yearly", exact: true }).tap();
-  await ed.getByLabel("Next renewal", { exact: true }).fill(IN_20_DAYS);
-  await ed.getByLabel("Payment method (optional)", { exact: true }).fill("Nordea Visa");
+  await ed.getByLabel(subs.fieldService, { exact: true }).fill(CLOUD_BACKUP);
+  await ed.getByLabel(subs.fieldPrice, { exact: true }).fill("120");
+  await ed.getByRole("button", { name: subs.cycleYearly, exact: true }).tap();
+  await ed.getByLabel(subs.fieldRenewal, { exact: true }).fill(IN_20_DAYS);
+  await ed.getByLabel(subs.fieldPayment, { exact: true }).fill("Nordea Visa");
   await press(copy.common.save);
   await closed();
 
@@ -76,20 +84,20 @@ test("Menu opens Subscriptions; per-currency totals, Trial badge, Mark renewed +
 
   // Summary shows €10 and $20 separately (excluding Trial and Paused)
   const summary = page.locator('[data-slot="sub-summary"]');
-  await summary.getByText("€10").waitFor();
-  await summary.getByText("$20").waitFor();
-  await summary.getByText("2 active · 1 trial · 1 paused").waitFor();
+  await summary.getByText(EUR_10).waitFor();
+  await summary.getByText(USD_20).waitFor();
+  await summary.getByText(COUNTS_LINE).waitFor();
 
   // Trial stands first (nearest renewal date) with Trial badge
   const rows = page.locator('[data-slot="sub-list"] [data-slot="sub-row"]');
   expect(await rows.count()).toBe(3);
-  await rows.first().getByText("Design Suite").waitFor();
+  await rows.first().getByText(DESIGN_SUITE).waitFor();
   await rows.first().locator('[data-slot="sub-trial-badge"]').waitFor();
-  await rows.first().getByText("Ends in 2 days").waitFor();
+  await rows.first().getByText(ENDS_2_DAYS).waitFor();
 
   // Paused section expands cleanly
   await press(subs.paused(1));
-  await page.locator('[data-slot="habit-ended"]').getByText("Video Stream").waitFor();
+  await page.locator('[data-slot="habit-ended"]').getByText(VIDEO_STREAM).waitFor();
 
   // Mark renewed advances the date and offers Undo
   await rows.first().tap();
@@ -97,7 +105,7 @@ test("Menu opens Subscriptions; per-currency totals, Trial badge, Mark renewed +
   await sheetSettled(ed);
   await press(subs.markRenewed);
   await closed();
-  await page.getByText(/^Renewed · next /).waitFor();
+  await page.getByText(subs.renewedPattern).waitFor();
   await press(copy.inbox.undo);
   await page.getByText(copy.kinds.restored).waitFor();
 }, 60_000);
@@ -107,11 +115,11 @@ test("Today surfaces gentle reminder for due renewal, tap opens sheet; Search fi
   await page.waitForLoadState("networkidle");
   const due = page.locator('[data-slot="sub-due"]');
   await due.waitFor();
-  await due.getByText("Design Suite").waitFor();
-  await due.getByText("€15 · Ends in 2 days").waitFor();
+  await due.getByText(DESIGN_SUITE).waitFor();
+  await due.getByText(DUE_TRIAL_META).waitFor();
   // Cloud backup (20 days away) and Video Stream (paused) must NOT surface
-  expect(await due.getByText("Cloud backup").count()).toBe(0);
-  expect(await due.getByText("Video Stream").count()).toBe(0);
+  expect(await due.getByText(CLOUD_BACKUP).count()).toBe(0);
+  expect(await due.getByText(VIDEO_STREAM).count()).toBe(0);
 
   // Tapping the reminder opens its edit sheet right over Today
   await due.locator('[data-slot="sub-due-row"]').first().tap();

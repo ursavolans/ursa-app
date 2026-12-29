@@ -1,6 +1,6 @@
 {
-  "id": "e0fbb654-ea25-430a-aebc-64d1812d187b",
-  "prevId": "91413959-30c6-483a-81df-22909afd802c",
+  "id": "4ba22aa9-fefd-4585-a3db-a3ac45f82fef",
+  "prevId": "40a74d66-8cc2-4027-b77e-147c19b71a10",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -3004,12 +3004,11 @@
           "primaryKey": false,
           "notNull": false
         },
-        "price": {
-          "name": "price",
+        "photo_id": {
+          "name": "photo_id",
           "type": "text",
           "primaryKey": false,
-          "notNull": true,
-          "default": "''"
+          "notNull": false
         },
         "url": {
           "name": "url",
