@@ -286,7 +286,7 @@ function Hits({
           : line("Buy now", s.section || null, s.checked && "Bought");
       return (
         <button key={id} type="button" data-slot="search-hit" onClick={() => onShopping(id)}>
-          <Lines title={title} snippet={snippet} caption={line(where, s.price || null)} />
+          <Lines title={title} snippet={snippet} caption={where} />
         </button>
       );
     }

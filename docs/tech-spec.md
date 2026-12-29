@@ -69,7 +69,7 @@ Ursa App runs in `platform/` as a full-stack web application deployed on a singl
 | `project_notes` | Project note feed entries with date, text, and up to six photos (`photo_ids`; `photo_id` holds the first). Undo of a deletion restores the note with its photos |
 | `day_logs` | Timestamped short Today notes (`day`, `time`, `text`); separate from `diary` |
 | `ideas` | Ideas of the Idea catcher: `text` with the title on its first line, `day` it was caught, `grown_kind` (`task`, `project`, `habit`, `note`) with `grown_id` once it has become something, `kept_day` of the last `Keep` |
-| `shopping_items` | Shopping items (`#72`): `list` (`buy` / `wishlist`), `title`, free-form `section` (`Buy now`), `category` (`home` / `stationery` / `clothes` / `craft` / `books` / `courses` / `joy` for `Wishlist`), `checked` and `checked_at`, optional `price`, `url`, `note`, and `order` |
+| `shopping_items` | Shopping items (`#72`): `list` (`buy` / `wishlist`), `title`, free-form `section` (`Buy now`), `category` (`home` / `stationery` / `clothes` / `craft` / `books` / `courses` / `joy` for `Wishlist`), `checked` and `checked_at`, optional `photo_id` (in `ursa.photos`), `url`, `note`, and `order` |
 | `diary` | One row per day (`id = day`); holds **Photo of the day** (`photo_id`), Today **Day state** (`mood_label`, `energy` 1–10), legacy `mood` (1–5), `fav`, and legacy standalone diary text |
 | `sphere_ratings` | Optional `0–10` personal feeling rating per sphere per day (`id = <sphere>_<day>`, #155) |
 | `sphere_period_notes` | Short personal note for a sphere over a week or month period (`id = <sphere>_<from>_<to>`, #545) |

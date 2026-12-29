@@ -1,6 +1,7 @@
-// Wishlist tab (#72): categorized slow wants with optional price, link, note, and 1-tap "→ Buy now".
+// Wishlist tab (#72): categorized slow wants with optional small photo, link, note, and 1-tap "→ Buy now".
 import { useState } from "react";
 import { Icon } from "~/components/icons/icon";
+import { ShopPhoto } from "~/components/shopping/shop-photo";
 import { Chip } from "~/components/ui/chip";
 import { toast } from "~/components/ui/toast";
 import type { Row } from "~/data/collections";
@@ -20,10 +21,12 @@ export function ShoppingWishlistTab({
   rows,
   onEdit,
   onNew,
+  onViewPhoto,
 }: {
   rows: readonly Item[];
   onEdit: (id: string) => void;
   onNew: (category?: WishlistCategory) => void;
+  onViewPhoto: (src: string) => void;
 }) {
   const records = useRecords("shoppingItems");
   const offline = useOffline();
@@ -105,12 +108,14 @@ export function ShoppingWishlistTab({
               {items.map((item) => {
                 const parsed = linkParse(item.url);
                 const metaParts = [
-                  item.price || null,
                   parsed ? linkSite(parsed.href) : null,
                   item.note ? item.note.replace(/\s+/g, " ") : null,
                 ].filter(Boolean);
                 return (
                   <div key={item.id} data-slot="shop-wish-row">
+                    {item.photoId ? (
+                      <ShopPhoto photoId={item.photoId} onView={onViewPhoto} />
+                    ) : null}
                     <button type="button" data-slot="shop-row-body" onClick={() => onEdit(item.id)}>
                       <b>{item.title}</b>
                       {metaParts.length > 0 ? <small>{metaParts.join(" · ")}</small> : null}

@@ -25,6 +25,8 @@ export const WISHLIST_CATEGORY_LABELS: Record<WishlistCategory, string> = {
   joy: "Joy",
 };
 
+export const MAX_SHOPPING_PHOTO_DATA = 320_000;
+
 export type ShoppingItemLike = {
   id: string;
   list: ShoppingList;
@@ -33,7 +35,7 @@ export type ShoppingItemLike = {
   category: WishlistCategory | null;
   checked: boolean;
   checkedAt: Date | null;
-  price: string;
+  photoId: string | null;
   url: string;
   note: string;
   order: number | null;

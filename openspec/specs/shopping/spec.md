@@ -38,15 +38,15 @@ Checking a `Buy now` item SHALL move it to a dimmed `Bought` section at the bott
 - **THEN** `Oat milk` first moves under `Bought`, then disappears with an `Undo` toast that restores it when tapped
 
 ### Requirement: Wishlist organizes wants by category and promotes to Buy now
-`Wishlist` SHALL organize items by category (`Home`, `Stationery`, `Clothes`, `Craft`, `Books`, `Courses`, `Joy`) with optional price, link, and note, and SHALL move any item to `Buy now` in one tap with `Undo`. Source: `docs/product-spec.md` 3.1, `docs/design-spec.md` 6.2.
+`Wishlist` SHALL organize items by category (`Home`, `Stationery`, `Clothes`, `Craft`, `Books`, `Courses`, `Joy`) with optional small photo, link, and note, and SHALL move any item to `Buy now` in one tap with `Undo`. Source: `docs/product-spec.md` 3.1, `docs/design-spec.md` 6.2.
 
 #### Scenario: Moving a wish to Buy now
-- **GIVEN** a `Wishlist` item `Linen apron` in category `Home` with price and link
+- **GIVEN** a `Wishlist` item `Linen apron` in category `Home` with a photo and link
 - **WHEN** `→ Buy now` is tapped
 - **THEN** `Linen apron` moves to `Buy now` keeping its details and an `Undo` toast returns it to `Wishlist` when tapped
 
 ### Requirement: Shopping items can be edited and deleted with Undo
-Tapping a shopping item SHALL open its edit sheet where title, list, section or category, price, link, and note can be updated, or the item can be deleted with `Undo`. Source: `docs/design-spec.md` 6.2.
+Tapping a shopping item SHALL open its edit sheet where title, list, section or category, optional small photo, link, and note can be updated, or the item can be deleted with `Undo`. Source: `docs/design-spec.md` 6.2.
 
 #### Scenario: Deleting an item with Undo
 - **GIVEN** an open shopping item sheet

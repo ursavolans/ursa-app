@@ -205,7 +205,7 @@ describe("shopping item validation (#72)", () => {
         ...ok,
         list: "wishlist",
         category: "home",
-        price: "€35",
+        photoId: "p-1",
         url: "https://example.com/apron",
         note: "Linen, olive green",
       }).success,

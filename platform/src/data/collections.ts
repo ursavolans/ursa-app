@@ -196,7 +196,7 @@ const shoppingItemRecord = createInsertSchema(shoppingItems, {
   category: z.enum(WISHLIST_CATEGORIES).nullable().optional(),
   checked: z.boolean().optional(),
   checkedAt: z.coerce.date().nullable().optional(),
-  price: z.string().max(40).optional(),
+  photoId: recordId.nullable().optional(),
   url: z.string().max(2048).optional(),
   note: text.optional(),
   order: z.number().finite().nullable().optional(),

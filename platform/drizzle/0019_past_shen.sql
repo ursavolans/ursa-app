@@ -9,7 +9,7 @@ CREATE TABLE "ursa"."shopping_items" (
 	"category" text,
 	"checked" boolean DEFAULT false NOT NULL,
 	"checked_at" timestamp with time zone,
-	"price" text DEFAULT '' NOT NULL,
+	"photo_id" text,
 	"url" text DEFAULT '' NOT NULL,
 	"note" text DEFAULT '' NOT NULL,
 	"order" double precision

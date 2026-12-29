@@ -154,6 +154,73 @@
 [data-slot="shop-row"][data-done] [data-slot="shop-row-body"] > small {
   color: var(--row-done);
 }
+[data-slot="shop-row"][data-done] [data-slot="shop-thumb"] {
+  opacity: 0.48;
+}
+
+/* ── Small item photo thumbnail (row & sheet) ── */
+[data-slot="shop-thumb"] {
+  flex: none;
+  display: block;
+  width: var(--btn-l);
+  height: var(--btn-l);
+  margin-right: var(--sp-5);
+  overflow: hidden;
+  border: var(--frame-w) solid var(--card-edge);
+  border-radius: var(--r-xs);
+  background: var(--field-bg);
+}
+[data-slot="shop-thumb"][data-size="sheet"] {
+  width: var(--pj-thumb);
+  height: var(--pj-thumb);
+  margin-right: 0;
+  border-radius: var(--r-ctl);
+}
+[data-slot="shop-thumb"] img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-slot="shop-photo-field"] {
+  margin-bottom: var(--sp-6);
+}
+[data-slot="shop-photo-field"] [data-upload] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  overflow: hidden;
+  width: auto;
+  padding-inline: var(--sp-6);
+}
+[data-slot="shop-photo-field"] [data-upload] input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+[data-slot="shop-photo-row"] {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+}
+[data-slot="shop-photo-acts"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+[data-slot="shop-photo-acts"] [data-slot="button"] {
+  width: auto;
+  padding-inline: var(--sp-6);
+}
+[data-slot="shop-photo-acts"] [data-slot="button"][data-danger] {
+  color: var(--danger);
+}
 
 /* ── Bought section ── */
 [data-slot="shop-bought"] {

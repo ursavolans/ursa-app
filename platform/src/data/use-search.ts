@@ -66,7 +66,7 @@ export function useSearchEntries(): SearchEntry[] {
         kind: "shoppingItems" as const,
         id: s.id,
         title: s.title,
-        text: [s.section, s.category ? WISHLIST_CATEGORY_LABELS[s.category] : "", s.price, s.note]
+        text: [s.section, s.category ? WISHLIST_CATEGORY_LABELS[s.category] : "", s.note]
           .filter(Boolean)
           .join(" "),
         past: s.list === "buy" && s.checked,

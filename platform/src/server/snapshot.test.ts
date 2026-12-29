@@ -149,7 +149,7 @@ const FIXTURE: SnapshotFile = {
         list: "wishlist",
         title: "Linen apron",
         category: "home",
-        price: "€35",
+        photoId: "fx-photo-1",
         url: "https://example.com/apron",
         note: "Olive",
         ...stamps,
@@ -298,7 +298,7 @@ describe.skipIf(!hasDb)("download, erase, and upload", () => {
           list: "wishlist",
           title: "Linen apron",
           category: "home",
-          price: "€35",
+          photoId: "fx-photo-1",
           url: "https://example.com/apron",
           note: "Olive",
         });

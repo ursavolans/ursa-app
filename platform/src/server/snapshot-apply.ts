@@ -533,7 +533,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       category: cat || null,
       checked,
       checkedAt: checked ? stamp(record.checkedAt) : null,
-      price: (str(record.price) ?? "").slice(0, 40),
+      photoId: str(record.photoId),
       url: (str(record.url) ?? "").slice(0, 2048),
       note: (str(record.note) ?? "").slice(0, 10_000),
       order: num(record.order),

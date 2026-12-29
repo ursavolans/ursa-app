@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ListGate } from "~/components/cloud-notice";
 import { Icon } from "~/components/icons/icon";
+import { PhotoViewer } from "~/components/projects/note-photo";
 import { SecondaryScroll, SecondarySky } from "~/components/shell/secondary-sky";
 import { ShoppingBuyTab } from "~/components/shopping/shopping-buy-tab";
 import {
@@ -23,6 +24,7 @@ export function ShoppingScreen() {
   const [tab, setTab] = useState<ShoppingList>("buy");
   const [sheet, setSheet] = useState<ShoppingSheetTarget>(null);
   const [pasteOpen, setPasteOpen] = useState(false);
+  const [viewer, setViewer] = useState<string | null>(null);
 
   return (
     <section aria-label="Shopping" data-sec-page="shopping">
@@ -60,12 +62,14 @@ export function ShoppingScreen() {
                 onEdit={(id) => setSheet({ mode: "edit", id })}
                 onNew={(section) => setSheet({ mode: "new", list: "buy", section })}
                 onPaste={() => setPasteOpen(true)}
+                onViewPhoto={setViewer}
               />
             ) : (
               <ShoppingWishlistTab
                 rows={rows}
                 onEdit={(id) => setSheet({ mode: "edit", id })}
                 onNew={(category) => setSheet({ mode: "new", list: "wishlist", category })}
+                onViewPhoto={setViewer}
               />
             )}
           </ListGate>
@@ -73,6 +77,7 @@ export function ShoppingScreen() {
       </div>
       <ShoppingItemSheet target={sheet} onOpenChange={(o) => !o && setSheet(null)} />
       <ShoppingPasteSheet open={pasteOpen} onOpenChange={setPasteOpen} />
+      <PhotoViewer source={viewer} onClose={() => setViewer(null)} />
     </section>
   );
 }

@@ -303,7 +303,8 @@ export const shoppingItems = ursa.table(
     category: text().$type<WishlistCategory>(),
     checked: boolean().notNull().default(false),
     checkedAt: stamp(),
-    price: text().notNull().default(""),
+    /** Optional small photo (id in `ursa.photos`) so items can be recognized in a store. */
+    photoId: text(),
     url: text().notNull().default(""),
     note: text().notNull().default(""),
     order: doublePrecision(),

@@ -1,6 +1,7 @@
 // Buy now tab (#72): quick add bar, Markdown paste, free-form store sections, and dimmed Bought list.
 import { useState } from "react";
 import { Icon } from "~/components/icons/icon";
+import { ShopPhoto } from "~/components/shopping/shop-photo";
 import { Button, Round } from "~/components/ui/button";
 import { Input } from "~/components/ui/field";
 import { toast } from "~/components/ui/toast";
@@ -17,11 +18,13 @@ export function ShoppingBuyTab({
   onEdit,
   onNew,
   onPaste,
+  onViewPhoto,
 }: {
   rows: readonly Item[];
   onEdit: (id: string) => void;
   onNew: (section?: string) => void;
   onPaste: () => void;
+  onViewPhoto: (src: string) => void;
 }) {
   const records = useRecords("shoppingItems");
   const offline = useOffline();
@@ -139,6 +142,7 @@ export function ShoppingBuyTab({
                 item={item}
                 onToggle={toggle}
                 onEdit={onEdit}
+                onViewPhoto={onViewPhoto}
                 offline={offline}
               />
             ))}
@@ -160,6 +164,7 @@ export function ShoppingBuyTab({
               item={item}
               onToggle={toggle}
               onEdit={onEdit}
+              onViewPhoto={onViewPhoto}
               offline={offline}
               showSection
             />
@@ -174,18 +179,19 @@ function BuyRow({
   item,
   onToggle,
   onEdit,
+  onViewPhoto,
   offline,
   showSection = false,
 }: {
   item: Item;
   onToggle: (item: Item) => void;
   onEdit: (id: string) => void;
+  onViewPhoto: (src: string) => void;
   offline: boolean;
   showSection?: boolean;
 }) {
   const metaParts = [
     showSection && item.section ? item.section : null,
-    item.price || null,
     item.url ? linkSite(item.url) : null,
     item.note ? item.note.replace(/\s+/g, " ") : null,
   ].filter(Boolean);
@@ -208,6 +214,7 @@ function BuyRow({
       >
         <i aria-hidden="true" />
       </button>
+      {item.photoId ? <ShopPhoto photoId={item.photoId} onView={onViewPhoto} /> : null}
       <button type="button" data-slot="shop-row-body" onClick={() => onEdit(item.id)}>
         <b>{item.title}</b>
         {metaParts.length > 0 ? <small>{metaParts.join(" · ")}</small> : null}

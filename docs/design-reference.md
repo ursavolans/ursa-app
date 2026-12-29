@@ -1871,8 +1871,8 @@ Fast checklist for buying now and slow wants for later (owner, 2 Dec, 16 Dec, 29
 
 - **`Buy now`:** inline quick-add field with `+` button; compact action bar (`Paste list`, `+ Item with details`); unchecked items grouped by free-form store section (`General` when mixed with named sections, no heading when all ungrouped), each row with the circular checkbox of [Today](#today); checked items move under dimmed `Bought · N` at the bottom with `Clear bought` and `Undo` (owner, 29 Dec).
 - **`Paste list` sheet:** Markdown textarea where `#`/`##`/`###`, `**Heading**`, and `Heading:` lines become store sections and bullet, numbered, or checkbox lines become `Buy now` items in one step, with a live item and section count preview.
-- **`Wishlist`:** horizontal category filter chips (`All`, `Home`, `Stationery`, `Clothes`, `Craft`, `Books`, `Courses`, `Joy`), `+ Wish`, items grouped by category showing optional price, link host, and note, clickable link icon, and one-tap `→ Buy now` with `Undo`.
-- **Item sheet:** `Cancel`, title (`New item` / `New wish` / `Edit item`), `Save`; fields for name, list switch (`Buy now | Wishlist`), free-form section with chips of existing sections (for `Buy now`) or category chips (for `Wishlist`), optional price, link (with `Open <host> ↗`), and note; edit mode includes `→ Buy now` (on `Wishlist`) and `Delete item` with `Undo`.
+- **`Wishlist`:** horizontal category filter chips (`All`, `Home`, `Stationery`, `Clothes`, `Craft`, `Books`, `Courses`, `Joy`), `+ Wish`, items grouped by category showing optional small thumbnail (tapping opens the photo full-screen), link host, and note, clickable link icon, and one-tap `→ Buy now` with `Undo`.
+- **Item sheet:** `Cancel`, title (`New item` / `New wish` / `Edit item`), `Save`; fields for name, list switch (`Buy now | Wishlist`), free-form section with chips of existing sections (for `Buy now`) or category chips (for `Wishlist`), optional small photo (`Choose photo`, `Replace`, `Remove`), link (with `Open <host> ↗`), and note; edit mode includes `→ Buy now` (on `Wishlist`) and `Delete item` with `Undo`.
 
 ### Search
 
@@ -1892,7 +1892,7 @@ One field over tasks, habits, projects, ideas, shopping items and notes, opened 
 | Place | Text |
 | --- | --- |
 | Sections | `Tasks`, `Habits`, `Projects`, `Ideas` (owner, 26 Dec), `Shopping` (owner, 29 Dec), `Project notes`, `Day notes` |
-| Caption | task: `Done`, the date with the time, the repeat or `No date`, the project; note: the date with the time or the project; idea: `Caught 21 Dec`, or `Grown`; shopping: `Buy now` or `Wishlist`, section or category, `Bought`, price; habit `Archived`; the status of a project that is not in progress |
+| Caption | task: `Done`, the date with the time, the repeat or `No date`, the project; note: the date with the time or the project; idea: `Caught 21 Dec`, or `Grown`; shopping: `Buy now` or `Wishlist`, section or category, `Bought`; habit `Archived`; the status of a project that is not in progress |
 | Before typing | `Tasks, habits, projects, ideas, shopping and notes` 13 in the middle of the panel |
 | No results | `Nothing found` 16 and below it `Try another word or fewer words.` 13 |
 

@@ -282,7 +282,7 @@ export async function loadSnapshot(db: Exec, exportedAt = new Date()): Promise<S
         category: r.category,
         checked: r.checked,
         checkedAt: iso(r.checkedAt),
-        price: r.price,
+        photoId: r.photoId,
         url: r.url,
         note: r.note,
         order: r.order,

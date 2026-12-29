@@ -17,7 +17,7 @@ const item = (overrides: Partial<ShoppingItemLike> = {}): ShoppingItemLike => ({
   category: null,
   checked: false,
   checkedAt: null,
-  price: "",
+  photoId: null,
   url: "",
   note: "",
   order: null,

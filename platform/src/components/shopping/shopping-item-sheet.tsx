@@ -1,5 +1,10 @@
-// Sheet for creating or editing a Shopping item (#72): works for both Buy now and Wishlist.
+// Sheet for creating or editing a Shopping item (#72): works for both Buy now and Wishlist,
+// with optional small photo, link, and note.
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
+import { Icon } from "~/components/icons/icon";
+import { PhotoViewer } from "~/components/projects/note-photo";
+import { ShopPhoto } from "~/components/shopping/shop-photo";
 import { Button } from "~/components/ui/button";
 import { Chip } from "~/components/ui/chip";
 import { Field, Input, Textarea } from "~/components/ui/field";
@@ -8,11 +13,14 @@ import { FormHead, SheetBody, SheetFrame } from "~/components/ui/sheet";
 import { SaveErrorStrip } from "~/components/ui/state";
 import { toast } from "~/components/ui/toast";
 import { useSheetSave } from "~/components/ui/use-sheet-save";
+import { retireShoppingPhotoFn, saveShoppingPhotoFn } from "~/data/shopping-photo-fns";
 import { useCollection, useRecords } from "~/data/use-data";
+import { shrinkCover } from "~/lib/cover";
 import { draftStore } from "~/lib/drafts";
 import { newId } from "~/lib/id";
 import { linkParse, linkSite } from "~/lib/links";
 import {
+  MAX_SHOPPING_PHOTO_DATA,
   type ShoppingList,
   WISHLIST_CATEGORIES,
   WISHLIST_CATEGORY_LABELS,
@@ -32,7 +40,8 @@ type ItemDraft = {
   list: ShoppingList;
   section: string;
   category: WishlistCategory | null;
-  price: string;
+  photoId: string | null;
+  photoData?: string;
   url: string;
   note: string;
 };
@@ -76,6 +85,7 @@ function ShoppingItemForm({
   target: NonNullable<ShoppingSheetTarget>;
   onClose: () => void;
 }) {
+  const qc = useQueryClient();
   const rows = useCollection("shoppingItems").data ?? [];
   const records = useRecords("shoppingItems");
   const editId = target.mode === "edit" ? target.id : null;
@@ -94,7 +104,7 @@ function ShoppingItemForm({
         list: editing.list,
         section: editing.section,
         category: editing.category,
-        price: editing.price,
+        photoId: editing.photoId ?? null,
         url: editing.url,
         note: editing.note,
       };
@@ -104,7 +114,7 @@ function ShoppingItemForm({
       list: target.mode === "new" ? target.list : "buy",
       section: target.mode === "new" ? (target.section ?? "") : "",
       category: target.mode === "new" ? (target.category ?? null) : null,
-      price: "",
+      photoId: null,
       url: "",
       note: "",
     };
@@ -112,6 +122,8 @@ function ShoppingItemForm({
 
   const [form, setForm] = useState<ItemDraft>(initial);
   const [dirty, setDirty] = useState(() => drafts.has(draftKey));
+  const [pickingPhoto, setPickingPhoto] = useState(false);
+  const [viewer, setViewer] = useState<string | null>(null);
   const finished = useRef(false);
   const [madeId] = useState(newId);
 
@@ -137,6 +149,21 @@ function ShoppingItemForm({
   const parsedUrl = linkParse(form.url);
   const urlInvalid = form.url.trim().length > 0 && !parsedUrl;
 
+  const onPhotoFile = async (file: File | undefined) => {
+    if (!file || pickingPhoto) return;
+    setPickingPhoto(true);
+    try {
+      const data = await shrinkCover(file);
+      if (data.length > MAX_SHOPPING_PHOTO_DATA) throw new Error("large-photo");
+      patch({ photoId: newId(), photoData: data });
+    } catch (error) {
+      console.error("shopping-photo:", error instanceof Error ? error.message : "read");
+      toast("Could not compress photo");
+    } finally {
+      setPickingPhoto(false);
+    }
+  };
+
   const buildPayload = (listOverride?: ShoppingList) => {
     const list = listOverride ?? form.list;
     const isSwitchingToBuy = editing ? editing.list !== "buy" && list === "buy" : list === "buy";
@@ -148,17 +175,42 @@ function ShoppingItemForm({
       category: form.category,
       checked: isSwitchingToBuy ? false : (editing?.checked ?? false),
       checkedAt: isSwitchingToBuy ? null : (editing?.checkedAt ?? null),
-      price: form.price.trim().slice(0, 40),
+      photoId: form.photoId,
       url: parsedUrl ? parsedUrl.href : "",
       note: form.note.trim(),
       order: isSwitchingToBuy ? nextBuyOrder(rows) : (editing?.order ?? null),
     };
   };
 
+  const persistItem = async (listOverride?: ShoppingList) => {
+    const payload = buildPayload(listOverride);
+    const oldPhotoId = editing?.photoId ?? null;
+    const uploadedId = form.photoId;
+    const uploadedData = form.photoData;
+
+    const ok = await sheetSave.run(async () => {
+      if (uploadedId && uploadedData) {
+        try {
+          await saveShoppingPhotoFn({ data: { id: uploadedId, data: uploadedData } });
+          qc.setQueryData(["shopping-photo", uploadedId], uploadedData);
+        } catch {
+          return false;
+        }
+      }
+      return records.saveAsync(payload, { silent: true });
+    });
+    if (!ok) return null;
+
+    if (oldPhotoId && oldPhotoId !== payload.photoId) {
+      void retireShoppingPhotoFn({ data: { id: oldPhotoId } }).catch(() => {});
+    }
+    return payload;
+  };
+
   const onSave = async () => {
-    if (!titleTrim || urlInvalid) return;
-    const payload = buildPayload();
-    if (!(await sheetSave.run(() => records.saveAsync(payload, { silent: true })))) return;
+    if (!titleTrim || urlInvalid || pickingPhoto) return;
+    const payload = await persistItem();
+    if (!payload) return;
     toast(
       editing
         ? "Item updated"
@@ -170,10 +222,10 @@ function ShoppingItemForm({
   };
 
   const onPromote = async () => {
-    if (!editing || !titleTrim || urlInvalid) return;
+    if (!editing || !titleTrim || urlInvalid || pickingPhoto) return;
     const prevList = editing.list;
-    const payload = buildPayload("buy");
-    if (!(await sheetSave.run(() => records.saveAsync(payload, { silent: true })))) return;
+    const payload = await persistItem("buy");
+    if (!payload) return;
     finish();
     toast("Moved to Buy now", {
       action: {
@@ -204,13 +256,33 @@ function ShoppingItemForm({
 
   const heading = editing ? "Edit item" : form.list === "wishlist" ? "New wish" : "New item";
 
+  const photoPicker = (label: string) => (
+    <Button asChild variant="ghost">
+      <label data-upload="" aria-disabled={pickingPhoto || sheetSave.busy || undefined}>
+        <Icon name="camera" size={18} />
+        <span>{pickingPhoto ? "Preparing…" : label}</span>
+        <input
+          type="file"
+          accept="image/*"
+          disabled={pickingPhoto || sheetSave.busy}
+          aria-label="Upload item photo"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            void onPhotoFile(file);
+          }}
+        />
+      </label>
+    </Button>
+  );
+
   return (
     <div data-slot="shop-ed" className="flex min-h-0 flex-1 flex-col">
       <FormHead
         title={heading}
         onCancel={finish}
         onSave={() => void onSave()}
-        disabled={!titleTrim || urlInvalid || sheetSave.busy}
+        disabled={!titleTrim || urlInvalid || pickingPhoto || sheetSave.busy}
       />
       <SheetBody>
         {sheetSave.failed ? <SaveErrorStrip /> : null}
@@ -276,14 +348,32 @@ function ShoppingItemForm({
             </div>
           </div>
         )}
-        <Field label="Price (optional)">
-          <Input
-            maxLength={40}
-            placeholder="e.g. €35"
-            value={form.price}
-            onChange={(e) => patch({ price: e.target.value })}
-          />
-        </Field>
+        <div data-slot="shop-photo-field">
+          <span data-slot="shop-field-label">Photo (optional)</span>
+          {form.photoId ? (
+            <div data-slot="shop-photo-row">
+              <ShopPhoto
+                photoId={form.photoId}
+                data={form.photoData}
+                size="sheet"
+                onView={setViewer}
+              />
+              <div data-slot="shop-photo-acts">
+                {photoPicker("Replace")}
+                <Button
+                  variant="ghost"
+                  data-danger=""
+                  disabled={pickingPhoto || sheetSave.busy}
+                  onClick={() => patch({ photoId: null, photoData: undefined })}
+                >
+                  Remove
+                </Button>
+              </div>
+            </div>
+          ) : (
+            photoPicker("Choose photo")
+          )}
+        </div>
         <Field
           label="Link (optional)"
           error={urlInvalid ? "Enter an http:// or https:// address." : undefined}
@@ -321,7 +411,7 @@ function ShoppingItemForm({
           <div data-slot="shop-ed-promote">
             <Button
               variant="ghost"
-              disabled={!titleTrim || urlInvalid || sheetSave.busy}
+              disabled={!titleTrim || urlInvalid || pickingPhoto || sheetSave.busy}
               onClick={() => void onPromote()}
             >
               → Buy now
@@ -334,6 +424,7 @@ function ShoppingItemForm({
           </button>
         ) : null}
       </SheetBody>
+      <PhotoViewer source={viewer} onClose={() => setViewer(null)} />
     </div>
   );
 }
