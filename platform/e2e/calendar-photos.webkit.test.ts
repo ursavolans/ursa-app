@@ -24,7 +24,7 @@ const PHOTOS: [Day, number][] = [
   [SECOND, 60],
 ];
 const NOTE =
-  "Fictitious frosty walk by the lake, then a very long line about nothing in particular that never fits into the preview";
+  "Fictitious frosty walk by the lake, then a very long line about nothing in particular, and one more about the same, that never fits into the preview";
 const UPLOAD = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGN4/+IOSYhhVMOohuGrAQBsDrMf9OsywwAAAABJRU5ErkJggg==",
   "base64",
@@ -43,7 +43,7 @@ async function clean() {
 beforeAll(async () => {
   await clean();
   for (const [day, red] of PHOTOS) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="60" height="90"><rect width="60" height="90" fill="rgb(${red},40,30)"/></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900"><rect width="600" height="900" fill="rgb(${red},40,30)"/></svg>`;
     const data = `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
     await db`insert into ursa.photos (id, data) values (${`cal770-${day}`}, ${data})`;
     await db`insert into ursa.diary (id, day, photo_id, mood_label, energy)
@@ -91,7 +91,7 @@ test("the calendar opens with the selected day in the preview", async () => {
 test("a photo fills its card and is not dimmed; a day without one is a quiet card", async () => {
   await card(FIRST).locator('[data-slot="day-photo"]').waitFor();
   const box = (await card(FIRST).boundingBox())!;
-  expect(box.height).toBeGreaterThan(box.width);
+  expect(Math.abs(box.height - box.width)).toBeLessThan(0.5);
   // The middle and the lower corners of the card, away from the plate with the number
   for (const [x, y] of [
     [0.5, 0.5],
@@ -116,7 +116,7 @@ test("the first tap shows the day in the preview, the second opens it on Today",
   await previews(FIRST);
   expect(await cal().count()).toBe(1);
   expect(await preview().textContent()).toContain("Calm · 7 / 10");
-  // The first note of the day, cut after two lines
+  // The first note of the day, cut after three lines
   const note = preview().locator('[data-slot="cal-pv-note"]');
   expect(await note.textContent()).toBe(NOTE);
   expect(await note.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
@@ -176,17 +176,47 @@ test("the preview keeps its height and its buttons in place without a photo", as
   await card(PLAIN).tap();
   await previews(PLAIN);
   expect(await places()).toEqual(withPhoto);
+  // The preview takes the whole foot of the screen, from edge to edge
+  expect(withPhoto.preview.x).toBe(0);
+  expect(withPhoto.preview.width).toBe(390);
+  expect(withPhoto.preview.y + withPhoto.preview.height).toBeGreaterThanOrEqual(844);
   await preview().getByRole("button", { name: copy.calendar.newPhoto }).waitFor();
 }, 30_000);
 
-test("a tap on the photo opens it large", async () => {
+test("the photo grows out of the preview into the middle of the screen and goes back", async () => {
   await card(FIRST).tap();
+  await previews(FIRST);
+  const small = (await preview().locator('[data-slot="cal-pv-photo"]').boundingBox())!;
+  // Slow enough to be caught on the way
+  const slow = await page.addStyleTag({
+    content: '[data-slot="dayphoto-view"] > img { transition-duration: 3s !important; }',
+  });
   await press(copy.calendar.openPhoto);
-  const viewer = page.locator('[data-slot="project-photo-viewer"]');
-  await viewer.locator("img").waitFor();
-  await page.keyboard.press("Escape");
-  await viewer.waitFor({ state: "detached" });
+  const view = page.locator('[data-slot="dayphoto-view"]');
+  const picture = view.locator("img");
+  await page.locator('[data-slot="dayphoto-view"][data-phase="open"]').waitFor();
+  const middle = (box: { x: number; width: number; y: number; height: number }) => ({
+    x: box.x + box.width / 2,
+    y: box.y + box.height / 2,
+  });
+  const moving = (await picture.boundingBox())!;
+  await slow.evaluate((el) => (el as HTMLElement).remove());
+  // The transition that runs keeps its length
+  await page.waitForFunction(
+    () => document.querySelector('[data-slot="dayphoto-view"] > img')!.getAnimations().length === 0,
+  );
+  const large = (await picture.boundingBox())!;
+  expect(middle(moving).y).toBeLessThan(middle(small).y + 1);
+  expect(middle(moving).y).toBeGreaterThan(middle(large).y);
+  expect(moving.width).toBeLessThan(large.width);
+  expect(Math.abs(middle(large).x - 195)).toBeLessThan(1);
+  expect(await page.locator('[data-slot="sheet"]').count()).toBe(0);
+
+  // A tap on the photo closes it, the calendar stays
+  await page.touchscreen.tap(middle(large).x, middle(large).y);
+  await view.waitFor({ state: "detached" });
   expect(await cal().count()).toBe(1);
+  await previews(FIRST);
 }, 30_000);
 
 test("the slot adds a photo to the day of the preview", async () => {
@@ -199,20 +229,19 @@ test("the slot adds a photo to the day of the preview", async () => {
     mimeType: "image/png",
     buffer: UPLOAD,
   });
-  await sheet.locator('[data-slot="dayphoto-frame"] img').waitFor();
-  await page.keyboard.press("Escape");
   await sheet.waitFor({ state: "detached" });
   await card(PLAIN).locator('[data-slot="day-photo"]').waitFor();
   await preview().getByRole("button", { name: copy.calendar.openPhoto }).waitFor();
 }, 30_000);
 
-test("a month without photos has lower rows", async () => {
+test("the days of a month without photos are the same squares", async () => {
   const quiet = `${addMonths(month, 1)}-15`;
   await cal()
     .locator(`[data-slot="cal-month"][data-month="${monthOf(quiet)}"]`)
     .scrollIntoViewIfNeeded();
   await card(quiet).waitFor();
-  const low = (await card(quiet).boundingBox())!.height;
-  expect(low).toBeLessThan((await card(FIRST).boundingBox())!.height);
+  const plain = (await card(quiet).boundingBox())!;
+  expect(Math.abs(plain.height - plain.width)).toBeLessThan(0.5);
+  expect(plain.height).toBeCloseTo((await card(SECOND).boundingBox())!.height, 0);
   expect(app.errors).toEqual([]);
 }, 30_000);

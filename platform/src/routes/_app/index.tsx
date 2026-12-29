@@ -3,7 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { Calendar, useCalendarSlide } from "~/components/today/calendar";
 import { DayLogSheet, TaskSheet } from "~/components/today/entry-sheet";
 import { DayLogs, type DayLogTarget } from "~/components/today/day-logs";
-import { DayPhotoSheet } from "~/components/today/day-photo-sheet";
+import { DayPhoto } from "~/components/today/day-photo";
 import { DayStrip } from "~/components/today/day-strip";
 import { DaySummary } from "~/components/today/day-summary";
 import { GroupModes, useDayFilter } from "~/components/today/group-modes";
@@ -62,7 +62,7 @@ function Today() {
   const [motionNonce, setMotionNonce] = useState(0);
   const [sheet, setSheet] = useState<TaskSheetTarget>(null);
   const [noteSheet, setNoteSheet] = useState<DayLogTarget>(null);
-  const [photoSheetDay, setPhotoSheetDay] = useState<Day | null>(null);
+  const [photoDay, setPhotoDay] = useState<Day | null>(null);
   const [habitMark, setHabitMark] = useState<HabitDayTarget>(null);
   const [subSheetId, setSubSheetId] = useState<string | null>(null);
   const [inboxOpen, setInboxOpen] = useState(false);
@@ -186,7 +186,7 @@ function Today() {
               habitMarks={board.habitMarksById}
               projects={board.projects}
               spheres={board.spheres}
-              onOpenPhoto={() => setPhotoSheetDay(selected)}
+              onOpenPhoto={() => setPhotoDay(selected)}
             />
           }
           bar={
@@ -255,7 +255,7 @@ function Today() {
         <InboxSheet open={inboxOpen} onOpenChange={setInboxOpen} onOpenTask={openInboxEdit} />
         <TaskSheet target={sheet} onOpenChange={(o) => !o && setSheet(null)} onTop={inboxOpen} />
         <DayLogSheet target={noteSheet} onOpenChange={(o) => !o && setNoteSheet(null)} />
-        <DayPhotoSheet day={photoSheetDay} onOpenChange={(o) => !o && setPhotoSheetDay(null)} />
+        <DayPhoto day={photoDay} onClose={() => setPhotoDay(null)} />
         <HabitDaySheet
           target={habitMark}
           marks={board.habitMarksById}
@@ -275,7 +275,7 @@ function Today() {
           projects={board.projects}
           onPick={pickCalendarDay}
           onToday={() => selectDay(now, { pop: true })}
-          onNewPhoto={setPhotoSheetDay}
+          onPhoto={setPhotoDay}
         />
       </section>
     </>

@@ -62,7 +62,6 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 24 Dec | A new task from a project opens the task sheet with the project and its spheres chosen and without a date |
 | 24 Dec | With several timers a small arrow stands beside the time on the panel; a tap on the title opens their list |
 | 24 Dec | The look of the calendar, notes, the note editor and the sheet of the photo of the day in both themes |
-| 24 Dec | In its sheet the photo of the day takes up to 45 % of the screen height |
 | 24 Dec | The `Day notes` block with `+ Note` always closes the list on Today, also without notes |
 | 24 Dec | The note editor has `Cancel` on the left, as the task sheet |
 | 24 Dec | The look of all habits and of the habit form in both themes |
@@ -114,6 +113,8 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 28 Dec | Spheres, Frosted Light (owner, translated) — “The entire compact Frosted Light summary with its dimensions, expansion, data and waves. Leave the list and the sphere page as they are.” “Let’s keep only the waves connected to the constellation — the stars and the constellation — and make them all softer.” “And centre them correctly.” See [Compact Stars](#compact-stars). |
 | 28 Dec | Quick entry, both themes — “Option 2, the idea and Inbox are fine” (owner, translated, after mockups on the running interface). `+` has four places in one row, only the main one a light pill and the others without a frame; `From Inbox ›` stands at the end of the day instead of the icon in the header; `+ Idea` stands beside the first heading of the Idea catcher. It replaces the three buttons of `+` |
 | 29 Dec | Calendar, both themes — “1 the cards, and 4 the preview at the bottom” and “Quiet cards and the slot plus photo” (owner, translated, after an interactive study). Photo cards in the month and a preview of a day; see [Calendar](#calendar). |
+| 29 Dec | Calendar, both themes — square days, no lower rows in months without photos, earlier and later months, a clear boundary between years, and a larger preview of a day (owner, translated, after using the build); see [Calendar](#calendar). |
+| 29 Dec | Photo of the day — “not as a sheet, but opening softly in the middle of the screen” (owner, translated); see [Photo of the day](#photo-of-the-day). |
 
 ## How to read the tables
 
@@ -550,7 +551,7 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 | Date | the month [calendar](#calendar) |
 | `From Inbox ›` | the [Inbox](#inbox) sheet |
 | Day of the strip | that day; a swipe moves by a whole week |
-| Photo or `+ Photo` | the sheet of the [photo of the day](#photo-of-the-day); a photo is replaced and removed only here |
+| Photo or `+ Photo` | the [photo of the day](#photo-of-the-day) in the middle of the screen, or the sheet that asks for one |
 | Mood and energy | the sheet of the day state |
 | Grouping icon | switches at once, the list keeps its place in each grouping |
 | Checkbox | done, the row stays where it is |
@@ -1740,8 +1741,9 @@ The whole-screen month calendar, opened from the date on Today. The theme mockup
 | Weekday initials | y 100 (proposed), 12/17.5, Monday first, above the columns |
 | Panel | top 128 (proposed; 82 before the switch: owner, 24 Dec), down to the edge of the screen; months start 20 below its top |
 | Month | name 19/21 at x 20, 8 to the first week, 22 after the last one |
-| Columns | seven equal, from x 8 to x 382, gap 4; gap of the weeks 5 |
-| Day | card 50 × 62, the whole of it is the touch area; radius F 10, A 6. In a month without any photo 50 × 42 |
+| New year | over January the number of the year, 32 in the display font and the main text color, at x 20, with a line 1 px from 12 after it to the edge of the panel; 36 above it and 40 to the name of the month (proposed) |
+| Columns | seven equal, from x 8 to x 382; gap 4 between the columns and between the weeks |
+| Day | square card 50 × 50 in every month, the whole of it is the touch area; radius F 10, A 6 (owner, 29 Dec 2026) |
 | Number | 11.5/14 w500 at 5 × 4 from the corner; on a plate 17 × 16, radius 5, 3 from the corner, 10 w600 |
 
 **States of a day**
@@ -1756,16 +1758,18 @@ The whole-screen month calendar, opened from the date on Today. The theme mockup
 - Today that is also in the preview looks as the day of the preview.
 - The name of the current month is in the main text color (F w500), the other names in the accent color (F w300).
 
-**Preview of a day** (owner, 29 Dec 2026). A foot of the panel, a little darker, under a hairline that fades at its ends (F) or an even one (A). On it a card of the theme, 12 from the sides, 10 from the top, 14 from the bottom or the safe area when it is larger; radius F 16, A 10; padding 10.
+**Preview of a day** (owner, 29 Dec 2026). The foot of the panel from edge to edge, without a card of its own, a little darker, under a hairline that fades at its ends (F) or an even one (A). Padding 16, at the bottom 20 or the safe area when it is larger. The sizes are those of the larger preview the owner drew on a screenshot; the exact numbers are (proposed).
 
 | Element | Geometry and text |
 | --- | --- |
-| Photo | 118 × 118, radius F 12, A 7. Without a photo the dashed slot `+ Photo` of the same size and in the colors of the slot in the day summary, so the preview never changes its height |
-| Date | `20 Dec · Sun`, 16.5 in the display font |
-| State | `Calm · 8 / 10`, 12, second text color; `No mood yet` |
-| Note | the first note of the day, 12, main text, up to two lines; none without a note |
-| Facts | 11, third text color: a past day `3 tasks · 4 habits`, today `1 of 3 done · 2 habits`, later days `3 tasks` or `Nothing planned` |
-| Buttons | at the foot, in the same place for every day: `Open day ›` 12.5 w600 in the accent color on the left, two round arrows 26 on the right, 44 high to the finger |
+| Photo | 160 × 160, on narrow phones 40 % of the width, radius F 12, A 7; 16 to the text. Without a photo the dashed slot `+ Photo` of the same size and in the colors of the slot in the day summary, so the preview never changes its height |
+| Date | `20 Dec · Sun`, 19 in the display font |
+| State | `Calm · 8 / 10`, 14, second text color; `No mood yet` |
+| Note | the first note of the day, 14, main text, up to three lines, on phones up to 375 px wide two; none without a note |
+| Facts | 12, third text color: a past day `3 tasks · 4 habits`, today `1 of 3 done · 2 habits`, later days `3 tasks` or `Nothing planned` |
+| Buttons | at the foot, in the same place for every day: `Open day ›` 14 w600 in the accent color on the left, two round arrows 32 on the right, 44 high to the finger |
+
+On phones up to 345 px wide the texts of 14 are 12.
 
 **Taps and behavior**
 
@@ -1774,14 +1778,14 @@ The whole-screen month calendar, opened from the date on Today. The theme mockup
 | Day | the preview shows it; the calendar stays |
 | The day of the preview again, `Open day` | the calendar closes, Today shows that day |
 | Arrows | the previous and the next day with a photo; past the last one they start over. The months scroll when the card of that day is out of view |
-| Photo in the preview | opens large over the screen |
+| Photo in the preview | the [photo of the day](#photo-of-the-day) in the middle of the screen |
 | `+ Photo` | the sheet [Photo of the day](#photo-of-the-day) for that day |
 | `Today` | selects today and scrolls to it; the calendar stays open |
 | `Close` | closes, the day does not change |
 
 - Opens with the month of the selected day at the top.
 - Opens in the view used last, in `Month` after a reload (proposed).
-- The months run from the first month with a record to 12 months ahead of today (owner, 24 Dec).
+- The months run both ways from today, past the first record and past the next year (owner, 29 Dec 2026): whole years, two before and two after the present one, more when a record is older (proposed).
 
 **Week** (all values proposed; the content is that of `docs/design-spec.md` 3.3). In the place of the initials stands the week with two arrows, under it seven cards one under another.
 
@@ -1803,7 +1807,7 @@ The whole-screen month calendar, opened from the date on Today. The theme mockup
 
 **Motion.** Today moves to the right and the calendar comes in from the left, 320 ms, `cubic-bezier(.22, 1, .36, 1)`; closing runs back (owner, 24 Dec). A pressed day shrinks to .95 in 140 ms, the photo of the preview to .96. With Reduce Motion the screens change at once.
 
-**Phones.** Text, the height of the cards and the preview keep their size, the cards get narrower: 40 at 320, 46 at 360, 52 at 402. On a screen too short for the whole month the calendar opens lower, with the week of the day in view.
+**Phones.** Text and the preview keep their size, the cards stay square: 40 at 320, 46 at 360, 52 at 402. On a screen too short for the whole month the calendar opens lower, with the week of the day in view.
 
 ### Notes
 
@@ -1954,19 +1958,31 @@ A sheet for one note of a day: time and text, nothing else. Opened by a tap on a
 
 ### Photo of the day
 
-A sheet with the one photo of the selected day, opened from the photo or `+ Photo` in the day summary and from `+ Photo` in the preview of the [Calendar](#calendar). This sheet is the only place where the photo is added, replaced or removed.
+The one photo of a day, opened from the day summary and from the preview of the [Calendar](#calendar). A day with a photo shows it in the middle of the screen (owner, 29 Dec 2026), a day without one opens a sheet that asks for it. Only here the photo is added, replaced or removed.
+
+**The photo in the middle of the screen**
+
+| Element | Geometry |
+| --- | --- |
+| Ground | the screen under it darkened by `--photo-scrim`, as under every large photo |
+| Photo | whole, in its own proportions, 16 from the edges and the safe areas at most; r F 14 · A 10 |
+| `Replace photo`, `Remove` | two secondary buttons under the photo, 16 below it, together at most 350 wide, 44 tall, gap 8, text 14; the first with a camera icon 18, the second in the attention color |
+
+- **Motion** (timing proposed). The photo grows out of the small one that was tapped into its place in 420 ms, `cubic-bezier(.22, 1, .36, 1)`, and opens from the square to its own proportions; the ground darkens in 320 ms and the buttons come last. Closing runs back into the small photo in 320 ms, also from halfway. A removed photo fades where it is. With Reduce Motion it is there at once.
+- A tap anywhere except the buttons closes it.
+- `Replace photo` opens the photo picker of the phone; the new photo takes the place of the old one, toast `Photo saved`.
+- `Remove` closes the photo; toast `Photo removed` with `Undo`, which brings the same photo back.
+- On phones up to 345 px wide the texts of the two buttons stay in one line. The photo has no caption and nothing is read from it.
+
+**The sheet of a day without a photo**
 
 | Element | Geometry |
 | --- | --- |
 | Title, close button | 22 in a row 44 tall; 32 × 32 (owner, 24 Dec) |
-| Photo | whole, in its own proportions, in the middle; at most 350 wide and 45 % of the screen tall (owner, 24 Dec; drawn at most 24 %); 10 below the title row, 12 above the buttons; r F 14 · A 10 |
-| `Replace photo`, `Remove` | two secondary buttons, 171 × 44, gap 8, text 14; the first with a camera icon 18, the second in the attention color |
-| Without a photo | text 14/20, then one button `Choose photo` with the camera icon, 350 × 44, 14 below |
+| Text and button | text 14/20, then one button `Choose photo` with the camera icon, 350 × 44, 14 below |
 
-- Text without a photo: `One photo for Sat, 19 Dec. It is shown in the day circle and the day summary.` (owner, 24 Dec; shortened from the layout). The photo has no caption and nothing is read from it.
-- `Choose photo` and `Replace photo` open the photo picker of the phone. After the choice the sheet shows the new photo and a toast says `Photo saved`.
-- `Remove` closes the sheet; toast `Photo removed` with `Undo`, which brings the same photo back.
-- The outline of the photo is that of the photo in the summary, see [Edges and shadows of parts](#edges-and-shadows-of-parts). On phones up to 345 px wide the texts of the two buttons stay in one line.
+- Text: `One photo for Sat, 19 Dec. It is shown in the day circle and the day summary.` (owner, 24 Dec; shortened from the layout).
+- `Choose photo` opens the photo picker of the phone. After the choice the sheet closes, the photo stands in the place of `+ Photo`, and a toast says `Photo saved`.
 
 ### All habits
 

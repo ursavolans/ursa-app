@@ -264,8 +264,8 @@ test("a month day has no plan dot, even when it has plans", async () => {
   }
 }, 30_000);
 
-test("a day in the past with a done task gives the range its first month; the strip keeps its dot", async () => {
-  const past = addDays(today(), -40);
+test("an old day with a done task brings its whole year into the feed; the strip keeps its dot", async () => {
+  const past = `${Number(today().slice(0, 4)) - 3}-05-07`;
   const db = postgres(process.env.DATABASE_URL ?? "", { max: 1, onnotice: () => {} });
   await db`insert into ursa.tasks (id, title, date, status, done_at)
     values ('cal-past-done', 'Calendar e2e past task', ${past}, 'done', now())`;
@@ -278,7 +278,7 @@ test("a day in the past with a done task gives the range its first month; the st
     await calDay(past).waitFor();
     expect(await calDay(past).locator('[data-slot="cal-dot"]').count()).toBe(0);
     expect(await page.locator('[data-slot="cal-month"]').first().getAttribute("data-month")).toBe(
-      monthOf(past),
+      `${past.slice(0, 4)}-01`,
     );
     // The strip on Today still marks a past planned day
     await calDay(past).tap();
@@ -312,16 +312,29 @@ test("Today selects today and scrolls to it, the calendar stays; Close changes n
   await page.locator('[data-slot="days"] [data-slot="day"].today.sel').waitFor();
 }, 30_000);
 
-test("feed: from earliest task month to +12, distant months render on scroll without a jump", async () => {
+test("feed: two whole years before and after this one, distant months render on scroll without a jump", async () => {
   const now = today();
-  const last = addMonths(monthOf(now), 12);
+  const year = Number(now.slice(0, 4));
+  const last = `${year + 2}-12`;
+  await page.reload(); // The old task of the test above is gone
+  await page.waitForLoadState("networkidle");
   await dateBtn().tap();
   await waitOpened();
   const months = await page
     .locator('[data-slot="cal-month"]')
     .evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.month!));
   expect(months.at(-1)).toBe(last);
-  expect(months[0]! <= monthOf(now)).toBe(true);
+  expect(months[0]).toBe(`${year - 2}-01`);
+  // Every January stands under the number of its year
+  const years = await page
+    .locator('[data-slot="cal-month"] [data-slot="cal-year"]')
+    .allTextContents();
+  expect(years).toEqual([-2, -1, 0, 1, 2].map((n) => String(year + n)));
+  expect(
+    await monthBlock(`${year + 1}-01`)
+      .locator('[data-slot="cal-year"]')
+      .count(),
+  ).toBe(1);
 
   // Distant month is still a placeholder without buttons, yet already has full height
   const far = monthBlock(last);

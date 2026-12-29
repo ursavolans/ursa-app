@@ -2,9 +2,9 @@
 // Two views: Month, below, and Week (week-overview.tsx, #474).
 // A day of the month is a card with its photo (month-day.tsx, #770). A tap shows the day in the preview
 // at the bottom (day-preview.tsx), a second one opens it on Today; "Today" selects today and stays;
-// "Close" changes nothing. Months without a photo have lower rows.
-// Months form one vertical list opening on the month of the selected day, from the first month with
-// a record to 12 months ahead. Days render as you scroll: distant months keep an empty placeholder
+// "Close" changes nothing.
+// Months form one vertical list opening on the month of the selected day: whole years, each under its
+// own heading (#776). Days render as you scroll: distant months keep an empty placeholder
 // of the same height, so the list never jumps.
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -32,6 +32,9 @@ const LEAVE_FALLBACK_MS = 500;
 
 /** The feed fades at its edges (--sec-fade): a card under the fade is not in view. */
 const FEED_FADE = 18;
+
+/** Screens above and below the visible one whose days are drawn: a quick flick must not show empty months. */
+const DRAW_AHEAD = 2;
 
 const reducedMotion = () =>
   typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -80,7 +83,7 @@ export function Calendar({
   projects,
   onPick,
   onToday,
-  onNewPhoto,
+  onPhoto,
 }: {
   slide: CalendarSlide;
   selected: Day;
@@ -89,8 +92,8 @@ export function Calendar({
   projects: ReadonlyMap<string, BoardProject>;
   onPick: (day: Day) => void;
   onToday: () => void;
-  /** The sheet that adds the photo of a day */
-  onNewPhoto: (day: Day) => void;
+  /** The photo of a day large, or the sheet that adds it */
+  onPhoto: (day: Day) => void;
 }) {
   if (slide.phase === "closed") return null;
   return createPortal(
@@ -102,7 +105,7 @@ export function Calendar({
       projects={projects}
       onPick={onPick}
       onToday={onToday}
-      onNewPhoto={onNewPhoto}
+      onPhoto={onPhoto}
       onClose={slide.close}
       onDone={slide.done}
     />,
@@ -118,7 +121,7 @@ function CalendarPanel({
   projects,
   onPick,
   onToday,
-  onNewPhoto,
+  onPhoto,
   onClose,
   onDone,
 }: {
@@ -129,7 +132,7 @@ function CalendarPanel({
   projects: ReadonlyMap<string, BoardProject>;
   onPick: (day: Day) => void;
   onToday: () => void;
-  onNewPhoto: (day: Day) => void;
+  onPhoto: (day: Day) => void;
   onClose: () => void;
   onDone: () => void;
 }) {
@@ -152,7 +155,6 @@ function CalendarPanel({
     () => calendarMonths({ earliest, today, selected }),
     [earliest, today, selected],
   );
-  const photoMonths = useMemo(() => new Set([...photoMap.keys()].map(monthOf)), [photoMap]);
   // Day of the preview; Today keeps its own day until this one is opened
   const [shownDay, setShownDay] = useState<Day>(selected);
   const tapDay = useCallback(
@@ -189,8 +191,8 @@ function CalendarPanel({
       const a = el.offsetTop;
       const b = a + el.offsetHeight;
       if (!first && b > top) first = el;
-      if (a >= top + h * 2) break;
-      if (b > top - h) near.push(el.dataset.month);
+      if (a >= top + h * (1 + DRAW_AHEAD)) break;
+      if (b > top - h * DRAW_AHEAD) near.push(el.dataset.month);
     }
     if (first) {
       const month = first.dataset.month!;
@@ -210,20 +212,19 @@ function CalendarPanel({
 
   useLayoutEffect(() => panelRef.current?.focus({ preventScroll: true }), []);
 
-  // Months were prepended (an earlier task arrived) or a month got its first photo and higher rows —
-  // keep the same anchor month in place.
-  const layout = `${months[0]} ${[...photoMonths].sort().join(" ")}`;
-  const prevLayout = useRef(layout);
+  // Months were prepended (an earlier record arrived) — keep the same anchor month in place.
+  const firstMonth = months[0]!;
+  const prevFirst = useRef(firstMonth);
   useLayoutEffect(() => {
-    if (prevLayout.current === layout) return;
-    prevLayout.current = layout;
+    if (prevFirst.current === firstMonth) return;
+    prevFirst.current = firstMonth;
     const box = boxRef.current;
     const a = anchor.current;
     if (!box || !a) return;
     const el = box.querySelector<HTMLElement>(`[data-month="${a.month}"]`);
     if (el) box.scrollTop = el.offsetTop - a.offset;
     sync();
-  }, [layout, sync]);
+  }, [firstMonth, sync]);
 
   // Throttle to at most once per animation frame during scroll and resize.
   const queueSync = useCallback(() => {
@@ -303,7 +304,7 @@ function CalendarPanel({
         {view === "week" ? (
           <WeekOverview
             week={week}
-            first={`${months[0]!}-01`}
+            first={`${firstMonth}-01`}
             last={addDays(`${addMonths(months.at(-1)!, 1)}-01`, -1)}
             selected={selected}
             today={today}
@@ -329,7 +330,6 @@ function CalendarPanel({
                       drawn={shown.has(m)}
                       today={today}
                       shownDay={monthOf(shownDay) === m ? shownDay : null}
-                      low={!photoMonths.has(m)}
                       photoMap={photoMap}
                       onTap={tapDay}
                     />
@@ -343,7 +343,7 @@ function CalendarPanel({
                   photoMap={photoMap}
                   onStep={stepTo}
                   onOpen={onPick}
-                  onNewPhoto={onNewPhoto}
+                  onPhoto={onPhoto}
                 />
               </div>
             </div>
@@ -378,7 +378,6 @@ const MonthBlock = memo(function MonthBlock({
   drawn,
   today,
   shownDay,
-  low,
   photoMap,
   onTap,
 }: {
@@ -388,13 +387,12 @@ const MonthBlock = memo(function MonthBlock({
   today: Day;
   /** Day of the preview when inside this month, so untouched months skip re-rendering */
   shownDay: Day | null;
-  /** No photo in the month: lower rows */
-  low: boolean;
   photoMap: ReadonlyMap<Day, string>;
   onTap: (day: Day, shown: boolean) => void;
 }) {
   const { lead, days, rows } = monthGrid(month);
-  const name = `${MONTHS[Number(month.slice(5, 7)) - 1]!} ${month.slice(0, 4)}`;
+  const year = month.slice(0, 4);
+  const name = `${MONTHS[Number(month.slice(5, 7)) - 1]!} ${year}`;
   return (
     <div
       data-slot="cal-month"
@@ -404,8 +402,13 @@ const MonthBlock = memo(function MonthBlock({
       data-now={month === monthOf(today) ? "" : undefined}
       aria-label={name}
     >
+      {month.endsWith("-01") ? (
+        <p data-slot="cal-year" aria-hidden="true">
+          {year}
+        </p>
+      ) : null}
       <h2>{name}</h2>
-      <div data-slot="cal-grid" data-low={low ? "" : undefined}>
+      <div data-slot="cal-grid">
         {drawn ? (
           <>
             {Array.from({ length: lead }, (_, i) => (

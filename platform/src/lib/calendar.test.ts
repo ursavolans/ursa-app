@@ -52,31 +52,31 @@ describe("calendar strip range (#110)", () => {
     expect(earliestDay([null, undefined])).toBeNull();
   });
 
-  test("spans from earliest task month to +12 months from today", () => {
-    const months = calendarMonths({ earliest: "2026-09-20", today, selected: today });
-    expect(months[0]).toBe("2026-09");
-    expect(months.at(-1)).toBe("2027-12");
-    expect(months).toHaveLength(16);
+  test("whole years: two before and two after the present one", () => {
+    for (const earliest of [null, "2026-09-20", "2025-03-02"]) {
+      const months = calendarMonths({ earliest, today, selected: today });
+      expect(months[0]).toBe("2024-01");
+      expect(months.at(-1)).toBe("2028-12");
+      expect(months).toHaveLength(60);
+    }
   });
 
-  test("with no earlier tasks, strip starts at today's month", () => {
-    const months = calendarMonths({ earliest: null, today, selected: today });
-    expect(months[0]).toBe("2026-12");
-    expect(months).toHaveLength(13);
+  test("an earlier record brings its whole year", () => {
+    const months = calendarMonths({ earliest: "2022-05-07", today, selected: today });
+    expect(months[0]).toBe("2022-01");
+    expect(months.at(-1)).toBe("2028-12");
   });
 
-  test("selected day outside range keeps its month in the strip", () => {
-    expect(calendarMonths({ earliest: null, today, selected: "2026-07-01" })[0]).toBe("2026-07");
-    expect(calendarMonths({ earliest: null, today, selected: "2028-02-14" }).at(-1)).toBe(
-      "2028-02",
+  test("selected day outside the range keeps its year in the feed", () => {
+    expect(calendarMonths({ earliest: null, today, selected: "2023-07-01" })[0]).toBe("2023-01");
+    expect(calendarMonths({ earliest: null, today, selected: "2030-02-14" }).at(-1)).toBe(
+      "2030-12",
     );
   });
 
-  test("today switches at 04:00: Jan 1 at 01:30 Finland time still starts at December", () => {
+  test("the year changes at 04:00: Jan 1 at 01:30 Finland time still counts as the old one", () => {
     const now = ursaToday(new Date("2027-01-01T01:30:00+02:00"));
     expect(now).toBe("2026-12-31");
-    const months = calendarMonths({ earliest: null, today: now, selected: now });
-    expect(months[0]).toBe("2026-12");
-    expect(months.at(-1)).toBe("2027-12");
+    expect(calendarMonths({ earliest: null, today: now, selected: now }).at(-1)).toBe("2028-12");
   });
 });
