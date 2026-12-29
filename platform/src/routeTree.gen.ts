@@ -24,6 +24,7 @@ import { Route as AppMenuRouteImport } from './routes/_app/menu'
 import { Route as AppNotesRouteImport } from './routes/_app/notes'
 import { Route as AppSearchRouteImport } from './routes/_app/search'
 import { Route as AppShoppingRouteImport } from './routes/_app/shopping'
+import { Route as AppSubscriptionsRouteImport } from './routes/_app/subscriptions'
 import { Route as OauthConsentRouteImport } from './routes/oauth.consent'
 import { Route as AppHabitsIndexRouteImport } from './routes/_app/habits.index'
 import { Route as AppHabitsHabitIdRouteImport } from './routes/_app/habits.$habitId'
@@ -106,6 +107,11 @@ const AppShoppingRoute = AppShoppingRouteImport.update({
   path: '/shopping',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSubscriptionsRoute = AppSubscriptionsRouteImport.update({
+  id: '/subscriptions',
+  path: '/subscriptions',
+  getParentRoute: () => AppRoute,
+} as any)
 const OauthConsentRoute = OauthConsentRouteImport.update({
   id: '/oauth/consent',
   path: '/oauth/consent',
@@ -157,6 +163,7 @@ export interface FileRoutesByFullPath {
   '/notes': typeof AppNotesRoute
   '/search': typeof AppSearchRoute
   '/shopping': typeof AppShoppingRoute
+  '/subscriptions': typeof AppSubscriptionsRoute
   '/oauth/consent': typeof OauthConsentRoute
   '/habits/$habitId': typeof AppHabitsHabitIdRoute
   '/projects/$projectId': typeof AppProjectsProjectIdRoute
@@ -179,6 +186,7 @@ export interface FileRoutesByTo {
   '/notes': typeof AppNotesRoute
   '/search': typeof AppSearchRoute
   '/shopping': typeof AppShoppingRoute
+  '/subscriptions': typeof AppSubscriptionsRoute
   '/oauth/consent': typeof OauthConsentRoute
   '/': typeof AppIndexRoute
   '/habits/$habitId': typeof AppHabitsHabitIdRoute
@@ -204,6 +212,7 @@ export interface FileRoutesById {
   '/_app/notes': typeof AppNotesRoute
   '/_app/search': typeof AppSearchRoute
   '/_app/shopping': typeof AppShoppingRoute
+  '/_app/subscriptions': typeof AppSubscriptionsRoute
   '/oauth/consent': typeof OauthConsentRoute
   '/_app/': typeof AppIndexRoute
   '/_app/habits/$habitId': typeof AppHabitsHabitIdRoute
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
     | '/notes'
     | '/search'
     | '/shopping'
+    | '/subscriptions'
     | '/oauth/consent'
     | '/habits/$habitId'
     | '/projects/$projectId'
@@ -252,6 +262,7 @@ export interface FileRouteTypes {
     | '/notes'
     | '/search'
     | '/shopping'
+    | '/subscriptions'
     | '/oauth/consent'
     | '/'
     | '/habits/$habitId'
@@ -276,6 +287,7 @@ export interface FileRouteTypes {
     | '/_app/notes'
     | '/_app/search'
     | '/_app/shopping'
+    | '/_app/subscriptions'
     | '/oauth/consent'
     | '/_app/'
     | '/_app/habits/$habitId'
@@ -404,6 +416,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppShoppingRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/subscriptions': {
+      id: '/_app/subscriptions'
+      path: '/subscriptions'
+      fullPath: '/subscriptions'
+      preLoaderRoute: typeof AppSubscriptionsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/oauth/consent': {
       id: '/oauth/consent'
       path: '/oauth/consent'
@@ -464,6 +483,7 @@ interface AppRouteChildren {
   AppNotesRoute: typeof AppNotesRoute
   AppSearchRoute: typeof AppSearchRoute
   AppShoppingRoute: typeof AppShoppingRoute
+  AppSubscriptionsRoute: typeof AppSubscriptionsRoute
   AppIndexRoute: typeof AppIndexRoute
   AppHabitsHabitIdRoute: typeof AppHabitsHabitIdRoute
   AppProjectsProjectIdRoute: typeof AppProjectsProjectIdRoute
@@ -481,6 +501,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppNotesRoute: AppNotesRoute,
   AppSearchRoute: AppSearchRoute,
   AppShoppingRoute: AppShoppingRoute,
+  AppSubscriptionsRoute: AppSubscriptionsRoute,
   AppIndexRoute: AppIndexRoute,
   AppHabitsHabitIdRoute: AppHabitsHabitIdRoute,
   AppProjectsProjectIdRoute: AppProjectsProjectIdRoute,

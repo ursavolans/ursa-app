@@ -13,6 +13,15 @@ import {
   type ShoppingList,
   type WishlistCategory,
 } from "~/lib/shopping";
+import {
+  DEFAULT_REMIND_DAYS,
+  MAX_REMIND_DAYS,
+  SUBSCRIPTION_CYCLES,
+  SUBSCRIPTION_STATUSES,
+  type SubscriptionCycle,
+  type SubscriptionStatus,
+  normalizeCurrency,
+} from "~/lib/subscriptions";
 import { keptTime } from "~/lib/task-time";
 import { type Coll, type PlanItem, entriesFromTimeLog, okId } from "~/lib/snapshot";
 import {
@@ -545,6 +554,39 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
         .insert(t.shoppingItems)
         .values(row)
         .onConflictDoUpdate({ target: t.shoppingItems.id, set });
+    });
+    if (!ok) continue;
+    done++;
+  }
+
+  for (const { record } of by("subscriptions")) {
+    const name = (str(record.name) ?? "").trim().slice(0, 120);
+    const nextRenewal = dayOrNull(record.nextRenewal);
+    const amount = num(record.amount);
+    if (!name || !nextRenewal || amount === null || amount < 0 || amount > 1_000_000) continue;
+    const cycle = oneOf<SubscriptionCycle>(record.cycle, SUBSCRIPTION_CYCLES, "monthly");
+    const status = oneOf<SubscriptionStatus>(record.status, SUBSCRIPTION_STATUSES, "active");
+    const remindDays = intIn(record.remindDays, 0, MAX_REMIND_DAYS) ?? DEFAULT_REMIND_DAYS;
+    const row = {
+      id: record.id,
+      name,
+      amount,
+      currency: normalizeCurrency(str(record.currency)),
+      cycle,
+      nextRenewal,
+      status,
+      remindDays,
+      paymentMethod: (str(record.paymentMethod) ?? "").slice(0, 120),
+      url: (str(record.url) ?? "").slice(0, 2048),
+      note: (str(record.note) ?? "").slice(0, 10_000),
+      ...times(record, now),
+    };
+    const { id: _id, ...set } = row;
+    const ok = await keep(async (sp) => {
+      await sp
+        .insert(t.subscriptions)
+        .values(row)
+        .onConflictDoUpdate({ target: t.subscriptions.id, set });
     });
     if (!ok) continue;
     done++;

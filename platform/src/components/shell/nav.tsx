@@ -28,6 +28,7 @@ export function NavDock() {
       l.pathname === "/notes" ||
       l.pathname === "/ideas" ||
       l.pathname === "/shopping" ||
+      l.pathname === "/subscriptions" ||
       l.pathname === "/search" ||
       l.pathname === "/agents" ||
       l.pathname === "/data",

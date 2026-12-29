@@ -18,6 +18,7 @@ import {
   dayLogs,
   ideas,
   shoppingItems,
+  subscriptions,
   type ProjectLink,
   type ProjectStatus,
 } from "~/db/schema";
@@ -26,6 +27,12 @@ import { MOOD_WORDS } from "~/lib/day-state";
 import { GROWN_KINDS } from "~/lib/ideas";
 import { REPEAT_MAX_COUNT, REPEAT_MAX_EVERY } from "~/lib/repeat";
 import { SHOPPING_LISTS, WISHLIST_CATEGORIES } from "~/lib/shopping";
+import {
+  MAX_REMIND_DAYS,
+  SUBSCRIPTION_CYCLES,
+  SUBSCRIPTION_STATUSES,
+  normalizeCurrency,
+} from "~/lib/subscriptions";
 import { CLOCK_TIME, keptTime } from "~/lib/task-time";
 
 // Record ID format — matches okId in prototype.
@@ -204,6 +211,28 @@ const shoppingItemRecord = createInsertSchema(shoppingItems, {
   .omit(SERVER_FIELDS)
   .strict();
 
+const subscriptionRecord = createInsertSchema(subscriptions, {
+  id: recordId,
+  name: z.string().trim().min(1).max(120),
+  amount: z.number().finite().min(0).max(1_000_000),
+  currency: z
+    .string()
+    .trim()
+    .min(1)
+    .max(8)
+    .transform((c) => normalizeCurrency(c))
+    .optional(),
+  cycle: z.enum(SUBSCRIPTION_CYCLES).optional(),
+  nextRenewal: z.string().refine(isDay),
+  status: z.enum(SUBSCRIPTION_STATUSES).optional(),
+  remindDays: z.number().int().min(0).max(MAX_REMIND_DAYS).optional(),
+  paymentMethod: z.string().max(120).optional(),
+  url: z.string().max(2048).optional(),
+  note: text.optional(),
+})
+  .omit(SERVER_FIELDS)
+  .strict();
+
 const weekdays = z.array(z.number().int().min(0).max(6)).min(1).max(7).optional();
 /** Earlier plans of a habit (#657): what it asked for up to a day. */
 export const habitPlans = z
@@ -305,6 +334,7 @@ export const collections = {
   dayLogs: { table: dayLogs, record: dayLogRecord },
   ideas: { table: ideas, record: ideaRecord },
   shoppingItems: { table: shoppingItems, record: shoppingItemRecord },
+  subscriptions: { table: subscriptions, record: subscriptionRecord },
   habits: { table: habits, record: habitRecord },
   habitMarks: { table: habitMarks, record: habitMarkRecord },
   diary: { table: diary, record: diaryRecord },

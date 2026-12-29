@@ -74,6 +74,7 @@ export async function loadSnapshot(db: Exec, exportedAt = new Date()): Promise<S
     dayLogRows,
     ideaRows,
     shoppingRows,
+    subscriptionRows,
     leftoverRows,
     settingsRows,
     diaryRows,
@@ -96,6 +97,7 @@ export async function loadSnapshot(db: Exec, exportedAt = new Date()): Promise<S
     db.select().from(t.dayLogs),
     db.select().from(t.ideas),
     db.select().from(t.shoppingItems),
+    db.select().from(t.subscriptions),
     db.select().from(t.leftovers),
     db.select().from(t.settings),
     db.select().from(t.diary),
@@ -287,6 +289,19 @@ export async function loadSnapshot(db: Exec, exportedAt = new Date()): Promise<S
         note: r.note,
         order: r.order,
       })),
+      subscriptions: subscriptionRows.map((r) => ({
+        ...base(r),
+        name: r.name,
+        amount: r.amount,
+        currency: r.currency,
+        cycle: r.cycle,
+        nextRenewal: r.nextRenewal,
+        status: r.status,
+        remindDays: r.remindDays,
+        paymentMethod: r.paymentMethod,
+        url: r.url,
+        note: r.note,
+      })),
       // Diary (#158): one entry per day, record id is the day itself.
       diary: diaryRows.map((r) => ({
         ...base(r),
@@ -329,6 +344,7 @@ export async function summarize(db: Exec): Promise<DataSummary> {
     dayLogs,
     ideas,
     shoppingItems,
+    subscriptions,
     diaryCount,
     timeRows,
     leftoverRows,
@@ -346,6 +362,7 @@ export async function summarize(db: Exec): Promise<DataSummary> {
     n(db.select({ n: count() }).from(t.dayLogs).where(isNull(t.dayLogs.deletedAt))),
     n(db.select({ n: count() }).from(t.ideas).where(isNull(t.ideas.deletedAt))),
     n(db.select({ n: count() }).from(t.shoppingItems).where(isNull(t.shoppingItems.deletedAt))),
+    n(db.select({ n: count() }).from(t.subscriptions).where(isNull(t.subscriptions.deletedAt))),
     n(db.select({ n: count() }).from(t.diary).where(isNull(t.diary.deletedAt))),
     db.select({ day: t.timeEntries.day, deletedAt: t.timeEntries.deletedAt }).from(t.timeEntries),
     db.select({ data: t.leftovers.data }).from(t.leftovers),
@@ -379,6 +396,7 @@ export async function summarize(db: Exec): Promise<DataSummary> {
       dayLogs +
       ideas +
       shoppingItems +
+      subscriptions +
       diaryCount +
       months.size +
       leftoverLive,
@@ -404,6 +422,7 @@ export async function wipeData(tx: Tx) {
   await tx.delete(t.dayLogs);
   await tx.delete(t.ideas);
   await tx.delete(t.shoppingItems);
+  await tx.delete(t.subscriptions);
   await tx.delete(t.projectSpheres);
   await tx.delete(t.projects);
   await tx.delete(t.spherePeriodNotes);

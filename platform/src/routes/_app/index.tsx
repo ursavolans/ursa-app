@@ -12,6 +12,8 @@ import type { TaskSheetTarget } from "~/components/today/task-sheet";
 import { type DayRowActions, TodayGroups } from "~/components/today/today-groups";
 import { TodayTimeline } from "~/components/today/today-timeline";
 import { Pulldown } from "~/components/shell/pulldown";
+import { DueSubscriptions } from "~/components/subscriptions/due-subscriptions";
+import { SubscriptionSheet } from "~/components/subscriptions/subscription-sheet";
 import { HabitDaySheet, type HabitDayTarget } from "~/components/habits/habit-day-sheet";
 import { ListGate } from "~/components/cloud-notice";
 import { SkyAir, SkyArt } from "~/components/shell/sky-art";
@@ -62,6 +64,7 @@ function Today() {
   const [noteSheet, setNoteSheet] = useState<DayLogTarget>(null);
   const [photoSheetDay, setPhotoSheetDay] = useState<Day | null>(null);
   const [habitMark, setHabitMark] = useState<HabitDayTarget>(null);
+  const [subSheetId, setSubSheetId] = useState<string | null>(null);
   const [inboxOpen, setInboxOpen] = useState(false);
   const { mode, setMode } = useGroupMode();
   const [filter, setFilter] = useDayFilter();
@@ -213,21 +216,26 @@ function Today() {
                   {...rows}
                 />
               ) : activeFilter === "notes" ? null : (
-                <TodayGroups
-                  day={selected}
-                  mode={mode}
-                  filter={activeFilter}
-                  tasks={board.tasks}
-                  habits={board.habits}
-                  habitMarks={board.habitMarksById}
-                  projects={board.projects}
-                  spheres={board.spheres}
-                  minutesByTask={board.minutesByTask}
-                  dragEnabled={actions.cloud.ok}
-                  onNow={actions.setNow}
-                  onDrop={onDrop}
-                  {...rows}
-                />
+                <>
+                  {activeFilter === "all" ? (
+                    <DueSubscriptions day={selected} currentDay={now} onOpen={setSubSheetId} />
+                  ) : null}
+                  <TodayGroups
+                    day={selected}
+                    mode={mode}
+                    filter={activeFilter}
+                    tasks={board.tasks}
+                    habits={board.habits}
+                    habitMarks={board.habitMarksById}
+                    projects={board.projects}
+                    spheres={board.spheres}
+                    minutesByTask={board.minutesByTask}
+                    dragEnabled={actions.cloud.ok}
+                    onNow={actions.setNow}
+                    onDrop={onDrop}
+                    {...rows}
+                  />
+                </>
               )}
               {ready && (activeFilter === "all" || activeFilter === "tasks") ? (
                 <FromInbox onOpen={() => setInboxOpen(true)} />
@@ -253,6 +261,10 @@ function Today() {
           marks={board.habitMarksById}
           onSave={actions.setMark}
           onOpenChange={(o) => !o && setHabitMark(null)}
+        />
+        <SubscriptionSheet
+          target={subSheetId ? { mode: "edit", id: subSheetId } : null}
+          onOpenChange={(o) => !o && setSubSheetId(null)}
         />
         {/* Calendar panel renders in document.body (portal) so parent transform and inert do not affect it */}
         <Calendar

@@ -18,6 +18,7 @@ import type { HabitDir, HabitKind, HabitPlan } from "~/lib/habits";
 import type { GrownKind } from "~/lib/ideas";
 import type { RepeatRule } from "~/lib/repeat";
 import type { ShoppingList, WishlistCategory } from "~/lib/shopping";
+import type { SubscriptionCycle, SubscriptionStatus } from "~/lib/subscriptions";
 import { stamp, ursa } from "./pg";
 
 export { ursa };
@@ -342,6 +343,26 @@ export const shoppingItems = ursa.table(
     order: doublePrecision(),
   },
   (t) => [index().on(t.list)],
+);
+
+/** Subscriptions (#477): recurring digital services and trials with gentle Today pre-renewal reminders. */
+export const subscriptions = ursa.table(
+  "subscriptions",
+  {
+    ...record,
+    name: text().notNull(),
+    amount: doublePrecision().notNull(),
+    currency: text().notNull().default("EUR"),
+    cycle: text().$type<SubscriptionCycle>().notNull().default("monthly"),
+    nextRenewal: day().notNull(),
+    status: text().$type<SubscriptionStatus>().notNull().default("active"),
+    /** Days ahead to surface a gentle reminder on Today (default 3; 0 disables). */
+    remindDays: integer().notNull().default(3),
+    paymentMethod: text().notNull().default(""),
+    url: text().notNull().default(""),
+    note: text().notNull().default(""),
+  },
+  (t) => [index().on(t.nextRenewal)],
 );
 
 /**

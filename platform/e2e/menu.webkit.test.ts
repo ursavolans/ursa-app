@@ -8,8 +8,8 @@ import { type AppSession, E2E_URL, openApp, signIn } from "./support/session";
 
 const HIDDEN_KEY = "ursa.menu-hidden";
 const CLEAR = "blur(2px) saturate(1.3) brightness(0.8)";
-const SOON = ["events", "subscriptions", "medicine", "pets", "breathing"];
-const ALL = ["habits", "inbox", "ideas", "notes", "shopping", ...SOON];
+const SOON = ["events", "medicine", "pets", "breathing"];
+const ALL = ["habits", "inbox", "ideas", "notes", "shopping", "subscriptions", ...SOON];
 
 let session: AppSession;
 let page: Page;
@@ -45,12 +45,11 @@ test("Menu has no panel: four tiles, the planned list, and navigation to habits"
   await openMenu();
 
   expect(await page.locator('[data-slot="panel"]').count()).toBe(0);
-  expect(await tiles().count()).toBe(5);
+  expect(await tiles().count()).toBe(6);
   expect(await page.locator("[data-menu-tile][data-soon]").count()).toBe(SOON.length);
   expect(await page.getByText(copy.menu.soonPattern).isVisible()).toBe(true);
   expect(await page.locator('[data-slot="menu-group-label"]').allTextContents()).toEqual([
     copy.menu.groups.mindTime,
-    copy.menu.groups.moneyStuff,
     copy.menu.groups.careCalm,
   ]);
   const gear = page.locator('[data-slot="sky"] button[data-slot="round"]');
@@ -82,7 +81,7 @@ test("Inbox opens a sheet; planned items are not buttons", async () => {
 
 test("hidden items close up; with all hidden one card opens Settings", async () => {
   await openMenu(["inbox", ...SOON]);
-  expect(await tiles().count()).toBe(4);
+  expect(await tiles().count()).toBe(5);
   expect(await page.getByText(copy.menu.soonPattern).count()).toBe(0);
   expect(await page.locator('[data-slot="menu-group-label"]').count()).toBe(0);
 
@@ -144,7 +143,7 @@ async function probeGlass(target: Page, scroll: number, override = "") {
       return { x: Math.round(rect.left + rect.width / 2), y: Math.round(rect.top) + 18 };
     }),
   );
-  expect(boxes).toHaveLength(5);
+  expect(boxes).toHaveLength(6);
   const clip = {
     x: 0,
     y: boxes[0]!.y,
@@ -188,13 +187,13 @@ async function probeGlass(target: Page, scroll: number, override = "") {
   });
 }
 
-test("all five tiles transmit the changing scene at rest and on scroll in WebKit (#739)", async () => {
+test("all six tiles transmit the changing scene at rest and on scroll in WebKit (#739)", async () => {
   await page.setViewportSize({ width: 390, height: 568 });
   try {
     await openMenu();
     for (const scroll of [0, 20]) {
       const tiles = await probeGlass(page, scroll);
-      expect(tiles.map((t) => t.transmits)).toEqual(Array(5).fill(true));
+      expect(tiles.map((t) => t.transmits)).toEqual(Array(6).fill(true));
     }
   } finally {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -215,7 +214,7 @@ test("Menu glass both transmits and softens the scene in Chromium (#739)", async
     await target.waitForLoadState("networkidle");
     for (const scroll of [0, 20]) {
       expect(await probeGlass(target, scroll)).toEqual(
-        Array(5).fill({ transmits: true, soft: true }),
+        Array(6).fill({ transmits: true, soft: true }),
       );
     }
     const blocked = await probeGlass(target, 20, "[data-menu-tile]{background:black!important}");
@@ -227,7 +226,7 @@ test("Menu glass both transmits and softens the scene in Chromium (#739)", async
     );
     expect(dark.every((t) => !t.transmits)).toBe(true);
     const sharp = await probeGlass(target, 20, "[data-menu-tile]{backdrop-filter:none!important}");
-    expect(sharp).toEqual(Array(5).fill({ transmits: true, soft: false }));
+    expect(sharp).toEqual(Array(6).fill({ transmits: true, soft: false }));
   } finally {
     await browser.close();
   }

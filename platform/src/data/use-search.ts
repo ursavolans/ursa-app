@@ -16,6 +16,7 @@ export function useSearchEntries(): SearchEntry[] {
   const projects = useCollection("projects").data;
   const ideas = useCollection("ideas").data;
   const shoppingItems = useCollection("shoppingItems").data;
+  const subscriptions = useCollection("subscriptions").data;
   const projectNotes = useCollection("projectNotes").data;
   const dayLogs = useCollection("dayLogs").data;
 
@@ -72,6 +73,14 @@ export function useSearchEntries(): SearchEntry[] {
         past: s.list === "buy" && s.checked,
         day: dayOf(s.createdAt),
       })),
+      ...live(subscriptions).map((sub) => ({
+        kind: "subscriptions" as const,
+        id: sub.id,
+        title: sub.name,
+        text: [sub.currency, sub.paymentMethod, sub.note].filter(Boolean).join(" "),
+        past: sub.status === "paused",
+        day: sub.nextRenewal,
+      })),
       ...live(projectNotes)
         .filter((n) => known.has(n.projectId))
         .map((n) => ({
@@ -91,5 +100,5 @@ export function useSearchEntries(): SearchEntry[] {
         day: l.day,
       })),
     ];
-  }, [tasks, habits, projects, ideas, shoppingItems, projectNotes, dayLogs]);
+  }, [tasks, habits, projects, ideas, shoppingItems, subscriptions, projectNotes, dayLogs]);
 }
