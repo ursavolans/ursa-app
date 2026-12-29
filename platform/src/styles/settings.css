@@ -157,6 +157,14 @@
 [data-slot="set-theme"] [data-slot="segmented"] {
   flex: none;
 }
+[data-slot="set-account"] {
+  margin: var(--sp-8) 0 0;
+  font-size: var(--fs-ui);
+  line-height: var(--sp-7);
+  color: var(--ink2);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
 [data-slot="set-signout"] {
   display: block;
   width: 100%;
@@ -165,6 +173,9 @@
   font-size: var(--fs-act);
   color: var(--accent);
   text-align: center;
+}
+[data-slot="set-account"] + form [data-slot="set-signout"] {
+  margin-top: var(--sp-3);
 }
 
 /* ── Menu items and Task notes ── */

@@ -41,8 +41,8 @@ export const recordId = z
   .regex(/^[A-Za-z0-9_.~:@+-]{1,120}$/)
   .refine((id) => id !== "." && id !== "..");
 
-// Managed exclusively by the server: createdAt, updatedAt, deletedAt.
-const SERVER_FIELDS = { createdAt: true, updatedAt: true, deletedAt: true } as const;
+// Managed exclusively by the server: userId, createdAt, updatedAt, deletedAt.
+const SERVER_FIELDS = { userId: true, createdAt: true, updatedAt: true, deletedAt: true } as const;
 
 // Upper bound against accidentally huge payloads; actual field limits live in UI screens.
 const text = z.string().max(10_000);
@@ -343,7 +343,10 @@ export const collections = {
 export type CollName = keyof typeof collections;
 export const COLL_NAMES = Object.keys(collections) as [CollName, ...CollName[]];
 
-type TableRow<C extends CollName> = (typeof collections)[C]["table"]["$inferSelect"];
+type TableRow<C extends CollName> = Omit<
+  (typeof collections)[C]["table"]["$inferSelect"],
+  "userId"
+>;
 
 /** Project with spheres (matching prototype sphereIds); spheres persist in project_spheres. */
 export type ProjectRow = TableRow<"projects"> & { sphereIds: string[] };

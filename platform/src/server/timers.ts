@@ -1,4 +1,5 @@
 // Active and paused task/habit timers in PostgreSQL (#766) — server-only.
+// Scoped strictly to currentUserId() (#526): a timer id is unique only within its user.
 // Stopping a timer deletes the row via `DELETE ... RETURNING` and logs minutes in the same
 // transaction so concurrent or stale stops from two devices record elapsed time at most once.
 import { and, asc, eq, gt, isNotNull, lt } from "drizzle-orm";
@@ -21,6 +22,7 @@ import {
   timerKey,
   timerSegments,
 } from "~/lib/timer";
+import { currentUserId } from "~/server/auth-context";
 
 type Db = Pick<ReturnType<typeof appDb>, "select" | "insert" | "update" | "delete">;
 
@@ -41,6 +43,11 @@ export type StopTimerResult =
       pool: TimerPool;
     };
 
+/** One timer row of one user. */
+function ownTimer(userId: string, key: string) {
+  return and(eq(timers.userId, userId), eq(timers.id, key));
+}
+
 function rowToTimer(row: typeof timers.$inferSelect): TimerState {
   return {
     kind: row.kind,
@@ -59,8 +66,15 @@ function rowToTimer(row: typeof timers.$inferSelect): TimerState {
 }
 
 /** All active and paused timers ordered by initial start time. */
-export async function listTimers(exec: Db = appDb()): Promise<TimerState[]> {
-  const rows = await exec.select().from(timers).orderBy(asc(timers.startedAt), asc(timers.id));
+export async function listTimers(
+  exec: Db = appDb(),
+  userId = currentUserId(),
+): Promise<TimerState[]> {
+  const rows = await exec
+    .select()
+    .from(timers)
+    .where(eq(timers.userId, userId))
+    .orderBy(asc(timers.startedAt), asc(timers.id));
   return rows.map(rowToTimer);
 }
 
@@ -74,13 +88,15 @@ export async function listTimerPool(exec: Db = appDb(), now = Date.now()): Promi
  * Runs in a transaction so concurrent toggles never drop segments.
  */
 export async function toggleTimer(item: TimerItem, now = Date.now()): Promise<TimerPool> {
+  const userId = currentUserId();
   const key = timerKey(item);
   const stamp = new Date(now);
   return appDb().transaction(async (tx) => {
-    const [existing] = await tx.select().from(timers).where(eq(timers.id, key)).for("update");
+    const [existing] = await tx.select().from(timers).where(ownTimer(userId, key)).for("update");
     if (!existing) {
       await tx.insert(timers).values({
         id: key,
+        userId,
         kind: item.kind,
         itemId: item.id,
         title: item.title,
@@ -110,7 +126,7 @@ export async function toggleTimer(item: TimerItem, now = Date.now()): Promise<Ti
           lastActiveAt: now,
           updatedAt: stamp,
         })
-        .where(eq(timers.id, key));
+        .where(ownTimer(userId, key));
     } else {
       await tx
         .update(timers)
@@ -122,22 +138,23 @@ export async function toggleTimer(item: TimerItem, now = Date.now()): Promise<Ti
           lastActiveAt: now,
           updatedAt: stamp,
         })
-        .where(eq(timers.id, key));
+        .where(ownTimer(userId, key));
     }
-    return poolFromSessions(await listTimers(tx), key, now);
+    return poolFromSessions(await listTimers(tx, userId), key, now);
   });
 }
 
 /** Select another active or paused timer for the floating panel without changing running states. */
 export async function focusTimer(key: string, now = Date.now()): Promise<TimerPool> {
+  const userId = currentUserId();
   const stamp = new Date(now);
   return appDb().transaction(async (tx) => {
     const [updated] = await tx
       .update(timers)
       .set({ touchedAt: now, updatedAt: stamp })
-      .where(eq(timers.id, key))
+      .where(ownTimer(userId, key))
       .returning({ id: timers.id });
-    return poolFromSessions(await listTimers(tx), updated ? key : null, now);
+    return poolFromSessions(await listTimers(tx, userId), updated ? key : null, now);
   });
 }
 
@@ -149,16 +166,17 @@ export async function stopTimer(
   key: string,
   opts?: { at?: number; habitGoalFinish?: boolean },
 ): Promise<StopTimerResult> {
+  const userId = currentUserId();
   const at = opts?.at ?? Date.now();
   const stamp = new Date(at);
   return appDb().transaction(async (tx) => {
-    const [deleted] = await tx.delete(timers).where(eq(timers.id, key)).returning();
+    const [deleted] = await tx.delete(timers).where(ownTimer(userId, key)).returning();
     if (!deleted) {
       return {
         ok: true,
         alreadyStopped: true,
         minutes: 0,
-        pool: poolFromSessions(await listTimers(tx), null, at),
+        pool: poolFromSessions(await listTimers(tx, userId), null, at),
       };
     }
 
@@ -174,7 +192,7 @@ export async function stopTimer(
         const [taskRow] = await tx
           .select({ id: tasks.id })
           .from(tasks)
-          .where(eq(tasks.id, state.id));
+          .where(and(eq(tasks.id, state.id), eq(tasks.userId, userId)));
         if (taskRow) {
           const [current] = await tx
             .select({
@@ -196,6 +214,7 @@ export async function stopTimer(
             .insert(timeEntries)
             .values({
               taskId: state.id,
+              userId,
               day: state.day,
               minutes: nextMin,
               segments,
@@ -209,7 +228,10 @@ export async function stopTimer(
             });
         }
       } else {
-        const [habit] = await tx.select().from(habits).where(eq(habits.id, state.id));
+        const [habit] = await tx
+          .select()
+          .from(habits)
+          .where(and(eq(habits.id, state.id), eq(habits.userId, userId)));
         if (habit) {
           const [current] = await tx
             .select()
@@ -224,6 +246,7 @@ export async function stopTimer(
             .values({
               id: markId,
               habitId: state.id,
+              userId,
               day: state.day,
               value: patch.value,
               slip: patch.slip,
@@ -239,7 +262,7 @@ export async function stopTimer(
       }
     }
 
-    const remaining = await listTimers(tx);
+    const remaining = await listTimers(tx, userId);
     const nextFocus = removeFromPool(
       { sessions: [...remaining, state], focusedKey: key },
       key,
@@ -252,8 +275,8 @@ export async function stopTimer(
         await tx
           .update(timers)
           .set({ touchedAt: bumped, updatedAt: stamp })
-          .where(eq(timers.id, nextFocus));
-        const finalSessions = await listTimers(tx);
+          .where(ownTimer(userId, nextFocus));
+        const finalSessions = await listTimers(tx, userId);
         return {
           ok: true,
           alreadyStopped: false,
@@ -286,6 +309,7 @@ export async function importTimers(
   legacy: readonly TimerState[],
   now = Date.now(),
 ): Promise<TimerPool> {
+  const userId = currentUserId();
   const stamp = new Date(now);
   return appDb().transaction(async (tx) => {
     for (const s of legacy) {
@@ -298,6 +322,7 @@ export async function importTimers(
         .insert(timers)
         .values({
           id: key,
+          userId,
           kind: s.kind,
           itemId: s.id,
           title: s.title,
@@ -313,9 +338,9 @@ export async function importTimers(
           createdAt: stamp,
           updatedAt: stamp,
         })
-        .onConflictDoNothing({ target: timers.id });
+        .onConflictDoNothing({ target: [timers.userId, timers.id] });
     }
-    return poolFromSessions(await listTimers(tx), null, now);
+    return poolFromSessions(await listTimers(tx, userId), null, now);
   });
 }
 
@@ -330,6 +355,7 @@ export async function touchTimerActivity(now = Date.now()): Promise<number> {
     .set({ lastActiveAt: now })
     .where(
       and(
+        eq(timers.userId, currentUserId()),
         isNotNull(timers.runningSince),
         lt(timers.lastActiveAt, now),
         gt(timers.lastActiveAt, now - SLEEP_GAP_MS),

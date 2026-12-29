@@ -34,13 +34,15 @@ let db: postgres.Sql;
 let seeded: string[] = [];
 let setup = false;
 
-const setSetup = (value: boolean) => db`insert into ursa.settings (id, spheres_setup)
-  values ('main', ${value}) on conflict (id) do update set spheres_setup = ${value}`;
+const setSetup = (value: boolean) => db`insert into ursa.settings (user_id, id, spheres_setup)
+  values ('owner', 'main', ${value}) on conflict (user_id, id) do update set spheres_setup = ${value}`;
 
 beforeAll(async () => {
   db = postgres(process.env.DATABASE_URL ?? "", { max: 1, onnotice: () => {} });
   seeded = (await db`select id from ursa.spheres where deleted_at is null`).map((r) => r.id);
-  setup = !!(await db`select spheres_setup from ursa.settings where id = 'main'`)[0]?.spheres_setup;
+  setup = !!(
+    await db`select spheres_setup from ursa.settings where user_id = 'owner' and id = 'main'`
+  )[0]?.spheres_setup;
   await db`insert into ursa.spheres (id, title, color, icon, "order")
     values (${A}, ${NAMES[A]!}, '#2FB8A6', 'leaf', 90),
            (${B}, ${NAMES[B]!}, '#8B6CF0', 'star', 91),

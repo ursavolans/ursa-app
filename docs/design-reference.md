@@ -2248,7 +2248,10 @@ A sheet over Menu, opened with the gear. A choice works at once, there is nothin
 | `Menu items` | `10 of 10` | [Menu items](#menu-items) |
 | `Task notes` | `Note button` or `Two lines` | [Task notes](#task-notes) |
 | `Data` | `Export & import` | the screen [Data and backups](#data-and-backups) |
-| `Agents` | `Manage access` | the screen [Agents](#agents) |
+| `Agents` | `Manage access` | the screen [Agents](#agents) (owner only) |
+| `Friends` | `Invite by link` | the screen [Friends](#friends) (owner only, owner 29 Dec) |
+
+- Invited friends see `Signed in as <email>` above `Sign out` and do not see `Agents` or `Friends` (owner, 29 Dec).
 
 - `Moving light` is one switch for all slow ambient movement of the theme (owner, 24 Dec): Cloud Shadow and the landscape in Frosted Light, light on the foil in Celestial Atlas. Window light, pearl edge and grain are parts of the themes and have no switches. There is no switch for quieter transitions: Reduce Motion of the phone does that, and with it `Moving light` is off and cannot be used (owner, 24 Dec).
 - `‹ Back` returns to the list at the same place; `Done`, the backdrop and a pull down close the whole sheet.
@@ -2327,6 +2330,14 @@ Which AI agents may work with the records, opened from Settings.
 - Note: `To change access level, disconnect and connect again.`
 - `Disconnect agent` is a dangerous button, `Done` a secondary one. The first tap changes them to `Confirm disconnect — revoke now` and `Cancel`; the second one takes the access away at once, closes the sheet and says `Claude Desktop disconnected` (toast: owner, 24 Dec). There is no `Undo`: the agent has to be connected again.
 
+### Friends
+
+Owner-only screen opened from Settings → `Friends` (owner, 29 Dec). Follows [Agents](#agents) geometry on the shared secondary glass panel.
+
+- **Structure, top to bottom:** Back (returns to open Settings) and `Friends` title · `Invite by link` card (`Create invite link` button, plus configuration hint if outbound email is not set up) · `Pending invites` list with inline `Revoke` (shown when pending links exist) · `Invited friends` list with `Active` / `Revoked` status pills.
+- **Create invite sheet:** optional `Name or note (optional)` field → `Create link` → displays one-time `/invite/<token>` URL field with `Copy` / `Copied`.
+- **Friend sheet:** email, status, joined and last sign-in dates, permissions summary, `Revoke access` (with confirmation; signs out immediately while preserving data) or `Restore access`, and `Delete account & data` (with confirmation; permanently erases all records, settings, sessions, and account — requires a new invite link to return).
+
 ### Data and backups
 
 Opened from Settings: a copy of all records in a file, and erasing.
@@ -2400,8 +2411,9 @@ The door of the application: one password, no names and no registration. There w
 - An error is 12/16 in the attention color, 6 below the field; the frame of the field takes the same color, and the card grows by 20.
 - The theme is the last one used on this device. The keyboard opens by itself only on a computer, on the phone after a tap (owner, 24 Dec). Password managers fill the field.
 - After signing in the screen that was asked for opens, otherwise Today.
-- Signing out returns here without a message. Connected agents stay connected.
+- Signing out returns here without a message. Connected agents stay connected (and friend sign-out never affects owner agent sessions).
 - The card stays above the keyboard: on a low screen the picture and the title move up with it (owner, 24 Dec).
+- **Friend email sign-in and invite onboarding (owner, 29 Dec):** a quiet `Sign in with email` link beneath `Sign in` switches the card to email + 6-digit verification code sign-in for already-invited active friends (no open registration; uninvited emails show the same neutral confirmation without sending mail). Opening a personal `/invite/<token>` link uses the same sky and card for email → `Send code` → 6-digit code → `Verify & enter` into a private space.
 
 ### Access of an agent
 

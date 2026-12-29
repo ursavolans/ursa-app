@@ -276,8 +276,8 @@ The activity hairline stays under the period. Opening Stars leaves the handle ab
 ### 6.4 Weekly Review, Settings, and Task Rating
 
 - **Weekly Review (planned):** a lightweight 3-step guided sheet tying the three horizons together — (1) triage Inbox and carried-over tasks, (2) review active projects missing a Next step, (3) glance at the upcoming week load and sphere balance/feelings.
-- **Settings sheet:** opens from the round gear in the Menu header. **Personalisation:** theme, moving light, visibility of **Menu items** (hiding keeps the data), **Task notes**. **Data & access:** [Data and backups](design-reference.md#data-and-backups) with upload preview and erasing, and [Agents](design-reference.md#agents), both as screens of their own. `Sign out` at the end. Rows, texts and states: [Settings](design-reference.md#settings).
-- **Sign-in and agent access:** see [Sign in and out](design-reference.md#sign-in-and-out) and [Access of an agent](design-reference.md#access-of-an-agent).
+- **Settings sheet:** opens from the round gear in the Menu header. **Personalisation:** theme, moving light, visibility of **Menu items** (hiding keeps the data), **Task notes**. **Data & access:** [Data and backups](design-reference.md#data-and-backups) with upload preview and erasing (scoped to the signed-in user), plus owner-only [Agents](design-reference.md#agents) and [Friends](design-reference.md#friends), all as screens of their own. Invited friends see `Signed in as <email>` above `Sign out` and do not see `Agents` or `Friends`. Rows, texts and states: [Settings](design-reference.md#settings).
+- **Sign-in, friend invites, and agent access:** see [Sign in and out](design-reference.md#sign-in-and-out) (owner password plus quiet `Sign in with email` for invited friends, and `/invite/<token>` onboarding) and [Access of an agent](design-reference.md#access-of-an-agent).
 - **Task rating (planned):** optional subjective rating shown quietly beside spent time on completed tasks only (exact scale and placement to be validated with the owner).
 
 ## 7. Text and voice

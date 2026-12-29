@@ -48,7 +48,10 @@ Provide secrets and configuration only through runtime environment variables, ne
 | `DATABASE_URL` | Yes | PostgreSQL connection string for the `ursa` role (e.g. `postgres://ursa:<password>@<host>:5432/ursa`) |
 | `URSA_PASSWORD` | Yes | Sign-in password, at least 10 characters |
 | `URSA_AUTH_SECRET` | For agents | Random string of at least 32 characters for agent OAuth ([tech-spec.md](../tech-spec.md#6-agent-access-mcp)). If empty, the app works without agent connections |
-| `URSA_URL` | For agents in production | Public `https://` origin of the app (e.g. `https://ursa.example.com`). In production without `URSA_URL`, agent OAuth stays disabled even when `URSA_AUTH_SECRET` is set |
+| `URSA_URL` | For agents & invites in production | Public `https://` origin of the app (e.g. `https://ursa.example.com`). Used for agent OAuth and generated `/invite/<token>` links. In production without `URSA_URL`, agent OAuth stays disabled even when `URSA_AUTH_SECRET` is set |
+| `MAIL_FROM` | For friend email codes | Verified sender address for 6-digit invite and sign-in codes (e.g. `Ursa <noreply@your-domain.example>`) |
+| `RESEND_API_KEY` | For friend email codes (option A) | Resend HTTP API key (`https://resend.com`) paired with `MAIL_FROM` |
+| `SMTP_URL` | For friend email codes (option B) | Generic SMTP connection string (e.g. `smtps://user:pass@smtp.example.com:465`) paired with `MAIL_FROM`; used when `RESEND_API_KEY` is not set |
 | `PORT` | No | Listening port inside the container; defaults to `3000` |
 | `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | For backups | S3-compatible bucket for encrypted database backups (section 7). The endpoint is the origin only, e.g. `https://<account>.r2.cloudflarestorage.com` |
 | `BACKUP_PASSPHRASE` | For backups | At least 16 characters; encrypts every backup. Keep a copy outside the server: without it backups cannot be read |

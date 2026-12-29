@@ -20,9 +20,9 @@ See `proposal.md` for motivation and scope. Currently, `platform/src/components/
 
 ## Decisions
 
-1. **Dedicated `ursa.timers` table with deterministic PK (`<kind>:<itemId>`)**
-   - *Choice:* One row per active/paused timer keyed by `id = "<kind>:<itemId>"`, storing `kind`, `item_id`, `title`, `color`, `day`, `left_min`, `started_at`, `running_since`, `acc_ms`, `segs` (`jsonb`), `touched_at`, and `last_active_at` (all millisecond epoch values as `bigint` in `number` mode).
-   - *Rationale:* Matches `timerKey(item)` 1:1, guarantees at most one active session per task or habit at the database level, keeps millisecond precision aligned with `time_entries.segments`, and avoids polymorphic FK issues.
+1. **Dedicated `ursa.timers` table with deterministic PK (`user_id`, `<kind>:<itemId>`)**
+   - *Choice:* One row per active/paused timer keyed by `user_id` and `id = "<kind>:<itemId>"`, scoped to the signed-in user like every other record (#526), storing `kind`, `item_id`, `title`, `color`, `day`, `left_min`, `started_at`, `running_since`, `acc_ms`, `segs` (`jsonb`), `touched_at`, and `last_active_at` (all millisecond epoch values as `bigint` in `number` mode).
+   - *Rationale:* Matches `timerKey(item)` 1:1, guarantees at most one active session per task or habit of a user at the database level, keeps millisecond precision aligned with `time_entries.segments`, and avoids polymorphic FK issues.
    - *Alternative considered:* Storing the pool as a single JSON blob on `settings`. Rejected because concurrent edits from two devices (e.g., starting a parallel timer on one device while stopping another on a second device) would overwrite each other, and atomic single-timer stop via `DELETE ... RETURNING` would not be possible.
 
 2. **Dedicated RPCs (`src/data/timer-fns.ts` → `src/server/timers.ts`) instead of generic `collections.ts`**

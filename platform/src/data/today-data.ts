@@ -1,14 +1,15 @@
-// Today screen data (P5.4): task↔sphere links and daily minutes.
+// Today screen data (P5.4): task↔sphere links and daily minutes, strictly scoped by currentUserId() (#526).
 // time_entries uses a composite key, so saving minutes is a dedicated RPC rather than a collection.
 import { createMiddleware, createServerFn } from "@tanstack/react-start";
 import { and, asc, eq, isNotNull, isNull } from "drizzle-orm";
 import { z } from "zod";
+import { recordId } from "~/data/collections";
 import { appDb } from "~/db/client";
-import { tasks, taskSpheres, timeEntries } from "~/db/schema";
+import { taskSpheres, tasks, timeEntries } from "~/db/schema";
 import { isDay } from "~/lib/dates";
 import { cleanSegments, MAX_SEGMENTS, segmentsAfterEdit } from "~/lib/parallel-time";
 import type { TimeEntry } from "~/lib/today-board";
-import { recordId } from "~/data/collections";
+import { currentUserId } from "~/server/auth-context";
 import { replaceTaskSpheres } from "~/server/task-spheres";
 
 const shortErrors = createMiddleware({ type: "function" }).server(async ({ next }) => {
@@ -23,15 +24,16 @@ const shortErrors = createMiddleware({ type: "function" }).server(async ({ next 
 
 const dayInput = z
   .string()
-  .refine(isDay, "Не день")
+  .refine(isDay, "Invalid day")
   .transform((d) => d);
 
 export type TaskSphereLink = { taskId: string; sphereId: string; position: number };
 
-/** All task-to-sphere links (ordered by position). */
+/** All task-to-sphere links for the current user (ordered by position). */
 export const listTaskSphereLinks = createServerFn({ method: "GET" })
   .middleware([shortErrors])
   .handler(async (): Promise<TaskSphereLink[]> => {
+    const userId = currentUserId();
     const rows = await appDb()
       .select({
         taskId: taskSpheres.taskId,
@@ -39,6 +41,8 @@ export const listTaskSphereLinks = createServerFn({ method: "GET" })
         position: taskSpheres.position,
       })
       .from(taskSpheres)
+      .innerJoin(tasks, eq(tasks.id, taskSpheres.taskId))
+      .where(eq(tasks.userId, userId))
       .orderBy(asc(taskSpheres.position), asc(taskSpheres.taskId));
     return rows;
   });
@@ -59,11 +63,12 @@ export const setTaskSphereLinks = createServerFn({ method: "POST" })
     return { ok: true as const };
   });
 
-/** Minutes logged on the selected day (including deleted tasks for #118). */
+/** Minutes logged on the selected day for the current user (including deleted tasks for #118). */
 export const listDayTimeEntries = createServerFn({ method: "GET" })
   .middleware([shortErrors])
   .validator(z.object({ day: dayInput }).strict())
   .handler(async ({ data }): Promise<TimeEntry[]> => {
+    const userId = currentUserId();
     const rows = await appDb()
       .select({
         taskId: timeEntries.taskId,
@@ -73,7 +78,13 @@ export const listDayTimeEntries = createServerFn({ method: "GET" })
         deletedAt: timeEntries.deletedAt,
       })
       .from(timeEntries)
-      .where(and(eq(timeEntries.day, data.day), isNull(timeEntries.deletedAt)));
+      .where(
+        and(
+          eq(timeEntries.userId, userId),
+          eq(timeEntries.day, data.day),
+          isNull(timeEntries.deletedAt),
+        ),
+      );
     return rows;
   });
 
@@ -102,20 +113,41 @@ export const setTaskSpent = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const db = appDb();
+    const userId = currentUserId();
     const now = new Date();
     const minutes = Math.round(data.minutes);
+
+    const [owned] = await db
+      .select({ id: tasks.id })
+      .from(tasks)
+      .where(and(eq(tasks.id, data.taskId), eq(tasks.userId, userId)))
+      .limit(1);
+    if (!owned) return { ok: true as const, minutes: 0 };
+
     if (minutes <= 0) {
       await db
         .update(timeEntries)
         .set({ deletedAt: now, updatedAt: now, minutes: 0, segments: null })
-        .where(and(eq(timeEntries.taskId, data.taskId), eq(timeEntries.day, data.day)));
+        .where(
+          and(
+            eq(timeEntries.taskId, data.taskId),
+            eq(timeEntries.day, data.day),
+            eq(timeEntries.userId, userId),
+          ),
+        );
       return { ok: true as const, minutes: 0 };
     }
     await db.transaction(async (tx) => {
       const [current] = await tx
         .select({ segments: timeEntries.segments })
         .from(timeEntries)
-        .where(and(eq(timeEntries.taskId, data.taskId), eq(timeEntries.day, data.day)))
+        .where(
+          and(
+            eq(timeEntries.taskId, data.taskId),
+            eq(timeEntries.day, data.day),
+            eq(timeEntries.userId, userId),
+          ),
+        )
         .for("update");
       const kept = segmentsAfterEdit(current?.segments, minutes) ?? [];
       const segments = cleanSegments([...kept, ...(data.segments ?? [])]);
@@ -124,6 +156,7 @@ export const setTaskSpent = createServerFn({ method: "POST" })
         .values({
           taskId: data.taskId,
           day: data.day,
+          userId,
           minutes,
           segments,
           createdAt: now,
@@ -138,12 +171,12 @@ export const setTaskSpent = createServerFn({ method: "POST" })
     return { ok: true as const, minutes };
   });
 
-/** Sum of task minutes across all days: for one project ("Затрачено" / "Завершено" counters)
- * or, omitting projectId, all projects at once (counts on project cards). */
+/** Sum of task minutes across all days: for one project or all projects of the current user. */
 export const listProjectTimeMinutes = createServerFn({ method: "GET" })
   .middleware([shortErrors])
   .validator(z.object({ projectId: recordId.optional() }).strict())
   .handler(async ({ data }): Promise<{ taskId: string; minutes: number }[]> => {
+    const userId = currentUserId();
     const rows = await appDb()
       .select({
         taskId: timeEntries.taskId,
@@ -153,6 +186,8 @@ export const listProjectTimeMinutes = createServerFn({ method: "GET" })
       .innerJoin(tasks, eq(tasks.id, timeEntries.taskId))
       .where(
         and(
+          eq(tasks.userId, userId),
+          eq(timeEntries.userId, userId),
           data.projectId ? eq(tasks.projectId, data.projectId) : isNotNull(tasks.projectId),
           isNull(timeEntries.deletedAt),
           isNull(tasks.deletedAt),
@@ -170,6 +205,7 @@ export const listProjectDayMinutes = createServerFn({ method: "GET" })
   .middleware([shortErrors])
   .validator(z.object({ projectId: recordId }).strict())
   .handler(async ({ data }): Promise<{ taskId: string; day: string; minutes: number }[]> => {
+    const userId = currentUserId();
     const rows = await appDb()
       .select({
         taskId: timeEntries.taskId,
@@ -180,6 +216,8 @@ export const listProjectDayMinutes = createServerFn({ method: "GET" })
       .innerJoin(tasks, eq(tasks.id, timeEntries.taskId))
       .where(
         and(
+          eq(tasks.userId, userId),
+          eq(timeEntries.userId, userId),
           eq(tasks.projectId, data.projectId),
           isNull(timeEntries.deletedAt),
           isNull(tasks.deletedAt),

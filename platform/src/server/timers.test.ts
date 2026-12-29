@@ -6,7 +6,9 @@ import type { Draft } from "~/data/collections";
 import { appDb } from "~/db/client";
 import { habitMarks, habits, tasks, timeEntries, timers } from "~/db/schema";
 import { SLEEP_GAP_MS, startTimer, timerKey } from "~/lib/timer";
+import { type AuthSession, runWithSession } from "./auth-context";
 import { saveRecord } from "./records";
+import { wipeAll } from "./snapshot";
 import {
   focusTimer,
   importTimers,
@@ -209,6 +211,54 @@ describe.skipIf(!hasDb)("server-synced timers (#766)", () => {
     expect(row?.lastActiveAt).toBe(t0 + 60_000);
 
     await stopTimer(timerKey(item), { at: t0 + 61_000 });
+  });
+
+  test("timers of one user are invisible and untouchable for another (#526)", async () => {
+    const friend: AuthSession = {
+      userId: `${P}-friend`,
+      role: "friend",
+      email: null,
+      name: "Anna",
+    };
+    const id = await makeTask("private", "Fictitious private task");
+    const item = {
+      kind: "task" as const,
+      id,
+      title: "Fictitious private task",
+      color: "",
+      day: DAY,
+    };
+    const key = timerKey(item);
+    const t0 = 1_767_000_300_000;
+    await toggleTimer(item, t0);
+
+    await runWithSession(friend, async () => {
+      expect((await listTimerPool()).sessions).toHaveLength(0);
+      expect((await focusTimer(key, t0 + 1_000)).sessions).toHaveLength(0);
+      expect((await stopTimer(key, { at: t0 + 60_000 })).alreadyStopped).toBe(true);
+      expect(await touchTimerActivity(t0 + 60_000)).toBe(0);
+      // The same key makes a separate timer; stopping it never writes time to a foreign task.
+      const own = await toggleTimer(item, t0 + 60_000);
+      expect(own.sessions).toHaveLength(1);
+      expect(own.sessions[0]?.startedAt).toBe(t0 + 60_000);
+      const stopped = await stopTimer(key, { at: t0 + 20 * 60_000 });
+      expect(stopped.alreadyStopped).toBe(false);
+      expect(await appDb().select().from(timeEntries).where(eq(timeEntries.taskId, id))).toEqual(
+        [],
+      );
+      await importTimers([startTimer(item, t0)], t0 + 60_000);
+      await wipeAll();
+      expect((await listTimerPool()).sessions).toHaveLength(0);
+    });
+
+    // The owner's timer survived all of it, still running from its own start
+    const mine = (await listTimerPool()).sessions.find((s) => s.id === id);
+    expect(mine?.runningSince).toBe(t0);
+    expect(mine?.lastActiveAt).toBe(t0);
+    await stopTimer(key, { at: t0 + 10 * 60_000 });
+    const [entry] = await appDb().select().from(timeEntries).where(eq(timeEntries.taskId, id));
+    expect(entry?.minutes).toBe(10);
+    expect(entry?.userId).toBe("owner");
   });
 
   test("importTimers migrates legacy sessions once without overwriting server state", async () => {

@@ -4,6 +4,9 @@
 // 2. App served on http://127.0.0.1:3100 with this database and a fictitious password.
 // 3. bun test e2e — fetch checks and WebKit (Playwright) screen tests at 390 px width.
 // Against an already running app: E2E_URL=http://127.0.0.1:3000 bun run test:e2e — database and server are left untouched.
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import postgres from "postgres";
 
 const TEST_DB = "ursa_e2e";
@@ -30,12 +33,15 @@ async function main() {
   await test.unsafe("drop schema if exists ursa cascade");
   await test.end();
 
+  const mailDir = mkdtempSync(join(tmpdir(), "ursa-e2e-mail-"));
+  const mailFile = join(mailDir, "mail.jsonl");
   const env = {
     ...process.env,
     DATABASE_URL: testUrl,
     URSA_PASSWORD: PASSWORD,
     URSA_AUTH_SECRET: AUTH_SECRET,
     URSA_URL: `http://127.0.0.1:${PORT}`,
+    URSA_MAIL_CAPTURE_FILE: mailFile,
   };
   for (const script of ["db:migrate", "db:seed"]) await run(["bun", "run", script], env);
 
@@ -50,6 +56,7 @@ async function main() {
   } finally {
     server.kill("SIGINT");
     await server.exited;
+    rmSync(mailDir, { recursive: true, force: true });
   }
 }
 

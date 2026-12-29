@@ -152,6 +152,47 @@
   margin-top: var(--sp-6);
 }
 
+[data-slot="auth-sub"] {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--set-agent-w);
+  line-height: var(--sp-8);
+  color: var(--ink);
+}
+
+[data-slot="auth-info"] {
+  margin: 0 0 var(--sp-6);
+  font-size: var(--fs-ui);
+  line-height: var(--set-sync-lh);
+  color: var(--ink2);
+  overflow-wrap: anywhere;
+}
+
+[data-slot="auth-card"] [data-slot="input"][data-code] {
+  letter-spacing: 0.24em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-slot="auth-links"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2) var(--sp-7);
+  margin-top: var(--sp-5);
+}
+
+[data-slot="auth-switch"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--btn-l);
+  padding: 0 var(--sp-2);
+  font-size: var(--fs-ui);
+  color: var(--accent);
+  text-decoration: none;
+}
+
 /* Low screens and open mobile keyboard: compress top space so card stays visible above keyboard */
 @media (max-height: 43em) {
   [data-slot="auth-col"] {

@@ -1,8 +1,11 @@
 // Everything needed by /mcp tools (#177) in a single read pass. Read-only select queries.
+// MCP agent access is strictly owner-only (OWNER_USER_ID, #526).
+import { eq } from "drizzle-orm";
 import { appDb } from "~/db/client";
-import { taskSpheres, timeEntries } from "~/db/schema";
+import { taskSpheres, tasks as tasksTable, timeEntries } from "~/db/schema";
 import type { AgentData } from "~/lib/agent-view";
-import { listRecords } from "~/server/records";
+import { OWNER_USER_ID } from "~/server/auth-context";
+import { listRecords, stripUserId } from "~/server/records";
 
 export async function loadAgentData(): Promise<AgentData> {
   const db = appDb();
@@ -19,17 +22,25 @@ export async function loadAgentData(): Promise<AgentData> {
     links,
     times,
   ] = await Promise.all([
-    listRecords("tasks"),
-    listRecords("habits"),
-    listRecords("habitMarks"),
-    listRecords("projects"),
-    listRecords("spheres"),
-    listRecords("sphereRatings"),
-    listRecords("milestones"),
-    listRecords("projectNotes"),
-    listRecords("diary"),
-    db.select().from(taskSpheres),
-    db.select().from(timeEntries),
+    listRecords("tasks", OWNER_USER_ID),
+    listRecords("habits", OWNER_USER_ID),
+    listRecords("habitMarks", OWNER_USER_ID),
+    listRecords("projects", OWNER_USER_ID),
+    listRecords("spheres", OWNER_USER_ID),
+    listRecords("sphereRatings", OWNER_USER_ID),
+    listRecords("milestones", OWNER_USER_ID),
+    listRecords("projectNotes", OWNER_USER_ID),
+    listRecords("diary", OWNER_USER_ID),
+    db
+      .select({
+        taskId: taskSpheres.taskId,
+        sphereId: taskSpheres.sphereId,
+        position: taskSpheres.position,
+      })
+      .from(taskSpheres)
+      .innerJoin(tasksTable, eq(tasksTable.id, taskSpheres.taskId))
+      .where(eq(tasksTable.userId, OWNER_USER_ID)),
+    db.select().from(timeEntries).where(eq(timeEntries.userId, OWNER_USER_ID)),
   ]);
   return {
     tasks,
@@ -42,6 +53,6 @@ export async function loadAgentData(): Promise<AgentData> {
     notes,
     diary,
     taskSpheres: links,
-    timeEntries: times,
+    timeEntries: times.map(stripUserId),
   };
 }

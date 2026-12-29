@@ -19,12 +19,14 @@ import { Route as VersionRouteImport } from './routes/version'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppAgentsRouteImport } from './routes/_app/agents'
 import { Route as AppDataRouteImport } from './routes/_app/data'
+import { Route as AppFriendsRouteImport } from './routes/_app/friends'
 import { Route as AppIdeasRouteImport } from './routes/_app/ideas'
 import { Route as AppMenuRouteImport } from './routes/_app/menu'
 import { Route as AppNotesRouteImport } from './routes/_app/notes'
 import { Route as AppSearchRouteImport } from './routes/_app/search'
 import { Route as AppShoppingRouteImport } from './routes/_app/shopping'
 import { Route as AppSubscriptionsRouteImport } from './routes/_app/subscriptions'
+import { Route as InviteTokenRouteImport } from './routes/invite.$token'
 import { Route as OauthConsentRouteImport } from './routes/oauth.consent'
 import { Route as AppHabitsIndexRouteImport } from './routes/_app/habits.index'
 import { Route as AppHabitsHabitIdRouteImport } from './routes/_app/habits.$habitId'
@@ -82,6 +84,11 @@ const AppDataRoute = AppDataRouteImport.update({
   path: '/data',
   getParentRoute: () => AppRoute,
 } as any)
+const AppFriendsRoute = AppFriendsRouteImport.update({
+  id: '/friends',
+  path: '/friends',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppIdeasRoute = AppIdeasRouteImport.update({
   id: '/ideas',
   path: '/ideas',
@@ -111,6 +118,11 @@ const AppSubscriptionsRoute = AppSubscriptionsRouteImport.update({
   id: '/subscriptions',
   path: '/subscriptions',
   getParentRoute: () => AppRoute,
+} as any)
+const InviteTokenRoute = InviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const OauthConsentRoute = OauthConsentRouteImport.update({
   id: '/oauth/consent',
@@ -158,12 +170,14 @@ export interface FileRoutesByFullPath {
   '/version': typeof VersionRoute
   '/agents': typeof AppAgentsRoute
   '/data': typeof AppDataRoute
+  '/friends': typeof AppFriendsRoute
   '/ideas': typeof AppIdeasRoute
   '/menu': typeof AppMenuRoute
   '/notes': typeof AppNotesRoute
   '/search': typeof AppSearchRoute
   '/shopping': typeof AppShoppingRoute
   '/subscriptions': typeof AppSubscriptionsRoute
+  '/invite/$token': typeof InviteTokenRoute
   '/oauth/consent': typeof OauthConsentRoute
   '/habits/$habitId': typeof AppHabitsHabitIdRoute
   '/projects/$projectId': typeof AppProjectsProjectIdRoute
@@ -181,12 +195,14 @@ export interface FileRoutesByTo {
   '/version': typeof VersionRoute
   '/agents': typeof AppAgentsRoute
   '/data': typeof AppDataRoute
+  '/friends': typeof AppFriendsRoute
   '/ideas': typeof AppIdeasRoute
   '/menu': typeof AppMenuRoute
   '/notes': typeof AppNotesRoute
   '/search': typeof AppSearchRoute
   '/shopping': typeof AppShoppingRoute
   '/subscriptions': typeof AppSubscriptionsRoute
+  '/invite/$token': typeof InviteTokenRoute
   '/oauth/consent': typeof OauthConsentRoute
   '/': typeof AppIndexRoute
   '/habits/$habitId': typeof AppHabitsHabitIdRoute
@@ -207,12 +223,14 @@ export interface FileRoutesById {
   '/version': typeof VersionRoute
   '/_app/agents': typeof AppAgentsRoute
   '/_app/data': typeof AppDataRoute
+  '/_app/friends': typeof AppFriendsRoute
   '/_app/ideas': typeof AppIdeasRoute
   '/_app/menu': typeof AppMenuRoute
   '/_app/notes': typeof AppNotesRoute
   '/_app/search': typeof AppSearchRoute
   '/_app/shopping': typeof AppShoppingRoute
   '/_app/subscriptions': typeof AppSubscriptionsRoute
+  '/invite/$token': typeof InviteTokenRoute
   '/oauth/consent': typeof OauthConsentRoute
   '/_app/': typeof AppIndexRoute
   '/_app/habits/$habitId': typeof AppHabitsHabitIdRoute
@@ -234,12 +252,14 @@ export interface FileRouteTypes {
     | '/version'
     | '/agents'
     | '/data'
+    | '/friends'
     | '/ideas'
     | '/menu'
     | '/notes'
     | '/search'
     | '/shopping'
     | '/subscriptions'
+    | '/invite/$token'
     | '/oauth/consent'
     | '/habits/$habitId'
     | '/projects/$projectId'
@@ -257,12 +277,14 @@ export interface FileRouteTypes {
     | '/version'
     | '/agents'
     | '/data'
+    | '/friends'
     | '/ideas'
     | '/menu'
     | '/notes'
     | '/search'
     | '/shopping'
     | '/subscriptions'
+    | '/invite/$token'
     | '/oauth/consent'
     | '/'
     | '/habits/$habitId'
@@ -282,12 +304,14 @@ export interface FileRouteTypes {
     | '/version'
     | '/_app/agents'
     | '/_app/data'
+    | '/_app/friends'
     | '/_app/ideas'
     | '/_app/menu'
     | '/_app/notes'
     | '/_app/search'
     | '/_app/shopping'
     | '/_app/subscriptions'
+    | '/invite/$token'
     | '/oauth/consent'
     | '/_app/'
     | '/_app/habits/$habitId'
@@ -306,6 +330,7 @@ export interface RootRouteChildren {
   LogoutRoute: typeof LogoutRoute
   McpRoute: typeof McpRoute
   VersionRoute: typeof VersionRoute
+  InviteTokenRoute: typeof InviteTokenRoute
   OauthConsentRoute: typeof OauthConsentRoute
 }
 
@@ -381,6 +406,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDataRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/friends': {
+      id: '/_app/friends'
+      path: '/friends'
+      fullPath: '/friends'
+      preLoaderRoute: typeof AppFriendsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/ideas': {
       id: '/_app/ideas'
       path: '/ideas'
@@ -422,6 +454,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/subscriptions'
       preLoaderRoute: typeof AppSubscriptionsRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/oauth/consent': {
       id: '/oauth/consent'
@@ -478,6 +517,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppAgentsRoute: typeof AppAgentsRoute
   AppDataRoute: typeof AppDataRoute
+  AppFriendsRoute: typeof AppFriendsRoute
   AppIdeasRoute: typeof AppIdeasRoute
   AppMenuRoute: typeof AppMenuRoute
   AppNotesRoute: typeof AppNotesRoute
@@ -496,6 +536,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppAgentsRoute: AppAgentsRoute,
   AppDataRoute: AppDataRoute,
+  AppFriendsRoute: AppFriendsRoute,
   AppIdeasRoute: AppIdeasRoute,
   AppMenuRoute: AppMenuRoute,
   AppNotesRoute: AppNotesRoute,
@@ -521,6 +562,7 @@ const rootRouteChildren: RootRouteChildren = {
   LogoutRoute: LogoutRoute,
   McpRoute: McpRoute,
   VersionRoute: VersionRoute,
+  InviteTokenRoute: InviteTokenRoute,
   OauthConsentRoute: OauthConsentRoute,
 }
 export const routeTree = rootRouteImport

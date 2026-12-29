@@ -1,5 +1,6 @@
 CREATE TABLE "ursa"."timers" (
-	"id" text PRIMARY KEY NOT NULL,
+	"id" text NOT NULL,
+	"user_id" text DEFAULT 'owner' NOT NULL,
 	"kind" text NOT NULL,
 	"item_id" text NOT NULL,
 	"title" text DEFAULT '' NOT NULL,
@@ -13,7 +14,6 @@ CREATE TABLE "ursa"."timers" (
 	"touched_at" bigint NOT NULL,
 	"last_active_at" bigint NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+	CONSTRAINT "timers_user_id_id_pk" PRIMARY KEY("user_id","id")
 );
---> statement-breakpoint
-CREATE INDEX "timers_touched_at_index" ON "ursa"."timers" USING btree ("touched_at");

@@ -2,12 +2,14 @@
 // Reference: the prototype shell.
 // Active screen lives in the URL, so reloads stay on the same screen (#55),
 // while launching from Home Screen opens "Сегодня" (Today, start_url = "/").
+import { useQuery } from "@tanstack/react-query";
 import { Outlet, createFileRoute, useMatches } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { NavDock } from "~/components/shell/nav";
 import { PullRefresh } from "~/components/shell/pull-refresh";
 import { TimerPill } from "~/components/shell/timer";
 import { useAppVersion } from "~/components/shell/use-app-version";
+import { currentAccountQuery } from "~/data/session-fns";
 import { collectionQuery, useOffline, waitOnServer } from "~/data/use-data";
 import { timersQuery } from "~/data/use-timers";
 import { applyCloudShadow, readCloudShadow } from "~/lib/skin";
@@ -19,6 +21,7 @@ export const Route = createFileRoute("/_app")({
         context.queryClient.prefetchQuery(collectionQuery("spheres")),
         context.queryClient.prefetchQuery(collectionQuery("settings")),
         context.queryClient.prefetchQuery(timersQuery),
+        context.queryClient.prefetchQuery(currentAccountQuery),
       ]),
     ),
   component: Shell,
@@ -43,11 +46,13 @@ const PULL_VIEWS = new Set([
   "project",
   "sphere",
   "agents",
+  "friends",
   "data",
 ]);
 
 function Shell() {
   const view = useView();
+  useQuery(currentAccountQuery);
   // Skip section entrance animation on initial load after SSR (#86):
   // enables after the first navigation to another section and stays enabled afterward.
   const [prev, setPrev] = useState(view);
@@ -102,6 +107,7 @@ declare module "@tanstack/react-router" {
       | "spheres"
       | "sphere"
       | "agents"
+      | "friends"
       | "data";
   }
 }
