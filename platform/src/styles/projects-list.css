@@ -194,7 +194,7 @@ section + section > [data-slot="psec-head"] {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--plist-rule);
   pointer-events: none;
 }
@@ -340,13 +340,13 @@ section + section > [data-slot="psec-head"] {
 }
 [data-slot="pshelves"]:not(:empty) {
   position: relative;
-  padding-bottom: 1px;
+  padding-bottom: var(--divider-h);
 }
 [data-slot="pshelves"]:not(:empty)::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--plist-rule);
 }
 [data-slot="psec"],

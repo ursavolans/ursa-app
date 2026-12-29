@@ -38,13 +38,18 @@ function Sextant({ share }: { share: number | null }) {
   return (
     <svg data-gauge="sextant" viewBox="0 0 164 90" aria-hidden="true">
       <defs>
+        <linearGradient id="gauge-edge" x2="0" y2="1">
+          <stop data-g="edge-1" offset="0" />
+          <stop data-g="edge-2" offset="0.55" />
+          <stop data-g="edge-3" offset="1" />
+        </linearGradient>
         <linearGradient id="gauge-brass" x1="0" y1="0.5" x2="1" y2="0">
           <stop data-g="brass-1" offset="0" />
           <stop data-g="brass-2" offset="0.48" />
           <stop data-g="brass-3" offset="1" />
         </linearGradient>
       </defs>
-      <path data-g="outer" d={half(outer)} />
+      <path data-g="outer" stroke="url(#gauge-edge)" d={half(outer)} />
       <path data-g="inner" d={half(inner)} />
       <path data-g="base" d={`M${cx - outer - 4} ${cy}H${cx + outer + 4}`} />
       <path data-g="ticks" d={ticks(false)} />
@@ -55,15 +60,25 @@ function Sextant({ share }: { share: number | null }) {
         <>
           {k < 1 ? <path data-g="rest" d={`M${at(r, k)}A${r} ${r} 0 0 1 ${at(r, 1)}`} /> : null}
           {k > 0 ? (
-            <path
-              data-g="arc"
-              stroke="url(#gauge-brass)"
-              d={`M${at(r, 0)}A${r} ${r} 0 0 1 ${at(r, k)}`}
-            />
+            <>
+              <path
+                data-g="arc"
+                stroke="url(#gauge-brass)"
+                d={`M${at(r, 0)}A${r} ${r} 0 0 1 ${at(r, k)}`}
+              />
+              <path
+                data-g="arc-hi"
+                d={`M${at(r + 1.65, 0)}A${f1(r + 1.65)} ${f1(r + 1.65)} 0 0 1 ${at(r + 1.65, k)}`}
+              />
+              <path
+                data-g="arc-lo"
+                d={`M${at(r - 1.6, 0)}A${f1(r - 1.6)} ${f1(r - 1.6)} 0 0 1 ${at(r - 1.6, k)}`}
+              />
+            </>
           ) : null}
           <path data-g="needle" d={`M${cx} ${cy}L${at(r + 7, k)}`} />
-          <circle data-g="knob" cx={kx} cy={ky} r="3.1" />
-          <circle data-g="axis" cx={cx} cy={cy} r="2.2" />
+          <circle data-g="knob" fill="url(#gauge-edge)" cx={kx} cy={ky} r="4.2" />
+          <circle data-g="axis" fill="url(#gauge-edge)" cx={cx} cy={cy} r="3" />
           <text data-g="share" x={cx} y={cy - 22} fontSize="21">
             {share}%
           </text>

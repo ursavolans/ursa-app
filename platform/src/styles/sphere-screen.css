@@ -51,6 +51,10 @@
   text-align: left;
   color: var(--ink);
 }
+[data-skin="atlas"] [data-slot="sph-vision"]:not([data-empty]) {
+  padding-left: var(--sp-6);
+  border-left: 2px solid var(--sphs-vision-bar);
+}
 [data-slot="sph-vision"] > span {
   display: -webkit-box;
   overflow: hidden;
@@ -69,6 +73,8 @@
   color: var(--ink3);
 }
 [data-slot="sph-tabs"] {
+  --seg-sh: var(--tab-on-sh);
+  --seg-ink: var(--tab-on-ink);
   margin: var(--sp-7) 0 var(--sp-4);
 }
 
@@ -93,14 +99,26 @@
   min-width: 0;
 }
 [data-slot="sph-new"] {
+  position: relative;
   display: block;
   width: 100%;
   height: var(--btn-l);
-  border-top: 1px solid transparent;
-  border-image: var(--plist-rule) 1;
   text-align: left;
   font-size: var(--fs-body);
   color: var(--accent);
+}
+:is(
+  [data-slot="sph-new"],
+  [data-slot="sph-row"],
+  [data-slot="sph-week"] > [data-slot="pj-habit"] + [data-slot="pj-habit"],
+  [data-slot="act-habits"] > div + div
+)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--divider-h);
+  background: var(--plist-rule);
+  pointer-events: none;
 }
 [data-slot="sph-empty"] {
   display: flex;
@@ -149,11 +167,10 @@
   margin: 0;
 }
 [data-slot="sph-row"] {
-  border-top: 1px solid transparent;
-  border-image: var(--plist-rule) 1;
+  position: relative;
 }
-[data-slot="sph-label"] + [data-slot="sph-row"] {
-  border-top-width: 0;
+[data-slot="sph-label"] + [data-slot="sph-row"]::before {
+  display: none;
 }
 [data-slot="sph-row"] [data-slot="prow-wrap"] {
   min-height: var(--sphs-hab-row);
@@ -169,12 +186,9 @@
 
 /* ── Habits ─────────────────────────────────────────────────────────────── */
 [data-slot="sph-week"] > [data-slot="pj-habit"] {
+  position: relative;
   gap: var(--sp-6);
   height: var(--sphs-hab-h);
-}
-[data-slot="sph-week"] > [data-slot="pj-habit"] + [data-slot="pj-habit"] {
-  border-top: 1px solid transparent;
-  border-image: var(--plist-rule) 1;
 }
 [data-slot="sph-week"]
   > [data-slot="pj-habit"]
@@ -289,13 +303,14 @@
   height: var(--act-d);
   border-radius: 50%;
   background: var(--hp-off);
-  box-shadow: var(--hp-off-sh);
+  box-shadow: var(--act-off-sh);
   font-style: normal;
   font-weight: 500;
   color: var(--ink);
 }
 [data-slot="act-days"] > [data-state="on"] i {
   background: var(--hc);
+  box-shadow: var(--act-on-sh);
   font-weight: 600;
   color: var(--habit-on);
 }
@@ -364,16 +379,13 @@
   margin: var(--sphs-pad) 0 var(--sp-3);
 }
 [data-slot="act-habits"] > div {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-5);
   height: var(--act-habit-h);
   font-size: var(--fs-act);
-}
-[data-slot="act-habits"] > div + div {
-  border-top: 1px solid transparent;
-  border-image: var(--plist-rule) 1;
 }
 [data-slot="act-habits"] > div > span:first-child {
   min-width: 0;

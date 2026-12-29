@@ -422,6 +422,52 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
   await page.goto(E2E_URL + "/");
   await page.waitForLoadState("networkidle");
   expect(await page.locator('[data-art="stars"] > i').count()).toBe(10);
+
+  // Wave 2 (#778): coined brass selected day, thin gold ring on unselected today,
+  // sculpted task checkboxes vs flat habit checkboxes, brass-rimmed dial with matte arcs
+  const todayVisuals = await page.evaluate(() => {
+    const selDay = getComputedStyle(document.querySelector('[data-slot="sky"] .day.sel b')!);
+    const taskOpen = document.querySelector('[data-slot="twrap"]:not(.done) [data-slot="ring"] i');
+    const habitBox = document.querySelector('[data-slot="habit-box"] i');
+    const rim = document.querySelector('[data-slot="dial"] [data-ring="rim"]')!;
+    const face = document.querySelector('[data-slot="dial"] [data-ring="face"]')!;
+    const arc = document.querySelector('[data-slot="dial"] [data-ring="arc"]');
+    return {
+      selBg: selDay.backgroundImage,
+      selSh: selDay.boxShadow,
+      selWeight: selDay.fontWeight,
+      taskSh: taskOpen ? getComputedStyle(taskOpen).boxShadow : null,
+      taskTop: taskOpen ? getComputedStyle(taskOpen).borderTopColor : null,
+      taskBottom: taskOpen ? getComputedStyle(taskOpen).borderBottomColor : null,
+      habitSh: habitBox ? getComputedStyle(habitBox).boxShadow : null,
+      rimStroke: rim.getAttribute("stroke"),
+      rimWidth: getComputedStyle(rim).strokeWidth,
+      faceFill: face.getAttribute("fill"),
+      arcStroke: arc ? arc.getAttribute("stroke") : null,
+    };
+  });
+  expect(todayVisuals.selBg).toContain("linear-gradient");
+  expect(todayVisuals.selSh).toContain("inset");
+  expect(todayVisuals.selWeight).toBe("600");
+  if (todayVisuals.taskSh) {
+    expect(todayVisuals.taskSh).toContain("inset");
+    expect(todayVisuals.taskTop).not.toBe(todayVisuals.taskBottom);
+  }
+  if (todayVisuals.habitSh) expect(todayVisuals.habitSh).toBe("none");
+  expect(todayVisuals.rimStroke).toMatch(/^url\(#.*metal\)$/);
+  expect(todayVisuals.rimWidth).toBe("2px");
+  expect(todayVisuals.faceFill).toMatch(/^url\(#.*depth\)$/);
+  if (todayVisuals.arcStroke) expect(todayVisuals.arcStroke).not.toContain("url(");
+  // Picking another day shows the thin gold ring on unselected today
+  const otherDay = page.locator('[data-slot="sky"] .day:not(.today)').first();
+  await otherDay.click();
+  const unselectedToday = await page
+    .locator('[data-slot="sky"] .day.today:not(.sel) b')
+    .evaluate((el) => ({ sh: getComputedStyle(el).boxShadow, w: getComputedStyle(el).fontWeight }));
+  expect(unselectedToday.sh).toContain("inset");
+  expect(unselectedToday.w).toBe("600");
+  await page.locator('[data-slot="sky"] .day.today').click();
+
   const meanRed = async (clip: { x: number; y: number; width: number; height: number }) => {
     const px = await redChannel(page, clip);
     return px.reduce((sum, v) => sum + v, 0) / px.length;
