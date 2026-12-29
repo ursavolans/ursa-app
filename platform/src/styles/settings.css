@@ -20,7 +20,7 @@
   content: "";
   position: absolute;
   inset: auto var(--sp-8) 0;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 [data-slot="set-head"] > [data-slot="sheet-title"] {
@@ -120,7 +120,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 [data-slot="set-row"] small {

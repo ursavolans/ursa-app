@@ -115,7 +115,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 [data-slot="shop-row-body"] {
@@ -226,7 +226,7 @@
 [data-slot="shop-bought"] {
   margin-top: var(--sp-9);
   padding-top: var(--sp-5);
-  background: var(--frost-divider-grad) top / 100% 1px no-repeat;
+  background: var(--frost-divider-grad) top / 100% var(--divider-h) no-repeat;
 }
 [data-slot="shop-bought-head"] {
   display: flex;

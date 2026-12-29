@@ -192,7 +192,7 @@ button[data-slot="sum-total"]::after {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--sum-hairline);
 }
 [data-slot="sum-rows"] span {

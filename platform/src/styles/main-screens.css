@@ -569,7 +569,7 @@ html:has([data-main]) [data-slot="navdock"]::before {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--modes-hairline);
 }
 /* The filter stands in one row with the groupings */

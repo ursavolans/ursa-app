@@ -138,7 +138,7 @@
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 1px;
+    height: var(--divider-h);
     background: var(--frost-divider-grad);
   }
   [data-slot="timers-row"] > span {

@@ -54,8 +54,9 @@
   height: var(--chart-coast-h);
   transform: translate3d(0, calc(var(--chart-coast-y) + var(--pull, 0) * var(--chart-coast-dy)), 0);
 }
-/* The Bear, its labels and the light on the foil shrink together while the summary opens */
-[data-art="figure"] {
+/* The Bear, its labels, star halos and foil light shrink together while the summary opens */
+[data-art="figure"],
+[data-art="stars"] {
   height: var(--chart-figure-h);
   transform-origin: 0 0;
   transform: translate3d(
@@ -70,6 +71,22 @@
 }
 [data-art="figure"] > * {
   height: 100%;
+}
+[data-art="chart"] [data-art="stars"] {
+  background: none;
+  mix-blend-mode: screen;
+}
+[data-art="chart"] [data-art="stars"] > i {
+  width: var(--chart-star-w);
+  height: var(--chart-star-h);
+  background: var(--chart-star-halo);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+[data-art="chart"] [data-art="stars"] > i[data-minor] {
+  width: var(--chart-star-sm-w);
+  height: var(--chart-star-sm-h);
+  opacity: 0.78;
 }
 [data-art="bear"] {
   --art-src: url("/art/atlas-today-bear.webp");
@@ -94,7 +111,8 @@
 [data-art="foil"] > i::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 auto 0 -30%;
+  width: 160%;
   background: var(--chart-light);
   animation: foil-light 29s infinite;
 }
@@ -105,15 +123,19 @@
     transform: translateX(0);
   }
   16% {
-    transform: translateX(48%);
+    transform: translateX(30%);
   }
 }
 /* Nothing moves under a sheet, a menu or the calendar, or when Moving light is off */
-body:has([data-slot="sheet"], [data-slot="cal"], [data-slot="menu"]) [data-art="foil"] > i::after {
+body:has([data-slot="sheet"], [data-slot="cal"], [data-slot="menu"])
+  :is([data-art="foil"] > i::after, [data-art="swift-glint"] > i) {
   animation-play-state: paused;
 }
-html[data-cloud="off"] [data-art="foil"] > i::after {
+html[data-cloud="off"] :is([data-art="foil"] > i::after, [data-art="swift-glint"] > i) {
   animation: none;
+}
+html[data-cloud="off"] [data-art="swift-glint"] > i {
+  opacity: 0;
 }
 /* Paper under the strip of days hides the coast; it rises with the strip */
 [data-art="chart"] [data-art="paper"] {
@@ -138,6 +160,35 @@ html[data-cloud="off"] [data-art="foil"] > i::after {
   aspect-ratio: 200 / 130;
   opacity: calc(1 - var(--pull, 0) * 0.7);
 }
+[data-art="chart"] [data-art="swift-glint"] {
+  --art-src: none;
+  inset: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--swift-top);
+  -webkit-mask: url("/art/atlas-projects-swift.webp") center / 100% 100% no-repeat;
+  mask: url("/art/atlas-projects-swift.webp") center / 100% 100% no-repeat;
+}
+[data-art="chart"] [data-art="swift-glint"] > i {
+  --art-src: none;
+  width: 65%;
+  height: 100%;
+  background: var(--swift-light);
+  transform: translateX(-100%);
+  animation: swift-light 24s ease-in-out infinite;
+}
+@keyframes swift-light {
+  0% {
+    transform: translateX(-100%);
+  }
+  33% {
+    transform: translateX(155%);
+  }
+  33.01%,
+  100% {
+    transform: translateX(-100%);
+  }
+}
 
 /* On the timeline of the panel (pulldown.css): how each piece stands when the summary is open. The other
    end is the rule of the piece itself, with --pull at 0 */
@@ -146,7 +197,8 @@ html[data-cloud="off"] [data-art="foil"] > i::after {
     animation: art-coast linear both;
     animation-timeline: --panel;
   }
-  [data-art="figure"] {
+  [data-art="figure"],
+  [data-art="stars"] {
     animation: art-figure linear both;
     animation-timeline: --panel;
   }
@@ -343,17 +395,23 @@ html[data-cloud="off"] [data-art="foil"] > i::after {
 
 /* With Reduce Motion the Bear stays in its place and turns into a blind impression */
 @media (prefers-reduced-motion: reduce) {
-  [data-art="figure"] {
+  [data-art="figure"],
+  [data-art="stars"] {
     transform: translate3d(26.364%, var(--chart-figure-y), 0) scale(0.665, var(--chart-figure-sy));
   }
   [data-art="bear"] {
     opacity: calc(1 - 0.87 * clamp(0, (var(--pull, 0) - 0.5) * 999, 1));
   }
-  [data-art="chart"] [data-art="foil"] {
+  [data-art="chart"] [data-art="foil"],
+  [data-art="chart"] [data-art="stars"] {
     opacity: calc(1 - clamp(0, (var(--pull, 0) - 0.5) * 999, 1));
   }
-  [data-art="foil"] > i::after {
+  [data-art="foil"] > i::after,
+  [data-art="swift-glint"] > i {
     animation: none;
+  }
+  [data-art="swift-glint"] > i {
+    opacity: 0;
   }
 }
 @media (prefers-reduced-transparency: reduce) {

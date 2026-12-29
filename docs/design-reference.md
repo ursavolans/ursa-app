@@ -115,6 +115,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 29 Dec | Calendar, both themes — “1 the cards, and 4 the preview at the bottom” and “Quiet cards and the slot plus photo” (owner, translated, after an interactive study). Photo cards in the month and a preview of a day; see [Calendar](#calendar). |
 | 29 Dec | Calendar, both themes — square days, no lower rows in months without photos, earlier and later months, a clear boundary between years, and a larger preview of a day (owner, translated, after using the build); see [Calendar](#calendar). |
 | 29 Dec | Photo of the day — “not as a sheet, but opening softly in the middle of the screen” (owner, translated); see [Photo of the day](#photo-of-the-day). |
+| 29 Dec | Celestial Atlas, materials and shell — owner's material decisions for struck brass (`+` with engraved inner ring and primary button), top-lit paper with fine grain, ink controls with brass switch knob, thin-framed Menu tiles, polished brass sheet rim, 2 px brass dock underline, smooth chips, engraved 2 px dividers, ink secondary buttons, wide warm Bear foil glint, golden Bear star halos, and slow golden wing shimmer on the Swift; no sideways shadows. See [Colors](#colors), [Materials](#materials), [Motion](#motion) and [Menu](#menu). |
 
 ## How to read the tables
 
@@ -150,8 +151,8 @@ The panel (the sheet with the list) starts at a **different height on each scree
 | Handle zone | Today 38, Projects 36, Spheres F 48, A 42 tall. The whole zone answers a tap and a pull |
 | Handle | centred pill. Today F 42 × 3.5, A 44 × 4; Projects 42 × 3.5; 8 below the panel top. Spheres 44 × 3.5, 11 below |
 | Handle caption | 12/16 (Spheres 12.5), centred, 16–18 below the panel top |
-| Bottom bar | 64 tall (Today in Atlas 68), 1 px hairline on top, side padding 20; labels 14, active w500 with an underline |
-| "+" button | 42 × 42, x 328, y 791; icon 19, stroke 2.1; on Today in Atlas the sign is a 26 px glyph |
+| Bottom bar | 64 tall (Today in Atlas 68), 1 px hairline on top, side padding 20; labels 14, active w500 with an underline (A: 2 px brass bar) |
+| "+" button | 42 × 42, x 328, y 791; icon 19, stroke 2.1; identical on every tab in both themes |
 | Fade above the bar | 32; Today in Atlas 28 |
 
 ## How each theme dresses the screens
@@ -160,15 +161,15 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Panel and sheet | mist glass, r 26, light rim | opaque chart paper, r 16, 1 px brass rim |
-| Card, settings block, Menu tile | r 18, no frame | r 10, 1 px engraved frame |
+| Panel and sheet | mist glass, r 26, light rim | opaque top-lit chart paper, r 16, 1 px brass rim (polished on sheets) |
+| Card, settings block, Menu tile | r 18, no frame | r 10, 1 px thin frame, shallow top-lit deboss |
 | Button, field, segmented control | r 14, thumb r 12 | r 10, thumb r 8 |
 | Chip, switch | pill | pill |
 | Icon tile | 38–40 px: r 15 | 38–40 px: r 7; a sphere keeps its relief seal |
 | Screen and sheet titles | Manrope w300 | Georgia w400 |
 | Item titles (project, sphere, setting group) | Manrope w500 | Georgia w400 |
 | Large numbers | Manrope, lining figures | Baskerville, lining figures |
-| Divider between rows | 1 px, fades at both ends | 1 px, full width |
+| Divider between rows | 1 px, fades at both ends | 2 px engraved groove (`#09182ac9` over `#ffe4ad42`), full width |
 | List edge while scrolling | the text itself fades (mask), no dark strip | painted fade in the paper color |
 
 ## Motion
@@ -198,7 +199,7 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 | Edge fades of a list | 140 ms |
 | Shelf chevron, activity hairline | 160 ms; 260 ms |
 | Cloud Shadow (Frosted Light) | one pass 34 s, linear; fades in over the first 16 % and out over the last 16 % |
-| Light on the foil (Celestial Atlas) | one pass 29 s, the light moves during the first third, then rests |
+| Light on the foil (Celestial Atlas) | Bear: one pass 29 s, wide warm glint moves during the first third, then rests. Swift: one pass 24 s, slow golden wing shimmer during the first third, then rests (owner, 29 Dec) |
 
 - Only `transform` and `opacity` move; on Today in Frosted Light the summary is also revealed with `clip-path`. The panel keeps its height and slides behind the bottom bar.
 - **Reduce Motion:** ambient movement, glints and transitions stop; the panel still follows the finger and settles at once.
@@ -219,18 +220,18 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 | Personal feeling | `#ffd4ab` | `#f2cd8c` |
 | Active tab | `#f4f9ff` with a cool glow | `#f2cd8c`, no glow; Today `#ffe7bd` |
 | Bottom bar | `#2d4567` | `#101d2d`; Today `#111e2e` |
-| "+" fill, icon | the same lit glass on every tab (owner, 26 Dec): `rgba(255,252,246,.98)` at the light, `rgba(226,240,252,.90)` at 52 %, `rgba(190,214,238,.88)` at the edge; icon `#223854` | `#f2cd8c`, icon `#162235`; Today `#e8c99a` |
-| Primary button | milky white to `rgba(224,240,252,.88)`, text `#223854` | `#f2cd8c`, text `#162235` |
-| Card on the panel | `rgba(238,248,255,.11)`, light line on top | `rgba(26,44,61,.92)` to `rgba(18,33,48,.94)`, frame `#e6cb9938` |
-| Dark card: tiles and cards on the sky, cards with small text on the light part of the panel (owner, 24 Dec) | haze `rgba(244,251,255,.16)` from the side of the source, `rgba(232,246,255,.05)` at 60 %, over `rgba(46,68,98,.72)`; light line on top. Tiles of [Menu](#menu) are clear glass | as the card on the panel |
+| "+" fill, icon | the same lit glass on every tab (owner, 26 Dec): `rgba(255,252,246,.98)` at the light, `rgba(226,240,252,.90)` at 52 %, `rgba(190,214,238,.88)` at the edge; icon `#223854` | struck brass on every tab (owner, 26 and 29 Dec): `#ffe6b4`, `#f2cd8c` at 46 %, `#dfb573`; icon `#162235`; engraved inner ring 4 px inset |
+| Primary button | milky white to `rgba(224,240,252,.88)`, text `#223854` | struck brass `#ffe6b4`, `#f2cd8c` at 46 %, `#dfb573`, text `#162235` |
+| Card on the panel | `rgba(238,248,255,.11)`, light line on top | vertical `rgba(26,44,61,.92)` to `rgba(18,33,48,.94)`, frame `#e6cb9938` |
+| Dark card: tiles and cards on the sky, cards with small text on the light part of the panel (owner, 24 Dec) | haze `rgba(244,251,255,.16)` from the side of the source, `rgba(232,246,255,.05)` at 60 %, over `rgba(46,68,98,.72)`; light line on top. Tiles of [Menu](#menu) are clear glass | as the card on the panel; tiles of [Menu](#menu) carry fine grain over `#172b3de6` to `#1c3043ed` |
 | Button of a dangerous action (owner, 24 Dec) | text `#ffd0ab`, fill 12 % and frame 34 % of it | text `#f0a984`, fill 10 % and frame 33 % of it |
-| Field | `rgba(28,44,68,.42)` | `#122030`, frame `#e6cb9948` |
-| Segmented track, thumb | `rgba(238,248,255,.10)`, `rgba(242,250,255,.22)`; on the open sky (All habits, calendar) `rgba(40,60,90,.70)`, `rgba(242,250,255,.18)` (owner, 26 Dec) | `#142232d4`, `#263b50` |
-| Switch off, on | `rgba(232,246,255,.18)`, `#9ceee2` | `#24384c`, `#f2cd8c` |
-| Knob of the switch off, on | `#ffffff`, `#1d354c` | `#faf0e0`, `#162235` |
-| Bottom sheet | from the top `rgba(52,79,111,.84)`, `rgba(40,61,90,.91)` at 37 %, `rgba(34,54,82,.95)`. At the source on the top edge, ellipse 42 % × 5 `rgba(255,249,230,.38)` gone at 90 % over ellipse 76 % × 145 `rgba(244,248,255,.13)` gone at 81 % (owner, 26 Dec). Without a blur behind it (cards of sign-in and agent access) `rgba(56,80,114,.94)` to `rgba(42,62,92,.97)` | `#1e3042` to `#132130`, frame `#f0d6a266` |
-| Divider | `rgba(232,246,255,.18)`, fades at both ends | `#ecd7b430`, full width |
-| Stepper body, buttons, value | `rgba(238,248,255,.10)`, `rgba(242,250,255,.22)`, `#9ceee2` | `#142232d4` with frame `#e6cc9d42`, `#263b50`, `#f2cd8c` |
+| Field | `rgba(28,44,68,.42)` | `#10223499`, frame `#e6cb9948` |
+| Segmented track, thumb | `rgba(238,248,255,.10)`, `rgba(242,250,255,.22)`; on the open sky (All habits, calendar) `rgba(40,60,90,.70)`, `rgba(242,250,255,.18)` (owner, 26 Dec) | `#10223499`, `#374f63` with `#ffe1a7` text |
+| Switch off, on | `rgba(232,246,255,.18)`, `#9ceee2` | `#112235`, `#374f63` (owner, 29 Dec) |
+| Knob of the switch off, on | `#ffffff`, `#1d354c` | `#a2b3c0`, brass `#ffe6b4` to `#dfb573` (owner, 29 Dec) |
+| Bottom sheet | from the top `rgba(52,79,111,.84)`, `rgba(40,61,90,.91)` at 37 %, `rgba(34,54,82,.95)`. At the source on the top edge, ellipse 42 % × 5 `rgba(255,249,230,.38)` gone at 90 % over ellipse 76 % × 145 `rgba(244,248,255,.13)` gone at 81 % (owner, 26 Dec). Without a blur behind it (cards of sign-in and agent access) `rgba(56,80,114,.94)` to `rgba(42,62,92,.97)` | top-lit paper `#2c4051`, `#203345` at 33 %, `#162535` at 95 %; polished brass rim `#ffe1a6` to `#c39554` at 8 px to `#f0d6a266` at 40 px (owner, 29 Dec) |
+| Divider | `rgba(232,246,255,.18)`, fades at both ends | 2 px engraved groove `#09182ac9` over `#ffe4ad42`, full width (owner, 29 Dec) |
+| Stepper body, buttons, value | `rgba(238,248,255,.10)`, `rgba(242,250,255,.22)`, `#9ceee2` | `#10223499` with frame `#e6cc9d42`, `#374f63`, `#f2cd8c` |
 | Toast | `rgba(46,68,98,.94)`, frame `rgba(240,249,255,.28)` | `#22364a`, frame `#f0d6a255` |
 
 ## Materials
@@ -283,7 +284,7 @@ A still texture of equal numbers of black and white specks. It never moves with 
 | Theme | Today | Other screens |
 | --- | --- | --- |
 | Frosted Light | above the bottom bar, including the text, at 28 % strength (owner, 27 Dec); speck .67 px, source opacity 0–5.1 %, 2.5 % on average | on the panel, bottom sheet and bottom bar; speck .67 px (owner, 25 Dec; drawn 1), opacity 0–3.5 %, 1.8 % on average; tile 120 × 120 |
-| Celestial Atlas | on the sky, summary, panel and bottom bar; speck 1 px, opacity up to 6.3 %, 1.8 % on average; tile 260 × 260 | on the panel, bottom sheet and bottom bar; as in Frosted Light |
+| Celestial Atlas | on the panel, summary, bottom sheet, Menu tiles and bottom bar: strengthened fine grain (`grain-fine.png`), tile 120 × 120 (owner, 29 Dec) | same |
 
 Frosted Light list panels on Projects and Spheres and bottom sheets on every screen use the 120 × 120 texture at 24 % strength (owner, 26 Dec).
 
@@ -316,9 +317,9 @@ Frosted Light list panels on Projects and Spheres and bottom sheets on every scr
 
 | # | Layer | Drawn as |
 | --- | --- | --- |
-| 1 | Night paper | diagonal gradient. Today `#101b2c`, `#1c3244`, `#14263c`, `#101a2d`; other screens `#0e1929`, `#192d40` (45 % on Projects, 42 % on Spheres, 50 % on secondary screens), `#101b2b` |
-| 2 | Engraving | Bear on Today, about 189 × 107 at x 130–319, y 35–142; Swift on Projects at x 195–372, y 20–120; star chart on Spheres; gold strokes from `#b88950` to `#f7ddb0`; faint astrolabe arcs; gold dust. Secondary screens have none |
-| 3 | Panel paper | opaque diagonal gradient `#213344` to `#142231`; Today `#26394a` to `#162535`. The grain lies on it |
+| 1 | Night paper | vertical gradient. Today `#101b2c`, `#1c3244`, `#14263c`, `#101a2d`; other screens `#0e1929`, `#192d40` (45 % on Projects, 42 % on Spheres, 50 % on secondary screens), `#101b2b` |
+| 2 | Engraving | Bear on Today, about 189 × 107 at x 130–319, y 35–142, with a wide warm foil glint and soft golden screen-blended halos around its 10 stars (34 px major, 24 px minor at 78 %); Swift on Projects at x 195–372, y 20–120, with top light `#fff4c9b0` and a slow golden wing shimmer; star chart on Spheres; gold strokes from `#b88950` to `#f7ddb0`; faint astrolabe arcs; gold dust. Secondary screens have none (owner, 29 Dec) |
+| 3 | Panel paper | opaque top-lit vertical gradient `#2c4051`, `#203345` at 33 %, `#162535` at 95 % across all panels and sheets (owner, 29 Dec). Strengthened fine grain lies on it |
 | 3 | Paper under the day strip | lies over the engraving of the sky and over its grain |
 | 3 | Paper of the day summary | continues behind the rounded corners of the panel |
 | 4 | Lines on the paper | faint engraved lines over the grain. Today: circles of an astrolabe with radii from 99 to 321 around 447 / 278 of the panel, 14 %. Projects: a circle 196 and a dashed one 286 around 328 / 110, and a line across. Spheres: 188 and a dashed 276 around 320 / 120, and a line. Both `#e8cd9a` at 7 %. Day summary: circles around the dial, 42 %. Secondary screens have none |
@@ -334,25 +335,25 @@ Fills are in [Colors](#colors). A top line is the first 1 px of the part itself,
 
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Handle of the panel | `rgba(205,228,248,.44)`, `rgba(248,253,255,.96)` in the middle | brass `#a37846`, `#ffefc2`, `#c9985c`; Today: raised by `0 1 2 #07101bc4`, top line `#ffffff55` |
+| Handle of the panel | `rgba(205,228,248,.44)`, `rgba(248,253,255,.96)` in the middle | brass `#ffebbf` to `#b88b54`; Today: raised by `0 1 2 #07101bc4`, top line `#ffffff55` |
 | Spark on the panel edge | 1 px, 44 % of the width, `rgba(235,248,255,.65)` in the middle; runs to the right while the panel is pulled | same, `#fff0c778` |
-| "+" | shadows `−1.9 2 4 rgba(12,24,46,.34)` and `−8.1 8 13.8 rgba(8,18,36,.48)`, rim 1.4 px lit from the source | secondary screens `0 3 12 rgba(5,12,22,.45)`; Today, Projects and Spheres none |
-| Primary button | `−1.7 2 4 rgba(12,24,46,.32)` and `−6.2 7 13.8 rgba(8,18,36,.40)`, top line white; brightest at x 68 %, y 20 % | `0 3 10 rgba(5,12,22,.42)` |
-| Secondary button | top line `rgba(246,252,255,.18)` | same, with a frame |
-| Card | top line `rgba(246,252,255,.26)`, Projects .28 | pressed in: inner `0 2 5 rgba(5,12,22,.45)`; on Projects also a light upper frame `#f0d49e62` |
-| Field | top line `rgba(246,252,255,.16)` | same, with a frame |
+| "+" | shadows `−1.9 2 4 rgba(12,24,46,.34)` and `−8.1 8 13.8 rgba(8,18,36,.48)`, rim 1.4 px lit from the source | struck brass on every tab: inner bevels `0 1 #fff3d4` and `0 −2 #a57943`, shadow `0 3 5 #02091388`, engraved inner ring 4 px inset (`1 px #75471366`, highlight `0 1 #fff0c388`) (owner, 26 and 29 Dec) |
+| Primary button | `−1.7 2 4 rgba(12,24,46,.32)` and `−6.2 7 13.8 rgba(8,18,36,.40)`, top line white; brightest at x 68 %, y 20 % | inner bevels `0 1 #fff3d4` and `0 −2 #a57943`, shadow `0 3 5 #02091388`, no border (owner, 26 and 29 Dec) |
+| Secondary button | top line `rgba(246,252,255,.18)` | same ink fill `#1c2e40` with thin frame `#e6cb9938`, no brass edge (owner, 29 Dec) |
+| Card | top line `rgba(246,252,255,.26)`, Projects .28 | pressed in from above: inner `0 2 4 #010d1b80`, bottom light `0 1 #ffe4ab38` (owner, 26 and 29 Dec) |
+| Field | top line `rgba(246,252,255,.16)` | pressed in from above: inner `0 2 4 #010d1b80`, bottom light `0 1 #ffe4ab38`, thin frame `#e6cb9948` |
 | Large field that takes the caret by itself: Quick add, note editor | frame 1 px `rgba(246,252,255,.30)` instead of the line of the accent color (owner, 25 Dec) | frame `rgba(230,203,153,.50)` (owner, 25 Dec) |
-| Segmented thumb | top line `rgba(255,255,255,.24)`, shadow `0 2 6 rgba(6,16,30,.22)` | same |
-| Chosen chip | ring 1 px of the progress color | same |
-| Switch | track pressed in `0 1 3 rgba(6,14,26,.34)`; knob `0 2 5 rgba(6,14,26,.35)` | same |
+| Segmented thumb | top line `rgba(255,255,255,.24)`, shadow `0 2 6 rgba(6,16,30,.22)` | track pressed in `0 2 4 #010d1b80`, `0 1 #ffe4ab38`; thumb `#374f63`, top light `0 1 #ffe5b55c`, shadow `0 2 4 #07152299` (owner, 29 Dec) |
+| Chosen chip | ring 1 px of the progress color | smooth surface without relief, fill `#263b50`, ring 1 px of the progress color, text `#ffffff` (owner, 29 Dec) |
+| Switch | track pressed in `0 1 3 rgba(6,14,26,.34)`; knob `0 2 5 rgba(6,14,26,.35)` | off track pressed in `0 2 4 #010d1b99`, `0 1 #ffe4ab38`; on track `#374f63` with `0 1 #ffe5b55c`, `0 2 4 #07152299`; knob brass when on (owner, 29 Dec) |
 | Selected day of the strip | frame `rgba(255,255,255,.88)`, `−1.7 2 6 rgba(12,26,48,.34)`, inner warm light `1.3 1 4 rgba(255,250,240,.46)` | brass coin with a dark ring 3 px `#162134` inside a frame `#ffdf9f` |
 | Photo of the day | outline 1 px `rgba(244,251,255,.42)`; `−1.7 2 4 rgba(10,22,42,.34)` and `−5.5 7 10.8 rgba(10,22,42,.42)` | set into the paper: outline `#dcb98755`, `0 −1 2 #050e19`, light below `#ffffff22` |
-| Project cover | `−3.3 6 18 rgba(10,22,42,.36)`; the lower 70 % darkens to `rgba(12,24,42,.82)` | same |
+| Project cover | `−3.3 6 18 rgba(10,22,42,.36)`; the lower 70 % darkens to `rgba(12,24,42,.82)` | straight downward `0 6 18 rgba(5,12,22,.45)` (owner, 26 Dec); same lower darkening |
 | `↓ Now` | `rgba(48,72,104,.94)`, frame `rgba(240,249,255,.36)`, `0 4 14 rgba(12,24,44,.32)` | `#283d51`, frame `#ffdfb062`, `0 2 10 #030e1e88` |
 | Star of "Now" | glow 7 px `rgba(255,214,166,.88)` | glow 5 px `#fabe66ad` |
-| Bottom sheet | outside `0 −3 14 rgba(37,50,82,.19)` and `0 −16 42 rgba(45,70,104,.34)`. Inside top line `rgba(245,248,255,.38)`, light bevel `0 6 7 −6 rgba(202,235,255,.36)`, dark line `0 10 9 −8 rgba(37,50,82,.24)` (owner, 26 Dec), screen behind `rgba(6,14,28,.54)` | `0 −14 44 rgba(4,12,24,.48)`; screen behind the same |
+| Bottom sheet | outside `0 −3 14 rgba(37,50,82,.19)` and `0 −16 42 rgba(45,70,104,.34)`. Inside top line `rgba(245,248,255,.38)`, light bevel `0 6 7 −6 rgba(202,235,255,.36)`, dark line `0 10 9 −8 rgba(37,50,82,.24)` (owner, 26 Dec), screen behind `rgba(6,14,28,.54)` | polished brass rim fading down the sides (`#ffe1a6`, `#c39554` at 8 px, `#f0d6a266` at 40 px), inner top glow `0 3 6 −4 #ffda95`, outside `0 −14 44 #040c187a`; brass handle `#ffebbf` to `#b88b54`; screen behind the same (owner, 29 Dec) |
 | Toast | `0 12 30 rgba(4,12,24,.45)`, top line `rgba(246,252,255,.22)` | same |
-| Active tab | glow 12 px `rgba(176,220,252,.55)` | none |
+| Active tab | glow 12 px `rgba(176,220,252,.55)` | 2 px brass bar (`#ffebbf` upper half, `#bd894a` lower half, r 2), shadow `0 1 2 #030c18`, no text glow (owner, 29 Dec) |
 | Text over the picture | Today header `0 2 10 rgba(20,36,60,.36)`, the years of Projects also `0 1 3 rgba(20,36,60,.50)` (owner, 26 Dec), list `0 1 4 rgba(18,34,56,.34)`; titles of Projects and Spheres `0 2 12 rgba(24,40,66,.26)` | titles of Projects and Spheres `0 1 8 rgba(8,18,34,.45)` |
 
 **Reduce Transparency:** light, Cloud Shadow, blur, sheen, pearl edge and bent edge go; the tiles of Menu are plain dark cards; the Frosted panel is solid `#385174`, cards on Projects `#425e84`, "+" `#eaf4fc`. **Reduce Motion:** light, glass and grain stay, Cloud Shadow stops.
@@ -1466,7 +1467,7 @@ Closes with the close button, a tap on the backdrop, a pull down or a flick. Uns
 | --- | --- | --- |
 | Field | label 12, 6 below it the input: 44 tall, r 14, padding 10 × 13, text 16 | input r 10 |
 | Between fields | 14 | same |
-| Segmented control | 38 tall, padding 3, r 14, thumb r 12; text 13, padding 7 × 6, chosen w500 `#ffffff` | 40 tall, r 10, thumb r 8 |
+| Segmented control | 38 tall, padding 3, r 14, thumb r 12; text 13, padding 7 × 6, chosen w500 `#ffffff` | 40 tall, r 10, thumb r 8, chosen w500 `#ffe1a7` |
 | Chip | 31.5 tall pill, padding 7 × 12, text 13, dot 7, gap 6; between chips 8 | 33.5 tall |
 | Stepper | 40 tall pill, padding 4 × 6, gap 10; buttons 30 × 30, sign 17; value 14 w500, at least 34 wide | same, 1 px frame |
 | Primary, secondary button | 44 tall, r 14, 14.5 w500; two in a row share the width, gap 10 | r 10 |
@@ -2249,7 +2250,7 @@ The fourth tab: a door to the parts that have no tab of their own. Everything th
 | Items hidden in [Menu items](#menu-items) | the tiles close up, an odd last tile keeps its width; the number after `Coming soon` counts only what is shown; an empty group and an empty `Coming soon` disappear |
 | Everything hidden | one card 350 wide, r F 18 · A 10, 24 below the title: `All items are hidden` 16/21, `Open Settings to show them again.` 14/20, secondary button `Open Settings` 44 tall (owner, 24 Dec) |
 
-**Look** (owner, 24 Dec). Frosted Light: tiles are clear glass (owner, 27 Dec). The living landscape is seen through them, sharp enough to recognise the flower behind `Notes`; the rim and the light inside make the tile, not a dark body. Behind a tile: blur 2, saturation 1.3, brightness .8. Body in the direction of the [light](#light): `rgba(255,250,240,.06)`, `rgba(24,48,80,.10)` at 40 %, `rgba(24,48,80,.16)`. Rim 1.25 px all round, same direction: `rgba(255,252,244,.92)`, `rgba(236,247,255,.30)` at 38 %, `.21` at 66 %, `.55` at the far end. Inside: glow `0 0 16 rgba(236,247,255,.16)`, light under the top edge `0 10 14 −10 rgba(255,252,244,.40)`. Shadow `0 10 22 −8 rgba(37,50,82,.38)`. The lake of [Spheres](#spheres) moved up so that the horizon is at y 80, between the title and the tiles, with its slow movement; its two stems start at x 352 and 346, so that a flower stands behind the last tile. Celestial Atlas: night paper with the astrolabe arcs and gold dust of Spheres, without a figure. Tiles are the dark card of [Colors](#colors).
+**Look** (owner, 24 Dec). Frosted Light: tiles are clear glass (owner, 27 Dec). The living landscape is seen through them, sharp enough to recognise the flower behind `Notes`; the rim and the light inside make the tile, not a dark body. Behind a tile: blur 2, saturation 1.3, brightness .8. Body in the direction of the [light](#light): `rgba(255,250,240,.06)`, `rgba(24,48,80,.10)` at 40 %, `rgba(24,48,80,.16)`. Rim 1.25 px all round, same direction: `rgba(255,252,244,.92)`, `rgba(236,247,255,.30)` at 38 %, `.21` at 66 %, `.55` at the far end. Inside: glow `0 0 16 rgba(236,247,255,.16)`, light under the top edge `0 10 14 −10 rgba(255,252,244,.40)`. Shadow `0 10 22 −8 rgba(37,50,82,.38)`. The lake of [Spheres](#spheres) moved up so that the horizon is at y 80, between the title and the tiles, with its slow movement; its two stems start at x 352 and 346, so that a flower stands behind the last tile. Celestial Atlas: night paper with the astrolabe arcs and gold dust of Spheres, without a figure. Tiles carry fine grain over `#172b3de6` to `#1c3043ed`, thin frame `#e6cb9938`, and shallow top-lit deboss (`inset 0 2 4 #010d1b80`, `0 1 #ffe4ab38`) (owner, 29 Dec).
 
 **Motion.** A pressed tile shrinks to .96 in 140 ms. With Reduce Motion only its fill changes (owner, 24 Dec). **Phones.** Tiles and columns stretch; up to 345 px wide the title is 32 and the names in tiles 15.
 
