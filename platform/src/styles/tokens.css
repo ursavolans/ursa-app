@@ -1252,20 +1252,49 @@
   --cal-side: 14px;
   --cal-month-line: 21px;
   --cal-now-weight: 500;
-  --cal-cell-h: 46px;
-  --cal-day: 36px;
-  --cal-num-line: 22px;
-  --cal-today-sh: inset 0 0 0 1.5px var(--goal);
-  --cal-today-photo-sh: inset 0 0 0 2px var(--goal);
-  --cal-sel-sh:
-    inset 0 0 0 1.2px rgba(255, 255, 255, 0.88),
-    calc(var(--wl-cast) * 0.18) 2px 6px rgba(12, 26, 48, 0.34),
-    inset calc(var(--wl-cast) * -0.14) 1px 4px rgba(255, 250, 240, 0.46);
-  --cal-sel-photo-sh:
-    0 0 0 2px rgba(255, 255, 255, 0.92), calc(var(--wl-cast) * 0.18) 3px 8px rgba(12, 26, 48, 0.4);
-  --cal-veil: rgba(12, 22, 36, 0.47);
-  --cal-veil-sel: rgba(12, 22, 36, 0.32);
-  --cal-photo-num-sh: 0 1px 3px rgba(0, 0, 0, 0.66);
+  /* A day of the month is a card (#770) */
+  --cal-grid-side: 8px;
+  --cal-row: 62px;
+  --cal-row-low: 42px;
+  --cal-row-gap: 5px;
+  --cal-r: var(--r-xs);
+  --cal-num-x: 5px;
+  --cal-num-fs: 11.5px;
+  --cal-num-line: 14px;
+  --cal-empty: rgba(238, 248, 255, 0.048);
+  --cal-empty-sh: inset 0 0 0 0.75px rgba(246, 252, 255, 0.068);
+  --cal-photo-bg: #102033;
+  --cal-photo-sh: 0 2px 8px rgba(8, 18, 36, 0.28);
+  --cal-photo-rim: inset 0 0 0 0.75px rgba(255, 255, 255, 0.24);
+  --cal-plate: rgba(11, 20, 34, 0.64);
+  --cal-plate-sh: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --cal-plate-at: 3px;
+  --cal-plate-w: 17px;
+  --cal-plate-h: 16px;
+  --cal-plate-r: 5px;
+  --cal-plate-fs: 10px;
+  --cal-today-ring: 0 0 0 1.8px var(--goal);
+  --cal-today-ink: #162436;
+  --cal-sel-ring: 0 0 0 2px rgba(255, 255, 255, 0.94), 0 4px 12px rgba(8, 18, 36, 0.44);
+  --cal-sel-plate: rgba(246, 251, 255, 0.94);
+  --cal-sel-ink: #223854;
+  /* Preview of a day under the months */
+  --cal-pv-end: 14px;
+  --cal-pv-bg: linear-gradient(180deg, rgba(36, 55, 82, 0.45), rgba(31, 48, 74, 0.88));
+  --cal-pv-line: linear-gradient(
+    90deg,
+    transparent,
+    rgba(232, 246, 255, 0.22) 12%,
+    rgba(232, 246, 255, 0.22) 88%,
+    transparent
+  );
+  --cal-pv-r: 16px;
+  --cal-pv-sh: var(--card-sh), 0 6px 18px rgba(8, 18, 36, 0.26);
+  --cal-pv-photo: 118px;
+  --cal-pv-photo-r: var(--r-thumb);
+  --cal-pv-photo-sh: 0 4px 14px rgba(6, 16, 32, 0.36);
+  --cal-pv-step: 26px;
+  --cal-pv-touch: -9px;
   /* Notes */
   --fs-notes: 32px;
   --notes-title-line: 38px;
@@ -1991,8 +2020,22 @@
   --cal-now-weight: 400;
   --wk-track: rgba(230, 203, 153, 0.12);
   --wk-light: rgba(230, 203, 153, 0.7);
-  --cal-sel-sh: 0 0 0 1px #ffdf9f, inset 0 0 0 3px #162134;
-  --cal-sel-photo-sh: 0 0 0 2px #162134, 0 0 0 3.5px #ffdf9f;
+  --cal-r: 6px;
+  --cal-empty: rgba(18, 32, 48, 0.54);
+  --cal-empty-sh: inset 0 0 0 0.75px rgba(230, 203, 153, 0.13);
+  --cal-photo-sh: 0 2px 7px rgba(2, 10, 20, 0.46);
+  --cal-photo-rim: inset 0 0 0 1px rgba(230, 203, 153, 0.28);
+  --cal-today-ring: 0 0 0 1.7px var(--goal);
+  --cal-today-ink: #162235;
+  --cal-sel-ring: 0 0 0 2px #162134, 0 0 0 3.5px #ffdf9f;
+  --cal-sel-plate: #f2cd8c;
+  --cal-sel-ink: #162235;
+  --cal-pv-bg: linear-gradient(180deg, rgba(20, 34, 49, 0.72), rgba(16, 29, 43, 0.96));
+  --cal-pv-line: linear-gradient(rgba(236, 215, 180, 0.22), rgba(236, 215, 180, 0.22));
+  --cal-pv-r: 10px;
+  --cal-pv-sh: var(--card-sh);
+  --cal-pv-photo-r: 7px;
+  --cal-pv-photo-sh: 0 0 0 1px rgba(230, 203, 153, 0.34), 0 4px 12px rgba(2, 10, 20, 0.5);
   --modes-ink: var(--ink);
   --modes-on: #ffedc9;
   --modes-hairline: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.14));

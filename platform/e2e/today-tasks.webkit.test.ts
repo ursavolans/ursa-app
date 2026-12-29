@@ -211,6 +211,7 @@ test("a day without rows says so (owner, 24 Dec)", async () => {
   await page
     .locator(`[data-slot="cal"] [data-slot="day"][data-d="${addDays(today(), -20)}"]`)
     .click();
+  await page.locator('[data-slot="cal-pv-open"]').click();
   await page.locator('[data-slot="cal"]').waitFor({ state: "detached" });
   await page.getByText(copy.today.emptyDay).waitFor();
   expect(await page.getByText(copy.today.emptyDayHint).count()).toBe(1);

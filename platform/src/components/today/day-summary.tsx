@@ -8,10 +8,10 @@ import { useBalanceData } from "~/data/sphere-activity";
 import { useCollection } from "~/data/use-data";
 import { parallelMinutes } from "~/lib/parallel-time";
 import { useDayPhotoId, useDayPhotoSrc } from "~/data/use-day-photos";
-import { addDays, type Day, weekStart } from "~/lib/dates";
+import { addDays, type Day, today, weekStart } from "~/lib/dates";
+import { doneText } from "~/lib/day-preview";
 import type { DialPart } from "~/lib/day-summary";
-import { plural } from "~/lib/format";
-import { habitDone, type HabitMarkRecord } from "~/lib/habits";
+import type { HabitMarkRecord } from "~/lib/habits";
 import {
   type BoardHabit,
   type BoardProject,
@@ -93,20 +93,17 @@ export function DaySummary({
   );
 
   // Quiet facts of the day under the energy: tasks done and habits kept
-  const facts = useMemo(() => {
-    const doneTasks = tasks.filter(
-      (t) => !t.deletedAt && t.date === day && t.status === "done",
-    ).length;
-    const doneHabits = habitMarks
-      ? habits.filter((h) => habitDone(habitRecord(h), day, habitMarks)).length
-      : 0;
-    return [
-      doneTasks ? `${doneTasks} ${plural(doneTasks, ["task", "tasks", "tasks"])}` : "",
-      doneHabits ? `${doneHabits} ${plural(doneHabits, ["habit", "habits", "habits"])}` : "",
-    ]
-      .filter(Boolean)
-      .join(" · ");
-  }, [tasks, habits, habitMarks, day]);
+  const facts = useMemo(
+    () =>
+      doneText(
+        day,
+        today(),
+        tasks,
+        habitMarks ? habits.map(habitRecord) : [],
+        habitMarks ?? new Map(),
+      ),
+    [tasks, habits, habitMarks, day],
+  );
 
   // Stages of projects finished on this day
   const stages = useMemo<StageRow[]>(

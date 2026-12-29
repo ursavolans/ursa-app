@@ -1,5 +1,5 @@
 // #110: month calendar on Today. WebKit, iPhone 390×844. Data from db:seed (fictitious).
-// Tap the date — screen slides right, calendar slides in from left; tap day — switches to that day;
+// Tap the date — screen slides right, calendar slides in from left; a second tap on a day switches to it (#770);
 // "Today" keeps the calendar open, "Close" changes nothing; no plan dots on month days; Monday first;
 // month feed: opens on the selected day's month without a jump, days render while scrolling.
 import { afterAll, beforeAll, expect, test } from "bun:test";
@@ -282,6 +282,7 @@ test("a day in the past with a done task gives the range its first month; the st
     );
     // The strip on Today still marks a past planned day
     await calDay(past).tap();
+    await calDay(past).tap();
     const stripDay = page.locator(`[data-slot="days"] [data-d="${past}"].sel`);
     await stripDay.waitFor();
     expect(await stripDay.evaluate((el) => el.classList.contains("planned"))).toBe(true);
@@ -339,11 +340,12 @@ test("feed: from earliest task month to +12, distant months render on scroll wit
   expect(Math.abs(await monthOffset(before))).toBeLessThan(1);
 }, 30_000);
 
-test("tap day returns to that day", async () => {
+test("a second tap on a day returns to that day", async () => {
   const now = today();
   const pick = `${addMonths(monthOf(now), 1)}-15`;
   await monthBlock(monthOf(pick)).scrollIntoViewIfNeeded();
   await calDay(pick).waitFor();
+  await calDay(pick).tap();
   await calDay(pick).tap();
   await waitClosed();
 

@@ -7,7 +7,7 @@ import { useDayPhotoMap, useDayPhotoSrc } from "~/data/use-day-photos";
 import { type Day, addDays, today as ursaToday, weekStart, weekday } from "~/lib/dates";
 import { WEEKDAYS_SHORT } from "~/lib/format";
 import { cn } from "~/lib/utils";
-import { dayLabel, dayNum } from "./day-circle";
+import { dayLabel, dayNum } from "./month-day";
 import { type StripRange, useStripMotion } from "./use-strip-motion";
 
 function weeksBetween(from: Day, to: Day): Day[] {
