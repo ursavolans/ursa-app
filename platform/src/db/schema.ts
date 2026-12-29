@@ -2,6 +2,7 @@
 // Record IDs come from prototype strings (UUID or custom IDs), so text rather than uuid preserves existing IDs.
 import {
   type AnyPgColumn,
+  bigint,
   boolean,
   date,
   doublePrecision,
@@ -47,6 +48,7 @@ const orders = {
 export type DayPart = "morning" | "day" | "evening" | "any";
 export type ProjectStatus = "active" | "frozen" | "done" | "closed" | "cancelled";
 export type TaskStatus = "open" | "done" | "cancelled";
+export type TimerKind = "task" | "habit";
 export type ProjectLink = { url: string; title: string };
 
 export const spheres = ursa.table("spheres", {
@@ -181,6 +183,36 @@ export const timeEntries = ursa.table(
     deletedAt: record.deletedAt,
   },
   (t) => [primaryKey({ columns: [t.taskId, t.day] }), index().on(t.day)],
+);
+
+/** Active and paused task/habit timers synced across devices (#766). PK is `<kind>:<itemId>`. */
+export const timers = ursa.table(
+  "timers",
+  {
+    id: text().primaryKey(),
+    kind: text().$type<TimerKind>().notNull(),
+    itemId: text().notNull(),
+    title: text().notNull().default(""),
+    color: text().notNull().default(""),
+    day: day().notNull(),
+    // Habit only: minutes remaining toward daily goal when started.
+    leftMin: doublePrecision(),
+    // First start timestamp (ms) for retroactive trim UI (#767).
+    startedAt: bigint({ mode: "number" }).notNull(),
+    // Current stretch start (ms); null when paused.
+    runningSince: bigint({ mode: "number" }),
+    // Accumulated elapsed ms before the current stretch.
+    accMs: bigint({ mode: "number" }).notNull().default(0),
+    // Finished running stretches, [startMs, endMs] (#618).
+    segs: jsonb().$type<TimeSegment[]>(),
+    // Most recent interaction (ms); determines focused timer on the floating panel.
+    touchedAt: bigint({ mode: "number" }).notNull(),
+    // Passive device activity heartbeat (ms), frozen across >= 5 min sleep gaps (#767).
+    lastActiveAt: bigint({ mode: "number" }).notNull(),
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt,
+  },
+  (t) => [index().on(t.touchedAt)],
 );
 
 export const habits = ursa.table("habits", {

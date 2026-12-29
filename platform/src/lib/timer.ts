@@ -1,6 +1,6 @@
 // Timer for tasks and timed habits (Variant 2, product-spec: "remember the counter is running").
-// Single global timer. Uses wall clock (Date.now) so it survives route changes, reloads,
-// and closed tabs via device localStorage. Pure logic only; UI pill lives in components/shell/timer.
+// Parallel timer pool synced across devices via PostgreSQL (ursa.timers, #766); uses wall clock
+// (Date.now) so running timers stay accurate across reloads, closed tabs, and devices. Pure logic only.
 import type { Day } from "./dates";
 import { cleanSegments, MAX_SEGMENTS, type TimeSegment } from "./parallel-time";
 import { type RepeatRule, seriesOver, toggleDay } from "./repeat";
@@ -9,6 +9,9 @@ export const TIMER_KEY = "lifeapp.timer";
 
 /** Shorter runs are ignored on stop (accidental tap). */
 export const MIN_RECORD_MS = 5_000;
+
+/** Sleep/idle gap above which passive heartbeats stop advancing lastActiveAt (#766). */
+export const SLEEP_GAP_MS = 5 * 60_000;
 
 export type TimerItem = {
   kind: "task" | "habit";
@@ -23,6 +26,8 @@ export type TimerItem = {
 };
 
 export type TimerState = TimerItem & {
+  /** Wall-clock ms when this timer session was first started (#766). */
+  startedAt?: number;
   /** Timestamp when the current segment started; null when paused */
   runningSince: number | null;
   /** Accumulated duration prior to the current segment, ms */
@@ -31,11 +36,15 @@ export type TimerState = TimerItem & {
   segs?: TimeSegment[];
   /** Most recent user interaction timestamp (drives floating panel selection in parallel mode, #603). */
   touchedAt?: number;
+  /** Passive device activity heartbeat ms (frozen across >= 5 min sleep gaps, #766). */
+  lastActiveAt?: number;
 };
 
 export type TimerPool = {
   sessions: TimerState[];
   focusedKey: string | null;
+  /** Server timestamp (ms) when this snapshot was read; keeps SSR and initial client hydration aligned. */
+  syncedAt?: number;
 };
 
 export const EMPTY_POOL: TimerPool = { sessions: [], focusedKey: null };
@@ -45,7 +54,14 @@ export function timerKey(item: Pick<TimerItem, "kind" | "id">): string {
 }
 
 export function startTimer(item: TimerItem, now: number): TimerState {
-  return { ...item, runningSince: now, accMs: 0, touchedAt: now };
+  return {
+    ...item,
+    startedAt: now,
+    runningSince: now,
+    accMs: 0,
+    touchedAt: now,
+    lastActiveAt: now,
+  };
 }
 
 export function elapsedMs(s: TimerState, now: number): number {
@@ -54,7 +70,13 @@ export function elapsedMs(s: TimerState, now: number): number {
 
 export function pauseTimer(s: TimerState, now: number): TimerState {
   if (s.runningSince === null) return s;
-  return { ...s, accMs: elapsedMs(s, now), segs: timerSegments(s, now), runningSince: null };
+  return {
+    ...s,
+    accMs: elapsedMs(s, now),
+    segs: timerSegments(s, now),
+    runningSince: null,
+    lastActiveAt: now,
+  };
 }
 
 /** All running stretches up to `now`, pauses left out. */
@@ -66,7 +88,13 @@ export function timerSegments(s: TimerState, now: number): TimeSegment[] {
 
 export function resumeTimer(s: TimerState, now: number): TimerState {
   if (s.runningSince !== null) return s;
-  return { ...s, runningSince: now };
+  return { ...s, runningSince: now, lastActiveAt: now };
+}
+
+/** Next passive lastActiveAt timestamp, or null when a sleep/idle gap occurred (#766). */
+export function nextLastActiveAt(prev: number, now: number): number | null {
+  if (now <= prev) return null;
+  return now - prev < SLEEP_GAP_MS ? now : null;
 }
 
 /** Habit: ms remaining toward goal (clamped at 0); null for tasks. */
@@ -105,6 +133,14 @@ export function parseTimer(raw: string | null | undefined): TimerState | null {
     ) {
       return null;
     }
+    const segs = cleanSegments(o.segs) ?? undefined;
+    const startedAt =
+      typeof o.startedAt === "number"
+        ? o.startedAt
+        : (segs?.[0]?.[0] ??
+          o.runningSince ??
+          (typeof o.touchedAt === "number" ? o.touchedAt : undefined));
+    const lastActiveAt = typeof o.lastActiveAt === "number" ? o.lastActiveAt : startedAt;
     return {
       kind: o.kind,
       id: o.id,
@@ -112,10 +148,12 @@ export function parseTimer(raw: string | null | undefined): TimerState | null {
       color: typeof o.color === "string" ? o.color : "",
       day: o.day as Day,
       leftMin: typeof o.leftMin === "number" ? o.leftMin : undefined,
+      startedAt,
       runningSince: o.runningSince,
       accMs: Math.max(0, o.accMs),
-      segs: cleanSegments(o.segs) ?? undefined,
+      segs,
       touchedAt: typeof o.touchedAt === "number" ? o.touchedAt : undefined,
+      lastActiveAt,
     };
   } catch {
     return null;
@@ -147,6 +185,44 @@ export function parseTimerPool(raw: string | null | undefined): TimerPool {
   } catch {
     return EMPTY_POOL;
   }
+}
+
+/** Build a TimerPool from server rows, picking preferredFocus if still present or the most recently touched row. */
+export function poolFromSessions(
+  sessions: readonly TimerState[],
+  preferredFocus?: string | null,
+  syncedAt?: number,
+): TimerPool {
+  if (!sessions.length) return syncedAt === undefined ? EMPTY_POOL : { ...EMPTY_POOL, syncedAt };
+  if (preferredFocus && sessions.some((s) => timerKey(s) === preferredFocus)) {
+    return { sessions: [...sessions], focusedKey: preferredFocus, syncedAt };
+  }
+  let best = sessions[0]!;
+  let bestTouch = best.touchedAt ?? best.startedAt ?? 0;
+  for (let i = 1; i < sessions.length; i++) {
+    const s = sessions[i]!;
+    const touch = s.touchedAt ?? s.startedAt ?? 0;
+    if (touch >= bestTouch) {
+      best = s;
+      bestTouch = touch;
+    }
+  }
+  return { sessions: [...sessions], focusedKey: timerKey(best), syncedAt };
+}
+
+/**
+ * Active or paused timer to auto-stop when completing a task via its row checkbox (#766).
+ * Repeating tasks only stop a timer started for that same occurrence's day.
+ */
+export function timerToStopForTask(
+  pool: TimerPool,
+  taskId: string,
+  repeatDay?: Day | null,
+): TimerState | null {
+  const match = pool.sessions.find((s) => s.kind === "task" && s.id === taskId);
+  if (!match) return null;
+  if (repeatDay && match.day !== repeatDay) return null;
+  return match;
 }
 
 /** Focused (last-touched) timer shown on the floating panel, or null when pool is empty. */

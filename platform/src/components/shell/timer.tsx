@@ -1,277 +1,51 @@
-// Timers of tasks and timed habits (#521, #603, #655). Every task can have its own. The triangle of
-// a row becomes a small pill with the running time; the floating panel above the bottom bar shows
-// the timer touched last with Pause, Stop and "done", on every screen.
-// State persists in localStorage (lib/timer.ts) across navigation and reloads.
-import { useQueryClient } from "@tanstack/react-query";
+// Timers of tasks and timed habits (#521, #603, #655, #766). Every task can have its own, synced
+// across devices via PostgreSQL (data/use-timers.ts). The triangle of a row becomes a small pill
+// with the running time; the floating panel above the bottom bar shows the timer touched last with
+// Pause, Stop and "done", on every screen.
 import { useNavigate } from "@tanstack/react-router";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "~/components/icons/icon";
 import { Sheet } from "~/components/ui/sheet";
-import { toast } from "~/components/ui/toast";
-import { setTaskSpent } from "~/data/today-data";
-import { dayTimeQuery } from "~/data/use-today-board";
-import { collectionQuery, useRecords } from "~/data/use-data";
-import { today } from "~/lib/dates";
-import { habitMarkId, habitPlanOn, markPatch } from "~/lib/habits";
+import { useTimer, useTimerControls, useTimerPool, useTimerSync } from "~/data/use-timers";
 import { showToday } from "~/lib/show-today";
-import { spentAfter } from "~/lib/task-save";
 import {
-  EMPTY_POOL,
-  TIMER_KEY,
   type TimerItem,
-  type TimerPool,
   type TimerState,
   clockText,
-  completeTimedTaskPatch,
   elapsedMs,
-  focusInPool,
-  focusedTimer,
   leftMs,
-  minutesToRecord,
-  parseTimerPool,
-  removeFromPool,
   timerKey,
-  timerSegments,
-  toggleInPool,
 } from "~/lib/timer";
 
-// ── Shared state: parallel timer pool per browser, synced across tabs via storage ──
+export { useTimer, useTimerControls, useTimerPool };
 
-let pool: TimerPool = EMPTY_POOL;
-let loaded = false;
-const listeners = new Set<() => void>();
-
-function load() {
-  if (loaded || typeof window === "undefined") return;
-  loaded = true;
-  try {
-    pool = parseTimerPool(localStorage.getItem(TIMER_KEY));
-  } catch {
-    pool = EMPTY_POOL;
-  }
-  window.addEventListener("storage", (e) => {
-    if (e.key !== TIMER_KEY) return;
-    pool = parseTimerPool(e.newValue);
-    emit();
-  });
-}
-
-function emit() {
-  if (typeof document !== "undefined") {
-    if (pool.sessions.length > 0) document.documentElement.dataset.timing = "";
-    else delete document.documentElement.dataset.timing;
-  }
-  for (const l of listeners) l();
-}
-
-function setPool(next: TimerPool) {
-  pool = next;
-  try {
-    if (next.sessions.length === 0) localStorage.removeItem(TIMER_KEY);
-    else if (next.sessions.length === 1) {
-      localStorage.setItem(TIMER_KEY, JSON.stringify(next.sessions[0]));
-    } else {
-      localStorage.setItem(TIMER_KEY, JSON.stringify(next));
-    }
-  } catch {
-    // Private browsing mode: timers still live for the current tab session
-  }
-  emit();
-}
-
-const subscribe = (l: () => void) => {
-  load();
-  listeners.add(l);
-  return () => listeners.delete(l);
-};
-
-/** Full parallel timer pool (empty during SSR). */
-export function useTimerPool(): TimerPool {
-  return useSyncExternalStore(
-    subscribe,
-    () => (load(), pool),
-    () => EMPTY_POOL,
-  );
-}
-
-/** Currently focused (last-touched) running/paused timer (none during SSR). */
-export function useTimer(): TimerState | null {
-  return focusedTimer(useTimerPool());
-}
-
-/** Clock ticker updating while any relevant timer is actively running. */
-function useNow(running: boolean): number {
-  const [now, setNow] = useState(() => Date.now());
+/** Clock ticker updating while any relevant timer is actively running. Uses server `syncedAt` on
+    initial render so SSR and client hydration never disagree on elapsed seconds (#766). */
+function useNow(running: boolean, syncedAt?: number): number {
+  const [tick, setTick] = useState<number | null>(null);
   useEffect(() => {
     if (!running) return;
-    const t = window.setInterval(() => setNow(Date.now()), 500);
+    const t = window.setInterval(() => setTick(Date.now()), 500);
     return () => window.clearInterval(t);
   }, [running]);
-  return now;
-}
-
-// ── Minute logging ──
-
-function useRecorder() {
-  const qc = useQueryClient();
-  const marks = useRecords("habitMarks");
-
-  return async (
-    s: TimerState,
-    ms: number,
-    quiet = false,
-    at = Date.now(),
-  ): Promise<{ ok: boolean; min: number }> => {
-    const min = minutesToRecord(ms);
-    if (!min) {
-      if (!quiet) toast("Under 5 seconds — not recorded");
-      return { ok: true, min: 0 };
-    }
-    try {
-      if (s.kind === "task") {
-        const entries = await qc.fetchQuery({ ...dayTimeQuery(s.day), staleTime: 0 });
-        const cur = entries.find((e) => e.taskId === s.id && !e.deletedAt)?.minutes ?? 0;
-        await setTaskSpent({
-          data: {
-            taskId: s.id,
-            day: s.day,
-            minutes: spentAfter(cur, min),
-            segments: timerSegments(s, at),
-          },
-        });
-        await Promise.all([
-          qc.invalidateQueries({ queryKey: dayTimeQuery(s.day).queryKey }),
-          qc.invalidateQueries({ queryKey: ["time-range"] }),
-          qc.invalidateQueries({ queryKey: ["project-time"] }),
-        ]);
-      } else {
-        const [habits, list] = await Promise.all([
-          qc.fetchQuery(collectionQuery("habits")),
-          qc.fetchQuery(collectionQuery("habitMarks")),
-        ]);
-        const h = habits.find((x) => x.id === s.id);
-        if (!h) return { ok: false, min: 0 };
-        const id = habitMarkId(s.id, s.day);
-        const cur = list.find((m) => m.id === id && !m.deletedAt)?.value ?? 0;
-        marks.save({
-          id,
-          habitId: s.id,
-          day: s.day,
-          ...markPatch(habitPlanOn(h, s.day), cur + min),
-        });
-      }
-      if (!quiet) toast(s.kind === "task" ? "Time saved · Task still open" : "Time saved");
-      return { ok: true, min };
-    } catch (e) {
-      console.error(e);
-      toast("Could not log timer time");
-      return { ok: false, min: 0 };
-    }
-  };
-}
-
-/** Timer actions shared between rows, the task sheet and the floating panel. */
-export function useTimerControls() {
-  const qc = useQueryClient();
-  const tasks = useRecords("tasks");
-  const record = useRecorder();
-
-  const stop = async (target?: TimerState) => {
-    const s = target ?? focusedTimer(pool);
-    if (!s) return;
-    const at = Date.now();
-    setPool(removeFromPool(pool, timerKey(s)));
-    await record(s, elapsedMs(s, at), false, at);
-  };
-
-  return {
-    /** Row ▶ action: pause/resume this item, or start it in parallel without stopping others. */
-    toggle: async (item: TimerItem) => {
-      const now = Date.now();
-      const key = timerKey(item);
-      const existed = pool.sessions.some((s) => timerKey(s) === key);
-      if (!existed && item.kind === "habit") askNotify();
-      setPool(toggleInPool(pool, item, now));
-    },
-    pauseResume: (target?: TimerState) => {
-      const s = target ?? focusedTimer(pool);
-      if (!s) return;
-      setPool(toggleInPool(pool, s, Date.now()));
-    },
-    focus: (key: string) => {
-      setPool(focusInPool(pool, key, Date.now()));
-    },
-    stop,
-    /** The check of the panel: stop focused timer, log elapsed minutes, and mark task done. */
-    complete: async () => {
-      const s = focusedTimer(pool);
-      if (!s || s.kind !== "task") return;
-      const at = Date.now();
-      setPool(removeFromPool(pool, timerKey(s)));
-      const recorded = await record(s, elapsedMs(s, at), true, at);
-      try {
-        const list = await qc.fetchQuery(collectionQuery("tasks"));
-        const task = list.find((t) => t.id === s.id && !t.deletedAt);
-        if (task) {
-          const patch = completeTimedTaskPatch(task, s.day, today(), new Date());
-          if (patch) tasks.save({ id: task.id, ...patch });
-        }
-        if (recorded.ok) toast(recorded.min ? "Task completed · Time saved" : "Task completed");
-      } catch (e) {
-        console.error(e);
-        toast("Could not complete task");
-      }
-    },
-    /** Habit goal reached: record exact remaining minutes to target and notify. */
-    finish: async (s: TimerState) => {
-      setPool(removeFromPool(pool, timerKey(s)));
-      await record(s, (s.leftMin ?? 0) * 60_000, true);
-      notifyGoal(s);
-    },
-  };
-}
-
-// ── Goal completion alerts ──
-
-function askNotify() {
-  try {
-    if (typeof Notification !== "undefined" && Notification.permission === "default") {
-      void Notification.requestPermission();
-    }
-  } catch {
-    // Safe to ignore: toast and vibration remain as fallback
-  }
-}
-
-function notifyGoal(s: TimerState) {
-  const text = `${s.title || "Habit"}: today's goal reached ✓`;
-  toast(text);
-  try {
-    navigator.vibrate?.([20, 60, 20]);
-  } catch {
-    // Vibration unavailable
-  }
-  try {
-    if (typeof Notification !== "undefined" && Notification.permission === "granted") {
-      new Notification("Ursa", { body: text, tag: "ursa-timer" });
-    }
-  } catch {
-    // Outside Home Screen installation, iOS omits Notifications — toast suffices
-  }
+  if (!running) return syncedAt ?? 0;
+  return Math.max(tick ?? 0, syncedAt ?? 0);
 }
 
 // ── Row button ──
 
 /** Whole minutes on the clock of a task or habit; null when it has no timer. */
 export function useTimedMinutes(kind: TimerItem["kind"], id: string): number | null {
-  const s = useTimerPool().sessions.find((x) => x.kind === kind && x.id === id);
-  const now = useNow(!!s && s.runningSince !== null);
+  const pool = useTimerPool();
+  const s = pool.sessions.find((x) => x.kind === kind && x.id === id);
+  const now = useNow(!!s && s.runningSince !== null, pool.syncedAt);
   return s ? Math.floor(elapsedMs(s, now) / 60_000) : null;
 }
 
 /** Clock of one timer, ticking while it runs; `two` keeps two digits for the minutes: "00:42". */
 export function useTimerClock(s: TimerState | null, two = false): string {
-  const now = useNow(!!s && s.runningSince !== null);
+  const pool = useTimerPool();
+  const now = useNow(!!s && s.runningSince !== null, pool.syncedAt);
   const text = s ? clockText(elapsedMs(s, now)) : "";
   return two && text.length === 4 ? `0${text}` : text;
 }
@@ -284,7 +58,7 @@ export function RowTimerButton({ item }: { item: TimerItem }) {
   const key = timerKey(item);
   const s = timerPool.sessions.find((x) => timerKey(x) === key);
   const running = !!s && s.runningSince !== null;
-  const now = useNow(running);
+  const now = useNow(running, timerPool.syncedAt);
   const clock = s ? clockText(elapsedMs(s, now)) : "";
   const stop = (e: { stopPropagation: () => void }) => e.stopPropagation();
 
@@ -322,12 +96,17 @@ export function RowTimerButton({ item }: { item: TimerItem }) {
 const LEAVE_MS = 200;
 
 export function TimerPill() {
-  const { sessions } = useTimerPool();
+  useTimerSync();
+  const pool = useTimerPool();
+  const { sessions } = pool;
   const s = useTimer();
   const { pauseResume, stop, complete, finish, focus } = useTimerControls();
   const navigate = useNavigate();
   const [choosing, setChoosing] = useState(false);
-  const now = useNow(sessions.some((x) => x.runningSince !== null));
+  const now = useNow(
+    sessions.some((x) => x.runningSince !== null),
+    pool.syncedAt,
+  );
 
   // Auto-finish any running habit timer in the pool that reached its daily goal.
   const finishedHabit = sessions.find((x) => leftMs(x, now) === 0);
@@ -424,7 +203,7 @@ export function TimerPill() {
                 aria-checked={shown}
                 data-slot="timers-row"
                 onClick={() => {
-                  focus(timerKey(x));
+                  void focus(timerKey(x));
                   setChoosing(false);
                 }}
               >

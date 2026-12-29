@@ -9,6 +9,7 @@ import { PullRefresh } from "~/components/shell/pull-refresh";
 import { TimerPill } from "~/components/shell/timer";
 import { useAppVersion } from "~/components/shell/use-app-version";
 import { collectionQuery, useOffline, waitOnServer } from "~/data/use-data";
+import { timersQuery } from "~/data/use-timers";
 import { applyCloudShadow, readCloudShadow } from "~/lib/skin";
 
 export const Route = createFileRoute("/_app")({
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/_app")({
       Promise.all([
         context.queryClient.prefetchQuery(collectionQuery("spheres")),
         context.queryClient.prefetchQuery(collectionQuery("settings")),
+        context.queryClient.prefetchQuery(timersQuery),
       ]),
     ),
   component: Shell,

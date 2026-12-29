@@ -388,6 +388,7 @@ export async function summarize(db: Exec): Promise<DataSummary> {
 
 /** Erase records. Settings and sessions remain, matching "Erase everything" in the prototype. */
 export async function wipeData(tx: Tx) {
+  await tx.delete(t.timers);
   await tx.delete(t.timeEntries);
   await tx.delete(t.habitMarks);
   await tx.delete(t.habitSpheres);
