@@ -1,7 +1,8 @@
 // "Upload from file" (#201): merge the import plan into the database — applyPlan (#330: extracted from snapshot.ts).
 // Each record runs in its own savepoint: if the database rejects an invalid one, the rest remain.
-// Values from the file are converted to column values by functions in snapshot-values.ts.
+// Strictly scoped by userId (#526): never overwrites or links records owned by another user.
 import { and, eq } from "drizzle-orm";
+import type { PgColumn, PgTable } from "drizzle-orm/pg-core";
 import type { appDb } from "~/db/client";
 import * as t from "~/db/schema";
 import { isMoodWord, normalizeEnergy } from "~/lib/day-state";
@@ -13,6 +14,7 @@ import {
   type ShoppingList,
   type WishlistCategory,
 } from "~/lib/shopping";
+import { type Coll, type PlanItem, entriesFromTimeLog, okId } from "~/lib/snapshot";
 import {
   DEFAULT_REMIND_DAYS,
   MAX_REMIND_DAYS,
@@ -23,7 +25,7 @@ import {
   normalizeCurrency,
 } from "~/lib/subscriptions";
 import { keptTime } from "~/lib/task-time";
-import { type Coll, type PlanItem, entriesFromTimeLog, okId } from "~/lib/snapshot";
+import { currentUserId } from "~/server/auth-context";
 import {
   HABIT_DIRS,
   HABIT_KINDS,
@@ -68,13 +70,13 @@ type Have = {
   photos: Set<string>;
 };
 
-async function haveNow(db: Exec): Promise<Have> {
+async function haveNow(db: Exec, userId: string): Promise<Have> {
   const [sphereRows, projectRows, taskRows, habitRows, photoRows] = await Promise.all([
-    db.select({ id: t.spheres.id }).from(t.spheres),
-    db.select({ id: t.projects.id }).from(t.projects),
-    db.select({ id: t.tasks.id }).from(t.tasks),
-    db.select({ id: t.habits.id }).from(t.habits),
-    db.select({ id: t.photos.id }).from(t.photos),
+    db.select({ id: t.spheres.id }).from(t.spheres).where(eq(t.spheres.userId, userId)),
+    db.select({ id: t.projects.id }).from(t.projects).where(eq(t.projects.userId, userId)),
+    db.select({ id: t.tasks.id }).from(t.tasks).where(eq(t.tasks.userId, userId)),
+    db.select({ id: t.habits.id }).from(t.habits).where(eq(t.habits.userId, userId)),
+    db.select({ id: t.photos.id }).from(t.photos).where(eq(t.photos.userId, userId)),
   ]);
   return {
     spheres: new Set(sphereRows.map((r) => r.id)),
@@ -115,9 +117,14 @@ async function putLinks(
   if (rows.length) await tx.insert(table).values(rows as never);
 }
 
-/** Merge the plan into the database. Invalid records are skipped; the rest remain. */
-export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Promise<number> {
-  const have = await haveNow(tx);
+/** Merge the plan into the database for `userId`. Invalid or colliding foreign records are skipped. */
+export async function applyPlan(
+  tx: Tx,
+  items: PlanItem[],
+  now = new Date(),
+  userId = currentUserId(),
+): Promise<number> {
+  const have = await haveNow(tx, userId);
   const by = (coll: Coll) => items.filter((i) => i.coll === coll);
   let done = 0;
   // Each record runs in its own savepoint: what the database rejects (#326)
@@ -129,18 +136,40 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       });
       return true;
     } catch (e) {
-      console.warn("Загрузка из файла: запись пропущена", e instanceof Error ? e.message : e);
+      console.warn("Import from file: record skipped", e instanceof Error ? e.message : e);
       return false;
     }
+  };
+
+  // For single-PK tables, reject overwriting a row owned by a different user.
+  const upsertOwned = async <T extends PgTable & { id: PgColumn; userId: PgColumn }>(
+    sp: Tx,
+    table: T,
+    id: string,
+    values: Record<string, unknown>,
+    set: Record<string, unknown>,
+  ) => {
+    const [existing] = (await sp
+      .select({ userId: table.userId })
+      .from(table as PgTable)
+      .where(eq(table.id, id))
+      .limit(1)) as { userId: string }[];
+    if (existing && existing.userId !== userId) {
+      throw new Error("foreign_id");
+    }
+    await sp
+      .insert(table)
+      .values({ ...values, userId } as never)
+      .onConflictDoUpdate({ target: table.id, set: set as never });
   };
 
   for (const { record } of by("notes")) {
     const ok = await keep((sp) =>
       sp
         .insert(t.leftovers)
-        .values({ collection: "notes", id: record.id, data: record })
+        .values({ userId, collection: "notes", id: record.id, data: record })
         .onConflictDoUpdate({
-          target: [t.leftovers.collection, t.leftovers.id],
+          target: [t.leftovers.userId, t.leftovers.collection, t.leftovers.id],
           set: { data: record },
         }),
     );
@@ -150,9 +179,9 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
     const ok = await keep((sp) =>
       sp
         .insert(t.leftovers)
-        .values({ collection: "habitLogs", id: record.id, data: record })
+        .values({ userId, collection: "habitLogs", id: record.id, data: record })
         .onConflictDoUpdate({
-          target: [t.leftovers.collection, t.leftovers.id],
+          target: [t.leftovers.userId, t.leftovers.collection, t.leftovers.id],
           set: { data: record },
         }),
     );
@@ -176,9 +205,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       ...times(record, now),
     };
     const { id: _id, ...set } = row;
-    const ok = await keep(async (sp) => {
-      await sp.insert(t.spheres).values(row).onConflictDoUpdate({ target: t.spheres.id, set });
-    });
+    const ok = await keep((sp) => upsertOwned(sp, t.spheres, record.id, row, set));
     if (!ok) continue;
     have.spheres.add(record.id);
     done++;
@@ -189,21 +216,20 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
     if (data == null) continue;
     const row = { id: record.id, data, ...times(record, now) };
     const { id: _id, ...set } = row;
-    const ok = await keep(async (sp) => {
-      await sp.insert(t.photos).values(row).onConflictDoUpdate({ target: t.photos.id, set });
-    });
+    const ok = await keep((sp) => upsertOwned(sp, t.photos, record.id, row, set));
     if (!ok) continue;
     have.photos.add(record.id);
     done++;
   }
 
-  // Diary (#158): record id is the day itself; skip entries where they disagree.
+  // Diary (#158): record id is the day itself; composite PK (userId, id).
   for (const { record } of by("diary")) {
     const day = dayOrNull(record.day);
     if (!day || record.id !== day) continue;
     const mood = num(record.mood);
     const row = {
       id: day,
+      userId,
       day,
       text: str(record.text) ?? "",
       mood: mood != null && Number.isInteger(mood) && mood >= 1 && mood <= 5 ? mood : null,
@@ -213,9 +239,12 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       photoId: ref(record.photoId, have.photos),
       ...times(record, now),
     };
-    const { id: _id, ...set } = row;
+    const { id: _id, userId: _u, ...set } = row;
     const ok = await keep(async (sp) => {
-      await sp.insert(t.diary).values(row).onConflictDoUpdate({ target: t.diary.id, set });
+      await sp
+        .insert(t.diary)
+        .values(row)
+        .onConflictDoUpdate({ target: [t.diary.userId, t.diary.id], set });
     });
     if (!ok) continue;
     done++;
@@ -263,7 +292,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
     };
     const { id: _id, ...set } = row;
     const ok = await keep(async (sp) => {
-      await sp.insert(t.projects).values(row).onConflictDoUpdate({ target: t.projects.id, set });
+      await upsertOwned(sp, t.projects, record.id, row, set);
       await putLinks(sp, record.id, sphereIdsOf(record.sphereIds), have.spheres, "projectId");
     });
     if (!ok) continue;
@@ -290,12 +319,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       ...times(record, now),
     };
     const { id: _id, ...set } = row;
-    const ok = await keep(async (sp) => {
-      await sp
-        .insert(t.milestones)
-        .values(row)
-        .onConflictDoUpdate({ target: t.milestones.id, set });
-    });
+    const ok = await keep((sp) => upsertOwned(sp, t.milestones, record.id, row, set));
     if (!ok) continue;
     done++;
   }
@@ -330,7 +354,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
     };
     const { id: _id, ...set } = row;
     const ok = await keep(async (sp) => {
-      await sp.insert(t.tasks).values(row).onConflictDoUpdate({ target: t.tasks.id, set });
+      await upsertOwned(sp, t.tasks, record.id, row, set);
       await putLinks(sp, record.id, sphereIdsOf(record.sphereIds), have.spheres, "taskId");
     });
     if (!ok) continue;
@@ -344,7 +368,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       sp
         .update(t.projects)
         .set({ nextTaskId: next.nextTaskId, updatedAt: next.updatedAt })
-        .where(eq(t.projects.id, next.id)),
+        .where(and(eq(t.projects.id, next.id), eq(t.projects.userId, userId))),
     );
   }
 
@@ -380,7 +404,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
     };
     const { id: _id, ...set } = row;
     const ok = await keep(async (sp) => {
-      await sp.insert(t.habits).values(row).onConflictDoUpdate({ target: t.habits.id, set });
+      await upsertOwned(sp, t.habits, record.id, row, set);
       await putLinks(sp, record.id, sphereIdsOf(record.sphereIds), have.spheres, "habitId");
     });
     if (!ok) continue;
@@ -401,12 +425,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       ...times(record, now),
     };
     const { id: _id, ...set } = row;
-    const ok = await keep(async (sp) => {
-      await sp
-        .insert(t.habitMarks)
-        .values(row)
-        .onConflictDoUpdate({ target: t.habitMarks.id, set });
-    });
+    const ok = await keep((sp) => upsertOwned(sp, t.habitMarks, record.id, row, set));
     if (!ok) continue;
     done++;
   }
@@ -430,12 +449,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       ...times(record, now),
     };
     const { id: _id, ...set } = row;
-    const ok = await keep(async (sp) => {
-      await sp
-        .insert(t.projectNotes)
-        .values(row)
-        .onConflictDoUpdate({ target: t.projectNotes.id, set });
-    });
+    const ok = await keep((sp) => upsertOwned(sp, t.projectNotes, record.id, row, set));
     if (!ok) continue;
     done++;
   }
@@ -446,19 +460,31 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       ? await tx
           .select({ id: t.milestones.id })
           .from(t.milestones)
-          .where(and(eq(t.milestones.id, currentStageId), eq(t.milestones.projectId, id)))
+          .where(
+            and(
+              eq(t.milestones.id, currentStageId),
+              eq(t.milestones.projectId, id),
+              eq(t.milestones.userId, userId),
+            ),
+          )
       : [];
     const [note] = pinnedNoteId
       ? await tx
           .select({ id: t.projectNotes.id })
           .from(t.projectNotes)
-          .where(and(eq(t.projectNotes.id, pinnedNoteId), eq(t.projectNotes.projectId, id)))
+          .where(
+            and(
+              eq(t.projectNotes.id, pinnedNoteId),
+              eq(t.projectNotes.projectId, id),
+              eq(t.projectNotes.userId, userId),
+            ),
+          )
       : [];
     await keep((sp) =>
       sp
         .update(t.projects)
         .set({ currentStageId: stage?.id ?? null, pinnedNoteId: note?.id ?? null, updatedAt })
-        .where(eq(t.projects.id, id)),
+        .where(and(eq(t.projects.id, id), eq(t.projects.userId, userId))),
     );
   }
 
@@ -479,9 +505,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       ...times(record, now),
     };
     const { id: _id, ...set } = row;
-    const ok = await keep(async (sp) => {
-      await sp.insert(t.outbox).values(row).onConflictDoUpdate({ target: t.outbox.id, set });
-    });
+    const ok = await keep((sp) => upsertOwned(sp, t.outbox, record.id, row, set));
     if (!ok) continue;
     done++;
   }
@@ -496,9 +520,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
     if (!day || !time || !text) continue;
     const row = { id: record.id, day, time, text, ...times(record, now) };
     const { id: _id, ...set } = row;
-    const ok = await keep(async (sp) => {
-      await sp.insert(t.dayLogs).values(row).onConflictDoUpdate({ target: t.dayLogs.id, set });
-    });
+    const ok = await keep((sp) => upsertOwned(sp, t.dayLogs, record.id, row, set));
     if (!ok) continue;
     done++;
   }
@@ -521,9 +543,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       ...times(record, now),
     };
     const { id: _id, ...set } = row;
-    const ok = await keep(async (sp) => {
-      await sp.insert(t.ideas).values(row).onConflictDoUpdate({ target: t.ideas.id, set });
-    });
+    const ok = await keep((sp) => upsertOwned(sp, t.ideas, record.id, row, set));
     if (!ok) continue;
     done++;
   }
@@ -542,19 +562,14 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       category: cat || null,
       checked,
       checkedAt: checked ? stamp(record.checkedAt) : null,
-      photoId: str(record.photoId),
+      photoId: ref(record.photoId, have.photos),
       url: (str(record.url) ?? "").slice(0, 2048),
       note: (str(record.note) ?? "").slice(0, 10_000),
       order: num(record.order),
       ...times(record, now),
     };
     const { id: _id, ...set } = row;
-    const ok = await keep(async (sp) => {
-      await sp
-        .insert(t.shoppingItems)
-        .values(row)
-        .onConflictDoUpdate({ target: t.shoppingItems.id, set });
-    });
+    const ok = await keep((sp) => upsertOwned(sp, t.shoppingItems, record.id, row, set));
     if (!ok) continue;
     done++;
   }
@@ -582,12 +597,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       ...times(record, now),
     };
     const { id: _id, ...set } = row;
-    const ok = await keep(async (sp) => {
-      await sp
-        .insert(t.subscriptions)
-        .values(row)
-        .onConflictDoUpdate({ target: t.subscriptions.id, set });
-    });
+    const ok = await keep((sp) => upsertOwned(sp, t.subscriptions, record.id, row, set));
     if (!ok) continue;
     done++;
   }
@@ -605,6 +615,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
           .values({
             taskId: e.taskId,
             day: e.day,
+            userId,
             minutes: e.minutes,
             segments: e.segments ?? null,
             createdAt,
@@ -633,12 +644,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
     if (!sphereId || !day || value == null) continue;
     const row = { id: record.id, sphereId, day, value, ...times(record, now) };
     const { id: _id, ...set } = row;
-    const ok = await keep(async (sp) => {
-      await sp
-        .insert(t.sphereRatings)
-        .values(row)
-        .onConflictDoUpdate({ target: t.sphereRatings.id, set });
-    });
+    const ok = await keep((sp) => upsertOwned(sp, t.sphereRatings, record.id, row, set));
     if (!ok) continue;
     done++;
   }
@@ -655,12 +661,7 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
       ...times(record, now),
     };
     const { id: _id, ...set } = row;
-    const ok = await keep(async (sp) => {
-      await sp
-        .insert(t.spherePeriodNotes)
-        .values(row)
-        .onConflictDoUpdate({ target: t.spherePeriodNotes.id, set });
-    });
+    const ok = await keep((sp) => upsertOwned(sp, t.spherePeriodNotes, record.id, row, set));
     if (!ok) continue;
     done++;
   }

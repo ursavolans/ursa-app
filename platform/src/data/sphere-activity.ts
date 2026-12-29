@@ -12,6 +12,7 @@ import { tasks, taskSpheres, timeEntries } from "~/db/schema";
 import { ACTIVE_MINUTES, type BalanceData } from "~/lib/balance";
 import { type Day, isDay, today } from "~/lib/dates";
 import type { TimeEntry } from "~/lib/today-board";
+import { currentUserId } from "~/server/auth-context";
 
 const LOAD_TIMEOUT_MS = 10_000;
 
@@ -35,6 +36,7 @@ export const listTimeEntriesRange = createServerFn({ method: "GET" })
   .middleware([shortErrors])
   .validator(z.object({ from: dayInput, to: dayInput }).strict())
   .handler(async ({ data }): Promise<TimeEntry[]> => {
+    const userId = currentUserId();
     return appDb()
       .select({
         taskId: timeEntries.taskId,
@@ -46,6 +48,7 @@ export const listTimeEntriesRange = createServerFn({ method: "GET" })
       .from(timeEntries)
       .where(
         and(
+          eq(timeEntries.userId, userId),
           gte(timeEntries.day, data.from),
           lte(timeEntries.day, data.to),
           isNull(timeEntries.deletedAt),
@@ -58,6 +61,7 @@ export const firstTimedDay = createServerFn({ method: "GET" })
   .middleware([shortErrors])
   .validator(z.object({ sphereId: z.string().max(100) }).strict())
   .handler(async ({ data }): Promise<Day | null> => {
+    const userId = currentUserId();
     const [row] = await appDb()
       .select({ day: timeEntries.day })
       .from(timeEntries)
@@ -65,6 +69,8 @@ export const firstTimedDay = createServerFn({ method: "GET" })
       .innerJoin(tasks, eq(tasks.id, timeEntries.taskId))
       .where(
         and(
+          eq(timeEntries.userId, userId),
+          eq(tasks.userId, userId),
           eq(taskSpheres.sphereId, data.sphereId),
           isNull(timeEntries.deletedAt),
           isNull(tasks.deletedAt),

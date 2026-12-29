@@ -1,20 +1,22 @@
 // Server operations for Photo of the day (#467): persists images in `photos` and links them
-// through `diary.photoId` (keyed by calendar day YYYY-MM-DD) so snapshot export/import stays unified.
+// through `diary.photoId` (keyed by (userId, YYYY-MM-DD)) so snapshot export/import stays unified.
 import { and, eq, isNull } from "drizzle-orm";
+import type { Row } from "~/data/collections";
 import { appDb } from "~/db/client";
 import { diary, photos } from "~/db/schema";
-import type { Row } from "~/data/collections";
 import type { Day } from "~/lib/dates";
 import { dayPhotoChange, shouldRetireDiaryRow } from "~/lib/day-photos";
+import { currentUserId } from "~/server/auth-context";
+import { stripUserId } from "~/server/records";
 
 export type DayPhotoSaveResult = { ok: true; record: Row<"diary"> | null };
 
-/** Read a single active photo data URL by ID. */
-export async function getDayPhoto(id: string): Promise<string | null> {
+/** Read a single active photo data URL by ID for the current user. */
+export async function getDayPhoto(id: string, userId = currentUserId()): Promise<string | null> {
   const [photo] = await appDb()
     .select({ data: photos.data })
     .from(photos)
-    .where(and(eq(photos.id, id), isNull(photos.deletedAt)))
+    .where(and(eq(photos.id, id), eq(photos.userId, userId), isNull(photos.deletedAt)))
     .limit(1);
   return photo?.data ?? null;
 }
@@ -28,15 +30,21 @@ export async function saveDayPhoto(
   day: Day,
   photo: { id: string; data: string } | null,
   now = new Date(),
+  userId = currentUserId(),
 ): Promise<DayPhotoSaveResult> {
   return appDb().transaction(async (tx) => {
-    const [current] = await tx.select().from(diary).where(eq(diary.id, day)).for("update");
+    const [current] = await tx
+      .select()
+      .from(diary)
+      .where(and(eq(diary.userId, userId), eq(diary.id, day)))
+      .for("update");
     const active = current && !current.deletedAt ? current : null;
     const previousPhotoId = current?.photoId ?? null;
 
     if (photo) {
       await tx.insert(photos).values({
         id: photo.id,
+        userId,
         data: photo.data,
         createdAt: now,
         updatedAt: now,
@@ -46,6 +54,7 @@ export async function saveDayPhoto(
         .insert(diary)
         .values({
           id: day,
+          userId,
           day,
           text: "",
           mood: null,
@@ -56,7 +65,7 @@ export async function saveDayPhoto(
           deletedAt: null,
         })
         .onConflictDoUpdate({
-          target: diary.id,
+          target: [diary.userId, diary.id],
           set: active
             ? { photoId: photo.id, updatedAt: now, deletedAt: null }
             : {
@@ -77,13 +86,15 @@ export async function saveDayPhoto(
         await tx
           .update(photos)
           .set({ deletedAt: now, updatedAt: now })
-          .where(and(eq(photos.id, retiredPhotoId), isNull(photos.deletedAt)));
+          .where(
+            and(eq(photos.id, retiredPhotoId), eq(photos.userId, userId), isNull(photos.deletedAt)),
+          );
       }
-      return { ok: true, record: saved! };
+      return { ok: true, record: stripUserId(saved!) };
     }
 
     if (!active) {
-      return { ok: true, record: current ?? null };
+      return { ok: true, record: current ? stripUserId(current) : null };
     }
 
     const retireRow = shouldRetireDiaryRow(active);
@@ -94,7 +105,7 @@ export async function saveDayPhoto(
         updatedAt: now,
         ...(retireRow ? { deletedAt: now } : {}),
       })
-      .where(eq(diary.id, day))
+      .where(and(eq(diary.userId, userId), eq(diary.id, day)))
       .returning();
 
     const { retiredPhotoId } = dayPhotoChange(previousPhotoId, null);
@@ -102,9 +113,11 @@ export async function saveDayPhoto(
       await tx
         .update(photos)
         .set({ deletedAt: now, updatedAt: now })
-        .where(and(eq(photos.id, retiredPhotoId), isNull(photos.deletedAt)));
+        .where(
+          and(eq(photos.id, retiredPhotoId), eq(photos.userId, userId), isNull(photos.deletedAt)),
+        );
     }
 
-    return { ok: true, record: saved! };
+    return { ok: true, record: stripUserId(saved!) };
   });
 }

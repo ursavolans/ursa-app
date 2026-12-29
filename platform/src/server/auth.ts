@@ -1,9 +1,10 @@
-// Authentication: single user, password from env (URSA_PASSWORD), 1-year session.
+// Authentication: owner password from env (URSA_PASSWORD) and invited friend email codes (#526).
 // Cookie holds random token only; DB stores SHA-256 hash. Passwords and tokens are never logged.
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { and, eq, gt, lt } from "drizzle-orm";
 import { appDb } from "~/db/client";
-import { sessions } from "~/db/schema";
+import { sessions, users } from "~/db/schema";
+import { type AuthSession, OWNER_USER_ID } from "~/server/auth-context";
 
 export const SESSION_COOKIE = "ursa_session";
 export const SESSION_DAYS = 365;
@@ -60,13 +61,36 @@ export function isHttps(request: Request): boolean {
   );
 }
 
-export async function createSession(userAgent: string | null, now = new Date()) {
+/** Ensure the default owner account row exists (idempotent; safe after test DB resets). */
+export async function ensureOwnerUser(
+  db: Pick<ReturnType<typeof appDb>, "insert"> = appDb(),
+  now = new Date(),
+) {
+  await db
+    .insert(users)
+    .values({
+      id: OWNER_USER_ID,
+      role: "owner",
+      name: "Owner",
+      status: "active",
+      createdAt: now,
+    })
+    .onConflictDoNothing({ target: users.id });
+}
+
+export async function createSession(
+  userAgent: string | null,
+  userId = OWNER_USER_ID,
+  now = new Date(),
+) {
   const token = newToken();
   const expiresAt = new Date(now.getTime() + SESSION_DAYS * 86_400_000);
   const db = appDb();
+  if (userId === OWNER_USER_ID) await ensureOwnerUser(db, now);
   await db.delete(sessions).where(lt(sessions.expiresAt, now)); // prune expired sessions too
   await db.insert(sessions).values({
     tokenHash: hashToken(token),
+    userId,
     createdAt: now,
     expiresAt,
     userAgent: userAgent ? userAgent.slice(0, 200) : null,
@@ -74,14 +98,44 @@ export async function createSession(userAgent: string | null, now = new Date()) 
   return token;
 }
 
-export async function sessionIsValid(token: string | undefined, now = new Date()) {
-  if (!token || token.length > MAX_TOKEN) return false;
-  const rows = await appDb()
-    .select({ h: sessions.tokenHash })
+/** Resolve an active session cookie to its user identity (returns null if expired or revoked). */
+export async function sessionOf(
+  token: string | undefined,
+  now = new Date(),
+): Promise<AuthSession | null> {
+  if (!token || token.length > MAX_TOKEN) return null;
+  const [row] = await appDb()
+    .select({
+      userId: users.id,
+      role: users.role,
+      email: users.email,
+      name: users.name,
+    })
     .from(sessions)
-    .where(and(eq(sessions.tokenHash, hashToken(token)), gt(sessions.expiresAt, now)))
+    .innerJoin(users, eq(users.id, sessions.userId))
+    .where(
+      and(
+        eq(sessions.tokenHash, hashToken(token)),
+        gt(sessions.expiresAt, now),
+        eq(users.status, "active"),
+      ),
+    )
     .limit(1);
-  return rows.length > 0;
+  if (!row) return null;
+  return {
+    userId: row.userId,
+    role: row.role,
+    email: row.email,
+    name: row.name,
+  };
+}
+
+export async function sessionIsValid(token: string | undefined, now = new Date()) {
+  return Boolean(await sessionOf(token, now));
+}
+
+export async function ownerSessionIsValid(token: string | undefined, now = new Date()) {
+  return (await sessionOf(token, now))?.role === "owner";
 }
 
 export async function deleteSession(token: string | undefined) {

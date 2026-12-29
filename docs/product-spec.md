@@ -86,12 +86,12 @@
 
 Live progress and priorities are tracked in the [Roadmap](https://github.com/users/ursavolans/projects/1) and [GitHub Issues](../../../issues), not duplicated here.
 
-- **Live in production:** Today (all 5 modes including Timeline, day notes, Photo of the day, pull-down day summary, timer, Quick add, Inbox, gentle subscription renewal reminders), Projects (list, year strip, detail screen, milestones, notes + photos, pull-down dashboard), Spheres (list, detail screen, activity, pull-down Stars constellation), Menu (Habits manager and archive, Inbox, Idea catcher, Notes, Shopping, Subscriptions), Settings (themes, data export/import, MCP agent management), and encrypted off-server backups.
+- **Live in production:** Today (all 5 modes including Timeline, day notes, Photo of the day, pull-down day summary, timer, Quick add, Inbox, gentle subscription renewal reminders), Projects (list, year strip, detail screen, milestones, notes + photos, pull-down dashboard), Spheres (list, detail screen, activity, pull-down Stars constellation), Menu (Habits manager and archive, Inbox, Idea catcher, Notes, Shopping, Subscriptions), Settings (themes, per-user data export/import, MCP agent management, and owner-managed Friends access by personal invite link + 6-digit email code), and encrypted off-server backups.
 - **Planned (tracked in Issues):**
   - **Today & Planning:** Weekly Review flow, subjective task rating, optional project retrospective.
   - **Spheres:** shares of time and actions, weekly rhythm.
   - **Menu modules:** the Share sheet and the vault for the Idea catcher, Events & Trips, Medicine, Pets, Breathing.
-  - **Integrations & Expansion:** Obsidian vault bridge, cross-links between items, access for other people, daytime appearances, and a large-screen layout for iPad and desktop.
+  - **Integrations & Expansion:** Obsidian vault bridge, cross-links between items, per-user time zones, daytime appearances, and a large-screen layout for iPad and desktop.
 - **Ideas, not scheduled.** They were only thought about: there is no issue and no promise. An idea leaves this list when the owner decides to plan it (it gets an issue) or to drop it.
   - Project lifetime mode.
   - Harada goal-setting method.
@@ -103,7 +103,8 @@ Live progress and priorities are tracked in the [Roadmap](https://github.com/use
 - One relational database where modular tables connect cleanly to core records (tasks, habits, projects, spheres, calendar dates).
 - The number of spheres is flexible; starting set is the classic 8 spheres of the wheel of life, freely editable.
 - A project or task may belong to multiple spheres.
-- Data safety: personal entries and state records stay private; JSON **"Download backup"** and **"Upload from file"** merge safely without overwriting existing data; automated encrypted off-server backups are live (details in [tech-spec.md](tech-spec.md#5-portability-and-backups)).
+- Data safety: every user's personal entries, settings, and state records stay isolated in their own space; JSON **"Download backup"** and **"Upload from file"** operate only on the signed-in user's records and merge safely without overwriting existing data; automated encrypted off-server backups cover the entire `ursa` schema (details in [tech-spec.md](tech-spec.md#5-portability-and-backups)).
+- **Access for friends:** the owner may invite friends from Settings → **Friends** using single-use personal links (`/invite/<token>`) confirmed with a 6-digit email verification code. Each friend gets a full, isolated Ursa space with their own JSON backups; AI agents (MCP) and invite management stay owner-only. The owner can suspend/restore a friend's access immediately or permanently delete a friend's account and data (after which a new invite link is needed to return).
 
 ## 6. Connections with the outside world
 

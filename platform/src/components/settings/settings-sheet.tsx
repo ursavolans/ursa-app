@@ -1,6 +1,7 @@
 // Settings sheet over Menu (#661): Personalisation, Data & access and Sign out, with the pages
 // "Menu items" and "Task notes" inside the same sheet. A choice works at once, nothing is saved.
 // Target: docs/design-reference.md, "Settings", "Menu items", "Task notes"; styles in settings.css.
+import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Dialog } from "radix-ui";
 import { type ReactNode, useState, useSyncExternalStore } from "react";
@@ -9,6 +10,7 @@ import { Button } from "~/components/ui/button";
 import { Segmented } from "~/components/ui/segmented";
 import { SheetBody, SheetFrame } from "~/components/ui/sheet";
 import { Switch } from "~/components/ui/switch";
+import { currentAccountQuery } from "~/data/session-fns";
 import { useCloud, useCollection, useRecords } from "~/data/use-data";
 import { MENU_GROUPS, MENU_ITEM_CATALOG } from "~/lib/menu-visibility";
 import {
@@ -115,6 +117,8 @@ function crossfade(change: () => void) {
 
 function MainPage({ onPage }: { onPage: (page: Page) => void }) {
   const navigate = useNavigate();
+  const account = useQuery(currentAccountQuery).data;
+  const isOwner = account ? account.role === "owner" : true;
   const cloud = useCloud(["settings"]);
   const rows = useCollection("settings").data;
   const { save } = useRecords("settings");
@@ -177,12 +181,25 @@ function MainPage({ onPage }: { onPage: (page: Page) => void }) {
       <h4 data-slot="set-group">Data & access</h4>
       <div data-slot="set-block">
         <Row title="Data" value="Export & import" onClick={() => void navigate({ to: "/data" })} />
-        <Row
-          title="Agents"
-          value="Manage access"
-          onClick={() => void navigate({ to: "/agents" })}
-        />
+        {isOwner ? (
+          <>
+            <Row
+              title="Agents"
+              value="Manage access"
+              onClick={() => void navigate({ to: "/agents" })}
+            />
+            <Row
+              title="Friends"
+              value="Invite by link"
+              onClick={() => void navigate({ to: "/friends" })}
+            />
+          </>
+        ) : null}
       </div>
+
+      {account?.role === "friend" && account.email ? (
+        <p data-slot="set-account">Signed in as {account.email}</p>
+      ) : null}
 
       <form method="post" action="/logout">
         <button type="submit" data-slot="set-signout">

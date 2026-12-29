@@ -71,14 +71,17 @@ Ursa App runs in `platform/` as a full-stack web application deployed on a singl
 | `ideas` | Ideas of the Idea catcher: `text` with the title on its first line, `day` it was caught, `grown_kind` (`task`, `project`, `habit`, `note`) with `grown_id` once it has become something, `kept_day` of the last `Keep` |
 | `shopping_items` | Shopping items (`#72`): `list` (`buy` / `wishlist`), `title`, free-form `section` (`Buy now`), `category` (`home` / `stationery` / `clothes` / `craft` / `books` / `courses` / `joy` for `Wishlist`), `checked` and `checked_at`, optional `photo_id` (in `ursa.photos`), `url`, `note`, and `order` |
 | `subscriptions` | Recurring services and trials (`#477`): `name`, `amount`, `currency`, `cycle` (`monthly` / `yearly` / `weekly`), `next_renewal`, `status` (`active` / `trial` / `paused`), `remind_days` (default `3`, `0` disables Today reminders), optional `payment_method`, `url`, and `note` |
-| `diary` | One row per day (`id = day`); holds **Photo of the day** (`photo_id`), Today **Day state** (`mood_label`, `energy` 1–10), legacy `mood` (1–5), `fav`, and legacy standalone diary text |
+| `diary` | One row per user per day (composite PK `(user_id, id)` with `id = day`); holds **Photo of the day** (`photo_id`), Today **Day state** (`mood_label`, `energy` 1–10), legacy `mood` (1–5), `fav`, and legacy standalone diary text |
 | `sphere_ratings` | Optional `0–10` personal feeling rating per sphere per day (`id = <sphere>_<day>`, #155) |
 | `sphere_period_notes` | Short personal note for a sphere over a week or month period (`id = <sphere>_<from>_<to>`, #545) |
-| `settings` | Single row (`id = 'main'`): `theme` (Drizzle type retains legacy `"A" \| "B" \| "C" \| "D"` default `"B"`; `collections.ts` accepts `"frosted"` and `"atlas"` alongside legacy values, and `src/lib/skin.ts` resolves legacy values to `"frosted"`), `group_mode`, `show_rating`, `spheres_setup`, `last_export_at`, `schema_version` |
+| `settings` | One row per user (composite PK `(user_id, id)` with `id = 'main'`): `theme` (Drizzle type retains legacy `"A" \| "B" \| "C" \| "D"` default `"B"`; `collections.ts` accepts `"frosted"` and `"atlas"` alongside legacy values, and `src/lib/skin.ts` resolves legacy values to `"frosted"`), `group_mode`, `show_rating`, `spheres_setup`, `last_export_at`, `schema_version` |
 | `outbox` | Pending append-only vault bridge events (`task_done`, `task_cancelled`, `milestone`, `note`) with snapshot text at send time and `delivered_at` |
-| `sessions` | Web sign-in sessions (cookie holds random token; DB stores hash only) |
+| `users` | Account directory (`#526`): seeded `'owner'` row plus invited `'friend'` rows with unique normalized `email`, display `name`, and `status` (`active` / `revoked`) |
+| `invites` | Single-use personal invite links (`#526`): SHA-256 `token_hash`, optional `label`, `expires_at` (14 days), `accepted_user_id` / `accepted_at`, and `revoked_at` |
+| `email_codes` | Short-lived 6-digit verification codes (`#526`): SHA-256 `code_hash`, `purpose` (`invite` / `login`), `attempts` (max 5), `expires_at` (15 min), `consumed_at` |
+| `sessions` | Web sign-in sessions scoped to `user_id` (cookie holds random token; DB stores hash only) |
 | `agent_keys` | Deprecated API-key agent auth table retained for safety (do not drop without owner approval); replaced by OAuth |
-| `leftovers` | Lossless store for legacy snapshot collections without dedicated tables (`notes`, `habitLogs`) |
+| `leftovers` | Lossless store for legacy snapshot collections without dedicated tables (`notes`, `habitLogs`), keyed by `(user_id, collection, id)` |
 | `oauth_*` (12 tables) | Better Auth MCP/OAuth tables (`oauth_user`, `oauth_session`, `oauth_account`, `oauth_verification`, `oauth_jwks`, `oauth_client`, `oauth_resource`, `oauth_client_resource`, `oauth_consent`, `oauth_refresh_token`, `oauth_access_token`, `oauth_client_assertion`) defined in `platform/src/db/oauth-schema.ts` |
 
 ### 3.3 Domain invariants not visible from column types
@@ -93,6 +96,7 @@ Ursa App runs in `platform/` as a full-stack web application deployed on a singl
 - **Habit limits (`At most`):** `slip` is set when `value` exceeds `goal`. A past planned day without a record is kept; today stays open until the day ends.
 - **Habit balance rule:** every habit counts toward the balance of its spheres unless `in_balance = false`. The form has no switch for it; the value `false` only remains on habits that were kept out earlier.
 - **Links (`src/lib/links.ts`):** names derive locally without network calls. A project link given no name takes its host, an `obsidian://` link the note name without `.md`. A link written inside a text shows a short name (e.g. `github.com` → `GitHub`, an `obsidian://` link the note name).
+- **Per-user data isolation (`#526`):** every domain table carries `user_id text NOT NULL DEFAULT 'owner'`. `authMiddleware` (`src/start.ts`) resolves the active session via `sessionOf()` (requiring `users.status = 'active'`) and runs downstream handlers inside `runWithSession()` (`src/server/auth-context.ts`). All server reads, writes, links, photos, settings, and JSON backups scope strictly by `currentUserId()`, strip `userId` at the server boundary, reject cross-user ID overwrites and foreign-parent references as `not_found`, and keep `/agents`, `/friends`, `/mcp`, and `/oauth/*` strictly owner-only.
 - **Day notes vs. diary:** `day_logs` never enter `diary`. Photo of the day attaches via `diary.photo_id`. There is no Diary screen; old diary texts stay in the table, in "Download backup" / "Upload from file" and in the encrypted backups.
 
 ## 4. Data Layer and Client Sync
@@ -113,16 +117,16 @@ Implementation lives in `platform/src/data/` and `platform/src/server/records.ts
 
 ## 5. Portability and Backups
 
-- **JSON export/import ("Download backup" / "Upload from file"):** handled by `platform/src/lib/snapshot.ts`, `platform/src/server/snapshot.ts`, `snapshot-apply.ts`, and `snapshot-values.ts`.
-  - Exports schema version, timestamp, and all domain boxes (excluding session/OAuth secrets). Time entries remain grouped monthly as `timeLogs` in the JSON format for compatibility and expand back into `time_entries` rows on import; timer stretches travel in an optional `segments` field of the same record.
+- **JSON export/import ("Download backup" / "Upload from file"):** handled by `platform/src/lib/snapshot.ts`, `platform/src/server/snapshot.ts`, `snapshot-apply.ts`, and `snapshot-values.ts`, strictly scoped to `currentUserId()` (`#526`).
+  - Exports schema version, timestamp, and all domain boxes of the signed-in user (excluding session/OAuth/invite secrets and `userId`). Time entries remain grouped monthly as `timeLogs` in the JSON format for compatibility and expand back into `time_entries` rows on import; timer stretches travel in an optional `segments` field of the same record.
   - Files are version 2. A file of version 1 is converted while it is read: habits for giving something up become yes/no with a mark on every kept day, `amount` becomes `count` (`src/lib/habit-convert.ts`, the same rules as the migration `0015_convert_habits.sql`).
-  - "Upload" previews record counts and performs a safe additive merge by `id` (newer `updated_at` wins). Settings are included in export but never overwritten by Upload or Erase.
+  - "Upload" previews record counts and performs a safe additive merge by `id` (newer `updated_at` wins) while skipping any record whose `id` is already owned by another user. Settings are included in export but never overwritten by Upload or Erase; Erase wipes only the signed-in user's records.
   - Invalid `dayLogs`, `ideas`, `shoppingItems`, and `subscriptions` rows (bad day or time, empty text/title/name, invalid price) are skipped safely during import.
 - **Encrypted off-server backups (live):** when `S3_*` and `BACKUP_PASSPHRASE` are configured, `platform/prod/backup.ts` takes consistent `pg_dump` snapshots of schema `ursa` with exact per-table row counts, encrypts them in-process with AES-256-GCM (scrypt-derived key), uploads opaque `backups/ursa-<stamp>.enc` objects to an S3-compatible bucket (such as Cloudflare R2), and keeps the newest `BACKUP_KEEP` copies (default `14`). An optional read-only macOS local mirror (`platform/prod/backup-mirror.ts`, `backup-mirror-cli.ts`) copies encrypted `.enc` files to a local folder without needing the passphrase and keeps longer daily/monthly history; offline local `.enc` decryption is handled by `backup-cli.ts open`. Setup, CLI commands, and restore verification live in [guides/deploy.md](guides/deploy.md#7-backups).
 
 ## 6. Agent Access (MCP)
 
-Ursa exposes a single OAuth-protected MCP endpoint at `https://<your-domain>/mcp` (`platform/src/server/mcp.ts`, `platform/src/server/oauth.ts`).
+Ursa exposes a single owner-only OAuth-protected MCP endpoint at `https://<your-domain>/mcp` (`platform/src/server/mcp.ts`, `platform/src/server/oauth.ts`). All MCP reads and writes operate exclusively on `user_id = 'owner'`; invited friends cannot connect agents or view `/agents`.
 
 ### 6.1 Connecting and disconnecting
 

@@ -1,15 +1,16 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { appDb } from "~/db/client";
 import { settings } from "~/db/schema";
 import { DEFAULT_SKIN, type Skin, resolveSkin } from "~/lib/skin";
+import { currentUserId } from "~/server/auth-context";
 
-/** Theme from settings; legacy values (A–D) and missing rows resolve to Frosted Light ("frosted"). */
-export async function readSkin(): Promise<Skin> {
+/** Theme from settings for the current user; legacy values (A–D) resolve to Frosted Light ("frosted"). */
+export async function readSkin(userId = currentUserId()): Promise<Skin> {
   try {
     const [row] = await appDb()
       .select({ theme: settings.theme })
       .from(settings)
-      .where(eq(settings.id, "main"))
+      .where(and(eq(settings.userId, userId), eq(settings.id, "main")))
       .limit(1);
     return resolveSkin(row?.theme);
   } catch (e) {

@@ -13,7 +13,7 @@ import { jwt } from "better-auth/plugins";
 import { appDb } from "~/db/client";
 import * as schema from "~/db/schema";
 import { REQUESTED_SCOPES, scopesFor, unsignedAuthorizeQuery } from "~/lib/agent-access";
-import { requestToken, sessionIsValid } from "~/server/auth";
+import { ownerSessionIsValid, requestToken } from "~/server/auth";
 import { clientIp } from "~/server/login-guard";
 import { RateLimit } from "~/server/rate-limit";
 
@@ -180,8 +180,11 @@ export async function handleOAuth(request: Request): Promise<Response> {
   }
 
   const headers = new Headers(request.headers);
-  // Signed out of Ursa — short-lived OAuth consent sessions are invalidated too.
-  if (pathname === "/auth/oauth2/authorize" && !(await sessionIsValid(requestToken(request)))) {
+  // Signed out of Ursa (or signed in as a friend) — short-lived OAuth consent sessions are invalidated too.
+  if (
+    pathname === "/auth/oauth2/authorize" &&
+    !(await ownerSessionIsValid(requestToken(request)))
+  ) {
     headers.delete("cookie");
   }
   return oauth.auth.handler(
@@ -199,8 +202,8 @@ export async function handleOAuthLogin(request: Request): Promise<Response> {
   const { search } = new URL(request.url);
   if (!oauth || !new URLSearchParams(search).has("client_id")) return redirect("/");
 
-  // Not signed in yet — redirect through regular password login first, then return here.
-  if (!(await sessionIsValid(requestToken(request)))) {
+  // Only the owner may connect AI agents over OAuth; friends or signed-out visitors are redirected.
+  if (!(await ownerSessionIsValid(requestToken(request)))) {
     return redirect(`/login?next=${encodeURIComponent(`/oauth/login${search}`)}`);
   }
   const { headers } = await oauth.auth.api.openOwnerSession({
