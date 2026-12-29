@@ -1,8 +1,9 @@
 // Connected agents — for Settings and the OAuth consent page (#177).
-// Server functions require an authenticated session (enforced in start.ts).
+// Strictly owner-only (#526): invited friends cannot view or manage agent connections.
 import { createMiddleware, createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { recordId } from "~/data/collections";
+import { requireOwner } from "~/server/auth-context";
 import { clientName, listConnections, revokeConnection } from "~/server/connections";
 import { oauthConfig } from "~/server/oauth";
 
@@ -11,6 +12,7 @@ const shortErrors = createMiddleware({ type: "function" }).server(async ({ next 
     return await next();
   } catch (e) {
     if (e instanceof z.ZodError) throw new Error("invalid");
+    if (e instanceof Error && e.message === "forbidden") throw e;
     console.error("connections:", e);
     throw new Error("server_error");
   }
@@ -19,17 +21,26 @@ const shortErrors = createMiddleware({ type: "function" }).server(async ({ next 
 /** `address` is null while no agent OAuth secret is configured on the server. */
 export const listConnectionsFn = createServerFn({ method: "GET" })
   .middleware([shortErrors])
-  .handler(async () => ({
-    address: oauthConfig()?.resource ?? null,
-    connections: await listConnections(),
-  }));
+  .handler(async () => {
+    requireOwner();
+    return {
+      address: oauthConfig()?.resource ?? null,
+      connections: await listConnections(),
+    };
+  });
 
 export const revokeConnectionFn = createServerFn({ method: "POST" })
   .middleware([shortErrors])
   .validator(z.object({ id: recordId }).strict())
-  .handler(({ data }) => revokeConnection(data.id));
+  .handler(({ data }) => {
+    requireOwner();
+    return revokeConnection(data.id);
+  });
 
 export const consentClientFn = createServerFn({ method: "GET" })
   .middleware([shortErrors])
   .validator(z.object({ clientId: z.string().max(2048) }).strict())
-  .handler(({ data }) => clientName(data.clientId));
+  .handler(({ data }) => {
+    requireOwner();
+    return clientName(data.clientId);
+  });

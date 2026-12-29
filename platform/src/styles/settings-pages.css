@@ -264,6 +264,64 @@
   color: var(--ink3);
 }
 
+/* Friends screen (#526) */
+[data-slot="friend-mail-hint"] {
+  margin: var(--sp-5) 0 0;
+  padding: var(--sp-5) var(--set-perm-px);
+  border-radius: var(--r-thumb);
+  border: 1px solid var(--danger-edge);
+  background: var(--danger-soft);
+  font-size: var(--fs-ui);
+  line-height: var(--set-sync-lh);
+  color: var(--ink);
+}
+[data-slot="friend-mail-hint"] code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: var(--fs-small);
+}
+[data-slot="friend-pending-row"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-height: var(--set-agent-h);
+  padding: var(--sp-5) var(--set-card-pad);
+}
+[data-slot="friend-pending-row"] + [data-slot="friend-pending-row"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--frost-divider-grad);
+}
+[data-slot="friend-revoke-btn"] {
+  flex: none;
+  height: var(--btn-l);
+  padding: 0 var(--sp-4);
+  font-size: var(--fs-body);
+  color: var(--danger);
+}
+[data-slot="friend-revoke-btn"]:disabled {
+  opacity: 0.34;
+}
+[data-slot="friend-sheet"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+[data-slot="friend-meta"] {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-small);
+  line-height: var(--sp-7);
+  color: var(--ink3);
+}
+[data-slot="friend-danger-note"] {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-ui);
+  line-height: var(--set-sync-lh);
+  color: var(--danger);
+}
+
 [data-slot="sheet-stack"] {
   display: flex;
   flex-direction: column;

@@ -39,10 +39,10 @@ What the backup file of the owner carries, so that a download followed by an upl
 - **THEN** it is skipped and the rest of the file is restored
 
 ### Requirement: The backup file carries shopping items
-"Download backup" SHALL include every shopping item with its list, section, category, checked state, price, link, and note, and "Upload from file" SHALL restore it. Source: `docs/tech-spec.md` 5.
+"Download backup" SHALL include every shopping item with its list, section, category, checked state, optional photo reference, link, and note, and "Upload from file" SHALL restore it. Source: `docs/tech-spec.md` 5.
 
 #### Scenario: Round trip
-- **GIVEN** a `Buy now` item and a `Wishlist` item with price and link
+- **GIVEN** a `Buy now` item and a `Wishlist` item with a photo and link
 - **WHEN** the data is downloaded, erased, and uploaded again
 - **THEN** both shopping items are restored with all fields intact
 
@@ -69,3 +69,11 @@ What the backup file of the owner carries, so that a download followed by an upl
 #### Scenario: A broken subscription
 - **WHEN** a subscription in the file has an empty name or invalid renewal date
 - **THEN** it is skipped and the rest of the file is restored
+
+### Requirement: Backups and erasing are scoped per user
+"Download backup", "Upload from file", backup summary counts, and "Erase all records" SHALL read, import, and erase only records belonging to the signed-in user and SHALL leave all other users' records untouched. Source: `docs/tech-spec.md` 5.
+
+#### Scenario: Friend erases their own data
+- **GIVEN** records belonging to the owner and records belonging to a friend
+- **WHEN** the friend downloads a backup, erases all records, and uploads the backup again
+- **THEN** only the friend's records are erased and restored while the owner's records remain completely unchanged

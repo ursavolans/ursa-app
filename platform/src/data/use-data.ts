@@ -175,7 +175,7 @@ function upsert<T extends { id: string }>(rows: T[] | undefined, row: T): T[] {
     : [...list, row];
 }
 
-const SERVER_KEYS = ["createdAt", "updatedAt", "deletedAt"] as const;
+const SERVER_KEYS = ["userId", "createdAt", "updatedAt", "deletedAt"] as const;
 /** Record without server-managed fields, ready for full-record submission. */
 export function draftOf<C extends CollName>(row: Row<C>): Draft<C> {
   const out: Record<string, unknown> = { ...row };

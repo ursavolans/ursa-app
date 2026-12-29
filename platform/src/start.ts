@@ -1,20 +1,22 @@
 // Global rules for every server request: cross-site origins cannot mutate state (CSRF),
-// and only the login screen is accessible while signed out.
+// only login and invite onboarding routes are accessible while signed out, and every
+// authenticated request runs inside its resolved user session context (#526).
 import {
   type CustomFetch,
   createCsrfMiddleware,
   createMiddleware,
   createStart,
 } from "@tanstack/react-start";
-import { securityHeaders } from "~/server/security-headers";
-import { requestToken, sessionIsValid } from "~/server/auth";
-import { handleConsentRequest, handleOAuth, handleOAuthLogin } from "~/server/oauth";
-import { loginLocation } from "~/lib/auth-redirect";
 import { heldWhileLeaving } from "~/lib/app-version";
+import { loginLocation } from "~/lib/auth-redirect";
 import { countWrite } from "~/lib/writes";
+import { requestToken, sessionOf } from "~/server/auth";
+import { runWithSession } from "~/server/auth-context";
+import { handleConsentRequest, handleOAuth, handleOAuthLogin } from "~/server/oauth";
+import { securityHeaders } from "~/server/security-headers";
 
-// Public routes when signed out: login, logout, health check, version, icons, and manifest —
-// mobile OS fetches icons without cookies (matches prototype).
+// Public routes when signed out: login, logout, invite claim pages, health check, version,
+// icons, and manifest — mobile OS fetches icons without cookies (matches prototype).
 const PUBLIC = new Set([
   "/login",
   "/logout",
@@ -27,6 +29,11 @@ const PUBLIC = new Set([
   "/apple-touch-icon.png",
   "/favicon.png",
 ]);
+
+const isPublicPath = (pathname: string) => PUBLIC.has(pathname) || pathname.startsWith("/invite/");
+
+const isOwnerOnlyPath = (pathname: string) =>
+  pathname === "/agents" || pathname === "/friends" || pathname.startsWith("/oauth/");
 
 function withSecurityHeaders(request: Request, response: Response): Response {
   // Redirect responses can have immutable headers — clone before mutating.
@@ -61,7 +68,7 @@ const authMiddleware = createMiddleware().server(
 
     if (isPage) {
       if (pathname === AGENT_PATH) return withSecurityHeaders(request, (await next()).response);
-      // Agent OAuth flow: discovery, authorization, token issue and refresh.
+      // Agent OAuth flow: discovery, authorization, token issue and refresh (owner-only).
       if (pathname.startsWith("/auth/") || pathname.startsWith("/.well-known/")) {
         return withSecurityHeaders(request, await handleOAuth(request));
       }
@@ -73,12 +80,24 @@ const authMiddleware = createMiddleware().server(
       }
     }
 
-    const signedIn = await sessionIsValid(requestToken(request));
+    const session = await sessionOf(requestToken(request));
 
-    // Already signed in — skip login screen.
-    if (signedIn && isPage && isRead && pathname === "/login") return redirect(request, "/");
+    if (session) {
+      // Already signed in — skip login screen.
+      if (isPage && isRead && pathname === "/login") return redirect(request, "/");
 
-    if (signedIn || (isPage && PUBLIC.has(pathname))) {
+      // Owner-only administrative routes stay closed to invited friends.
+      if (session.role !== "owner" && isPage && isOwnerOnlyPath(pathname)) {
+        return isRead
+          ? redirect(request, "/")
+          : withSecurityHeaders(request, Response.json({ code: "forbidden" }, { status: 403 }));
+      }
+
+      const res = await runWithSession(session, () => next());
+      return withSecurityHeaders(request, res.response);
+    }
+
+    if (isPage && isPublicPath(pathname)) {
       return withSecurityHeaders(request, (await next()).response);
     }
 

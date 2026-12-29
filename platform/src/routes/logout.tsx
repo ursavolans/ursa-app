@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { clearedCookie, deleteSession, isHttps, requestToken } from "~/server/auth";
+import { clearedCookie, deleteSession, isHttps, requestToken, sessionOf } from "~/server/auth";
 import { endOwnerSessions } from "~/server/oauth";
 
 // Sign-out: deletes DB session and clears cookie, then redirects to login.
@@ -8,8 +8,10 @@ export const Route = createFileRoute("/logout")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        await deleteSession(requestToken(request));
-        await endOwnerSessions();
+        const token = requestToken(request);
+        const session = await sessionOf(token);
+        await deleteSession(token);
+        if (session?.role === "owner") await endOwnerSessions();
         return new Response(null, {
           status: 303,
           headers: {

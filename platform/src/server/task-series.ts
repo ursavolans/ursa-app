@@ -1,12 +1,13 @@
 // Splitting a recurring task series (#84, #336): the old task is closed, and the future becomes a new task.
 // All in one transaction: if the new record fails to write (network, database), the old one stays intact,
-// and future occurrences are not lost.
+// and future occurrences are not lost. Scoped strictly to currentUserId() (#526).
 import { and, eq, gte, lte } from "drizzle-orm";
 import type { Draft, Row } from "~/data/collections";
 import { appDb } from "~/db/client";
 import { taskSpheres, tasks, timeEntries } from "~/db/schema";
 import type { Day } from "~/lib/dates";
-import { isNewer } from "./records";
+import { currentUserId } from "~/server/auth-context";
+import { isNewer, ownedSphereIds, stripUserId } from "./records";
 
 export type SplitResult =
   | { ok: true; old: Row<"tasks">; next: Row<"tasks"> }
@@ -20,23 +21,30 @@ export async function splitTaskSeries(
   nextSphereIds: readonly string[],
   moveTime: { from: Day; to: Day | null },
   now = new Date(),
+  userId = currentUserId(),
 ): Promise<SplitResult> {
   return appDb().transaction(async (tx) => {
-    const [current] = await tx.select().from(tasks).where(eq(tasks.id, old.id)).for("update");
+    const [current] = await tx
+      .select()
+      .from(tasks)
+      .where(and(eq(tasks.id, old.id), eq(tasks.userId, userId)))
+      .for("update");
     if (!current) return { ok: false, code: "not_found" };
     if (isNewer(current.updatedAt, oldKnownUpdatedAt)) {
-      return { ok: false, code: "conflict", record: current };
+      return { ok: false, code: "conflict", record: stripUserId(current) };
     }
     const [savedOld] = await tx
       .update(tasks)
       .set({ ...old, updatedAt: now })
-      .where(eq(tasks.id, old.id))
+      .where(and(eq(tasks.id, old.id), eq(tasks.userId, userId)))
       .returning();
     const [savedNext] = await tx
       .insert(tasks)
-      .values({ ...next, createdAt: now, updatedAt: now })
+      .values({ ...next, userId, createdAt: now, updatedAt: now })
       .returning();
-    const ids = [...new Set(nextSphereIds)];
+    const requested = [...new Set(nextSphereIds)];
+    const ids = await ownedSphereIds(tx, userId, requested);
+    if (ids.length !== requested.length) throw new Error("invalid_sphere");
     if (ids.length) {
       await tx
         .insert(taskSpheres)
@@ -49,10 +57,11 @@ export async function splitTaskSeries(
       .where(
         and(
           eq(timeEntries.taskId, old.id),
+          eq(timeEntries.userId, userId),
           gte(timeEntries.day, moveTime.from),
           moveTime.to ? lte(timeEntries.day, moveTime.to) : undefined,
         ),
       );
-    return { ok: true, old: savedOld!, next: savedNext! };
+    return { ok: true, old: stripUserId(savedOld!), next: stripUserId(savedNext!) };
   });
 }

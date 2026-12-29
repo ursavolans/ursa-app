@@ -13,7 +13,8 @@ import { repeatShownOn, seriesOver, toggleDay } from "~/lib/repeat";
 import { nextOrderInPart } from "~/lib/task-sheet";
 import { partOfTime } from "~/lib/task-time";
 import type { PartKey } from "~/lib/today-board";
-import { listRecords, removeRecord, saveRecord } from "~/server/records";
+import { OWNER_USER_ID } from "~/server/auth-context";
+import { listRecords, removeRecord, saveRecord, stripUserId } from "~/server/records";
 import { replaceTaskSpheres } from "~/server/task-spheres";
 
 /** Refusal error whose message can be surfaced directly to the agent. */
@@ -21,7 +22,7 @@ export class Refusal extends Error {}
 
 async function save<C extends CollName>(coll: C, draft: Draft<C>, known: Date | null) {
   const checked = collections[coll].record.parse(draft) as { id: string };
-  const result = await saveRecord(coll, checked, known);
+  const result = await saveRecord(coll, checked, known, new Date(), OWNER_USER_ID);
   if (!result.ok) throw new Refusal("This record was just changed. Read again and retry.");
 }
 
@@ -29,9 +30,9 @@ async function liveTask(id: string): Promise<Row<"tasks">> {
   const [row] = await appDb()
     .select()
     .from(tasks)
-    .where(and(eq(tasks.id, id), isNull(tasks.deletedAt)));
+    .where(and(eq(tasks.id, id), eq(tasks.userId, OWNER_USER_ID), isNull(tasks.deletedAt)));
   if (!row) throw new Refusal("No task with that id.");
-  return row;
+  return stripUserId(row);
 }
 
 async function checkProject(id: string | null | undefined) {
@@ -39,7 +40,9 @@ async function checkProject(id: string | null | undefined) {
   const [row] = await appDb()
     .select({ id: projects.id })
     .from(projects)
-    .where(and(eq(projects.id, id), isNull(projects.deletedAt)));
+    .where(
+      and(eq(projects.id, id), eq(projects.userId, OWNER_USER_ID), isNull(projects.deletedAt)),
+    );
   if (!row) throw new Refusal("No project with that id. Use list_projects.");
 }
 
@@ -48,7 +51,13 @@ async function checkSpheres(ids: readonly string[] | undefined) {
   const found = await appDb()
     .select({ id: spheres.id })
     .from(spheres)
-    .where(and(inArray(spheres.id, [...ids]), isNull(spheres.deletedAt)));
+    .where(
+      and(
+        inArray(spheres.id, [...ids]),
+        eq(spheres.userId, OWNER_USER_ID),
+        isNull(spheres.deletedAt),
+      ),
+    );
   if (found.length !== new Set(ids).size) {
     throw new Refusal("No sphere with that id. Use list_spheres.");
   }
@@ -108,14 +117,14 @@ export async function addTask(input: NewTask): Promise<string> {
       date,
       dayPart,
       time,
-      order: nextOrderInPart(await listRecords("tasks"), date, dayPart, id),
+      order: nextOrderInPart(await listRecords("tasks", OWNER_USER_ID), date, dayPart, id),
       status: "open",
       firstPlannedDate: date,
       carriedCount: 0,
     },
     null,
   );
-  if (input.sphereIds?.length) await replaceTaskSpheres(id, input.sphereIds);
+  if (input.sphereIds?.length) await replaceTaskSpheres(id, input.sphereIds, OWNER_USER_ID);
   return id;
 }
 
@@ -176,22 +185,27 @@ export async function moveTask(id: string, move: TaskMove) {
       dayPart,
       time,
       projectId: move.projectId === undefined ? row.projectId : move.projectId,
-      order: newPlace ? nextOrderInPart(await listRecords("tasks"), date, dayPart, id) : row.order,
+      order: newPlace
+        ? nextOrderInPart(await listRecords("tasks", OWNER_USER_ID), date, dayPart, id)
+        : row.order,
       // Manual reschedule resets autoshift counter — matching task sheet behavior.
       firstPlannedDate: newDay ? date : row.firstPlannedDate,
       carriedCount: newDay ? 0 : row.carriedCount,
     },
     row.updatedAt,
   );
-  if (move.sphereIds) await replaceTaskSpheres(id, move.sphereIds);
+  if (move.sphereIds) await replaceTaskSpheres(id, move.sphereIds, OWNER_USER_ID);
 }
 
 /** Archive: sets deletedAt soft-delete marker (same as Delete in app); row stays in DB. */
 export async function archiveTask(id: string, now = new Date()) {
-  const [row] = await appDb().select().from(tasks).where(eq(tasks.id, id));
+  const [row] = await appDb()
+    .select()
+    .from(tasks)
+    .where(and(eq(tasks.id, id), eq(tasks.userId, OWNER_USER_ID)));
   if (!row) throw new Refusal("No task with that id.");
   if (row.deletedAt) throw new Refusal("This task is already archived.");
-  const result = await removeRecord("tasks", id, row.updatedAt, now);
+  const result = await removeRecord("tasks", id, row.updatedAt, now, OWNER_USER_ID);
   if (!result.ok) throw new Refusal("This task was just changed. Read again and retry.");
 }
 
@@ -201,10 +215,13 @@ export async function restoreTask(id: string, now = new Date()) {
   const [restored] = await db
     .update(tasks)
     .set({ deletedAt: null, updatedAt: now })
-    .where(and(eq(tasks.id, id), isNotNull(tasks.deletedAt)))
+    .where(and(eq(tasks.id, id), eq(tasks.userId, OWNER_USER_ID), isNotNull(tasks.deletedAt)))
     .returning({ id: tasks.id });
   if (restored) return;
-  const [live] = await db.select({ id: tasks.id }).from(tasks).where(eq(tasks.id, id));
+  const [live] = await db
+    .select({ id: tasks.id })
+    .from(tasks)
+    .where(and(eq(tasks.id, id), eq(tasks.userId, OWNER_USER_ID)));
   throw new Refusal(live ? "This task is not archived." : "No task with that id.");
 }
 
@@ -217,7 +234,7 @@ export async function markHabit({ habitId, date = today(), done, value }: HabitA
   const [row] = await db
     .select()
     .from(habits)
-    .where(and(eq(habits.id, habitId), isNull(habits.deletedAt)));
+    .where(and(eq(habits.id, habitId), eq(habits.userId, OWNER_USER_ID), isNull(habits.deletedAt)));
   const habit = row && habitPlanOn(row, date);
   if (!habit || habit.archived) throw new Refusal("No habit with that id.");
 
@@ -233,7 +250,13 @@ export async function markHabit({ habitId, date = today(), done, value }: HabitA
   const [mark] = await db
     .select()
     .from(habitMarks)
-    .where(and(eq(habitMarks.habitId, habitId), eq(habitMarks.day, date)));
+    .where(
+      and(
+        eq(habitMarks.habitId, habitId),
+        eq(habitMarks.day, date),
+        eq(habitMarks.userId, OWNER_USER_ID),
+      ),
+    );
   await save(
     "habitMarks",
     { id: mark?.id ?? habitMarkId(habitId, date), habitId, day: date, ...patch },

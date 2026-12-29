@@ -15,6 +15,7 @@ import {
 } from "drizzle-orm/pg-core";
 import type { HabitDir, HabitKind, HabitPlan } from "~/lib/habits";
 import type { GrownKind } from "~/lib/ideas";
+import type { UserRole, UserStatus } from "~/lib/invites";
 import type { RepeatRule } from "~/lib/repeat";
 import type { ShoppingList, WishlistCategory } from "~/lib/shopping";
 import type { SubscriptionCycle, SubscriptionStatus } from "~/lib/subscriptions";
@@ -23,9 +24,22 @@ import { stamp, ursa } from "./pg";
 export { ursa };
 export * from "./oauth-schema";
 
-/** Shared metadata columns: persistent ID, creation/update timestamps, soft-delete marker. */
+/** Shared metadata columns: persistent ID, owning user, timestamps, soft-delete marker. */
 const record = {
   id: text().primaryKey(),
+  userId: text().notNull().default("owner"),
+  createdAt: stamp().notNull().defaultNow(),
+  updatedAt: stamp()
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+  deletedAt: stamp(),
+};
+
+/** Same metadata without single-column primaryKey, for tables keyed by (userId, id) such as diary/settings. */
+const scopedRecord = {
+  id: text().notNull(),
+  userId: text().notNull().default("owner"),
   createdAt: stamp().notNull().defaultNow(),
   updatedAt: stamp()
     .notNull()
@@ -50,16 +64,20 @@ export type ProjectStatus = "active" | "frozen" | "done" | "closed" | "cancelled
 export type TaskStatus = "open" | "done" | "cancelled";
 export type ProjectLink = { url: string; title: string };
 
-export const spheres = ursa.table("spheres", {
-  ...record,
-  title: text().notNull(),
-  includes: text().notNull().default(""),
-  vision: text().notNull().default(""),
-  color: text().notNull(),
-  icon: text().notNull(),
-  order: doublePrecision(),
-  archived: boolean().notNull().default(false),
-});
+export const spheres = ursa.table(
+  "spheres",
+  {
+    ...record,
+    title: text().notNull(),
+    includes: text().notNull().default(""),
+    vision: text().notNull().default(""),
+    color: text().notNull(),
+    icon: text().notNull(),
+    order: doublePrecision(),
+    archived: boolean().notNull().default(false),
+  },
+  (t) => [index().on(t.userId)],
+);
 
 export const projects = ursa.table(
   "projects",
@@ -87,7 +105,7 @@ export const projects = ursa.table(
     starred: boolean().notNull().default(false),
     closedAt: stamp(),
   },
-  (t) => [index().on(t.year)],
+  (t) => [index().on(t.userId), index().on(t.year)],
 );
 
 export const projectSpheres = ursa.table(
@@ -116,7 +134,7 @@ export const milestones = ursa.table(
     order: doublePrecision(),
     achieved: day(),
   },
-  (t) => [index().on(t.projectId)],
+  (t) => [index().on(t.userId), index().on(t.projectId)],
 );
 
 export const tasks = ursa.table(
@@ -146,7 +164,7 @@ export const tasks = ursa.table(
     repeatDone: day().array().notNull().default([]),
     repeatSkip: day().array().notNull().default([]),
   },
-  (t) => [index().on(t.date), index().on(t.projectId)],
+  (t) => [index().on(t.userId), index().on(t.date), index().on(t.projectId)],
 );
 
 export const taskSpheres = ursa.table(
@@ -173,6 +191,7 @@ export const timeEntries = ursa.table(
     taskId: text()
       .notNull()
       .references(() => tasks.id),
+    userId: text().notNull().default("owner"),
     day: day().notNull(),
     minutes: integer().notNull(),
     // Running stretches recorded by the timer, [startMs, endMs] (#618): parallel tasks count once in the day total.
@@ -181,36 +200,44 @@ export const timeEntries = ursa.table(
     updatedAt: record.updatedAt,
     deletedAt: record.deletedAt,
   },
-  (t) => [primaryKey({ columns: [t.taskId, t.day] }), index().on(t.day)],
+  (t) => [
+    primaryKey({ columns: [t.taskId, t.day] }),
+    index().on(t.userId, t.day),
+    index().on(t.day),
+  ],
 );
 
-export const habits = ursa.table("habits", {
-  ...record,
-  title: text().notNull(),
-  kind: text().$type<HabitKind>().notNull(),
-  dir: text().$type<HabitDir>().notNull().default("build"),
-  // Daily target: count or minutes; 1 for yes/no. "build" is "At least", "quit" is "At most" (count, time).
-  goal: doublePrecision().notNull().default(1),
-  unit: text().notNull().default(""),
-  // Step recorded by earlier versions; kept, but the application always steps by 1.
-  step: doublePrecision(),
-  // 0 = Mon … 6 = Sun
-  weekdays: smallint().array().notNull().default([0, 1, 2, 3, 4, 5, 6]),
-  // Earlier plans with their last day, oldest first: a changed goal or days count from today on (#657).
-  pastPlans: jsonb().$type<HabitPlan[]>(),
-  dayPart: text().$type<DayPart>().notNull().default("any"),
-  color: text().notNull(),
-  icon: text(),
-  projectId: text().references(() => projects.id),
-  archived: boolean().notNull().default(false),
-  // Counts toward the balance of its spheres unless false; false is kept from earlier versions (#657).
-  inBalance: boolean(),
-  ...orders,
-  nowDay: day(),
-  // Visible from startDate through endDate inclusive.
-  startDate: day(),
-  endDate: day(),
-});
+export const habits = ursa.table(
+  "habits",
+  {
+    ...record,
+    title: text().notNull(),
+    kind: text().$type<HabitKind>().notNull(),
+    dir: text().$type<HabitDir>().notNull().default("build"),
+    // Daily target: count or minutes; 1 for yes/no. "build" is "At least", "quit" is "At most" (count, time).
+    goal: doublePrecision().notNull().default(1),
+    unit: text().notNull().default(""),
+    // Step recorded by earlier versions; kept, but the application always steps by 1.
+    step: doublePrecision(),
+    // 0 = Mon … 6 = Sun
+    weekdays: smallint().array().notNull().default([0, 1, 2, 3, 4, 5, 6]),
+    // Earlier plans with their last day, oldest first: a changed goal or days count from today on (#657).
+    pastPlans: jsonb().$type<HabitPlan[]>(),
+    dayPart: text().$type<DayPart>().notNull().default("any"),
+    color: text().notNull(),
+    icon: text(),
+    projectId: text().references(() => projects.id),
+    archived: boolean().notNull().default(false),
+    // Counts toward the balance of its spheres unless false; false is kept from earlier versions (#657).
+    inBalance: boolean(),
+    ...orders,
+    nowDay: day(),
+    // Visible from startDate through endDate inclusive.
+    startDate: day(),
+    endDate: day(),
+  },
+  (t) => [index().on(t.userId)],
+);
 
 export const habitSpheres = ursa.table(
   "habit_spheres",
@@ -239,15 +266,19 @@ export const habitMarks = ursa.table(
     // The limit of the day ("At most") is exceeded.
     slip: boolean().notNull().default(false),
   },
-  (t) => [uniqueIndex().on(t.habitId, t.day), index().on(t.day)],
+  (t) => [uniqueIndex().on(t.habitId, t.day), index().on(t.userId, t.day), index().on(t.day)],
 );
 
 /** Photos stored separately from notes so the notes feed stays lightweight (#199). */
-export const photos = ursa.table("photos", {
-  ...record,
-  // Compressed image (data URL), matching prototype.
-  data: text().notNull(),
-});
+export const photos = ursa.table(
+  "photos",
+  {
+    ...record,
+    // Compressed image (data URL), matching prototype.
+    data: text().notNull(),
+  },
+  (t) => [index().on(t.userId)],
+);
 
 export const projectNotes = ursa.table(
   "project_notes",
@@ -262,7 +293,7 @@ export const projectNotes = ursa.table(
     // Multiple photos per project note (studies 158 B, 159, #601); null falls back to [photoId].
     photoIds: text().array(),
   },
-  (t) => [index().on(t.projectId, t.date)],
+  (t) => [index().on(t.userId), index().on(t.projectId, t.date)],
 );
 
 /** Day notes (#48): brief timestamped notes during the day, separate from diary entries (#158). */
@@ -275,21 +306,25 @@ export const dayLogs = ursa.table(
     time: text().notNull(),
     text: text().notNull(),
   },
-  (t) => [index().on(t.day)],
+  (t) => [index().on(t.userId, t.day), index().on(t.day)],
 );
 
 /** Ideas (#625): sparks that wait in the Idea catcher. They are not tasks and never stand on Today. */
-export const ideas = ursa.table("ideas", {
-  ...record,
-  // The day it was caught
-  day: day().notNull(),
-  text: text().notNull(),
-  // What it became and the id of that record; null while it waits
-  grownKind: text().$type<GrownKind>(),
-  grownId: text(),
-  // The last day it was kept in "Remember this?"
-  keptDay: day(),
-});
+export const ideas = ursa.table(
+  "ideas",
+  {
+    ...record,
+    // The day it was caught
+    day: day().notNull(),
+    text: text().notNull(),
+    // What it became and the id of that record; null while it waits
+    grownKind: text().$type<GrownKind>(),
+    grownId: text(),
+    // The last day it was kept in "Remember this?"
+    keptDay: day(),
+  },
+  (t) => [index().on(t.userId)],
+);
 
 /** Shopping (#72): Buy now checklist and Wishlist slow wants. Not tasks — no date or sphere. */
 export const shoppingItems = ursa.table(
@@ -310,7 +345,7 @@ export const shoppingItems = ursa.table(
     note: text().notNull().default(""),
     order: doublePrecision(),
   },
-  (t) => [index().on(t.list)],
+  (t) => [index().on(t.userId, t.list), index().on(t.list)],
 );
 
 /** Subscriptions (#477): recurring digital services and trials with gentle Today pre-renewal reminders. */
@@ -330,25 +365,29 @@ export const subscriptions = ursa.table(
     url: text().notNull().default(""),
     note: text().notNull().default(""),
   },
-  (t) => [index().on(t.nextRenewal)],
+  (t) => [index().on(t.userId, t.nextRenewal), index().on(t.nextRenewal)],
 );
 
 /**
- * Diary (#158): one entry per day; record ID equals the `YYYY-MM-DD` day string.
- * mood (1–5) and photoId are reserved for upcoming features (#159, #160).
+ * Diary (#158): one entry per user per day; record ID equals the `YYYY-MM-DD` day string.
+ * Composite PK (user_id, id) isolates users cleanly while preserving YYYY-MM-DD IDs (#526).
  */
-export const diary = ursa.table("diary", {
-  ...record,
-  day: day().notNull(),
-  text: text().notNull().default(""),
-  mood: smallint(),
-  // Day state (#537): calm mood word and 1–10 energy level on Today.
-  moodLabel: text(),
-  energy: smallint(),
-  // ♡ — favorite day.
-  fav: boolean().notNull().default(false),
-  photoId: text().references(() => photos.id),
-});
+export const diary = ursa.table(
+  "diary",
+  {
+    ...scopedRecord,
+    day: day().notNull(),
+    text: text().notNull().default(""),
+    mood: smallint(),
+    // Day state (#537): calm mood word and 1–10 energy level on Today.
+    moodLabel: text(),
+    energy: smallint(),
+    // ♡ — favorite day.
+    fav: boolean().notNull().default(false),
+    photoId: text().references(() => photos.id),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.id] })],
+);
 
 /** Sphere feeling ratings (0–10, #155): at most one rating per sphere per day (`id = <sphere>_<day>`). */
 export const sphereRatings = ursa.table(
@@ -361,7 +400,7 @@ export const sphereRatings = ursa.table(
     day: day().notNull(),
     value: smallint().notNull(),
   },
-  (t) => [uniqueIndex().on(t.sphereId, t.day), index().on(t.day)],
+  (t) => [uniqueIndex().on(t.sphereId, t.day), index().on(t.userId, t.day), index().on(t.day)],
 );
 
 /** Short personal note for a sphere over a week/month period (#545). */
@@ -375,20 +414,24 @@ export const spherePeriodNotes = ursa.table(
     periodKey: text().notNull(),
     text: text().notNull().default(""),
   },
-  (t) => [uniqueIndex().on(t.sphereId, t.periodKey)],
+  (t) => [uniqueIndex().on(t.sphereId, t.periodKey), index().on(t.userId)],
 );
 
-/** App settings — single row with id = 'main'. */
-export const settings = ursa.table("settings", {
-  ...record,
-  theme: text().$type<"A" | "B" | "C" | "D">().notNull().default("B"),
-  // Today grouping mode and the day it was chosen (resets to day parts next morning).
-  groupMode: jsonb().$type<{ m: string; day: string; at: string }>(),
-  showRating: boolean().notNull().default(false),
-  spheresSetup: boolean().notNull().default(false),
-  lastExportAt: stamp(),
-  schemaVersion: integer().notNull().default(1),
-});
+/** App settings — one row per user with id = 'main' (#526). */
+export const settings = ursa.table(
+  "settings",
+  {
+    ...scopedRecord,
+    theme: text().$type<"A" | "B" | "C" | "D">().notNull().default("B"),
+    // Today grouping mode and the day it was chosen (resets to day parts next morning).
+    groupMode: jsonb().$type<{ m: string; day: string; at: string }>(),
+    showRating: boolean().notNull().default(false),
+    spheresSetup: boolean().notNull().default(false),
+    lastExportAt: stamp(),
+    schemaVersion: integer().notNull().default(1),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.id] })],
+);
 
 export type OutboxKind = "task_done" | "task_cancelled" | "milestone" | "note";
 
@@ -406,19 +449,71 @@ export const outbox = ursa.table(
     day: day().notNull(),
     deliveredAt: stamp(),
   },
-  (t) => [index().on(t.deliveredAt)],
+  (t) => [index().on(t.userId), index().on(t.deliveredAt)],
 );
 
-/** Login sessions (#185): random token lives in cookie; DB stores only its hash. */
+/** Users (#526): owner (id = 'owner') and invited friends with isolated personal spaces. */
+export const users = ursa.table("users", {
+  id: text().primaryKey(),
+  role: text().$type<UserRole>().notNull().default("friend"),
+  email: text().unique(),
+  name: text().notNull().default(""),
+  status: text().$type<UserStatus>().notNull().default("active"),
+  createdAt: stamp().notNull().defaultNow(),
+  updatedAt: stamp()
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+});
+
+/** Single-use invite links created by the owner (#526); DB stores SHA-256 hash of the token only. */
+export const invites = ursa.table(
+  "invites",
+  {
+    id: text().primaryKey(),
+    tokenHash: text().notNull().unique(),
+    label: text().notNull().default(""),
+    createdBy: text().notNull().default("owner"),
+    acceptedUserId: text().references(() => users.id),
+    acceptedAt: stamp(),
+    revokedAt: stamp(),
+    expiresAt: stamp().notNull(),
+    createdAt: stamp().notNull().defaultNow(),
+  },
+  (t) => [index().on(t.createdAt)],
+);
+
+export type EmailCodePurpose = "invite" | "login";
+
+/** 6-digit email verification codes for invite onboarding and returning friend login (#526). */
+export const emailCodes = ursa.table(
+  "email_codes",
+  {
+    id: text().primaryKey(),
+    purpose: text().$type<EmailCodePurpose>().notNull(),
+    inviteId: text().references(() => invites.id),
+    userId: text().references(() => users.id),
+    email: text().notNull(),
+    codeHash: text().notNull(),
+    attempts: integer().notNull().default(0),
+    expiresAt: stamp().notNull(),
+    consumedAt: stamp(),
+    createdAt: stamp().notNull().defaultNow(),
+  },
+  (t) => [index().on(t.email, t.purpose), index().on(t.expiresAt)],
+);
+
+/** Login sessions (#185, #526): random token lives in cookie; DB stores only its hash + owning userId. */
 export const sessions = ursa.table(
   "sessions",
   {
     tokenHash: text().primaryKey(),
+    userId: text().notNull().default("owner"),
     createdAt: stamp().notNull().defaultNow(),
     expiresAt: stamp().notNull(),
     userAgent: text(),
   },
-  (t) => [index().on(t.expiresAt)],
+  (t) => [index().on(t.userId), index().on(t.expiresAt)],
 );
 
 /** Deprecated: API-key agent auth was replaced by OAuth (#177). Do not delete the table without the owner's approval. */
@@ -434,10 +529,11 @@ export const agentKeys = ursa.table("agent_keys", {
 export const leftovers = ursa.table(
   "leftovers",
   {
+    userId: text().notNull().default("owner"),
     collection: text().notNull(),
     id: text().notNull(),
     data: jsonb().notNull(),
     importedAt: stamp().notNull().defaultNow(),
   },
-  (t) => [primaryKey({ columns: [t.collection, t.id] })],
+  (t) => [primaryKey({ columns: [t.userId, t.collection, t.id] })],
 );
