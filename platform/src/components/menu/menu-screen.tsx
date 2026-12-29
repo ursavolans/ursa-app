@@ -21,15 +21,18 @@ const TILE_ICONS: Record<string, UiIconName> = {
   notes: "menuNotes",
   ideas: "menuIdeas",
   shopping: "menuShopping",
+  subscriptions: "menuSubscriptions",
 };
 
 /** Tiles that open a screen; Inbox opens its sheet over Menu. */
-const TILE_PAGES: Record<string, "/habits" | "/notes" | "/ideas" | "/shopping"> = {
-  habits: "/habits",
-  notes: "/notes",
-  ideas: "/ideas",
-  shopping: "/shopping",
-};
+const TILE_PAGES: Record<string, "/habits" | "/notes" | "/ideas" | "/shopping" | "/subscriptions"> =
+  {
+    habits: "/habits",
+    notes: "/notes",
+    ideas: "/ideas",
+    shopping: "/shopping",
+    subscriptions: "/subscriptions",
+  };
 
 /** Fades at the edges of the list: only where there is something to scroll to. */
 function fades(list: HTMLElement) {

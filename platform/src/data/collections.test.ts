@@ -222,6 +222,34 @@ describe("shopping item validation (#72)", () => {
   });
 });
 
+describe("subscription validation (#477)", () => {
+  const sub = collections.subscriptions.record;
+  const ok = {
+    id: "fx-sub-1",
+    name: "Cloud storage",
+    amount: 9.99,
+    currency: "eur",
+    cycle: "monthly" as const,
+    nextRenewal: "2027-01-15",
+    status: "trial" as const,
+    remindDays: 5,
+  };
+  test("valid subscription normalizes currency and accepts optional fields", () => {
+    expect(sub.parse(ok)).toMatchObject({ name: "Cloud storage", currency: "EUR", remindDays: 5 });
+    expect(
+      sub.safeParse({ ...ok, paymentMethod: "Nordea Visa", url: "https://example.com" }).success,
+    ).toBe(true);
+  });
+  test("negative amount, bad date, out-of-range remindDays, and extra fields are rejected", () => {
+    expect(sub.safeParse({ ...ok, name: "  " }).success).toBe(false);
+    expect(sub.safeParse({ ...ok, amount: -1 }).success).toBe(false);
+    expect(sub.safeParse({ ...ok, nextRenewal: "2027-02-30" }).success).toBe(false);
+    expect(sub.safeParse({ ...ok, remindDays: 31 }).success).toBe(false);
+    expect(sub.safeParse({ ...ok, status: "cancelled" }).success).toBe(false);
+    expect(sub.safeParse({ ...ok, extra: true }).success).toBe(false);
+  });
+});
+
 describe("day note validation (#48)", () => {
   const log = collections.dayLogs.record;
   const ok = { id: "fx-log", day: "2026-12-10", time: "14:32", text: "Выдуманная заметка" };

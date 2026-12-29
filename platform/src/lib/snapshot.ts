@@ -31,6 +31,7 @@ export const COLLS = [
   "dayLogs",
   "ideas",
   "shoppingItems",
+  "subscriptions",
   // Platform-only collections follow prototype collections.
   "diary",
   "sphereRatings",
