@@ -372,19 +372,44 @@ test("Celestial Atlas draws the engraved chart and seals in the list", async () 
   await pickTheme(page, copy.settings.themeAtlas);
   await page.goto(E2E_URL + "/spheres");
   await page.waitForLoadState("networkidle");
-  const radius = await page
+  const seal = await page
     .locator('[data-sphere-card] [data-slot="sphere-icon"]')
     .first()
-    .evaluate((el) => getComputedStyle(el).borderBottomLeftRadius);
-  const other = await page
-    .locator('[data-sphere-card] [data-slot="sphere-icon"]')
-    .first()
-    .evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
-  expect(radius).not.toBe(other);
+    .evaluate((el) => {
+      const s = getComputedStyle(el);
+      return {
+        bl: s.borderBottomLeftRadius,
+        tl: s.borderTopLeftRadius,
+        bg: s.backgroundImage,
+        sh: s.boxShadow,
+      };
+    });
+  expect(seal.bl).not.toBe(seal.tl);
+  // Wave 2 (#778): brass-bezel seal frame
+  expect(seal.bg.match(/linear-gradient/g)?.length).toBe(2);
+  expect(seal.sh).toContain("inset");
   await openStars();
   expect(await shownCount("star-ticks")).toBe(2);
   expect(await shownCount("star-ring")).toBe(3);
   expect(await shownCount("star-outline")).toBe(1);
   for (const slot of ["star-curve", "star-veil", "star-cool"])
     expect(await shownCount(slot)).toBe(0);
+  // Sphere screen: active tab carries brass inner rim, activity day circles are debossed
+  await tapHandle(page, copy.spheres.dash.hideStars);
+  await waitPanel(page, false);
+  await page.locator('[data-sphere-card] [data-slot="sphere-open"]').first().click();
+  await page.locator('[data-sec-page="sphere"]').waitFor();
+  const tabSh = await page
+    .locator('[data-slot="sph-tabs"] [data-slot="seg-thumb"]')
+    .evaluate((el) => getComputedStyle(el).boxShadow);
+  expect(tabSh).toContain("inset");
+  await page
+    .locator('[data-slot="sph-tabs"]')
+    .getByRole("button", { name: "Activity", exact: true })
+    .click();
+  await page.locator('[data-slot="act-days"]').waitFor();
+  const actOn = page.locator('[data-slot="act-days"] > [data-state="on"] i').first();
+  if ((await actOn.count()) > 0) {
+    expect(await actOn.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("inset");
+  }
 });

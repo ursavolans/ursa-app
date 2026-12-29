@@ -407,13 +407,15 @@
   clip-path: var(--star-shape);
 }
 [data-skin="atlas"] [data-slot="pd-signals"] {
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--frost-divider);
+  box-shadow: var(--divider-lip);
 }
 [data-skin="atlas"] [data-slot="pd-row"] {
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--sp-5);
   padding: var(--row-pad-s) 0;
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--frost-divider);
+  box-shadow: var(--divider-lip-out);
 }
 [data-skin="atlas"] [data-slot="pd-row"] > :not([data-slot="pd-due"]) {
   grid-column: 1;
@@ -548,10 +550,22 @@
   stop-color: var(--gauge-arc-3);
 }
 /* Sextant */
-[data-gauge="sextant"] :is([data-g="outer"], [data-g="inner"], [data-g="base"], [data-g^="ticks"]) {
+[data-g="edge-1"] {
+  stop-color: var(--gauge-edge-1);
+}
+[data-g="edge-2"] {
+  stop-color: var(--gauge-edge-2);
+}
+[data-g="edge-3"] {
+  stop-color: var(--gauge-edge-3);
+}
+[data-gauge="sextant"] :is([data-g="inner"], [data-g="base"], [data-g="ticks"]) {
   stroke: var(--gauge-line);
   stroke-width: 0.8;
   stroke-opacity: 0.22;
+}
+[data-gauge="sextant"] [data-g="outer"] {
+  stroke-width: 1.55;
 }
 [data-gauge="sextant"] [data-g="base"] {
   stroke-opacity: 0.28;
@@ -561,8 +575,8 @@
   stroke-opacity: 0.24;
 }
 [data-gauge="sextant"] [data-g="ticks-long"] {
+  stroke: var(--gauge-major);
   stroke-width: 1;
-  stroke-opacity: 0.62;
 }
 [data-gauge="sextant"] :is([data-g="rest"], [data-g="track"]) {
   stroke: var(--gauge-rest);
@@ -574,19 +588,27 @@
 [data-gauge="sextant"] [data-g="arc"] {
   stroke-width: 4.5;
 }
+[data-gauge="sextant"] [data-g="arc-hi"] {
+  stroke: var(--gauge-arc-hi);
+  stroke-width: 1;
+}
+[data-gauge="sextant"] [data-g="arc-lo"] {
+  stroke: var(--gauge-arc-lo);
+  stroke-width: 1;
+}
 [data-gauge="sextant"] [data-g="needle"] {
   stroke: var(--gauge-needle);
   stroke-width: 0.85;
   stroke-dasharray: 2 2;
 }
 [data-gauge="sextant"] [data-g="knob"] {
-  fill: var(--gauge-knob);
   stroke: var(--gauge-knob-line);
-  stroke-width: 1;
+  stroke-width: 0.7;
 }
-[data-gauge="sextant"] [data-g="axis"] {
-  fill: var(--gauge-line);
-  fill-opacity: 0.6;
+[data-gauge="sextant"] text {
+  paint-order: stroke;
+  stroke: var(--gauge-text-halo);
+  stroke-width: 2;
 }
 
 @media (prefers-reduced-transparency: reduce) {

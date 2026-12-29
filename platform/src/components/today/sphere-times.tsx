@@ -161,22 +161,26 @@ function Dial({ arcs, total }: { arcs: ReturnType<typeof dialArcs>; total: strin
       aria-label={`${total} tracked`}
     >
       <defs>
-        {arcs.map((a) => (
-          <linearGradient key={a.id} id={`${id}${a.id}`} x2="1" y2=".6" style={tint(a.color)}>
-            <stop offset="0" data-tone="deep" />
-            <stop offset=".45" data-tone="light" />
-            <stop offset="1" data-tone="mid" />
-          </linearGradient>
-        ))}
+        <linearGradient id={`${id}metal`} x2="0" y2="1">
+          <stop data-dial-stop="metal-1" offset="0" />
+          <stop data-dial-stop="metal-2" offset="0.48" />
+          <stop data-dial-stop="metal-3" offset="1" />
+        </linearGradient>
+        <linearGradient id={`${id}depth`} x2="0" y2="1">
+          <stop data-dial-stop="depth-1" offset="0" />
+          <stop data-dial-stop="depth-2" offset="1" />
+        </linearGradient>
       </defs>
-      <circle data-ring="face" cx={C} cy={C} r="85" />
-      <circle data-ring="lip" cx={C} cy={C + 1} r="86" />
-      <circle data-ring="rim" cx={C} cy={C} r="82" />
+      <g data-ring="case">
+        <circle data-ring="lip" cx={C} cy={C + 1} r="86" />
+        <circle data-ring="face" cx={C} cy={C} r="85" fill={`url(#${id}depth)`} />
+        <circle data-ring="rim" cx={C} cy={C} r="82" stroke={`url(#${id}metal)`} />
+      </g>
       <circle data-ring="ticks" cx={C} cy={C} r="75" />
       <circle data-ring="inner" cx={C} cy={C} r="56" />
       {arcs.length ? null : <circle data-ring="track" cx={C} cy={C} r={R} />}
       {arcs.map((a) => (
-        <path key={a.id} data-ring="arc" d={arcPath(a.from, a.to)} stroke={`url(#${id}${a.id})`} />
+        <path key={a.id} data-ring="arc" d={arcPath(a.from, a.to)} stroke={a.color} />
       ))}
       {arcs.length ? <circle data-ring="start" cx={C + 3} cy={C - R} r="2.4" /> : null}
       <text data-ring="star" x={C} y="68" fontSize="18">

@@ -116,6 +116,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 29 Dec | Calendar, both themes — square days, no lower rows in months without photos, earlier and later months, a clear boundary between years, and a larger preview of a day (owner, translated, after using the build); see [Calendar](#calendar). |
 | 29 Dec | Photo of the day — “not as a sheet, but opening softly in the middle of the screen” (owner, translated); see [Photo of the day](#photo-of-the-day). |
 | 29 Dec | Celestial Atlas, materials and shell — owner's material decisions for struck brass (`+` with engraved inner ring and primary button), top-lit paper with fine grain, ink controls with brass switch knob, thin-framed Menu tiles, polished brass sheet rim, 2 px brass dock underline, smooth chips, engraved 2 px dividers, ink secondary buttons, wide warm Bear foil glint, golden Bear star halos, and slow golden wing shimmer on the Swift; no sideways shadows. See [Colors](#colors), [Materials](#materials), [Motion](#motion) and [Menu](#menu). |
+| 29 Dec | Celestial Atlas, main screens, instruments and spheres — owner's material decisions for diffuse golden star glow on Spheres constellation; sculpted task checkboxes (debossed open ring, embossed brass done dot) while keeping habit checkboxes and week dots flat; coined brass selected day and thin gold unselected-today ring in the Today day strip; thin-framed project cards, flat summary progress dots and coined brass stage marks; matte inline timer pill, light brass rim on the floating timer panel and plain timer icons; brass-rimmed deep-face dial with matte sphere arcs and crisp sphere stars in the day summary; brass-rimmed Projects sextant with beveled gold arc and brass rivet pointer/axis; thin Timeline line, light nodes and golden-halo `Now` star; brass-bezel sphere seals, flat activity hairline and framed period switcher; and italic vision with left gold bar, brass-rimmed active tabs and debossed active day circles on the sphere screen (and vision/tabs on the project screen). See [Today](#today), [Projects](#projects), [Spheres](#spheres), [Sphere screen](#sphere-screen), [Project screen](#project-screen) and [Floating timer](#floating-timer). |
 
 ## How to read the tables
 
@@ -346,11 +347,11 @@ Fills are in [Colors](#colors). A top line is the first 1 px of the part itself,
 | Segmented thumb | top line `rgba(255,255,255,.24)`, shadow `0 2 6 rgba(6,16,30,.22)` | track pressed in `0 2 4 #010d1b80`, `0 1 #ffe4ab38`; thumb `#374f63`, top light `0 1 #ffe5b55c`, shadow `0 2 4 #07152299` (owner, 29 Dec) |
 | Chosen chip | ring 1 px of the progress color | smooth surface without relief, fill `#263b50`, ring 1 px of the progress color, text `#ffffff` (owner, 29 Dec) |
 | Switch | track pressed in `0 1 3 rgba(6,14,26,.34)`; knob `0 2 5 rgba(6,14,26,.35)` | off track pressed in `0 2 4 #010d1b99`, `0 1 #ffe4ab38`; on track `#374f63` with `0 1 #ffe5b55c`, `0 2 4 #07152299`; knob brass when on (owner, 29 Dec) |
-| Selected day of the strip | frame `rgba(255,255,255,.88)`, `−1.7 2 6 rgba(12,26,48,.34)`, inner warm light `1.3 1 4 rgba(255,250,240,.46)` | brass coin with a dark ring 3 px `#162134` inside a frame `#ffdf9f` |
+| Selected day of the strip | frame `rgba(255,255,255,.88)`, `−1.7 2 6 rgba(12,26,48,.34)`, inner warm light `1.3 1 4 rgba(255,250,240,.46)` | coined brass `#fff1c8` (9 %), `#f2cd8c` (48 %), `#c18a48` (93 %) with dark ring 3 px `#162134`, inner bevels `0 4 #fff4d8` / `0 −5 #ab773e`, shadow `0 3 4 #050d1c99`, frame `#ffdf9f`, w600; unselected today has a thin 1.5 px `#f2cd8c` ring (owner, 29 Dec) |
 | Photo of the day | outline 1 px `rgba(244,251,255,.42)`; `−1.7 2 4 rgba(10,22,42,.34)` and `−5.5 7 10.8 rgba(10,22,42,.42)` | set into the paper: outline `#dcb98755`, `0 −1 2 #050e19`, light below `#ffffff22` |
 | Project cover | `−3.3 6 18 rgba(10,22,42,.36)`; the lower 70 % darkens to `rgba(12,24,42,.82)` | straight downward `0 6 18 rgba(5,12,22,.45)` (owner, 26 Dec); same lower darkening |
 | `↓ Now` | `rgba(48,72,104,.94)`, frame `rgba(240,249,255,.36)`, `0 4 14 rgba(12,24,44,.32)` | `#283d51`, frame `#ffdfb062`, `0 2 10 #030e1e88` |
-| Star of "Now" | glow 7 px `rgba(255,214,166,.88)` | glow 5 px `#fabe66ad` |
+| Star of "Now" | glow 7 px `rgba(255,214,166,.88)` | warm three-layer golden halo (`#fff1bd`, `#ffbd55`, `#ffa539`; owner, 29 Dec) |
 | Bottom sheet | outside `0 −3 14 rgba(37,50,82,.19)` and `0 −16 42 rgba(45,70,104,.34)`. Inside top line `rgba(245,248,255,.38)`, light bevel `0 6 7 −6 rgba(202,235,255,.36)`, dark line `0 10 9 −8 rgba(37,50,82,.24)` (owner, 26 Dec), screen behind `rgba(6,14,28,.54)` | polished brass rim fading down the sides (`#ffe1a6`, `#c39554` at 8 px, `#f0d6a266` at 40 px), inner top glow `0 3 6 −4 #ffda95`, outside `0 −14 44 #040c187a`; brass handle `#ffebbf` to `#b88b54`; screen behind the same (owner, 29 Dec) |
 | Toast | `0 12 30 rgba(4,12,24,.45)`, top line `rgba(246,252,255,.22)` | same |
 | Active tab | glow 12 px `rgba(176,220,252,.55)` | 2 px brass bar (`#ffebbf` upper half, `#bd894a` lower half, r 2), shadow `0 1 2 #030c18`, no text glow (owner, 29 Dec) |
@@ -478,7 +479,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 
 | State | Look |
 | --- | --- |
-| Done | checkbox filled with the progress color, inner ring 4 px (F `#324c6e`, A `#23374b`); only the title is struck through; text F `#c4d8ea`, A `#b5c3cf`; no timer button, spent time stays |
+| Done | checkbox filled with the progress color, inner ring 4 px (F `#324c6e`, A `#23374b`; in A an embossed brass dot `#fff6d7` / `#ffda91` / `#b77a34` inside a top-lit brass rim, and open tasks use a debossed ring `#8399ad` / `#b4cadb` / `#eaf4fc` with `inset 0 2 3 #010d1bb3`; owner, 29 Dec); only the title is struck through; text F `#c4d8ea`, A `#b5c3cf`; no timer button, spent time stays |
 | Moved from another day | no mark and no count |
 | Long title | two lines, the row grows |
 | Habit goal reached | count: stepper body in the habit color at 17 %, value in the habit color, icon filled. Time: value in the habit color |
@@ -501,7 +502,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Total | y 332, 24 w300 ls −0.4; `tracked` 13 `#cce0f2` beside it | in the dial |
 | Time by sphere | bar of light, y 366, 230 × 4 | dial 134 × 134, x 239, y 201 |
 | Sphere rows | from y 378, 28 tall, x 22–252; dot 7, 8 to the name 14 `#eef5fc`, value 13.5 `#dce8f4` | from y 342, 31 tall, full width; star 11, 8 to the name 15, value 15 `#eef2f5` |
-| Rule between rows | `rgba(232,246,255,.24)`, `.06` at 82 %, then gone | `#ecd7b432` |
+| Rule between rows | `rgba(232,246,255,.24)`, `.06` at 82 %, then gone | 2 px engraved groove `#09182ac9` over `#ffe4ad42` |
 | `N more spheres ⌄` | 13.5 `#d4e3f2`, dots 5.5, gap 3; sum 13 `#c6d8e8` | 14 `#dfd0b4`, stars 7, gap 3; sum `#cfd8e0` |
 | Stage reached that day | one more row: `Sleeves finished` and the project on the right (owner, 24 Dec) | same |
 
@@ -526,20 +527,20 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Title | `#ffffff` | `#faecd6` |
 | Date, its chevron | `#e4f0fb`, `#d0e8fc` | `#f7f0e5`, `#ebd1a6` |
 | Days | `#edf4fb` | `#f3f0e9` |
-| Selected day | ring of light | fill `#e4c290`, number `#172237` |
+| Selected day | ring of light | coined brass `#fff1c8` / `#f2cd8c` / `#c18a48`, number w600 `#172237`; unselected today 1.5 px ring `#f2cd8c` (owner, 29 Dec) |
 | Plan dot | `#e4f4ff` | `#ffdfab` |
 | Handle caption | `#e3eef8` | `#ebdec3` |
 | Grouping icons, current | `#e2ebf6`, `#e6f4ff` | main text, `#ffedc9` |
-| Rule under the row | [Divider](#colors) | `#ffffff24` |
-| Checkbox | `#e4f1fa`, done `#9ceee2` | `#dfeaf1`, done `#ffdb99` |
+| Rule under the row | [Divider](#colors) | [Divider](#colors) |
+| Checkbox | `#e4f1fa`, done `#9ceee2` | debossed `#b4cadb` (`#8399ad` top, `#eaf4fc` bottom), done top-lit `#ffdb99` with embossed brass dot (owner, 29 Dec) |
 
 **Instruments**
 
 | Instrument | Drawn as |
 | --- | --- |
 | Bar of light (F) | one piece per sphere, as long as its share of the total, gap 3, r 4, in the color of the sphere with a glow 6 of the same color |
-| Dial (A), field 180 drawn at 134 | disc r 85 `#15293b` with a `#071827` line, shadow `0 1 0.4 #010f1f`; rim r 86, 1 lower, `#afc7c34a`; brass ring r 82 `#c7ad7a70`; 90 ticks at r 75, 1 wide and 5 long, `#9ba8ac99`; inner ring r 56 `#c1b58a44` |
-| Dial, arcs | r 65, 4.5 wide, flat ends, from the top clockwise, the color of the sphere from light to dark; gap 2.8°, from four spheres 3.6°; shortest arc 2.5°. A point r 2.4 `#ffdb9e` marks the start |
+| Dial (A), field 180 drawn at 134 | case group with shadow `0 3 2 #06111f`: lip r 86, 1 lower, `#afc7c34a`; deep-face disc r 85 vertical `#20384b` to `#0e2031` with `#071827` stroke; brass rim r 82, 2 wide, vertical `#fff0c1`, `#d5aa62` at 48 %, `#966332`; 90 ticks at r 75, 1 wide and 5 long, `#9ba8ac99`; inner ring r 56 `#c1b58a44` (owner, 29 Dec) |
+| Dial, arcs | r 65, 4.5 wide, flat ends, from the top clockwise, matte flat color of each sphere (no specular highlight; owner, 29 Dec); gap 2.8°, from four spheres 3.6°; shortest arc 2.5°. A point r 2.4 `#ffdb9e` marks the start |
 | Dial, centre | `✦` 18, total Baskerville 20.5 (18 from ten characters), `tracked` 15, all `#fae2b4` |
 
 The summary has no frame, no card and no blur of its own. Light, grain, glass, paper and shadows are in [Materials](#materials).
@@ -671,10 +672,10 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | Halo, share of goals | from the top clockwise, 5.2 wide, round ends, `#e0fffb`, `#9ceee2` at 52 %, `#78d4da`, with a glow of blur 3.4; at its end a white spark of four rays, 6.5, with a point 2.6 |
 | Halo, routine | the rest of the circle, 2.1 wide, `rgba(234,246,255,.52)`, 3.5 free on both sides |
 | Halo, centre | `61%` 24 w300 ls −0.5, `on goals` 10.5 `#cfe4f7` |
-| Sextant (A), field 164 × 90 drawn at 158 × 88 | half circle around (82, 80): outer line r 70 `#e6cb99` at 22 %, inner r 53 at 20 %, scale r 62 at 28 %; 25 ticks, every sixth longer and brighter (62 %, 1 px; others 24 %, 0.65 px); shadow `0 1 0.5 #020c18` |
-| Sextant, share of goals | arc r 62 from the left, 4.5 wide, `#c69859`, `#ffe7b6` at 48 %, `#d5a664`; the rest is routine, 4.2 wide, `#7d95ab` at 58 % |
-| Sextant, pointer | dashed line 2 / 2 `#ffefc8` at 55 %, knob r 3.1 `#fff2d2` with a line `#162436`, axis r 2.2 |
-| Sextant, centre | `61%` Baskerville 21, `on goals` 10.5 `#9fb2c4` |
+| Sextant (A), field 164 × 90 drawn at 158 × 88 | half circle around (82, 80): brass outer rim r 70, 1.55 wide, vertical `#fff0c1`, `#d5aa62` at 55 %, `#966332`; inner r 53 at 22 %, base at 28 %; 25 ticks, every sixth longer in `#f9da9e` (1 px; others 24 %, 0.65 px); shadow `0 1 0.5 #020c18` (owner, 29 Dec) |
+| Sextant, share of goals | arc r 62 from the left, 4.5 wide, `#c69859`, `#ffe7b6` at 48 %, `#d5a664`, flanked by 1 px bevel highlights at r 63.65 (`#fff7ddda`) and r 60.4 (`#6b421caa`); the rest is routine, 4.2 wide, `#7d95ab` at 58 % (owner, 29 Dec) |
+| Sextant, pointer | dashed line 2 / 2 `#ffefc8` at 55 %, brass rivet knob r 4.2 (`#fff0c1` / `#d5aa62` / `#966332`, stroke 0.7 `#ffe2ae`), brass rivet axis r 3 (owner, 29 Dec) |
+| Sextant, centre | `61%` Baskerville 21 `#ffe7bd`, `on goals` 10.5 `#b5c8da`, backed by 2 px `#192e40` paint-order stroke (owner, 29 Dec) |
 
 **Taps and gestures**
 
@@ -734,7 +735,7 @@ The Stars summary shows active days and an optional feeling for each sphere. The
 | Activity hairline | Omit the strip, including in an empty period (owner, 27 Dec) | y 87, 3 tall, gap 2, no glow. Each sphere has a segment proportional to its active days. Track `rgba(220,236,252,.14)`, one line `rgba(220,236,252,.18)` without activity |
 | Line above the list | Rows directly below the handle (proposed) | y 148, 12, caption color. Sphere count on the left, `Personal context` on the right |
 | Row | 70 tall, padding 14 vertical. First row at y 146 closed or 378 open (proposed) | 70 tall, padding 14 vertical, first at y 174 |
-| Icon | circle 38: `rgba(238,248,255,.18)`, `.03` at 68 %, then gone; glyph 20, stroke 1.75, color of the sphere, glow 6 `rgba(200,236,255,.35)`. Frosted disc 40 with the selected-star pictogram is proposed for owner review | seal 40 × 40, r 10 10 10 3, `#162637`, frame `#e6cb9944`, pressed in `0 2 4 rgba(5,12,22,.45)`. Glyph 20, stroke 1.75, color of the sphere |
+| Icon | circle 38: `rgba(238,248,255,.18)`, `.03` at 68 %, then gone; glyph 20, stroke 1.75, color of the sphere, glow 6 `rgba(200,236,255,.35)`. Frosted disc 40 with the selected-star pictogram is proposed for owner review | seal 40 × 40, r 10 10 10 3, ink body `#192c3e` to `#142435` in a 1 px brass bezel (`#ffe5ab`, `#b69257` at 28 %, `#735d41` at 77 %, `#d1ac6c`), inner recess `0 3 5 #06101cb3`, shadow `0 1 2 #030e1e99`. Glyph 20, stroke 1.75, color of the sphere (owner, 29 Dec) |
 | Name | x 72, 16.5/20 w400 ls −0.17 | x 74, Georgia 17/21 |
 | Context | 13/17.5, 3 below, one line with an ellipsis, secondary text | same |
 | `···` | 34 × 38, 18, x 336, caption color | same |
@@ -921,8 +922,8 @@ One sphere: what belongs to it, how it should feel, its projects, habits and act
 | Icon | 46 × 46, glyph 24; F the circle with a halo, A the seal of the list with r 11.5 and 3 at the lower left corner |
 | Name | x 80, y 80; 27/30, F Manrope w300 ls −0.4 · A Georgia w400; two lines, then an ellipsis (owner, 24 Dec) |
 | Context | 13/17.5, 4 below the name, secondary text; the same words as in the list. Without it the name stands in the middle of the icon |
-| Vision | 14 below; F Manrope 16/23, A Georgia italic 17/23; main text, two lines, then an ellipsis |
-| Tabs | 16 below, full width; the control of the project screen: `Projects`, `Habits`, `Activity` |
+| Vision | 14 below; F Manrope 16/23, A Georgia italic 17/23 with 2 px left gold bar `#e6bf7d` and 12 px left padding (owner, 29 Dec); main text, two lines, then an ellipsis |
+| Tabs | 16 below, full width; the control of the project screen: `Projects`, `Habits`, `Activity` (A: active tab `#374f63` with white ink and 1 px `#eac37f` inner brass rim; owner, 29 Dec) |
 
 **Projects**
 
@@ -997,8 +998,8 @@ A day is active when a task of the sphere was completed, a habit of the sphere w
 
 | State | Week and month | Year |
 | --- | --- | --- |
-| Active | full circle in the color of the sphere, number w600 F `#223854` · A `#162235` | full circle |
-| Not active | neutral circle of the habit page, F `rgba(232,246,255,.18)` · A `#24384c` | same |
+| Active | full circle in the color of the sphere, number w600 F `#223854` · A `#162235` with debossed shadow `inset 0 3 5 #050c1699, 0 1 #fff3d64d` (owner, 29 Dec) | full circle |
+| Not active | neutral circle of the habit page, F `rgba(232,246,255,.18)` · A `#24384c` with `inset 0 2 4 #050c1673` | same |
 | Today | ring 2 px, 2 outside: F `#f7fbff` · A `#f2cd8c` | ring 1 px, 1 outside |
 | Future | 1 px line, F `rgba(232,246,255,.30)` · A `#e6cb9948`, number in caption color | line .75 px |
 
@@ -1110,7 +1111,7 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 | Element | Geometry |
 | --- | --- |
 | Place | 14 below the head; equal columns over the full width |
-| Mark | circle 22; reached: filled with the progress color, dark tick 12; current: ring 1 px of the progress color with a point 9; ahead: line 1 px `rgba(220,236,252,.28)` |
+| Mark | circle 22; reached: F filled with progress color and glow 8, A coined brass `#fff4d8` / `#f2cd8c` (48 %) / `#be8640` with bevels `inset 0 1 #fff3d4`, `inset 0 −1 #94622c`, `0 1 3 #020913aa` (owner, 29 Dec), dark tick 12; current: ring 1 px of the progress color with a point 9 (A: same coined brass); ahead: line 1 px `rgba(220,236,252,.28)` |
 | Line between marks | 1 px, 4 free on both sides; after a reached stage the progress color at 60 % |
 | Names | 12/16, 5 below the mark; the current one w500 in main text, others in secondary text |
 | More than five stages, or names that do not fit | marks only; under them the name of the current or the tapped stage and its place, `Sleeves · 3 of 8` |
@@ -1120,7 +1121,7 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Control | 12 below the path, 38 tall, padding 3, r 14, thumb r 12; text 13, chosen w500 `#ffffff` | 40 tall, r 10, thumb r 8 |
+| Control | 12 below the path, 38 tall, padding 3, r 14, thumb r 12; text 13, chosen w500 `#ffffff` | 40 tall, r 10, thumb r 8, chosen `#374f63` with `#ffffff` text and 1 px `#eac37f` inner brass rim (owner, 29 Dec) |
 | Labels | `Project`, `History`, `Links 2`; without links `Links` | same |
 | Action beside it | 12 to the right, 14, accent color, 44 tall touch area: `+ Note`, on `Links` `+ Link` | same |
 
@@ -1130,7 +1131,7 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 | --- | --- |
 | Section label | 11/16 w500 ls 1.6 caps, accent color; 16 above, 6 below |
 | Card | r F 18 · A 10; padding 12 × 14; list cards 0 × 14 |
-| Vision | plain text 15/21.5, no card |
+| Vision | plain text 15/21.5, no card; A: Georgia italic with 2 px left gold bar `#e6bf7d` and 12 px left padding (owner, 29 Dec) |
 | Pinned note | 14/20; photo below it 110 tall, 10 between; `Edit` on the left and `Open in history ›` on the right, 13, accent color, 10 above |
 | Next step, task | 44 tall, checkbox 21 with a line 1.4, gap 11, text 15; 1 px rule between tasks |
 | Habit | the same row with the check of the habit on the left and its seven days on the right |
@@ -1721,8 +1722,8 @@ A panel over the list with the running timer, on every screen with the bottom ba
 
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Fill | `rgba(46,68,98,.97)` (owner, 24 Dec) | `#22364a` (owner, 24 Dec) |
-| Frame, shadow, top line | as a toast (owner, 24 Dec) | as a toast (owner, 24 Dec) |
+| Fill | `rgba(46,68,98,.97)` (owner, 24 Dec) | vertical `#2c4256` to `#203347` inside a 1 px light brass rim `#ffe5b1` / `#c49b58` (14 %) / `#e6cb9944` (70 %) (owner, 29 Dec) |
+| Frame, shadow, top line | as a toast (owner, 24 Dec) | `inset 0 2 3 #ffe4ab22`, `0 6 14 #040c18aa`; plain icon buttons without discs (owner, 29 Dec) |
 | Time, check | `#9ceee2` | `#f2cd8c` |
 | Pause, stop, title | main text | main text |
 

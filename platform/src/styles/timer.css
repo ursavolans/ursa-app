@@ -44,10 +44,10 @@
     height: var(--tp-h);
     margin: 0 auto;
     padding: 0 var(--sp-3) 0 var(--tp-pad);
-    border: 1px solid var(--toast-edge);
+    border: 1px solid var(--tp-edge);
     border-radius: var(--r-tp);
     background: var(--frost-timer-fill);
-    box-shadow: var(--toast-sh);
+    box-shadow: var(--tp-sh);
     animation: timer-in 0.26s var(--spring);
     transition: opacity 0.2s;
   }

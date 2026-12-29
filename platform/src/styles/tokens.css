@@ -114,6 +114,8 @@
   --seg-sky: rgba(40, 60, 90, 0.7);
   --seg-sky-on: rgba(242, 250, 255, 0.18);
   --seg-sh: inset 0 1px rgba(255, 255, 255, 0.24), 0 2px 6px rgba(6, 16, 30, 0.22);
+  --tab-on-sh: var(--seg-sh);
+  --tab-on-ink: var(--seg-ink);
   --chip-h: 31.5px;
   --chip-dot: 7px;
   --chip-on-bg: var(--seg-on);
@@ -301,7 +303,11 @@
   --pj-name-gap: 5px;
   --pj-line-off: rgba(220, 236, 252, 0.28);
   --pj-tick: #162436;
+  --pj-mark-bg: var(--goal);
+  --pj-mark-edge: var(--goal);
   --pj-mark-glow: 0 0 8px rgba(156, 238, 226, 0.45);
+  --pj-point-bg: var(--goal);
+  --pj-point-sh: none;
   --pj-check: 21px;
   --pj-check-w: 1.4px;
   --pj-pinned-photo: 110px;
@@ -422,6 +428,7 @@
   /* Hairlines, tracks, handles, directional Fresnel Pearl Edge */
   --divider-h: 1px;
   --divider-lip: none;
+  --divider-lip-out: none;
   --frost-divider: rgba(232, 246, 255, 0.18);
   --frost-divider-grad: linear-gradient(
     90deg,
@@ -524,6 +531,8 @@
     transparent 88deg
   );
   --frost-timer-fill: rgba(46, 68, 98, 0.97);
+  --tp-edge: var(--toast-edge);
+  --tp-sh: var(--toast-sh);
 
   /* Tier 5 — Frosted sheets, pop-over menus, toast */
   --frost-sheet-fill: linear-gradient(
@@ -550,9 +559,17 @@
   --row-end: 20px;
   --task-ring: 19px;
   --task-ring-edge: #e4f1fa;
+  --task-ring-top: var(--task-ring-edge);
+  --task-ring-bottom: var(--task-ring-edge);
+  --task-ring-sh: none;
   --task-ring-in: #324c6e;
   --task-ring-in-w: 4px;
   --task-done: #9ceee2;
+  --task-done-top: var(--task-done);
+  --task-done-bottom: var(--task-done);
+  --task-done-sh: inset 0 0 0 var(--task-ring-in-w) var(--task-ring-in);
+  --task-dot-bg: none;
+  --task-dot-sh: none;
   --row-done: #c4d8ea;
   --meta-dot: 7px;
   --meta-gap: 3px;
@@ -1179,6 +1196,10 @@
   --strip-sel-sh:
     calc(var(--wl-cast) * 0.18) 2px 6px rgba(12, 26, 48, 0.34),
     inset calc(var(--wl-cast) * -0.14) 1px 4px rgba(255, 250, 240, 0.46);
+  --strip-today-sh: none;
+  --strip-today-photo-sh: none;
+  --strip-today-ink: inherit;
+  --strip-today-weight: inherit;
   --strip-dot: 3.5px;
   --strip-dot-bg: #e4f4ff;
   --strip-dot-sh: 0 0 6px rgba(190, 232, 255, 0.7);
@@ -1362,6 +1383,8 @@
   --tile-page: 46px;
   --hp-off: rgba(232, 246, 255, 0.18);
   --hp-off-sh: inset 0 1px rgba(246, 252, 255, 0.22);
+  --act-off-sh: var(--hp-off-sh);
+  --act-on-sh: var(--hp-off-sh);
   --hp-ahead: rgba(232, 246, 255, 0.3);
   --hp-today: #f7fbff;
   --hp-year-gap: 1.5px;
@@ -1399,6 +1422,7 @@
   --sphs-head-gap: 14px;
   --fs-sphs-vision: 16px;
   --sphs-vision-style: normal;
+  --sphs-vision-bar: none;
   --sphs-vision-lh: 23px;
   --sphs-text-lh: 20px;
   --sphs-empty-y: 48px;
@@ -1639,11 +1663,17 @@
   --dial-size: 134px;
   --dial-x: 17px;
   --dial-y: 15px;
-  --dial-sh: drop-shadow(0 1px 0.4px #010f1f);
+  --dial-sh: none;
+  --dial-case-sh: drop-shadow(0 3px 2px #06111f);
   --dial-face: #15293b;
   --dial-face-line: #071827;
   --dial-lip: rgba(175, 199, 195, 0.29);
   --dial-rim: rgba(199, 173, 122, 0.44);
+  --dial-metal-1: #fff0c1;
+  --dial-metal-2: #d5aa62;
+  --dial-metal-3: #966332;
+  --dial-depth-1: #20384b;
+  --dial-depth-2: #0e2031;
   --dial-ticks: rgba(155, 168, 172, 0.6);
   --dial-inner: rgba(193, 181, 138, 0.27);
   --dial-track: rgba(193, 181, 138, 0.17);
@@ -1681,24 +1711,31 @@
   --gauge-h: 88px;
   --gauge-sh: drop-shadow(0 1px 0.5px #020c18);
   --gauge-line: #e6cb99;
+  --gauge-edge-1: #fff0c1;
+  --gauge-edge-2: #d5aa62;
+  --gauge-edge-3: #966332;
+  --gauge-major: #f9da9e;
   --gauge-rest: rgba(125, 149, 171, 0.58);
   --gauge-arc-1: #c69859;
   --gauge-arc-2: #ffe7b6;
   --gauge-arc-3: #d5a664;
+  --gauge-arc-hi: #fff7ddda;
+  --gauge-arc-lo: #6b421caa;
   --gauge-needle: rgba(255, 239, 200, 0.55);
   --gauge-knob: #fff2d2;
-  --gauge-knob-line: #162436;
-  --gauge-ink: #faf0e0;
-  --gauge-caption: #9fb2c4;
+  --gauge-knob-line: #ffe2ae;
+  --gauge-ink: #ffe7bd;
+  --gauge-caption: #b5c8da;
+  --gauge-text-halo: #192e40;
   --plist-card: linear-gradient(180deg, #1d3042, #142434);
   --plist-card-edge: rgba(230, 203, 153, 0.22);
-  --plist-card-top: rgba(240, 212, 158, 0.38);
+  --plist-card-top: var(--plist-card-edge);
   --plist-card-sh: inset 0 2px 4px #010d1b80, 0 1px #ffe4ab38;
   --plist-tile-r: 7px;
   --plist-tile-bg: #162637;
   --plist-title-ls: 0;
   --plist-title-weight: 400;
-  --plist-rule: linear-gradient(rgba(236, 215, 180, 0.19), rgba(236, 215, 180, 0.19));
+  --plist-rule: var(--frost-divider-grad);
   --plist-act-bg: rgba(20, 34, 50, 0.83);
   --plate-1: url("/art/plate-atlas-1.svg");
   --plate-2: url("/art/plate-atlas-2.svg");
@@ -1725,10 +1762,12 @@
   --sph-hairline-sh: none;
   --sph-icon: 40px;
   --sph-icon-r: 10px 10px 10px 3px;
-  --sph-icon-bg: #162637;
-  --sph-icon-line: rgba(230, 203, 153, 0.27);
+  --sph-icon-bg:
+    linear-gradient(#192c3e, #142435) padding-box,
+    linear-gradient(#ffe5ab, #b69257 28%, #735d41 77%, #d1ac6c) border-box;
+  --sph-icon-line: transparent;
   --sph-icon-w: 1px;
-  --sph-icon-sh: inset 0 2px 4px rgba(5, 12, 22, 0.45);
+  --sph-icon-sh: inset 0 3px 5px #06101cb3, 0 1px 2px #030e1e99;
   --sph-icon-glow: none;
   --sph-rule-x: 0px;
   --sph-rule: var(--frost-divider-grad);
@@ -1816,6 +1855,8 @@
   --seg-on: #374f63;
   --seg-ink: #ffe1a7;
   --seg-sh: inset 0 1px #ffe5b55c, 0 2px 4px #07152299;
+  --tab-on-sh: inset 0 0 0 1px #eac37f, 0 2px 4px #07152299;
+  --tab-on-ink: #ffffff;
   --seg-sky: var(--seg-track);
   --seg-sky-on: var(--seg-on);
   --chip-h: 33.5px;
@@ -1873,6 +1914,7 @@
   /* Engraved brass hairlines & handles */
   --divider-h: 2px;
   --divider-lip: inset 0 1px #ffe4ad42;
+  --divider-lip-out: 0 1px #ffe4ad42;
   --frost-divider: #09182ac9;
   --frost-divider-grad: linear-gradient(180deg, #09182ac9 50%, #ffe4ad42 50%);
   --frost-track: rgba(236, 215, 180, 0.18);
@@ -1927,7 +1969,11 @@
     rgba(255, 250, 232, 0.9) 28deg,
     transparent 78deg
   );
-  --frost-timer-fill: #22364a;
+  --frost-timer-fill:
+    linear-gradient(#2c4256, #203347) padding-box,
+    linear-gradient(#ffe5b1, #c49b58 14%, #e6cb9944 70%) border-box;
+  --tp-edge: transparent;
+  --tp-sh: inset 0 2px 3px #ffe4ab22, 0 6px 14px #040c18aa;
 
   /* Tier 5 — Engraved bottom sheets, menus, toast */
   --frost-sheet-fill: linear-gradient(#2c4051, #203345 33%, #162535 95%);
@@ -1939,9 +1985,17 @@
   --frost-fallback-chrome: #101d2d;
 
   /* ── Rows of tasks and habits ── */
-  --task-ring-edge: #dfeaf1;
+  --task-ring-edge: #b4cadb;
+  --task-ring-top: #8399ad;
+  --task-ring-bottom: #eaf4fc;
+  --task-ring-sh: inset 0 2px 3px #010d1bb3, 0 1px 1px #dce8f333;
   --task-ring-in: #23374b;
   --task-done: #ffdb99;
+  --task-done-top: #fff1c8;
+  --task-done-bottom: #be8b49;
+  --task-done-sh: inset 0 0 0 var(--task-ring-in-w) var(--task-ring-in), 0 1px 2px #07111dab;
+  --task-dot-bg: linear-gradient(#fff6d7, #ffda91 48%, #b77a34);
+  --task-dot-sh: 0 1px 2px #030e1e;
   --row-done: #b5c3cf;
 
   /* ── Timeline of a day ── */
@@ -1953,7 +2007,8 @@
   --tl-now-line: rgba(255, 223, 169, 0.53);
   --tl-star: 18px;
   --tl-star-bg: #ffe9b5;
-  --tl-star-glow: drop-shadow(0 0 5px rgba(250, 190, 102, 0.68));
+  --tl-star-glow: drop-shadow(0 0 2px #fff1bd) drop-shadow(0 0 6px #ffbd55)
+    drop-shadow(0 0 11px #ffa539);
   --tl-note: 19px / 25.5px var(--font-display);
   --tl-note-ls: 0;
   --tl-note-ink: #f7f0e5;
@@ -2023,14 +2078,23 @@
   --strip-sh: none;
   --strip-sel-w: 1px;
   --strip-sel-edge: #ffdf9f;
-  --strip-sel-bg: #e4c290;
+  --strip-sel-bg: linear-gradient(#fff1c8 9%, #f2cd8c 48%, #c18a48 93%);
   --strip-sel-ink: #172237;
-  --strip-sel-weight: 400;
-  --strip-sel-sh: inset 0 0 0 3px #162134;
+  --strip-sel-weight: 600;
+  --strip-sel-sh:
+    inset 0 0 0 3px #162134, inset 0 4px #fff4d8, inset 0 -5px #ab773e, 0 3px 4px #050d1c99;
+  --strip-today-sh: inset 0 0 0 1.5px #f2cd8c;
+  --strip-today-photo-sh: 0 0 0 1.5px #f2cd8c;
+  --strip-today-ink: #f2cd8c;
+  --strip-today-weight: 600;
   --strip-dot: 3px;
   --strip-dot-bg: #ffdfab;
   --strip-dot-sh: none;
-  --pj-mark-glow: none;
+  --pj-mark-bg: linear-gradient(#fff4d8, #f2cd8c 48%, #be8640);
+  --pj-mark-edge: transparent;
+  --pj-mark-glow: inset 0 1px #fff3d4, inset 0 -1px #94622c, 0 1px 3px #020913aa;
+  --pj-point-bg: linear-gradient(#fff4d8, #f2cd8c 48%, #be8640);
+  --pj-point-sh: inset 0 1px #fff3d4, inset 0 -1px #94622c, 0 1px 3px #020913aa;
   --sec-sky: linear-gradient(180deg, #0e1929, #192d40 50%, #101b2b);
   --sec-pool: linear-gradient(transparent, transparent);
   --sec-panel: linear-gradient(#2c4051, #203345 33%, #162535 95%);
@@ -2119,12 +2183,15 @@
   --tile-empty-r: 14px;
   --hp-off: #24384c;
   --hp-off-sh: inset 0 1px 2px rgba(5, 12, 22, 0.38);
+  --act-off-sh: inset 0 2px 4px #050c1673;
+  --act-on-sh: inset 0 3px 5px #050c1699, 0 1px #fff3d64d;
   --hp-ahead: rgba(230, 203, 153, 0.28);
   --hp-today: #f2cd8c;
   --hd-num-weight: 400;
   --sphs-icon-r: 11.5px 11.5px 11.5px 3px;
   --fs-sphs-vision: 17px;
   --sphs-vision-style: italic;
+  --sphs-vision-bar: #e6bf7d;
   --fs-act-number: 33px;
   --smenu-bg: #18293b;
   --smenu-edge: rgba(240, 214, 162, 0.33);
