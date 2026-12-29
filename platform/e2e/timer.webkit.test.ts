@@ -1,7 +1,11 @@
-// Timer of tasks and time-based habits (#521, #603, #655): the panel above the bottom bar on any screen.
-// WebKit, iPhone 390×844. Time is fast-forwarded via localStorage — no need to wait minutes in a test.
+// Timer of tasks and time-based habits (#521, #603, #655, #766): the panel above the bottom bar on
+// any screen, synced across devices via PostgreSQL (ursa.timers). WebKit, iPhone 390×844.
 import { afterAll, beforeAll, expect, test } from "bun:test";
+import { asc, eq } from "drizzle-orm";
 import { type Browser, type Page, type Request, webkit } from "playwright";
+import { getDb } from "../src/db/client";
+import { timers } from "../src/db/schema";
+import { today } from "../src/lib/dates";
 import { fmtHours } from "../src/lib/format";
 import { copy } from "./support/copy";
 import { signIn } from "./support/session";
@@ -13,7 +17,21 @@ let page: Page;
 const errors: string[] = [];
 const running = new Set<Request>();
 
+async function withDb<T>(fn: (db: ReturnType<typeof getDb>["db"]) => Promise<T>): Promise<T> {
+  const { db, sql } = getDb();
+  try {
+    return await fn(db);
+  } finally {
+    await sql.end();
+  }
+}
+
+async function clearTimers() {
+  await withDb((db) => db.delete(timers));
+}
+
 beforeAll(async () => {
+  await clearTimers();
   browser = await webkit.launch();
   page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
   page.on("pageerror", (e) => errors.push(e.message));
@@ -25,31 +43,39 @@ beforeAll(async () => {
 }, 60_000);
 
 afterAll(async () => {
-  await page?.evaluate((k) => localStorage.removeItem(k), KEY);
+  await page?.evaluate((k) => localStorage.removeItem(k), KEY).catch(() => {});
+  await clearTimers().catch(() => {});
   await browser?.close();
 });
+
+async function waitQuiet() {
+  for (let quiet = 0, i = 0; quiet < 5 && i < 100; i++) {
+    quiet = running.size ? 0 : quiet + 1;
+    await page.waitForTimeout(100);
+  }
+}
 
 /**
  * Reloads once the page has been quiet for a moment: WebKit refuses a reload in the middle of a
  * change of the screen and reports every request it cuts off as an error of the page (#713).
  */
 async function reload() {
-  for (let quiet = 0, i = 0; quiet < 5 && i < 100; i++) {
-    quiet = running.size ? 0 : quiet + 1;
-    await page.waitForTimeout(100);
-  }
+  await waitQuiet();
   await page.reload();
+  await waitQuiet();
 }
 
-/** The running timer as if it had counted `ms` and been paused. */
+/** Fast-forward the single active server timer to `ms` and pause it, then reload. */
 async function setTime(ms: number) {
-  await page.evaluate(
-    ([k, accMs]) => {
-      const s = JSON.parse(localStorage.getItem(k)!);
-      localStorage.setItem(k, JSON.stringify({ ...s, accMs, runningSince: null }));
-    },
-    [KEY, ms] as const,
-  );
+  await waitQuiet();
+  await withDb(async (db) => {
+    const [row] = await db.select().from(timers).orderBy(asc(timers.startedAt));
+    if (!row) throw new Error("Expected an active timer row in ursa.timers");
+    await db
+      .update(timers)
+      .set({ accMs: ms, runningSince: null, segs: null })
+      .where(eq(timers.id, row.id));
+  });
   await reload();
   await pill().waitFor();
 }
@@ -161,14 +187,7 @@ test("quick-complete (✓) on timer pill stops timer, marks task done, and updat
     .click();
   await pill().waitFor();
   // Fast-forward 3 minutes on the running timer
-  await page.evaluate((k) => {
-    const s = JSON.parse(localStorage.getItem(k)!);
-    s.accMs = 180_000;
-    s.runningSince = null;
-    localStorage.setItem(k, JSON.stringify(s));
-  }, KEY);
-  await reload();
-  await pill().waitFor();
+  await setTime(180_000);
   expect(await pill().locator('[data-slot="timer-clock"]').textContent()).toBe("3:00");
 
   await pill().getByRole("button", { name: copy.timer.completeTask }).click();
@@ -201,6 +220,44 @@ test("quick-complete (✓) on timer pill stops timer, marks task done, and updat
   );
 }, 40_000);
 
+test("marking a task done via its row checkbox stops and logs its active timer (#766)", async () => {
+  const tm = callRow().locator('[data-slot="tm"]');
+  const before = (await tm.count()) ? await tm.textContent() : "";
+  await callRow()
+    .getByRole("button", { name: copy.timer.startButton(copy.seed.tasks.callFriend) })
+    .click();
+  await pill().waitFor();
+  await setTime(120_000);
+
+  // Tap the row checkbox rather than the floating panel's check button
+  await callRow().locator('[data-slot="ring"]').click();
+  await pill().waitFor({ state: "detached" });
+  await page.getByText(copy.timer.completedToast).waitFor();
+  await page.waitForFunction(
+    ([b, title]) => {
+      const el = [...document.querySelectorAll('[data-slot="twrap"]')].find((w) =>
+        w.textContent?.includes(title),
+      );
+      const t = el?.querySelector('[data-slot="tm"]')?.textContent ?? "";
+      return !!el?.classList.contains("done") && t !== "" && t !== b;
+    },
+    [before ?? "", copy.seed.tasks.callFriend] as const,
+  );
+  await waitQuiet();
+  const leftover = await withDb((db) => db.select().from(timers));
+  expect(leftover).toHaveLength(0);
+
+  // Restore task to open so seeded state stays clean
+  await callRow().locator('[data-slot="ring"]').click();
+  await page.waitForFunction(
+    (title) =>
+      [...document.querySelectorAll('[data-slot="twrap"]')].some(
+        (w) => w.textContent?.includes(title) && !w.classList.contains("done"),
+      ),
+    copy.seed.tasks.callFriend,
+  );
+}, 40_000);
+
 test("two task timers at once: overlapping time counts once in the day total (#618)", async () => {
   const total = () =>
     page.locator('[data-slot="sum-total"] > b').evaluate((el) => {
@@ -213,20 +270,25 @@ test("two task timers at once: overlapping time counts once in the day total (#6
     await page.getByRole("button", { name: copy.timer.startButton(title), exact: true }).click();
     await pill().filter({ hasText: title }).waitFor();
   }
+  await waitQuiet();
   // As if the first ran for 60 minutes and the second for 40 of them; both are paused
-  await page.evaluate((k) => {
-    const pool = JSON.parse(localStorage.getItem(k)!);
+  await withDb(async (db) => {
+    const rows = await db.select().from(timers).orderBy(asc(timers.startedAt));
+    expect(rows).toHaveLength(2);
     const start = Date.now() - 5 * 3_600_000;
-    [60, 40].forEach((min, i) => {
+    for (const [i, min] of [60, 40].entries()) {
+      const row = rows[i]!;
       const from = start + i * 600_000;
-      Object.assign(pool.sessions[i], {
-        accMs: min * 60_000,
-        segs: [[from, from + min * 60_000]],
-        runningSince: null,
-      });
-    });
-    localStorage.setItem(k, JSON.stringify(pool));
-  }, KEY);
+      await db
+        .update(timers)
+        .set({
+          accMs: min * 60_000,
+          segs: [[from, from + min * 60_000]],
+          runningSince: null,
+        })
+        .where(eq(timers.id, row.id));
+    }
+  });
   await reload();
   await pill().waitFor();
   // With several timers the name opens their list; the chosen one goes on the panel
@@ -251,18 +313,92 @@ test("two task timers at once: overlapping time counts once in the day total (#6
   expect((await total()) - before).toBe(60);
 }, 40_000);
 
+test("timers sync across devices: started on one device, stopped on another (#766)", async () => {
+  await callRow()
+    .getByRole("button", { name: copy.timer.startButton(copy.seed.tasks.callFriend) })
+    .click();
+  await pill().waitFor();
+  await setTime(180_000);
+
+  // Separate browser context simulates a second device (no shared localStorage or BroadcastChannel)
+  const deviceB = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+  });
+  try {
+    const pageB = await deviceB.newPage();
+    pageB.on("pageerror", (e) => errors.push(e.message));
+    await signIn(pageB);
+    const pillB = pageB.locator('[data-slot="timer-pill"]');
+    await pillB.waitFor();
+    expect(await pillB.textContent()).toContain(copy.seed.tasks.callFriend);
+    expect(await pillB.locator('[data-slot="timer-clock"]').textContent()).toBe("3:00");
+
+    // Stop on the second device
+    await pillB.getByRole("button", { name: copy.timer.stopAndSave }).click();
+    await pillB.waitFor({ state: "detached" });
+    await pageB.getByText(copy.timer.savedTaskToast).waitFor();
+    await pageB.waitForLoadState("networkidle");
+
+    // Returning to the first device syncs the cleared timer immediately
+    await page.evaluate(() => void document.dispatchEvent(new Event("visibilitychange")));
+    await pill().waitFor({ state: "detached" });
+  } finally {
+    await deviceB.close();
+  }
+}, 45_000);
+
+test("legacy localStorage timer migrates once to the server and does not resurrect after stop (#766)", async () => {
+  await clearTimers();
+  const taskId = await callRow().getAttribute("data-id");
+  expect(taskId).toBeTruthy();
+
+  await page.evaluate(
+    ([k, id, title, day]) => {
+      localStorage.setItem(
+        k,
+        JSON.stringify({
+          kind: "task",
+          id,
+          title,
+          color: "",
+          day,
+          runningSince: null,
+          accMs: 65_000,
+          touchedAt: Date.now(),
+        }),
+      );
+    },
+    [KEY, taskId!, copy.seed.tasks.callFriend, today()] as const,
+  );
+  await reload();
+  await pill().waitFor();
+  expect(await pill().locator('[data-slot="timer-clock"]').textContent()).toBe("1:05");
+  await page.waitForFunction((k) => localStorage.getItem(k) === null, KEY);
+
+  await pill().getByRole("button", { name: copy.timer.stopAndSave }).click();
+  await pill().waitFor({ state: "detached" });
+  await reload();
+  await page.locator('[data-slot="parts"]').waitFor();
+  expect(await pill().count()).toBe(0);
+}, 40_000);
+
 test("time-based habit: reaching goal saves mark and shows toast", async () => {
   const walk = page.locator('[data-slot="twrap"]').filter({ hasText: copy.seed.habits.walk });
   await walk.getByRole("button", { name: copy.timer.startButton(copy.seed.habits.walk) }).click();
   await pill().waitFor();
   // Habits do not show task quick-complete button
   expect(await pill().getByRole("button", { name: copy.timer.completeTask }).count()).toBe(0);
+  await waitQuiet();
   // As if the full time to goal has elapsed
-  await page.evaluate((k) => {
-    const s = JSON.parse(localStorage.getItem(k)!);
-    s.accMs = s.leftMin * 60_000;
-    localStorage.setItem(k, JSON.stringify(s));
-  }, KEY);
+  await withDb(async (db) => {
+    const [row] = await db.select().from(timers).where(eq(timers.kind, "habit"));
+    if (!row) throw new Error("Expected habit timer row");
+    await db
+      .update(timers)
+      .set({ accMs: Math.round((row.leftMin ?? 20) * 60_000) })
+      .where(eq(timers.id, row.id));
+  });
   await reload();
   await page.getByText(copy.timer.goalReachedToast(copy.seed.habits.walk)).waitFor();
   await pill().waitFor({ state: "detached" });

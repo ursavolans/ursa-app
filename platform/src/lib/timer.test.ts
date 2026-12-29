@@ -1,15 +1,21 @@
 import { describe, expect, test } from "bun:test";
 import {
+  EMPTY_POOL,
+  SLEEP_GAP_MS,
   clockText,
   completeTimedTaskPatch,
   elapsedMs,
   leftMs,
   minutesToRecord,
+  nextLastActiveAt,
   parseTimer,
   pauseTimer,
+  poolFromSessions,
   resumeTimer,
   startTimer,
   timerSegments,
+  timerToStopForTask,
+  toggleInPool,
 } from "./timer";
 
 const task = { kind: "task" as const, id: "t1", title: "Task", color: "#000", day: "2026-12-13" };
@@ -175,5 +181,56 @@ describe("parallel timers pool (study 152)", () => {
       [9_000, 12_000],
     ]);
     expect(parseTimer(JSON.stringify(s))?.segs).toEqual([[1_000, 5_000]]);
+  });
+
+  test("preserves startedAt and freezes lastActiveAt across sleep gaps (#766)", () => {
+    let s = startTimer(task, 1_000);
+    expect(s.startedAt).toBe(1_000);
+    expect(s.lastActiveAt).toBe(1_000);
+    s = pauseTimer(s, 61_000);
+    expect(s.startedAt).toBe(1_000);
+    expect(s.lastActiveAt).toBe(61_000);
+    s = resumeTimer(s, 120_000);
+    expect(s.startedAt).toBe(1_000);
+    expect(s.lastActiveAt).toBe(120_000);
+
+    // Within sleep gap: advances; across sleep gap (>= 5 min) or backwards: preserved
+    expect(nextLastActiveAt(10_000, 10_000 + 60_000)).toBe(70_000);
+    expect(nextLastActiveAt(10_000, 10_000 + SLEEP_GAP_MS)).toBeNull();
+    expect(nextLastActiveAt(10_000, 9_000)).toBeNull();
+
+    // Legacy localStorage payload without startedAt derives it from segs or runningSince
+    const legacy = parseTimer(
+      JSON.stringify({
+        kind: "task",
+        id: "t1",
+        title: "Old",
+        color: "",
+        day: "2026-12-20",
+        runningSince: null,
+        accMs: 60_000,
+        segs: [[5_000, 65_000]],
+      }),
+    );
+    expect(legacy?.startedAt).toBe(5_000);
+    expect(legacy?.lastActiveAt).toBe(5_000);
+  });
+
+  test("poolFromSessions picks preferred focus or most recently touched session (#766)", () => {
+    const s1 = { ...startTimer({ ...task, id: "t1" }, 1_000), touchedAt: 1_000 };
+    const s2 = { ...startTimer({ ...task, id: "t2" }, 2_000), touchedAt: 5_000 };
+    const s3 = { ...startTimer({ ...task, id: "t3" }, 3_000), touchedAt: 3_000 };
+    expect(poolFromSessions([]).focusedKey).toBeNull();
+    expect(poolFromSessions([s1, s2, s3]).focusedKey).toBe("task:t2");
+    expect(poolFromSessions([s1, s2, s3], "task:t1").focusedKey).toBe("task:t1");
+    expect(poolFromSessions([s1, s2, s3], "task:gone").focusedKey).toBe("task:t2");
+  });
+
+  test("timerToStopForTask matches regular tasks and same-day repeating occurrences only (#766)", () => {
+    const pool = toggleInPool(EMPTY_POOL, { ...task, id: "t1", day: "2026-12-29" }, 1_000);
+    expect(timerToStopForTask(pool, "t1")?.id).toBe("t1");
+    expect(timerToStopForTask(pool, "other")).toBeNull();
+    expect(timerToStopForTask(pool, "t1", "2026-12-29")?.id).toBe("t1");
+    expect(timerToStopForTask(pool, "t1", "2026-12-28")).toBeNull();
   });
 });
