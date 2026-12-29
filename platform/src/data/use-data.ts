@@ -96,6 +96,7 @@ export function refreshAll(qc: QueryClient) {
     qc.invalidateQueries({ queryKey: ["time-range"] }), // sphere activity minutes (#5)
     qc.invalidateQueries({ queryKey: ["time-first"] }),
     qc.invalidateQueries({ queryKey: ["project-notes"] }),
+    qc.invalidateQueries({ queryKey: ["timers"] }),
   ]);
 }
 

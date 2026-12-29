@@ -17,6 +17,7 @@ import {
   useCollection,
   useRecords,
 } from "~/data/use-data";
+import { useTimerControls } from "~/data/use-timers";
 import { toast } from "~/components/ui/toast";
 import { type Day, today } from "~/lib/dates";
 import { reopenedSeries, seriesOver, toggleDay } from "~/lib/repeat";
@@ -232,6 +233,7 @@ export function useTodayActions(day: Day) {
   const tasks = useRecords("tasks");
   const habits = useRecords("habits");
   const habitMarks = useRecords("habitMarks");
+  const { stopForTask } = useTimerControls();
   const cloud = useCloud(["tasks", "habits", "habitMarks", "projects", "spheres"]);
   const timeKey = dayTimeQuery(day).queryKey;
   const tasksKey = collectionQuery("tasks").queryKey;
@@ -268,6 +270,7 @@ export function useTodayActions(day: Day) {
   const toggleDone = (task: BoardTask) => {
     // Repeating occurrence (#84): toggles only this day, including retroactively.
     if (task.repeat && task.repeatDay && task.repeatStart) {
+      const completing = !(task.repeatDone?.includes(task.repeatDay) ?? false);
       const repeatDone = toggleDay(task.repeatDone, task.repeatDay);
       const series = { date: task.repeatStart, repeat: task.repeat, repeatDone };
       const over = seriesOver(series, today());
@@ -277,6 +280,7 @@ export function useTodayActions(day: Day) {
         status: over ? "done" : "open",
         doneAt: over ? new Date() : null,
       });
+      if (completing && tasks.cloud.ok) void stopForTask(task.id, task.repeatDay);
       return;
     }
     // Repeating series in "Завершено" (Done, #334): reopen without modifying past history.
@@ -295,6 +299,7 @@ export function useTodayActions(day: Day) {
       status: done ? "done" : "open",
       doneAt: done ? new Date() : null,
     });
+    if (done && tasks.cloud.ok) void stopForTask(task.id);
   };
 
   const adjustSpent = (taskId: string, current: number, delta: number) => {

@@ -2,6 +2,8 @@
 // The server of the test always runs one version, so its answer at /version is replaced.
 import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
 import type { Page, Route } from "playwright";
+import { getDb } from "../src/db/client";
+import { timers } from "../src/db/schema";
 import { copy } from "./support/copy";
 import { type AppSession, E2E_URL, openApp, sheetSettled } from "./support/session";
 
@@ -40,7 +42,10 @@ beforeAll(async () => {
 }, 60_000);
 
 afterAll(async () => {
-  await page?.evaluate(() => localStorage.removeItem("lifeapp.timer"));
+  await page?.evaluate(() => localStorage.removeItem("lifeapp.timer")).catch(() => {});
+  const { db, sql } = getDb();
+  await db.delete(timers).catch(() => {});
+  await sql.end().catch(() => {});
   await app?.close();
 });
 
@@ -100,8 +105,18 @@ test("another version: loaded once, on the same screen, with the timer going on"
   await link(copy.nav.projects).click();
   await page.waitForURL(E2E_URL + "/projects");
   await page.waitForLoadState("networkidle");
-  const timer = () => page.evaluate(() => localStorage.getItem("lifeapp.timer"));
-  const before = await timer();
+  // Wait for the timer start write to clear the 1 s write-settle window
+  await page.waitForTimeout(1_100);
+  const readTimer = async () => {
+    const { db, sql } = getDb();
+    try {
+      return await db.select({ id: timers.id, startedAt: timers.startedAt }).from(timers);
+    } finally {
+      await sql.end();
+    }
+  };
+  const before = await readTimer();
+  expect(before).toHaveLength(1);
 
   deploy();
   await comeBack();
@@ -109,7 +124,7 @@ test("another version: loaded once, on the same screen, with the timer going on"
   expect(new URL(page.url()).pathname).toBe("/projects");
   await pill.waitFor();
   expect(await pill.getAttribute("data-state")).toBe("running");
-  expect(await timer()).toBe(before);
+  expect(await readTimer()).toEqual(before);
 
   // The server still names that version, and the page still runs the one of the test
   asked = 0;

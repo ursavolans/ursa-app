@@ -518,6 +518,7 @@ export async function wipeData(tx: Tx, userId = currentUserId()) {
     await tx.select({ id: t.projects.id }).from(t.projects).where(eq(t.projects.userId, userId))
   ).map((r) => r.id);
 
+  await tx.delete(t.timers).where(eq(t.timers.userId, userId));
   await tx.delete(t.timeEntries).where(eq(t.timeEntries.userId, userId));
   await tx.delete(t.habitMarks).where(eq(t.habitMarks.userId, userId));
   if (habitIds.length) {
