@@ -163,7 +163,7 @@ test("Delete note deletes at once; Undo brings it back with its time", async () 
   await block().getByText(copy.dayLogs.noneToday).waitFor();
 }, 60_000);
 
-test("photo of the day: separate from Note sheet (169 A), attach/replace/remove via Today quick slot, circle in strip & calendar", async () => {
+test("photo of the day: separate from Note sheet (169 A), attach/replace/remove via Today quick slot, in strip & calendar", async () => {
   const now = today();
   const stripCircle = page.locator(`[data-slot="days"] [data-slot="day"][data-d="${now}"]`);
   const photoSheet = page.locator('[data-slot="dayphoto-sheet"]');
@@ -208,11 +208,11 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
     await page.screenshot({ path: `${SHOTS}/today-photo-circle.png` });
   }
 
-  // Month calendar renders the photo inside the shared DayCircle as well.
+  // Month calendar renders the photo in the card of the day as well.
   await page.locator('[data-slot="date-btn"]').tap();
   await page.locator('[data-slot="cal"][data-state="open"]').waitFor();
   const calCircle = page.locator(`[data-slot="cal"] [data-slot="day"][data-d="${now}"]`);
-  await calCircle.locator('[data-slot="day-photo"] img').waitFor();
+  await calCircle.locator('[data-slot="day-photo"]').waitFor();
   expect(await calCircle.evaluate((el) => el.classList.contains("has-photo"))).toBe(true);
   if (SHOTS) {
     await page.waitForTimeout(350);

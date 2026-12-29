@@ -73,12 +73,13 @@
   [data-slot="cal-grid"] {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
+    column-gap: var(--sp-2);
   }
   [data-slot="cal-wd"] {
     position: absolute;
     top: calc(env(safe-area-inset-top) + var(--cal-wd-y));
-    right: var(--cal-side);
-    left: var(--cal-side);
+    right: var(--cal-grid-side);
+    left: var(--cal-grid-side);
     font-size: var(--fs-small);
     line-height: var(--cal-wd-line);
     color: var(--ink2);
@@ -89,6 +90,18 @@
   [data-slot="cal-col"] > [data-slot="sec-panel"] {
     position: absolute;
     inset: calc(env(safe-area-inset-top) + var(--cal-panel-y)) 0 0;
+  }
+  /* The months scroll above the preview, which stays */
+  [data-slot="cal-months"] {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  [data-slot="cal-months"] > [data-slot="cal-scroll"] {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    padding-bottom: var(--sp-8);
   }
   /* Month feed. position so month offsetTop is measured from the top of the feed */
   [data-slot="cal-scroll"],
@@ -127,97 +140,242 @@
     color: var(--ink);
   }
   [data-slot="cal-grid"] {
-    grid-auto-rows: var(--cal-cell-h);
-    gap: var(--sp-3) var(--sp-1);
-    padding: 0 var(--cal-side);
+    grid-auto-rows: var(--cal-row);
+    row-gap: var(--cal-row-gap);
+    padding: 0 var(--cal-grid-side);
+  }
+  [data-slot="cal-grid"][data-low] {
+    grid-auto-rows: var(--cal-row-low);
   }
   /* Month placeholder: one empty cell per row */
   [data-slot="cal-gap"] {
     grid-column: 1;
   }
 
+  /* ── A day: a quiet card, or a card filled by its photo (#770) ── */
   [data-slot="cal"] .day {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
+    position: relative;
+    overflow: hidden;
     padding: 0;
-    color: var(--ink);
+    border-radius: var(--cal-r);
+    background: var(--cal-empty);
+    box-shadow: var(--cal-empty-sh);
+    color: var(--ink3);
+    transition:
+      transform 0.14s var(--press),
+      box-shadow 0.14s ease,
+      background-color 0.14s ease;
   }
-  [data-slot="cal-disc"] {
-    position: relative;
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: var(--cal-day);
-    height: var(--cal-day);
-    border-radius: 50%;
-    transition: transform 0.12s var(--press);
-  }
-  [data-slot="cal"] .day:active [data-slot="cal-disc"] {
-    transform: scale(0.93);
-  }
-  [data-slot="cal-disc"] b {
-    position: relative;
-    z-index: 1;
-    font-size: var(--fs-act);
-    font-weight: 400;
+  [data-slot="cal"] .day b {
+    position: absolute;
+    top: var(--sp-2);
+    left: var(--cal-num-x);
+    font-family: var(--font-num);
+    font-size: var(--cal-num-fs);
+    font-weight: 500;
     line-height: var(--cal-num-line);
     font-variant-numeric: tabular-nums;
   }
-
-  /* Today, then the selected day over it, as in the day strip */
-  [data-slot="cal"] .day.today [data-slot="cal-disc"] {
-    box-shadow: var(--cal-today-sh);
-    color: var(--goal);
+  [data-slot="cal"] .day.has-photo {
+    background: var(--cal-photo-bg);
+    box-shadow: var(--cal-photo-sh);
   }
-  [data-slot="cal"] .day.today b,
-  [data-slot="cal"] .day.sel b,
-  [data-slot="cal"] .day.has-photo b {
-    font-weight: 600;
-  }
-  [data-slot="cal"] .day.sel [data-slot="cal-disc"] {
-    background: var(--strip-sel-bg);
-    box-shadow: var(--cal-sel-sh);
-    color: var(--strip-sel-ink);
-  }
-
   [data-slot="day-photo"] {
     position: absolute;
     inset: 0;
-    border-radius: 50%;
-    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* A thin light rim over the photo */
+  [data-slot="cal"] .day.has-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--cal-photo-rim);
     pointer-events: none;
   }
-  [data-slot="day-photo"] img {
+  /* The number on a plate: over a photo, on today and on the day of the preview */
+  [data-slot="cal"] .day:is(.has-photo, .today, .sel) b {
+    top: var(--cal-plate-at);
+    left: var(--cal-plate-at);
+    display: grid;
+    place-items: center;
+    min-width: var(--cal-plate-w);
+    height: var(--cal-plate-h);
+    padding: 0 var(--sp-2);
+    border-radius: var(--cal-plate-r);
+    background: var(--cal-plate);
+    box-shadow: var(--cal-plate-sh);
+    color: var(--white);
+    font-size: var(--cal-plate-fs);
+    font-weight: 600;
+    line-height: 1;
+  }
+  [data-slot="cal"] .day.today {
+    box-shadow: var(--cal-today-ring), var(--cal-photo-sh);
+  }
+  [data-slot="cal"] .day.today b {
+    background: var(--goal);
+    color: var(--cal-today-ink);
+    font-weight: 700;
+  }
+  /* The day of the preview looks so also when it is today */
+  [data-slot="cal"] .day.sel {
+    z-index: 1;
+    transform: scale(1.03);
+    box-shadow: var(--cal-sel-ring);
+  }
+  [data-slot="cal"] .day.sel b {
+    background: var(--cal-sel-plate);
+    color: var(--cal-sel-ink);
+    font-weight: 700;
+  }
+  [data-slot="cal"] .day:active {
+    transform: scale(0.95);
+  }
+
+  /* ── Preview of a day under the months (#770) ── */
+  [data-slot="cal-preview"] {
+    position: relative;
+    flex: none;
+    padding: var(--sp-5) var(--sp-6) max(var(--cal-pv-end), env(safe-area-inset-bottom));
+    background: var(--cal-pv-bg);
+    touch-action: none;
+  }
+  [data-slot="cal-preview"]::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--cal-pv-end) auto;
+    height: 1px;
+    background: var(--cal-pv-line);
+  }
+  [data-slot="cal-pv-card"] {
+    display: flex;
+    gap: var(--sp-6);
+    padding: var(--sp-5);
+    border: 1px solid var(--card-edge);
+    border-radius: var(--cal-pv-r);
+    background: var(--card-fill);
+    box-shadow: var(--cal-pv-sh);
+  }
+  [data-slot="cal-pv-photo"] {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    width: var(--cal-pv-photo);
+    height: var(--cal-pv-photo);
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--cal-pv-photo-r);
+    background: var(--sum-photo-empty);
+    box-shadow: var(--cal-pv-photo-sh);
+    font-size: var(--fs-small);
+    line-height: 1;
+    color: var(--sum-photo-ink);
+    transition: transform 0.14s ease;
+  }
+  [data-slot="cal-pv-photo"]:active {
+    transform: scale(0.96);
+  }
+  [data-slot="cal-pv-photo"][data-empty] {
+    border: 1px dashed var(--sum-photo-dash);
+    box-shadow: none;
+  }
+  [data-slot="cal-pv-photo"] b {
+    font-size: var(--fs-form);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--sum-plus);
+  }
+  [data-slot="cal-pv-photo"] img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  [data-slot="day-photo"]::after {
+  /* As high as the photo, with the buttons at its foot: they stay under the finger from day to day */
+  [data-slot="cal-pv-info"] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--sp-1);
+    min-width: 0;
+  }
+  [data-slot="cal-pv-info"] h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-choice);
+    font-weight: var(--cal-now-weight);
+    line-height: 1.2;
+  }
+  [data-slot="cal-pv-info"] p {
+    margin: 0;
+    overflow: hidden;
+    font-size: var(--fs-small);
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Two lines still fit beside the photo */
+  [data-slot="cal-pv-info"] [data-slot="cal-pv-note"] {
+    display: -webkit-box;
+    flex: none;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+  [data-slot="cal-pv-state"] {
+    color: var(--ink2);
+  }
+  [data-slot="cal-pv-info"] [data-slot="cal-pv-facts"] {
+    font-size: var(--fs-tiny);
+    color: var(--ink3);
+  }
+  [data-slot="cal-pv-actions"] {
+    display: flex;
+    align-items: center;
+    gap: var(--cal-row-gap);
+    margin-top: auto;
+  }
+  [data-slot="cal-pv-actions"] button {
+    position: relative;
+  }
+  /* 44 high to the finger, drawn smaller */
+  [data-slot="cal-pv-actions"] button::after {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: var(--cal-pv-touch) calc(-1 * var(--sp-1));
+  }
+  [data-slot="cal-pv-open"] {
+    display: flex;
+    align-items: center;
+    height: var(--cal-pv-step);
+    margin-right: auto;
+    padding: 0;
+    font-size: var(--fs-row-sub);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--accent);
+  }
+  [data-slot="cal-pv-step"] {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--cal-pv-step);
+    height: var(--cal-pv-step);
+    padding: 0;
     border-radius: 50%;
-    background: var(--cal-veil);
+    background: var(--cal-empty);
+    box-shadow: var(--cal-empty-sh);
+    color: var(--ink);
   }
-  [data-slot="cal"] .day.has-photo [data-slot="cal-disc"] {
-    color: var(--white);
-    text-shadow: var(--cal-photo-num-sh);
-  }
-  [data-slot="cal"] .day.has-photo.today [data-slot="day-photo"]::after {
-    box-shadow: var(--cal-today-photo-sh);
-  }
-  [data-slot="cal"] .day.has-photo.sel [data-slot="cal-disc"] {
-    background: none;
-    box-shadow: var(--cal-sel-photo-sh);
-  }
-  /* The selected day looks selected also when it is today: no ring of today */
-  [data-slot="cal"] .day.has-photo.sel [data-slot="day-photo"]::after {
-    background: var(--cal-veil-sel);
-    box-shadow: none;
+  [data-slot="cal-pv-step"]:disabled {
+    opacity: 0.35;
   }
 
   /* ── Week (#474) ── */
@@ -355,8 +513,11 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-slot="cal"] .day:active [data-slot="cal-disc"] {
+    [data-slot="cal"] .day,
+    [data-slot="cal"] .day:active,
+    [data-slot="cal-pv-photo"]:active {
       transform: none;
+      transition: none;
     }
     [data-slot="wk-day"]:active {
       transform: none;

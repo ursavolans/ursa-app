@@ -113,6 +113,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 27 Dec | Spheres, Frosted Light — “The pearly one in particular needs clearer boundaries”, “Bring all the graphics into the style of this theme”, “Tone down the glow a little”, “Make elegant little stars” and “Mark the boundary of the circle they move toward, like ripples on water” (owner, translated). |
 | 28 Dec | Spheres, Frosted Light (owner, translated) — “The entire compact Frosted Light summary with its dimensions, expansion, data and waves. Leave the list and the sphere page as they are.” “Let’s keep only the waves connected to the constellation — the stars and the constellation — and make them all softer.” “And centre them correctly.” See [Compact Stars](#compact-stars). |
 | 28 Dec | Quick entry, both themes — “Option 2, the idea and Inbox are fine” (owner, translated, after mockups on the running interface). `+` has four places in one row, only the main one a light pill and the others without a frame; `From Inbox ›` stands at the end of the day instead of the icon in the header; `+ Idea` stands beside the first heading of the Idea catcher. It replaces the three buttons of `+` |
+| 29 Dec | Calendar, both themes — “1 the cards, and 4 the preview at the bottom” and “Quiet cards and the slot plus photo” (owner, translated, after an interactive study). Photo cards in the month and a preview of a day; see [Calendar](#calendar). |
 
 ## How to read the tables
 
@@ -392,7 +393,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Week | Monday to Sunday, always one whole week; the selected day does not move to the centre (owner, 24 Dec) | same |
 | Day circle | 30, number 15; y 141–171, 19 above the panel | y 179–209, 15 above the panel |
 | Plan dot | 3.5, 6 below the circle, glow 6 | 3, 6 below the circle |
-| Day with a photo | the photo fills the circle under a dark veil, as in the month calendar | same |
+| Day with a photo | the photo fills the circle under a dark veil | same |
 
 **Grouping row.** Starts 38 below the panel top, 40 tall. Six icons 20 × 20, stroke 1.55, spread evenly from x 20 to x 370; the icon of the current grouping carries its name, 13/17.5, gap 8. A 1 px rule closes the row: F fades at both ends, A runs the full width. The filter stands last and is hidden in Timeline.
 
@@ -549,7 +550,7 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 | Date | the month [calendar](#calendar) |
 | `From Inbox ›` | the [Inbox](#inbox) sheet |
 | Day of the strip | that day; a swipe moves by a whole week |
-| Photo or `+ Photo` | the sheet of the [photo of the day](#photo-of-the-day); the photo is managed only here |
+| Photo or `+ Photo` | the sheet of the [photo of the day](#photo-of-the-day); a photo is replaced and removed only here |
 | Mood and energy | the sheet of the day state |
 | Grouping icon | switches at once, the list keeps its place in each grouping |
 | Checkbox | done, the row stays where it is |
@@ -1727,9 +1728,9 @@ A panel over the list with the running timer, on every screen with the bottom ba
 
 ### Calendar
 
-The whole-screen month calendar, opened from the date on Today. Tapping a day shows that day on Today. The layout is approved; the theme mockups do not draw this screen, so its look was drawn anew and accepted (owner, 24 Dec). A day has no plan dot (owner, 28 Dec 2026).
+The whole-screen month calendar, opened from the date on Today. The theme mockups do not draw this screen, so its look was drawn anew and accepted (owner, 24 Dec). The days as photo cards and the preview of a day come from a later study (owner, 29 Dec 2026). A day has no plan dot (owner, 28 Dec 2026).
 
-**Structure, top to bottom:** title, `Today` and `Close` · `Week | Month` · weekday initials · panel with the months one under another. The header, the switch and the initials stay in place, only the months scroll. There is no bottom bar.
+**Structure, top to bottom:** title, `Today` and `Close` · `Week | Month` · weekday initials · panel with the months one under another · preview of a day at the foot of the panel. The header, the switch, the initials and the preview stay in place, only the months scroll. There is no bottom bar.
 
 | Element | Geometry |
 | --- | --- |
@@ -1739,28 +1740,42 @@ The whole-screen month calendar, opened from the date on Today. Tapping a day sh
 | Weekday initials | y 100 (proposed), 12/17.5, Monday first, above the columns |
 | Panel | top 128 (proposed; 82 before the switch: owner, 24 Dec), down to the edge of the screen; months start 20 below its top |
 | Month | name 19/21 at x 20, 8 to the first week, 22 after the last one |
-| Columns | seven equal, from x 14 to x 376, pitch 52; week pitch 52 |
-| Day | circle 36, number 15/22; touch area the whole cell, 50 × 46 |
+| Columns | seven equal, from x 8 to x 382, gap 4; gap of the weeks 5 |
+| Day | card 50 × 62, the whole of it is the touch area; radius F 10, A 6. In a month without any photo 50 × 42 |
+| Number | 11.5/14 w500 at 5 × 4 from the corner; on a plate 17 × 16, radius 5, 3 from the corner, 10 w600 |
 
 **States of a day**
 
 | State | Look |
 | --- | --- |
-| Usual | number without a circle, main text |
-| Today | ring 1.5 inside the circle, progress color; number w600 in the same color |
-| Selected | as in the day strip: F smoky circle with a light frame, A brass coin with a dark ring; number w600 |
-| Has a photo | the photo fills the circle under a veil `rgba(12,22,36,.47)`; number white w600 with a shadow `0 1 3 rgba(0,0,0,.66)` |
-| Photo, today | the same with a ring 2 |
-| Photo, selected | the veil at 32 %, the frame outside the circle: F 2 px `rgba(255,255,255,.92)`, A `#ffdf9f` 1.5 px after a dark ring 2 px |
+| Usual | quiet card: F `rgba(238,248,255,.048)` with an edge .75 `rgba(246,252,255,.068)`, A `rgba(18,32,48,.54)` with an edge .75 `rgba(230,203,153,.13)`; number in the third text color, A in the number font |
+| Has a photo | the photo fills the card without a veil, with a thin rim: F .75 `rgba(255,255,255,.24)`, A 1 `rgba(230,203,153,.28)`; number white on a plate `rgba(11,20,34,.64)` |
+| Today | ring outside the card in the progress color, F 1.8, A 1.7; plate in the same color, number dark w700 |
+| Day of the preview | the card at 1.03 with a frame outside it: F 2 px `rgba(255,255,255,.94)`, A `#ffdf9f` 1.5 px after a dark ring 2 px; plate F `rgba(246,251,255,.94)`, A `#f2cd8c`, number dark w700 |
 
-- Today that is also selected looks as selected.
+- Today that is also in the preview looks as the day of the preview.
 - The name of the current month is in the main text color (F w500), the other names in the accent color (F w300).
+
+**Preview of a day** (owner, 29 Dec 2026). A foot of the panel, a little darker, under a hairline that fades at its ends (F) or an even one (A). On it a card of the theme, 12 from the sides, 10 from the top, 14 from the bottom or the safe area when it is larger; radius F 16, A 10; padding 10.
+
+| Element | Geometry and text |
+| --- | --- |
+| Photo | 118 × 118, radius F 12, A 7. Without a photo the dashed slot `+ Photo` of the same size and in the colors of the slot in the day summary, so the preview never changes its height |
+| Date | `20 Dec · Sun`, 16.5 in the display font |
+| State | `Calm · 8 / 10`, 12, second text color; `No mood yet` |
+| Note | the first note of the day, 12, main text, up to two lines; none without a note |
+| Facts | 11, third text color: a past day `3 tasks · 4 habits`, today `1 of 3 done · 2 habits`, later days `3 tasks` or `Nothing planned` |
+| Buttons | at the foot, in the same place for every day: `Open day ›` 12.5 w600 in the accent color on the left, two round arrows 26 on the right, 44 high to the finger |
 
 **Taps and behavior**
 
 | Action | Result |
 | --- | --- |
-| Day | the calendar closes, Today shows that day |
+| Day | the preview shows it; the calendar stays |
+| The day of the preview again, `Open day` | the calendar closes, Today shows that day |
+| Arrows | the previous and the next day with a photo; past the last one they start over. The months scroll when the card of that day is out of view |
+| Photo in the preview | opens large over the screen |
+| `+ Photo` | the sheet [Photo of the day](#photo-of-the-day) for that day |
 | `Today` | selects today and scrolls to it; the calendar stays open |
 | `Close` | closes, the day does not change |
 
@@ -1786,9 +1801,9 @@ The whole-screen month calendar, opened from the date on Today. Tapping a day sh
 
 **Look** (owner, 24 Dec). The background and the panel are those of secondary screens in [Materials](#materials): F sky with the window light and mist glass, A night paper without engraving. `Today` is in the accent color, `Close` and the initials in secondary text. The months fade at the edges of the panel: 14 at the top, 18 at the bottom.
 
-**Motion.** Today moves to the right and the calendar comes in from the left, 320 ms, `cubic-bezier(.22, 1, .36, 1)`; closing runs back (owner, 24 Dec). A pressed day shrinks to .93 in 120 ms. With Reduce Motion the screens change at once.
+**Motion.** Today moves to the right and the calendar comes in from the left, 320 ms, `cubic-bezier(.22, 1, .36, 1)`; closing runs back (owner, 24 Dec). A pressed day shrinks to .95 in 140 ms, the photo of the preview to .96. With Reduce Motion the screens change at once.
 
-**Phones.** Circles, text and week pitch keep their size, the columns get narrower: pitch 42 at 320, 48 at 360, 54 at 402.
+**Phones.** Text, the height of the cards and the preview keep their size, the cards get narrower: 40 at 320, 46 at 360, 52 at 402. On a screen too short for the whole month the calendar opens lower, with the week of the day in view.
 
 ### Notes
 
@@ -1939,7 +1954,7 @@ A sheet for one note of a day: time and text, nothing else. Opened by a tap on a
 
 ### Photo of the day
 
-A sheet with the one photo of the selected day, opened from the photo or `+ Photo` in the day summary. This is the only place where the photo is added, replaced or removed.
+A sheet with the one photo of the selected day, opened from the photo or `+ Photo` in the day summary and from `+ Photo` in the preview of the [Calendar](#calendar). This sheet is the only place where the photo is added, replaced or removed.
 
 | Element | Geometry |
 | --- | --- |

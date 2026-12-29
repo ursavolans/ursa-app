@@ -275,6 +275,7 @@ function Today() {
           projects={board.projects}
           onPick={pickCalendarDay}
           onToday={() => selectDay(now, { pop: true })}
+          onNewPhoto={setPhotoSheetDay}
         />
       </section>
     </>

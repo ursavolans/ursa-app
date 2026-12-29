@@ -96,6 +96,12 @@ export const copy = {
     month: "Month",
     previousWeek: "Previous week",
     nextWeek: "Next week",
+    preview: "Day preview",
+    openDay: "Open day",
+    previousPhoto: "Previous photo",
+    nextPhoto: "Next photo",
+    openPhoto: "Open photo",
+    newPhoto: "Add photo of the day",
     more: (n: number) => `+${n} more`,
   },
   summary: {

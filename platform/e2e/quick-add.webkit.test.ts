@@ -129,7 +129,10 @@ test("a touch on the first place saves to the shown day; a past day gives today"
   const TO_LATER = `Fictitious for later ${STAMP}`;
   const openDay = async (day: string) => {
     await page.locator('[data-slot="date-btn"]').click();
-    await page.locator(`[data-slot="cal"] [data-d="${day}"]`).first().click();
+    // The first tap shows the day in the preview, the second opens it (#770)
+    const card = page.locator(`[data-slot="cal"] [data-slot="day"][data-d="${day}"]`);
+    if ((await card.getAttribute("aria-pressed")) !== "true") await card.click();
+    await card.click();
     await page.locator('[data-slot="cal"]').waitFor({ state: "detached" });
   };
   await openDay(later);
