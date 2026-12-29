@@ -44,9 +44,12 @@ export function earliestDay(days: Iterable<string | null | undefined>): Day | nu
   return first;
 }
 
+/** Whole years shown before and after the present one. */
+const YEARS_AROUND = 2;
+
 /**
- * Strip months: from the earliest task or diary entry month through +12 months from today.
- * Both today's month and the selected day's month are always included.
+ * Months of the feed: whole years, two before and two after the present one (#776), or more when the
+ * earliest record or the selected day lies outside them.
  */
 export function calendarMonths({
   earliest,
@@ -57,13 +60,10 @@ export function calendarMonths({
   today: Day;
   selected: Day;
 }): Month[] {
-  const now = monthOf(today);
-  const sel = monthOf(selected);
-  let from = sel < now ? sel : now;
-  if (earliest && monthOf(earliest) < from) from = monthOf(earliest);
-  let to = addMonths(now, 12);
-  if (sel > to) to = sel;
-  const out: Month[] = [];
-  for (let m = from; m <= to; m = addMonths(m, 1)) out.push(m);
-  return out;
+  const yearOf = (day: Day) => Number(day.slice(0, 4));
+  const now = yearOf(today);
+  const from = Math.min(now - YEARS_AROUND, yearOf(selected), yearOf(earliest ?? today));
+  const to = Math.max(now + YEARS_AROUND, yearOf(selected));
+  const first = `${String(from).padStart(4, "0")}-01`;
+  return Array.from({ length: (to - from + 1) * 12 }, (_, i) => addMonths(first, i));
 }

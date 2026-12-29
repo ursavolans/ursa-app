@@ -168,7 +168,7 @@ Specialized geometry tokens kept in `tokens.css` so no raw pixel numbers appear 
 | — | `--ib-*`, `--qa-*` | row 57, footer 61; field 76, light place 36 px | Inbox; Quick add |
 | — | `--tp-*`, `--timer-room` | panel 52, buttons 46, row of the list 64 px | floating timer; the room it takes above the bottom bar |
 | — | `--sec-*` | see `tokens.css` | sky, beam and panel of a secondary screen: Calendar and Notes (`src/styles/secondary.css`) |
-| — | `--cal-*` | day cards 62 and 42 high, preview of a day with a photo of 118 px | month calendar (`src/styles/calendar.css`) |
+| — | `--cal-*` | number of a year 32 px, preview of a day with a photo of 160 px | month calendar (`src/styles/calendar.css`) |
 | — | `--wk-*` | line of light 4 px, words of the load 84 px | week of the Calendar (`src/styles/calendar.css`) |
 | — | `--notes-*`, `--note-*` | time column 48, note field at least 119 px | Notes (`secondary.css`); note editor (`sheets.css`) |
 | — | `--sphere-chip-dot` | 10 px | sphere chip dot |

@@ -166,7 +166,11 @@ test("Delete note deletes at once; Undo brings it back with its time", async () 
 test("photo of the day: separate from Note sheet (169 A), attach/replace/remove via Today quick slot, in strip & calendar", async () => {
   const now = today();
   const stripCircle = page.locator(`[data-slot="days"] [data-slot="day"][data-d="${now}"]`);
+  // A day without a photo asks for one in a sheet; a day with one shows it in the middle of the screen
   const photoSheet = page.locator('[data-slot="dayphoto-sheet"]');
+  const photoView = page.locator('[data-slot="dayphoto-view"][data-phase="open"]');
+  const viewClosed = () =>
+    page.locator('[data-slot="dayphoto-view"]').waitFor({ state: "detached" });
 
   // 0. Note sheet stays strictly separate from Photo of the day (#169 A / #587).
   const pureNote = await openNewNote();
@@ -186,9 +190,8 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
     mimeType: "image/png",
     buffer: PHOTO_A,
   });
-  await photoSheet.locator('[data-slot="dayphoto-frame"] img').waitFor();
-  await page.keyboard.press("Escape");
   await sheetClosed();
+  await photoSlot.locator("img").waitFor();
   await tapHandle(page, copy.summary.hideButton);
 
   // The day strip shows the photo under a dark veil with a white number, without a corner badge.
@@ -231,10 +234,10 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
   await stripCircle.tap();
   expect(await page.locator('[data-slot="sheet"]').count()).toBe(0);
   await tapHandle(page, copy.summary.showButton);
-  await page.locator('[data-slot="sum-photo"]').click();
-  await photoSheet.waitFor();
-  await sheetSettled(photoSheet);
-  await photoSheet.getByLabel(copy.dayLogs.uploadPhoto).setInputFiles({
+  await photoSlot.click();
+  await photoView.locator("img").waitFor();
+  expect(await page.locator('[data-slot="sheet"]').count()).toBe(0);
+  await photoView.getByLabel(copy.dayLogs.uploadPhoto).setInputFiles({
     name: "fictitious-day-b.png",
     mimeType: "image/png",
     buffer: PHOTO_B,
@@ -249,7 +252,7 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
     { day: now, prev: firstSrc },
   );
   await page.keyboard.press("Escape");
-  await sheetClosed();
+  await viewClosed();
   await tapHandle(page, copy.summary.hideButton);
 
   const ed2 = await openNewNote();
@@ -267,13 +270,12 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
     await page.screenshot({ path: `${SHOTS}/summary-photo-slot.png` });
   }
   await photoSlot.click();
-  await photoSheet.waitFor();
-  await sheetSettled(photoSheet);
-  // Remove closes the sheet; Undo brings the same photo back.
+  await photoView.waitFor();
+  // Remove closes the photo; Undo brings the same photo back.
   const slotSrc = await photoSlot.locator("img").getAttribute("src");
-  const remove = photoSheet.getByRole("button", { name: copy.dayLogs.removeButton, exact: true });
+  const remove = photoView.getByRole("button", { name: copy.dayLogs.removeButton, exact: true });
   await remove.click();
-  await sheetClosed();
+  await viewClosed();
   await page.getByText(copy.dayLogs.photoRemovedToast, { exact: true }).waitFor();
   await photoSlot.locator("img").waitFor({ state: "detached" });
   await page.getByRole("button", { name: copy.dayLogs.undo, exact: true }).click();
@@ -281,9 +283,9 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
   expect(await photoSlot.locator("img").getAttribute("src")).toBe(slotSrc);
   // Removed again, the sheet of a day without a photo says what it is for.
   await photoSlot.click();
-  await sheetSettled(photoSheet);
+  await photoView.waitFor();
   await remove.click();
-  await sheetClosed();
+  await viewClosed();
   await photoSlot.locator("img").waitFor({ state: "detached" });
   await photoSlot.click();
   await sheetSettled(photoSheet);

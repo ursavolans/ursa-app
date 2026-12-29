@@ -331,7 +331,7 @@
   /* Photo of the day (#467): how far the day strip dims it, its height in the sheet */
   /* The same veil on the small circle of the day strip */
   --day-photo-dim: 0.62;
-  --day-photo-sheet-h: 45dvh;
+  --day-photo-actions-w: 350px;
 
   /* ── Window Light, Fresnel Pearl Edge & Cloud Shadow (Frosted Light) ──
      One light per screen: --az says where its source stands, from -1 (left) to 1 (right). Every haze,
@@ -1254,9 +1254,8 @@
   --cal-now-weight: 500;
   /* A day of the month is a card (#770) */
   --cal-grid-side: 8px;
-  --cal-row: 62px;
-  --cal-row-low: 42px;
-  --cal-row-gap: 5px;
+  --cal-year-fs: 32px;
+  --cal-year-line: linear-gradient(90deg, rgba(232, 246, 255, 0.42), rgba(232, 246, 255, 0.04));
   --cal-r: var(--r-xs);
   --cal-num-x: 5px;
   --cal-num-fs: 11.5px;
@@ -1279,7 +1278,6 @@
   --cal-sel-plate: rgba(246, 251, 255, 0.94);
   --cal-sel-ink: #223854;
   /* Preview of a day under the months */
-  --cal-pv-end: 14px;
   --cal-pv-bg: linear-gradient(180deg, rgba(36, 55, 82, 0.45), rgba(31, 48, 74, 0.88));
   --cal-pv-line: linear-gradient(
     90deg,
@@ -1288,13 +1286,13 @@
     rgba(232, 246, 255, 0.22) 88%,
     transparent
   );
-  --cal-pv-r: 16px;
-  --cal-pv-sh: var(--card-sh), 0 6px 18px rgba(8, 18, 36, 0.26);
-  --cal-pv-photo: 118px;
+  --cal-pv-photo: clamp(118px, 40vw, 160px);
+  --cal-pv-fs: var(--fs-body);
+  --cal-pv-lines: 3;
   --cal-pv-photo-r: var(--r-thumb);
   --cal-pv-photo-sh: 0 4px 14px rgba(6, 16, 32, 0.36);
-  --cal-pv-step: 26px;
-  --cal-pv-touch: -9px;
+  --cal-pv-step: 32px;
+  --cal-pv-touch: -6px;
   /* Notes */
   --fs-notes: 32px;
   --notes-title-line: 38px;
@@ -2032,8 +2030,7 @@
   --cal-sel-ink: #162235;
   --cal-pv-bg: linear-gradient(180deg, rgba(20, 34, 49, 0.72), rgba(16, 29, 43, 0.96));
   --cal-pv-line: linear-gradient(rgba(236, 215, 180, 0.22), rgba(236, 215, 180, 0.22));
-  --cal-pv-r: 10px;
-  --cal-pv-sh: var(--card-sh);
+  --cal-year-line: linear-gradient(90deg, rgba(236, 215, 180, 0.5), rgba(236, 215, 180, 0.06));
   --cal-pv-photo-r: 7px;
   --cal-pv-photo-sh: 0 0 0 1px rgba(230, 203, 153, 0.34), 0 4px 12px rgba(2, 10, 20, 0.5);
   --modes-ink: var(--ink);
@@ -2182,6 +2179,7 @@
 /* Narrow phones */
 @media (max-width: 375px) {
   :root {
+    --cal-pv-lines: 2;
     --sum-main-w: 62%;
     --tl-rail: 30.5px;
     --tl-text: 49px;
@@ -2198,6 +2196,9 @@
   }
 }
 @media (max-width: 345px) {
+  :root {
+    --cal-pv-fs: var(--fs-small);
+  }
   :root,
   [data-skin="atlas"] {
     --qa-icon: none; /* A date in the first place needs the room */
