@@ -1874,9 +1874,19 @@ Fast checklist for buying now and slow wants for later (owner, 2 Dec, 16 Dec, 29
 - **`Wishlist`:** horizontal category filter chips (`All`, `Home`, `Stationery`, `Clothes`, `Craft`, `Books`, `Courses`, `Joy`), `+ Wish`, items grouped by category showing optional small thumbnail (tapping opens the photo full-screen), link host, and note, clickable link icon, and one-tap `→ Buy now` with `Undo`.
 - **Item sheet:** `Cancel`, title (`New item` / `New wish` / `Edit item`), `Save`; fields for name, list switch (`Buy now | Wishlist`), free-form section with chips of existing sections (for `Buy now`) or category chips (for `Wishlist`), optional small photo (`Choose photo`, `Replace`, `Remove`), link (with `Open <host> ↗`), and note; edit mode includes `→ Buy now` (on `Wishlist`) and `Delete item` with `Undo`.
 
+### Subscriptions
+
+Compact recurring service and trial monitor (owner, 29 Dec 2026). Opened from Menu on the shared secondary glass panel (`Notes` / `Shopping` framing).
+
+**Structure, top to bottom (proposed):** Back, title `Subscriptions`, and Search in one line · panel: top `Monthly average` summary card showing normalized active spend separately per currency without exchange rates (e.g. `€20 · $20`) and counts (`N active · M trial · K paused`) · `Upcoming` heading with `+ Subscription` beside it · rows sorted by nearest renewal date · folded `Paused · N` section at the bottom · bottom bar with `Menu` active.
+
+- **Row:** service name with distinct `Trial` pill badge for active trials; countdown (`Renews today`, `Ends in 2 days`, or date), exact date when relative, and payment method / note snippet underneath; price and cycle (`/ mo`, `/ yr`, `/ wk`) aligned right in tabular numerals.
+- **Edit sheet:** `Cancel`, `New subscription` / `Edit subscription`, `Save`; fields for service name, price, currency (with quick chips `EUR`, `USD`, `GBP`, `RUB`), billing cycle (`Monthly | Yearly | Weekly`), next renewal date, status (`Active | Trial | Paused`), Today reminder lead days (default `3`, quick chips `Off`, `1d`, `3d`, `7d`, `14d` plus numeric input `0–30`), optional payment method, manage link (with `Open <host> ↗`), and note. Edit mode includes `Mark renewed` (advances renewal by one cycle and promotes `Trial` to `Active`, with `Undo`) and `Delete subscription` with `Undo`.
+- **On Today:** when any active or trial subscription with `remindDays > 0` falls within its reminder window (or is overdue on today), a quiet `Renewals` block appears above the day's tasks (`All` filter, non-Timeline); tapping a row opens the subscription sheet over Today.
+
 ### Search
 
-One field over tasks, habits, projects, ideas, shopping items and notes, opened from Menu, [Idea catcher](#idea-catcher), and [Shopping](#shopping) (all values proposed; the content is that of `docs/design-spec.md` 2).
+One field over tasks, habits, projects, ideas, shopping items, subscriptions and notes, opened from Menu, [Idea catcher](#idea-catcher), [Shopping](#shopping), and [Subscriptions](#subscriptions) (all values proposed; the content is that of `docs/design-spec.md` 2).
 
 **Structure, top to bottom:** Back and the field in one line · panel with the results by section · bottom bar with `Menu` active.
 
@@ -1891,9 +1901,9 @@ One field over tasks, habits, projects, ideas, shopping items and notes, opened 
 
 | Place | Text |
 | --- | --- |
-| Sections | `Tasks`, `Habits`, `Projects`, `Ideas` (owner, 26 Dec), `Shopping` (owner, 29 Dec), `Project notes`, `Day notes` |
-| Caption | task: `Done`, the date with the time, the repeat or `No date`, the project; note: the date with the time or the project; idea: `Caught 21 Dec`, or `Grown`; shopping: `Buy now` or `Wishlist`, section or category, `Bought`; habit `Archived`; the status of a project that is not in progress |
-| Before typing | `Tasks, habits, projects, ideas, shopping and notes` 13 in the middle of the panel |
+| Sections | `Tasks`, `Habits`, `Projects`, `Ideas` (owner, 26 Dec), `Shopping` (owner, 29 Dec), `Subscriptions` (owner, 29 Dec), `Project notes`, `Day notes` |
+| Caption | task: `Done`, the date with the time, the repeat or `No date`, the project; note: the date with the time or the project; idea: `Caught 21 Dec`, or `Grown`; shopping: `Buy now` or `Wishlist`, section or category, `Bought`; subscription: price and cycle, `Trial` or `Paused`, renewal date, payment method; habit `Archived`; the status of a project that is not in progress |
+| Before typing | `Tasks, habits, projects, ideas, shopping, subscriptions and notes` 13 in the middle of the panel |
 | No results | `Nothing found` 16 and below it `Try another word or fewer words.` 13 |
 
 - The keyboard opens with the screen. A new opening from Menu is empty; `Back` from a result returns to the same place.
@@ -2195,12 +2205,11 @@ The fourth tab: a door to the parts that have no tab of their own. Everything th
 
 | Group | Items |
 | --- | --- |
-| Tiles | `Habits`, `Inbox`, `Idea catcher` with a light bulb, `Notes` (owner, 26 Dec), `Shopping` with a shopping cart (owner, 29 Dec) |
+| Tiles | `Habits`, `Inbox`, `Idea catcher` with a light bulb, `Notes` (owner, 26 Dec), `Shopping` with a shopping cart (owner, 29 Dec), `Subscriptions` with a receipt (owner, 29 Dec) |
 | `Mind & Time` | `Events & Trips` |
-| `Money & Stuff` | `Subscriptions` |
 | `Care & Calm` | `Medicine`, `Pets`, `Breathing` |
 
-**Taps.** `Habits` opens [all habits](#all-habits), `Inbox` its [sheet](#inbox) over Menu, `Idea catcher` the [ideas](#idea-catcher), `Notes` the [notes](#notes), `Shopping` [shopping](#shopping), the search button the [search](#search), the gear the [settings](#settings). Planned names do nothing and do not react to a touch. A planned part becomes a tile when it is built.
+**Taps.** `Habits` opens [all habits](#all-habits), `Inbox` its [sheet](#inbox) over Menu, `Idea catcher` the [ideas](#idea-catcher), `Notes` the [notes](#notes), `Shopping` [shopping](#shopping), `Subscriptions` [subscriptions](#subscriptions), the search button the [search](#search), the gear the [settings](#settings). Planned names do nothing and do not react to a touch. A planned part becomes a tile when it is built.
 
 **States**
 
@@ -2336,7 +2345,7 @@ Opened from Settings: a copy of all records in a file, and erasing.
 
 | Place | Text |
 | --- | --- |
-| Text of the first card | `Tasks, habits, projects, spheres, milestones, day notes, ideas and shopping in one portable JSON file.` |
+| Text of the first card | `Tasks, habits, projects, spheres, milestones, day notes, ideas, shopping and subscriptions in one portable JSON file.` |
 | Buttons | `Download backup`, `Upload from file…` |
 | `Danger zone` | `Clears all records in the app. Server backups and settings stay intact so you can still restore.`, `Erase all records…` |
 | Without a connection | `Not synced` in the attention color instead of `Cloud synced`; upload and erase cannot be used (owner, 24 Dec) |

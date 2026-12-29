@@ -8,6 +8,7 @@ export const SEARCH_KINDS = [
   "projects",
   "ideas",
   "shoppingItems",
+  "subscriptions",
   "projectNotes",
   "dayLogs",
 ] as const;
@@ -18,6 +19,7 @@ export const SEARCH_TITLES: Record<SearchKind, string> = {
   projects: "Projects",
   ideas: "Ideas",
   shoppingItems: "Shopping",
+  subscriptions: "Subscriptions",
   projectNotes: "Project notes",
   dayLogs: "Day notes",
 };

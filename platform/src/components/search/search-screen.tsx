@@ -16,6 +16,7 @@ import { openNextOn } from "~/components/projects/use-kept-places";
 import { SecondaryScroll, SecondarySky } from "~/components/shell/secondary-sky";
 import { useGoBack } from "~/components/shell/use-go-back";
 import { ShoppingItemSheet } from "~/components/shopping/shopping-item-sheet";
+import { SubscriptionSheet } from "~/components/subscriptions/subscription-sheet";
 import type { DayLogTarget } from "~/components/today/day-logs";
 import { DayLogSheet, IdeaSheet, TaskSheet } from "~/components/today/entry-sheet";
 import type { TaskSheetTarget } from "~/components/today/task-sheet";
@@ -37,6 +38,7 @@ import {
   searchWords,
 } from "~/lib/search";
 import { WISHLIST_CATEGORY_LABELS } from "~/lib/shopping";
+import { CYCLE_SHORT, STATUS_LABELS, formatMoney } from "~/lib/subscriptions";
 
 type Kept = { query: string; open: SearchKind[]; top: number };
 /** What was searched, by history entry: "Back" from a result returns to it, a new opening is empty. */
@@ -63,6 +65,7 @@ export function SearchScreen() {
   const [note, setNote] = useState<DayLogTarget>(null);
   const [idea, setIdea] = useState<string | null>(null);
   const [shoppingId, setShoppingId] = useState<string | null>(null);
+  const [subscriptionId, setSubscriptionId] = useState<string | null>(null);
 
   const entries = useSearchEntries();
   const asked = useDeferredValue(query);
@@ -159,6 +162,7 @@ export function SearchScreen() {
                     onNote={setNote}
                     onIdea={setIdea}
                     onShopping={setShoppingId}
+                    onSubscription={setSubscriptionId}
                   />
                   {all ? null : (
                     <button type="button" data-slot="search-all" onClick={() => showAll(kind)}>
@@ -175,7 +179,7 @@ export function SearchScreen() {
               </div>
             ) : (
               <div data-slot="notes-empty">
-                <small>Tasks, habits, projects, ideas, shopping and notes</small>
+                <small>Tasks, habits, projects, ideas, shopping, subscriptions and notes</small>
               </div>
             )}
           </ListGate>
@@ -191,6 +195,10 @@ export function SearchScreen() {
         target={shoppingId ? { mode: "edit", id: shoppingId } : null}
         onOpenChange={(o) => !o && setShoppingId(null)}
       />
+      <SubscriptionSheet
+        target={subscriptionId ? { mode: "edit", id: subscriptionId } : null}
+        onOpenChange={(o) => !o && setSubscriptionId(null)}
+      />
     </section>
   );
 }
@@ -202,6 +210,7 @@ function Hits({
   onNote,
   onIdea,
   onShopping,
+  onSubscription,
 }: {
   kind: SearchKind;
   hits: SearchHit[];
@@ -209,6 +218,7 @@ function Hits({
   onNote: (target: DayLogTarget) => void;
   onIdea: (id: string) => void;
   onShopping: (id: string) => void;
+  onSubscription: (id: string) => void;
 }) {
   const now = today();
   const tasks = useById(useCollection("tasks").data);
@@ -218,6 +228,7 @@ function Hits({
   const logs = useById(useCollection("dayLogs").data);
   const ideas = useById(useCollection("ideas").data);
   const shoppingItems = useById(useCollection("shoppingItems").data);
+  const subscriptions = useById(useCollection("subscriptions").data);
   const projectName = (id: string | null | undefined) => {
     const p = id ? projects.get(id) : undefined;
     return p && !p.deletedAt ? p.title : null;
@@ -287,6 +298,24 @@ function Hits({
       return (
         <button key={id} type="button" data-slot="search-hit" onClick={() => onShopping(id)}>
           <Lines title={title} snippet={snippet} caption={where} />
+        </button>
+      );
+    }
+    if (kind === "subscriptions") {
+      const sub = subscriptions.get(id);
+      if (!sub) return null;
+      return (
+        <button key={id} type="button" data-slot="search-hit" onClick={() => onSubscription(id)}>
+          <Lines
+            title={title}
+            snippet={snippet}
+            caption={line(
+              `${formatMoney(sub.amount, sub.currency)} ${CYCLE_SHORT[sub.cycle]}`,
+              sub.status !== "active" && STATUS_LABELS[sub.status],
+              sub.status !== "paused" && dateText(sub.nextRenewal, now),
+              sub.paymentMethod || null,
+            )}
+          />
         </button>
       );
     }
