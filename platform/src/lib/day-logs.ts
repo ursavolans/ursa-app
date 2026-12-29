@@ -1,5 +1,5 @@
 // Day notes (#48): brief timestamped notes during the day, separate from the diary (#158).
-// In vault sync they become lines under "## Ursa App" in the daily note (handled by the bridge, #8, not here).
+// In vault sync they become lines under "## Ursa Life" in the daily note (handled by the bridge, #8, not here).
 import { addDays, type Day } from "./dates";
 import { dayShort, dayTitle, dayMonth } from "./format";
 

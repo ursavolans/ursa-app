@@ -29,7 +29,7 @@ bun run dev
 - `bun run db:migrate` creates the Ursa tables (schema `ursa`); repeat it whenever new migrations appear. `bun run db:seed` loads fictitious test data; running it again duplicates nothing.
 - To start the database from scratch (**local only**): open the database in DBngin and run `drop schema ursa cascade;`, then run `db:migrate` and `db:seed` again.
 - When the terminal shows `Local: http://localhost:3000/`, open that address on the Mac.
-- The sign-in page ("Ursa") opens first. The password is the `URSA_PASSWORD` line in `platform/.env` (on the author's Mac a fictitious `ursa-local-dev`).
+- The sign-in page ("Ursa Life") opens first. The password is the `URSA_PASSWORD` line in `platform/.env` (on the author's Mac a fictitious `ursa-local-dev`).
 - After sign-in, the Today screen opens with the fictitious seed data from `db:seed` (spheres, projects, tasks, habits, and notes). A session lasts a year; signing out goes through `POST /logout`.
 - Unit tests: `bun run test`.
 - Full local check (`lint`, `format --check`, `typecheck`, `check:specs`, unit tests): `bun run check`.

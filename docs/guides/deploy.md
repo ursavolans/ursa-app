@@ -1,4 +1,4 @@
-# Deploying Ursa App
+# Deploying Ursa Life
 
 This guide covers deploying the production application from `platform/` using Docker, PostgreSQL, and an HTTPS reverse proxy.
 

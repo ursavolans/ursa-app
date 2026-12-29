@@ -1,7 +1,7 @@
-# Product Specification — Ursa App
+# Product Specification — Ursa Life
 
 > **About this document**
-> Authoritative specification of **what** Ursa App is and **why**: purpose, product principles, horizons, life modules, external integrations, product decisions, and open questions.
+> Authoritative specification of **what** Ursa Life is and **why**: purpose, product principles, horizons, life modules, external integrations, product decisions, and open questions.
 > - Visual direction, themes, screens, and interactions: [design-spec.md](design-spec.md) and [design-system.md](design-system.md).
 > - Architecture, data invariants, agent access (MCP), vault bridge, and backups: [tech-spec.md](tech-spec.md).
 > - Live task status and roadmap tracking: [Roadmap](https://github.com/users/ursavolans/projects/1) and [GitHub Issues](../../../issues).
@@ -128,6 +128,7 @@ Two weeks of living without the previous task tool, with no desire to go back.
 - Unfinished tasks move to tomorrow automatically after 04:00; after 7 carry-overs the date is cleared and the task waits in Inbox, or in its project.
 - A removed sphere leaves its tasks, projects and habits in place, only without the sphere; `Undo` returns it (2026-12-24).
 - Penpot is discontinued (2026-12-16); specifications in `docs/`, `/design`, and 390 px screenshots are the authoritative design reference.
+- The product name is Ursa Life (owner, 2026-12-29). Backup files written before that date and marked `Ursa App` still upload.
 
 ## 9. Open questions
 

@@ -75,7 +75,7 @@ export const Route = createFileRoute("/invite/$token")({
     invite: await loadInviteState(params.token),
   }),
   head: () => ({
-    meta: [{ title: "Join Ursa" }],
+    meta: [{ title: "Join Ursa Life" }],
   }),
   server: {
     handlers: {
@@ -165,7 +165,7 @@ function InvitePage() {
           <i data-slot="auth-mark-bear" />
           <i data-slot="auth-mark-stars" />
         </div>
-        <h1 data-slot="auth-title">Ursa</h1>
+        <h1 data-slot="auth-title">Ursa Life</h1>
 
         {!invite.valid ? (
           <div data-slot="auth-card">

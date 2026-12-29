@@ -69,10 +69,10 @@ test("Data & backups: download, upload preview, wrong file, ERASE in any case", 
     page.waitForEvent("download"),
     button(copy.data.download).click(),
   ]);
-  expect(download.suggestedFilename()).toMatch(/^ursa-app-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(download.suggestedFilename()).toMatch(/^ursa-life-\d{4}-\d{2}-\d{2}\.json$/);
   const text = await Bun.file((await download.path())!).text();
   const dump = JSON.parse(text) as { app: string; data: { spheres: { title: string }[] } };
-  expect(dump.app).toBe("Ursa App");
+  expect(dump.app).toBe("Ursa Life");
   expect(dump.data.spheres.length).toBeGreaterThan(0);
 
   const upload = async (body: string) => {

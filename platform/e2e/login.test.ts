@@ -30,7 +30,7 @@ describe("login", () => {
 
     const page = await (await get("/login")).text();
     expect(page).toContain('<html lang="en"');
-    expect(page).toContain(">Ursa</h1>");
+    expect(page).toContain(">Ursa Life</h1>");
     expect(page).toContain('name="password"');
   });
 

@@ -1,10 +1,10 @@
 # Security Policy
 
-Ursa App is a personal project. The production site holds the author's real data and is protected by a password.
+Ursa Life is a personal project. The production site holds the author's real data and is protected by a password.
 
 ## Reporting a vulnerability
 
-If you find a vulnerability, do **not** open a public issue. Use **Report a vulnerability** on the [Security tab](https://github.com/UrsaVolans/Ursa-app/security/advisories/new) of this repository (private vulnerability reporting). The report is visible only to the project owner.
+If you find a vulnerability, do **not** open a public issue. Use **Report a vulnerability** on the [Security tab](https://github.com/UrsaVolans/ursa-life/security/advisories/new) of this repository (private vulnerability reporting). The report is visible only to the project owner.
 
 ## What is configured
 

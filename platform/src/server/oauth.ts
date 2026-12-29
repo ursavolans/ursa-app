@@ -65,7 +65,7 @@ const ownerSession = {
 
 function createOAuth({ url, secret, resource }: NonNullable<ReturnType<typeof oauthConfig>>) {
   return betterAuth({
-    appName: "Ursa App",
+    appName: "Ursa Life",
     baseURL: url,
     basePath: "/auth",
     secret,

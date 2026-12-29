@@ -7,7 +7,7 @@ import { IconsDemo } from "./-design-icons";
 // Design-system showcase page (P3, P3.1, P3.2): Night Glass components, icons, and tokens.
 // Accessible at /design only after signing in.
 export const Route = createFileRoute("/design")({
-  head: () => ({ meta: [{ title: "Samples · Ursa App" }] }),
+  head: () => ({ meta: [{ title: "Samples · Ursa Life" }] }),
   component: DesignPage,
 });
 

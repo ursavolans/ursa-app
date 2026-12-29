@@ -1,7 +1,7 @@
-# Technical Specification — Ursa App
+# Technical Specification — Ursa Life
 
 > **About this document**
-> Authoritative specification of **how** Ursa App is built and operated: platform stack, architectural decisions, data model and invariants, data layer, portability and backups, agent access (MCP), and the Obsidian vault bridge.
+> Authoritative specification of **how** Ursa Life is built and operated: platform stack, architectural decisions, data model and invariants, data layer, portability and backups, agent access (MCP), and the Obsidian vault bridge.
 > - Product scope and principles: [product-spec.md](product-spec.md).
 > - Screens, themes, and UI tokens: [design-spec.md](design-spec.md) and [design-system.md](design-system.md).
 > - Operational runbooks: [guides/local-setup.md](guides/local-setup.md) and [guides/deploy.md](guides/deploy.md).
@@ -9,7 +9,7 @@
 
 ## 1. Platform Architecture and Stack
 
-Ursa App runs in `platform/` as a full-stack web application deployed on a single server with PostgreSQL:
+Ursa Life runs in `platform/` as a full-stack web application deployed on a single server with PostgreSQL:
 
 - **TanStack Start (React):** UI screens, server functions, `/api`, and `/mcp` in one application.
 - **Bun:** runtime, package manager, test runner, and build tool (no Node inside `platform/`).
@@ -177,14 +177,14 @@ Vault-agnostic contract (planned implementation) for syncing Ursa data with an e
 
 ### 7.2 Sync rules
 
-- **Open project tasks → project note `## Tasks (Ursa App mirror)` (mirror):**
+- **Open project tasks → project note `## Tasks (Ursa Life mirror)` (mirror):**
   - First line: `*Updated by the bridge on synchronization. Mark tasks in the application.*`
   - Open tasks only: `- ▫️ Title (date)` (date only if assigned; Next step first). Completed/cancelled tasks move to the log; project habits are omitted.
 - **Completed/cancelled tasks, milestones, and project notes → project note `## Log` (append):**
   - `- YYYY-MM-DD — ✅ Title` / `- YYYY-MM-DD — ✖️ Title` / `- YYYY-MM-DD — 🏔 Milestone: Title` / `- YYYY-MM-DD — 📝 note text` (multi-line notes nest subsequent lines).
   - Date is completion/creation day. If edited in the app, the bridge updates its own line matched by `outbox.text`; if undone, it removes the line. If the vault line was edited by hand, the bridge leaves it untouched and reports the conflict (vault takes precedence).
 - **Daily plan and tasks → `<daily notes folder>/YYYY-MM-DD.md`, section `## Today's plan` (mirror):**
-  - Under heading: `---`, then `*From Ursa App; mark tasks in the application.*`
+  - Under heading: `---`, then `*From Ursa Life; mark tasks in the application.*`
   - All tasks dated that day (project tasks carry the project name): `- ▫️ Title`, `- ✅ Title`, `- ✖️ Title`, ordered morning → day → evening → any time.
   - Past days rebuild on retroactive changes. Missing daily notes are created from `<daily note template>` only for today and past days, never future dates.
 - **Day notes:** synced as timed lines in the daily note's app section without touching user-written notes (see [product-spec.md](product-spec.md)).

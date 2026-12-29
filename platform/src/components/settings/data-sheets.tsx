@@ -47,8 +47,8 @@ export function UploadSheet({
         <div data-slot="import-preview">
           {failed ? <SaveErrorStrip text="Not uploaded. Tap Upload to try again." /> : null}
           <p data-slot="agent-sub">
-            {state.fileName} · {fmtNum(total)} records inspected. Nothing already in Ursa will be
-            erased.
+            {state.fileName} · {fmtNum(total)} records inspected. Nothing already in Ursa Life will
+            be erased.
           </p>
           <div data-slot="upload-tiles">
             <div data-slot="upload-tile" data-new="">
