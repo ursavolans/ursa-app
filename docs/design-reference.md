@@ -1863,9 +1863,20 @@ Everything that is not a task yet: an idea is written down in a second and waits
 
 **Motion.** `Grown` opens and closes in 180 ms; with Reduce Motion at once.
 
+### Shopping
+
+Fast checklist for buying now and slow wants for later (owner, 2 Dec, 16 Dec, 29 Dec 2026). Opened from Menu on the shared secondary glass panel (`Notes` / `Idea catcher` framing). Items are not tasks: they carry no date, part of day, carry-over, or sphere.
+
+**Structure, top to bottom (proposed):** Back, title `Shopping`, and Search in one line · panel: segmented control `Buy now | Wishlist` · tab content · bottom bar with `Menu` active.
+
+- **`Buy now`:** inline quick-add field with `+` button; compact action bar (`Paste list`, `+ Item with details`); unchecked items grouped by free-form store section (`General` when mixed with named sections, no heading when all ungrouped), each row with the circular checkbox of [Today](#today); checked items move under dimmed `Bought · N` at the bottom with `Clear bought` and `Undo` (owner, 29 Dec).
+- **`Paste list` sheet:** Markdown textarea where `#`/`##`/`###`, `**Heading**`, and `Heading:` lines become store sections and bullet, numbered, or checkbox lines become `Buy now` items in one step, with a live item and section count preview.
+- **`Wishlist`:** horizontal category filter chips (`All`, `Home`, `Stationery`, `Clothes`, `Craft`, `Books`, `Courses`, `Joy`), `+ Wish`, items grouped by category showing optional small thumbnail (tapping opens the photo full-screen), link host, and note, clickable link icon, and one-tap `→ Buy now` with `Undo`.
+- **Item sheet:** `Cancel`, title (`New item` / `New wish` / `Edit item`), `Save`; fields for name, list switch (`Buy now | Wishlist`), free-form section with chips of existing sections (for `Buy now`) or category chips (for `Wishlist`), optional small photo (`Choose photo`, `Replace`, `Remove`), link (with `Open <host> ↗`), and note; edit mode includes `→ Buy now` (on `Wishlist`) and `Delete item` with `Undo`.
+
 ### Search
 
-One field over tasks, habits, projects, ideas and notes, opened from Menu and from the [Idea catcher](#idea-catcher) (all values proposed; the content is that of `docs/design-spec.md` 2).
+One field over tasks, habits, projects, ideas, shopping items and notes, opened from Menu, [Idea catcher](#idea-catcher), and [Shopping](#shopping) (all values proposed; the content is that of `docs/design-spec.md` 2).
 
 **Structure, top to bottom:** Back and the field in one line · panel with the results by section · bottom bar with `Menu` active.
 
@@ -1880,9 +1891,9 @@ One field over tasks, habits, projects, ideas and notes, opened from Menu and fr
 
 | Place | Text |
 | --- | --- |
-| Sections | `Tasks`, `Habits`, `Projects`, `Ideas` (owner, 26 Dec), `Project notes`, `Day notes` |
-| Caption | task: `Done`, the date with the time, the repeat or `No date`, the project; note: the date with the time or the project; idea: `Caught 21 Dec`, or `Grown`; habit `Archived`; the status of a project that is not in progress |
-| Before typing | `Tasks, habits, projects, ideas and notes` 13 in the middle of the panel |
+| Sections | `Tasks`, `Habits`, `Projects`, `Ideas` (owner, 26 Dec), `Shopping` (owner, 29 Dec), `Project notes`, `Day notes` |
+| Caption | task: `Done`, the date with the time, the repeat or `No date`, the project; note: the date with the time or the project; idea: `Caught 21 Dec`, or `Grown`; shopping: `Buy now` or `Wishlist`, section or category, `Bought`; habit `Archived`; the status of a project that is not in progress |
+| Before typing | `Tasks, habits, projects, ideas, shopping and notes` 13 in the middle of the panel |
 | No results | `Nothing found` 16 and below it `Try another word or fewer words.` 13 |
 
 - The keyboard opens with the screen. A new opening from Menu is empty; `Back` from a result returns to the same place.
@@ -2184,12 +2195,12 @@ The fourth tab: a door to the parts that have no tab of their own. Everything th
 
 | Group | Items |
 | --- | --- |
-| Tiles | `Habits`, `Inbox`, `Idea catcher` with a light bulb, `Notes` (owner, 26 Dec) |
+| Tiles | `Habits`, `Inbox`, `Idea catcher` with a light bulb, `Notes` (owner, 26 Dec), `Shopping` with a shopping cart (owner, 29 Dec) |
 | `Mind & Time` | `Events & Trips` |
-| `Money & Stuff` | `Shopping`, `Subscriptions` |
+| `Money & Stuff` | `Subscriptions` |
 | `Care & Calm` | `Medicine`, `Pets`, `Breathing` |
 
-**Taps.** `Habits` opens [all habits](#all-habits), `Inbox` its [sheet](#inbox) over Menu, `Idea catcher` the [ideas](#idea-catcher), `Notes` the [notes](#notes), the search button the [search](#search), the gear the [settings](#settings). Planned names do nothing and do not react to a touch. A planned part becomes a tile when it is built.
+**Taps.** `Habits` opens [all habits](#all-habits), `Inbox` its [sheet](#inbox) over Menu, `Idea catcher` the [ideas](#idea-catcher), `Notes` the [notes](#notes), `Shopping` [shopping](#shopping), the search button the [search](#search), the gear the [settings](#settings). Planned names do nothing and do not react to a touch. A planned part becomes a tile when it is built.
 
 **States**
 
@@ -2325,7 +2336,7 @@ Opened from Settings: a copy of all records in a file, and erasing.
 
 | Place | Text |
 | --- | --- |
-| Text of the first card | `Tasks, habits, projects, spheres, milestones, day notes and ideas in one portable JSON file.` |
+| Text of the first card | `Tasks, habits, projects, spheres, milestones, day notes, ideas and shopping in one portable JSON file.` |
 | Buttons | `Download backup`, `Upload from file…` |
 | `Danger zone` | `Clears all records in the app. Server backups and settings stay intact so you can still restore.`, `Erase all records…` |
 | Without a connection | `Not synced` in the attention color instead of `Cloud synced`; upload and erase cannot be used (owner, 24 Dec) |

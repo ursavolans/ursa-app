@@ -6,6 +6,7 @@ import { dayOf } from "~/lib/dates";
 import { isEndedStatus } from "~/lib/projects";
 import { splitQuickText } from "~/lib/quick-add";
 import { SEARCH_KINDS, type SearchEntry } from "~/lib/search";
+import { WISHLIST_CATEGORY_LABELS } from "~/lib/shopping";
 
 export const SEARCH_COLLS = SEARCH_KINDS;
 
@@ -14,6 +15,7 @@ export function useSearchEntries(): SearchEntry[] {
   const habits = useCollection("habits").data;
   const projects = useCollection("projects").data;
   const ideas = useCollection("ideas").data;
+  const shoppingItems = useCollection("shoppingItems").data;
   const projectNotes = useCollection("projectNotes").data;
   const dayLogs = useCollection("dayLogs").data;
 
@@ -60,6 +62,16 @@ export function useSearchEntries(): SearchEntry[] {
           day: i.day,
         };
       }),
+      ...live(shoppingItems).map((s) => ({
+        kind: "shoppingItems" as const,
+        id: s.id,
+        title: s.title,
+        text: [s.section, s.category ? WISHLIST_CATEGORY_LABELS[s.category] : "", s.note]
+          .filter(Boolean)
+          .join(" "),
+        past: s.list === "buy" && s.checked,
+        day: dayOf(s.createdAt),
+      })),
       ...live(projectNotes)
         .filter((n) => known.has(n.projectId))
         .map((n) => ({
@@ -79,5 +91,5 @@ export function useSearchEntries(): SearchEntry[] {
         day: l.day,
       })),
     ];
-  }, [tasks, habits, projects, ideas, projectNotes, dayLogs]);
+  }, [tasks, habits, projects, ideas, shoppingItems, projectNotes, dayLogs]);
 }

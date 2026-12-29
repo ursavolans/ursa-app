@@ -6,6 +6,13 @@ import type { appDb } from "~/db/client";
 import * as t from "~/db/schema";
 import { isMoodWord, normalizeEnergy } from "~/lib/day-state";
 import { GROWN_KINDS, type GrownKind } from "~/lib/ideas";
+import {
+  SHOPPING_LISTS,
+  WISHLIST_CATEGORIES,
+  normalizeSection,
+  type ShoppingList,
+  type WishlistCategory,
+} from "~/lib/shopping";
 import { keptTime } from "~/lib/task-time";
 import { type Coll, type PlanItem, entriesFromTimeLog, okId } from "~/lib/snapshot";
 import {
@@ -507,6 +514,37 @@ export async function applyPlan(tx: Tx, items: PlanItem[], now = new Date()): Pr
     const { id: _id, ...set } = row;
     const ok = await keep(async (sp) => {
       await sp.insert(t.ideas).values(row).onConflictDoUpdate({ target: t.ideas.id, set });
+    });
+    if (!ok) continue;
+    done++;
+  }
+
+  for (const { record } of by("shoppingItems")) {
+    const title = (str(record.title) ?? "").trim().slice(0, 200);
+    if (!title) continue;
+    const list = oneOf<ShoppingList>(record.list, SHOPPING_LISTS, "buy");
+    const cat = oneOf<WishlistCategory | "">(record.category, WISHLIST_CATEGORIES, "");
+    const checked = bool(record.checked, false);
+    const row = {
+      id: record.id,
+      list,
+      title,
+      section: normalizeSection(str(record.section)),
+      category: cat || null,
+      checked,
+      checkedAt: checked ? stamp(record.checkedAt) : null,
+      photoId: str(record.photoId),
+      url: (str(record.url) ?? "").slice(0, 2048),
+      note: (str(record.note) ?? "").slice(0, 10_000),
+      order: num(record.order),
+      ...times(record, now),
+    };
+    const { id: _id, ...set } = row;
+    const ok = await keep(async (sp) => {
+      await sp
+        .insert(t.shoppingItems)
+        .values(row)
+        .onConflictDoUpdate({ target: t.shoppingItems.id, set });
     });
     if (!ok) continue;
     done++;

@@ -15,6 +15,7 @@ import { Icon } from "~/components/icons/icon";
 import { openNextOn } from "~/components/projects/use-kept-places";
 import { SecondaryScroll, SecondarySky } from "~/components/shell/secondary-sky";
 import { useGoBack } from "~/components/shell/use-go-back";
+import { ShoppingItemSheet } from "~/components/shopping/shopping-item-sheet";
 import type { DayLogTarget } from "~/components/today/day-logs";
 import { DayLogSheet, IdeaSheet, TaskSheet } from "~/components/today/entry-sheet";
 import type { TaskSheetTarget } from "~/components/today/task-sheet";
@@ -35,6 +36,7 @@ import {
   type SearchKind,
   searchWords,
 } from "~/lib/search";
+import { WISHLIST_CATEGORY_LABELS } from "~/lib/shopping";
 
 type Kept = { query: string; open: SearchKind[]; top: number };
 /** What was searched, by history entry: "Back" from a result returns to it, a new opening is empty. */
@@ -60,6 +62,7 @@ export function SearchScreen() {
   const [task, setTask] = useState<TaskSheetTarget>(null);
   const [note, setNote] = useState<DayLogTarget>(null);
   const [idea, setIdea] = useState<string | null>(null);
+  const [shoppingId, setShoppingId] = useState<string | null>(null);
 
   const entries = useSearchEntries();
   const asked = useDeferredValue(query);
@@ -155,6 +158,7 @@ export function SearchScreen() {
                     onTask={setTask}
                     onNote={setNote}
                     onIdea={setIdea}
+                    onShopping={setShoppingId}
                   />
                   {all ? null : (
                     <button type="button" data-slot="search-all" onClick={() => showAll(kind)}>
@@ -171,7 +175,7 @@ export function SearchScreen() {
               </div>
             ) : (
               <div data-slot="notes-empty">
-                <small>Tasks, habits, projects, ideas and notes</small>
+                <small>Tasks, habits, projects, ideas, shopping and notes</small>
               </div>
             )}
           </ListGate>
@@ -183,6 +187,10 @@ export function SearchScreen() {
         target={idea ? { mode: "edit", id: idea } : null}
         onOpenChange={(o) => !o && setIdea(null)}
       />
+      <ShoppingItemSheet
+        target={shoppingId ? { mode: "edit", id: shoppingId } : null}
+        onOpenChange={(o) => !o && setShoppingId(null)}
+      />
     </section>
   );
 }
@@ -193,12 +201,14 @@ function Hits({
   onTask,
   onNote,
   onIdea,
+  onShopping,
 }: {
   kind: SearchKind;
   hits: SearchHit[];
   onTask: (target: TaskSheetTarget) => void;
   onNote: (target: DayLogTarget) => void;
   onIdea: (id: string) => void;
+  onShopping: (id: string) => void;
 }) {
   const now = today();
   const tasks = useById(useCollection("tasks").data);
@@ -207,6 +217,7 @@ function Hits({
   const notes = useById(useCollection("projectNotes").data);
   const logs = useById(useCollection("dayLogs").data);
   const ideas = useById(useCollection("ideas").data);
+  const shoppingItems = useById(useCollection("shoppingItems").data);
   const projectName = (id: string | null | undefined) => {
     const p = id ? projects.get(id) : undefined;
     return p && !p.deletedAt ? p.title : null;
@@ -263,6 +274,19 @@ function Hits({
             snippet={snippet}
             caption={line(`Caught ${dateText(i.day, now)}`, i.grownId && "Grown")}
           />
+        </button>
+      );
+    }
+    if (kind === "shoppingItems") {
+      const s = shoppingItems.get(id);
+      if (!s) return null;
+      const where =
+        s.list === "wishlist"
+          ? line("Wishlist", s.category && WISHLIST_CATEGORY_LABELS[s.category])
+          : line("Buy now", s.section || null, s.checked && "Bought");
+      return (
+        <button key={id} type="button" data-slot="search-hit" onClick={() => onShopping(id)}>
+          <Lines title={title} snippet={snippet} caption={where} />
         </button>
       );
     }
