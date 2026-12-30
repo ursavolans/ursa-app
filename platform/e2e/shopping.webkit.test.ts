@@ -11,8 +11,14 @@ let app: AppSession;
 let page: Page;
 
 const clear = async () => {
-  await db`delete from ursa.shopping_items`;
-  await db`delete from ursa.photos`;
+  const rows = await db<{ photo_id: string | null }[]>`
+    delete from ursa.shopping_items
+    returning photo_id
+  `;
+  const photoIds = rows.map((r) => r.photo_id).filter((id): id is string => Boolean(id));
+  if (photoIds.length > 0) {
+    await db`delete from ursa.photos where id = any(${photoIds})`;
+  }
 };
 
 const SAMPLE_PHOTO = Buffer.from(
