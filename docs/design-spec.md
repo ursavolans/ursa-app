@@ -1,7 +1,7 @@
-# Design Specification — Ursa App
+# Design Specification — Ursa Life
 
 > **About this document**
-> Specification of **how** Ursa App behaves: visual direction, screens, states, flows, interactions, and voice.
+> Specification of **how** Ursa Life behaves: visual direction, screens, states, flows, interactions, and voice.
 > - **Layout and appearance of every screen:** [design-reference.md](design-reference.md), the approved design and the target of all design work. **Where this document disagrees with it, the reference wins.**
 > - Product scope, principles, and module map: [product-spec.md](product-spec.md).
 > - Tokens, surface rules, shared components, and icons: [design-system.md](design-system.md).

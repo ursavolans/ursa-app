@@ -1,4 +1,4 @@
-# Design Reference — Ursa App
+# Design Reference — Ursa Life
 
 > **About this document**
 > **How the application must look**: every screen in the two Wave 1 themes, **Frosted Light** and **Celestial Atlas**, as the owner approved them. It is the only target for design work.
@@ -2379,8 +2379,8 @@ Which AI agents may work with the records, opened from Settings.
 
 | Place | Text |
 | --- | --- |
-| Guide | `Connect Claude, Codex or ChatGPT to Ursa over MCP. Agents can never erase data or see photos.` |
-| Steps | `Paste this address in your agent’s MCP settings.` · `Sign in to Ursa when the browser opens.` · `Choose Read only or Read & write.` |
+| Guide | `Connect Claude, Codex or ChatGPT to Ursa Life over MCP. Agents can never erase data or see photos.` |
+| Steps | `Paste this address in your agent’s MCP settings.` · `Sign in to Ursa Life when the browser opens.` · `Choose Read only or Read & write.` |
 | After `Copy` | the button reads `Copied` for 2 s (owner, 24 Dec) |
 | No agents | `No agents connected yet. Copy the MCP address to link one.` 14/20 |
 | Server not set up | the card holds only `Agent sign-in is not configured on the server yet.` |
@@ -2427,7 +2427,7 @@ Opened from Settings: a copy of all records in a file, and erasing.
 | `Danger zone` | `Clears all records in the app. Server backups and settings stay intact so you can still restore.`, `Erase all records…` |
 | Without a connection | `Not synced` in the attention color instead of `Cloud synced`; upload and erase cannot be used (owner, 24 Dec) |
 | Never downloaded | `No backup yet` (owner, 24 Dec) |
-| Toasts | `Saved ursa-app-2026-12-19.json`, `Uploaded 17 of 17 changes`, `Erased. Server backups are intact.` |
+| Toasts | `Saved ursa-life-2026-12-19.json`, `Uploaded 17 of 17 changes`, `Erased. Server backups are intact.` |
 
 `Last backup` is the last downloaded file, not the copy on the server (owner, 24 Dec).
 
@@ -2436,11 +2436,11 @@ Opened from Settings: a copy of all records in a file, and erasing.
 | Element | Geometry and text |
 | --- | --- |
 | Title | `Upload from file?` 22 with the close button |
-| Text | 14/20: `ursa-app-2026-12-18.json · 426 records inspected. Nothing already in Ursa will be erased.` |
+| Text | 14/20: `ursa-life-2026-12-18.json · 426 records inspected. Nothing already in Ursa Life will be erased.` |
 | Three tiles | 111 × 64, gap 8, r F 12 · A 8, field color; number F 24 w300 · A Literata 25, caption 12: `+14` `New` in the progress color, `3` `Updated`, `409` `Unchanged` |
 | Buttons | primary `Upload 17 changes`, secondary `Cancel`; 44 tall, gap 8 |
 
-- Nothing new in the file: `Everything in this file is already in Ursa.` and one button `Done` (owner, 24 Dec).
+- Nothing new in the file: `Everything in this file is already in Ursa Life.` and one button `Done` (owner, 24 Dec).
 - A wrong file: `This is not a file from Ursa.` and `Choose another file` (owner, 24 Dec).
 
 **Erase.** One sheet with a typed word.
@@ -2462,7 +2462,7 @@ The door of the application: one password, no names and no registration. There w
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
 | Picture | stars of the Bear over the lake, horizon at y 338; the constellation 216 × 129 at y 58 | the Bear with its stars, 216 × 129 at y 58, foil gold; paper as in [Menu](#menu) |
-| `Ursa` | y 194, 38/42 w300, in the middle | Literata 38/42 |
+| `Ursa Life` | y 194, 38/42 w300, in the middle | Literata 38/42 |
 | Card | x 20, y 372, 350 wide, padding 20, r 26, fill of a bottom sheet | r 16, subtle brass rim |
 | Field | 44 tall, text 16, placeholder `Password` | same |
 | `Sign in` | primary button 44 tall, 12 below the field | same |
@@ -2489,7 +2489,7 @@ Shown in the browser when an agent asks to connect, after signing in. There was 
 
 | Element | Geometry |
 | --- | --- |
-| Title | 25/31, F w300 · A Literata: `Claude wants to connect to Ursa`; the name is the one the agent gives |
+| Title | 25/31, F w300 · A Literata: `Claude wants to connect to Ursa Life`; the name is the one the agent gives |
 | Text | 14/20: `After you answer, you will return to claude.ai.` |
 | Two choices | cards 350 wide, 88 tall, gap 10, padding 14, r F 18 · A 10; ring 21 at the left, name 16/22, text 13/18. The chosen one has a frame 1 px and a filled ring in the progress color |
 | Note | 14/20, 14 below the choices |

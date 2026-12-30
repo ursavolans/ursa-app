@@ -1,4 +1,4 @@
-# Ursa App (platform): TanStack Start on Bun.
+# Ursa Life (platform): TanStack Start on Bun.
 # Builds from platform/ (build path: `platform`, Dockerfile: `Dockerfile`).
 # Secrets (DATABASE_URL, URSA_PASSWORD, URSA_AUTH_SECRET) stay out of the image (runtime env only).
 #

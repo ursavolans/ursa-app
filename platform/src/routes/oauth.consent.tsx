@@ -81,7 +81,7 @@ function ConsentPage() {
                 setTimeout(() => setSubmitting(true));
               }}
             >
-              <h1>{request.client} wants to connect to Ursa</h1>
+              <h1>{request.client} wants to connect to Ursa Life</h1>
               {request.returnsTo ? (
                 <p data-slot="consent-sub">
                   After you answer, you will return to {request.returnsTo}.

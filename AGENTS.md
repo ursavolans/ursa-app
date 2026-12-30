@@ -1,4 +1,4 @@
-# Agent and Contributor Guide — Ursa App
+# Agent and Contributor Guide — Ursa Life
 
 This file is read by every contributor, human or AI agent, before taking a task. Tasks live in the **Issues** tab of this repository. Roles:
 

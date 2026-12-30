@@ -1,6 +1,6 @@
-# Ursa App
+# Ursa Life
 
-![CI](https://github.com/UrsaVolans/Ursa-app/actions/workflows/platform-ci.yml/badge.svg)
+![CI](https://github.com/UrsaVolans/ursa-life/actions/workflows/platform-ci.yml/badge.svg)
 ![Bun](https://img.shields.io/badge/runtime-Bun-fbf0df?logo=bun&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-latest-3178c6?logo=typescript&logoColor=white)
 ![TanStack Start](https://img.shields.io/badge/TanStack-Start-ff4154?logo=react&logoColor=white)

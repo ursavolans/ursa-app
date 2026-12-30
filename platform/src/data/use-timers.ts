@@ -90,7 +90,7 @@ function notifyGoal(s: TimerState) {
   }
   try {
     if (typeof Notification !== "undefined" && Notification.permission === "granted") {
-      new Notification("Ursa", { body: text, tag: "ursa-timer" });
+      new Notification("Ursa Life", { body: text, tag: "ursa-timer" });
     }
   } catch {
     // Outside Home Screen installation, iOS omits Notifications — toast suffices

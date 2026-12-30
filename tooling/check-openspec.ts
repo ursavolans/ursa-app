@@ -1,4 +1,4 @@
-// Verifies OpenSpec workflow invariants for Ursa App:
+// Verifies OpenSpec workflow invariants for Ursa Life:
 // 1. Strict OpenSpec validation (`openspec validate --all --strict`) and archived task completion (`openspec validate --archived`).
 // 2. Every active or archived change declares a positive integer `x-issue` in `.openspec.yaml`.
 // 3. `CLAUDE.md` links to `AGENTS.md`, `.claude/skills/*` and `.grok/skills/*` mirror `.agents/skills/*`, and `tooling/bin/openspec` is executable.

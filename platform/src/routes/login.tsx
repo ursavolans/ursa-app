@@ -90,7 +90,7 @@ export const Route = createFileRoute("/login")({
   },
   loader: async () => ({ configured: await isSignInConfigured() }),
   head: () => ({
-    meta: [{ title: "Ursa" }],
+    meta: [{ title: "Ursa Life" }],
   }),
   server: {
     handlers: {
@@ -216,7 +216,7 @@ function LoginPage() {
           <i data-slot="auth-mark-bear" />
           <i data-slot="auth-mark-stars" />
         </div>
-        <h1 data-slot="auth-title">Ursa</h1>
+        <h1 data-slot="auth-title">Ursa Life</h1>
 
         {isEmail && step === "code" && email ? (
           <div data-slot="auth-card">

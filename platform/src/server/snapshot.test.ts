@@ -16,7 +16,7 @@ const OLD_DIARY_TEXT = "Fictitious long evening.\n\n".repeat(1_000);
 
 /** Fictitious data in the "Download everything" format: two spheres, a project, two tasks, monthly time. */
 const FIXTURE: SnapshotFile = {
-  app: "Ursa App",
+  app: "Ursa Life",
   schemaVersion: 1,
   exportedAt: T,
   settings: null,

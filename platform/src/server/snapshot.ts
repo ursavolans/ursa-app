@@ -167,7 +167,7 @@ export async function loadSnapshot(
   const settingsRow = settingsRows.find((r) => r.id === "main") ?? null;
 
   return {
-    app: "Ursa App",
+    app: "Ursa Life",
     schemaVersion: SCHEMA,
     exportedAt: exportedAt.toISOString(),
     settings: settingsRow

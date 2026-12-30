@@ -129,6 +129,6 @@ describe("Download everything file", () => {
   });
 
   test("filename matches prototype", () => {
-    expect(exportFileName(new Date(2026, 11, 8, 15, 4))).toBe("ursa-app-2026-12-08.json");
+    expect(exportFileName(new Date(2026, 11, 8, 15, 4))).toBe("ursa-life-2026-12-08.json");
   });
 });

@@ -139,8 +139,8 @@ export function AgentsScreen() {
         {address ? (
           <>
             <p>
-              Connect Claude, Codex or ChatGPT to Ursa over MCP. Agents can never erase data or see
-              photos.
+              Connect Claude, Codex or ChatGPT to Ursa Life over MCP. Agents can never erase data or
+              see photos.
             </p>
             <div data-slot="agent-url">
               <code data-testid="agent-address">{address}</code>
@@ -159,7 +159,7 @@ export function AgentsScreen() {
               </li>
               <li>
                 <i>2</i>
-                <span>Sign in to Ursa when the browser opens.</span>
+                <span>Sign in to Ursa Life when the browser opens.</span>
               </li>
               <li>
                 <i>3</i>

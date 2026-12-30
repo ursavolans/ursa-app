@@ -1,4 +1,4 @@
-/* Theme D "Night Glass" — sole active visual design of Ursa App.
+/* Theme D "Night Glass" — sole active visual design of Ursa Life.
    Specification: docs/design-system.md & docs/design-spec.md.
    Values use semantic tokens only (tokens.css) so a paired daytime Light Glass theme can be
    added later by swapping only tokens and the sky image. No @layer is declared intentionally:

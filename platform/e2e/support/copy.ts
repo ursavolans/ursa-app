@@ -684,7 +684,7 @@ export const copy = {
     download: "Download backup",
     upload: "Upload from file…",
     uploadTitle: "Upload from file?",
-    unchanged: "Everything in this file is already in Ursa.",
+    unchanged: "Everything in this file is already in Ursa Life.",
     wrongFile: "This is not a file from Ursa.",
     uploadPattern: /^Upload \d+ changes?$/,
     erase: "Erase all records…",
@@ -710,7 +710,7 @@ export const copy = {
   },
   oauth: {
     connect: "Connect",
-    connectHeading: (client: string) => `${client} wants to connect to Ursa`,
+    connectHeading: (client: string) => `${client} wants to connect to Ursa Life`,
     readOnlyPattern: /Read only/,
     readWritePattern: /Read & write/,
     expiredHeading: "This request has expired",

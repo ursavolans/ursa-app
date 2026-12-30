@@ -15,10 +15,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Ursa App" },
+      { title: "Ursa Life" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "Ursa" },
+      { name: "apple-mobile-web-app-title", content: "Ursa Life" },
       // Night Glass: the sky extends under the status bar (owner decision, 2026-12-14).
       // Note: alone this neither fixes nor explains the white bottom bar — see #387.
       {

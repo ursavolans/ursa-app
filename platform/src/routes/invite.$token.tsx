@@ -75,7 +75,7 @@ export const Route = createFileRoute("/invite/$token")({
     invite: await loadInviteState(params.token),
   }),
   head: () => ({
-    meta: [{ title: "Join Ursa" }],
+    meta: [{ title: "Join Ursa Life" }],
   }),
   server: {
     handlers: {
@@ -165,7 +165,7 @@ function InvitePage() {
           <i data-slot="auth-mark-bear" />
           <i data-slot="auth-mark-stars" />
         </div>
-        <h1 data-slot="auth-title">Ursa</h1>
+        <h1 data-slot="auth-title">Ursa Life</h1>
 
         {!invite.valid ? (
           <div data-slot="auth-card">
@@ -221,7 +221,7 @@ function InvitePage() {
           <form method="post" action={actionUrl} data-slot="auth-card">
             <input type="hidden" name="intent" value="request_code" />
             <p data-slot="auth-sub">
-              {invite.label ? `Welcome, ${invite.label}` : "You’ve been invited to Ursa"}
+              {invite.label ? `Welcome, ${invite.label}` : "You’ve been invited to Ursa Life"}
             </p>
             <p data-slot="auth-info">
               Enter your email to receive a 6-digit code and open your private space.
