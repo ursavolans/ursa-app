@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { ListGate } from "~/components/cloud-notice";
+import type { GoalTarget } from "~/components/goals/goal-form";
+import { GoalSection } from "~/components/goals/goal-section";
+import { GoalSheet } from "~/components/goals/goal-sheet";
 import { ProjectEdit, type ProjectEditTarget } from "~/components/projects/project-edit";
 import { ProjectList } from "~/components/projects/project-list";
 import { ProjectRolloverSheet } from "~/components/projects/project-rollover-sheet";
@@ -31,6 +34,7 @@ export const Route = createFileRoute("/_app/projects/")({
     return waitOnServer(
       Promise.all([
         context.queryClient.prefetchQuery(collectionQuery("projects")),
+        context.queryClient.prefetchQuery(collectionQuery("goals")),
         context.queryClient.prefetchQuery(collectionQuery("spheres")),
         context.queryClient.prefetchQuery(collectionQuery("tasks")),
         context.queryClient.prefetchQuery(collectionQuery("milestones")),
@@ -46,6 +50,7 @@ export const Route = createFileRoute("/_app/projects/")({
 function Projects() {
   const { data: projectsData } = useCollection("projects");
   const { data: spheresData } = useCollection("spheres");
+  const goals = useCollection("goals").data ?? [];
   const projects = projectsData ?? [];
   const spheres = spheresData ?? [];
   const cy = currentYear();
@@ -53,11 +58,15 @@ function Projects() {
   const [year, setYear] = useKeptState("year", cy);
   const front = useRef<HTMLCanvasElement>(null);
   const [edit, setEdit] = useState<ProjectEditTarget>(null);
+  const [goal, setGoal] = useState<GoalTarget | null>(null);
   const [rolloverOpen, setRolloverOpen] = useState(false);
   const [focusIds, setFocusIds] = useKeptState<readonly string[] | null>("waiting", null);
 
   const years = projectYears(
-    liveProjects(projects).flatMap((p) => projectAssignedYears(p, cy)),
+    [
+      ...liveProjects(projects).flatMap((p) => projectAssignedYears(p, cy)),
+      ...goals.flatMap((g) => (g.deletedAt ? [] : g.years)),
+    ],
     year,
     cy,
   );
@@ -97,7 +106,7 @@ function Projects() {
         }
       >
         <ListGate
-          colls={["projects", "spheres", "tasks", "milestones", "projectNotes"]}
+          colls={["projects", "goals", "spheres", "tasks", "milestones", "projectNotes"]}
           what="projects"
         >
           <ProjectList
@@ -107,6 +116,15 @@ function Projects() {
             waiting={focusIds ? new Set(focusIds) : null}
             onShowAll={() => setFocusIds(null)}
             onNew={() => setEdit("new")}
+            goals={
+              <GoalSection
+                year={year}
+                projects={projects}
+                spheres={spheres}
+                onOpen={(id) => setGoal({ mode: "edit", id })}
+                onNew={() => setGoal({ mode: "new", year })}
+              />
+            }
             onContinue={hasRollover && year >= cy ? () => setRolloverOpen(true) : undefined}
           />
         </ListGate>
@@ -116,6 +134,13 @@ function Projects() {
         open={rolloverOpen}
         onOpenChange={setRolloverOpen}
         year={year}
+        projects={projects}
+        spheres={spheres}
+      />
+
+      <GoalSheet
+        target={goal}
+        onClose={() => setGoal(null)}
         projects={projects}
         spheres={spheres}
       />

@@ -77,6 +77,7 @@ export async function loadSnapshot(
     photoRows,
     outboxRows,
     dayLogRows,
+    goalRows,
     ideaRows,
     shoppingRows,
     subscriptionRows,
@@ -124,6 +125,7 @@ export async function loadSnapshot(
     db.select().from(t.photos).where(eq(t.photos.userId, userId)),
     db.select().from(t.outbox).where(eq(t.outbox.userId, userId)),
     db.select().from(t.dayLogs).where(eq(t.dayLogs.userId, userId)),
+    db.select().from(t.goals).where(eq(t.goals.userId, userId)),
     db.select().from(t.ideas).where(eq(t.ideas.userId, userId)),
     db.select().from(t.shoppingItems).where(eq(t.shoppingItems.userId, userId)),
     db.select().from(t.subscriptions).where(eq(t.subscriptions.userId, userId)),
@@ -297,6 +299,17 @@ export async function loadSnapshot(
         deliveredAt: iso(r.deliveredAt),
       })),
       dayLogs: dayLogRows.map((r) => ({ ...base(r), day: r.day, time: r.time, text: r.text })),
+      goals: goalRows.map((r) => ({
+        ...base(r),
+        title: r.title,
+        why: r.why,
+        years: r.years,
+        status: r.status,
+        closedAt: iso(r.closedAt),
+        projectIds: r.projectIds,
+        sphereIds: r.sphereIds,
+        order: r.order,
+      })),
       ideas: ideaRows.map((r) => ({
         ...base(r),
         day: r.day,
@@ -371,6 +384,7 @@ export async function summarize(db: Exec, userId = currentUserId()): Promise<Dat
     photos,
     outbox,
     dayLogs,
+    goals,
     ideas,
     shoppingItems,
     subscriptions,
@@ -442,6 +456,12 @@ export async function summarize(db: Exec, userId = currentUserId()): Promise<Dat
     n(
       db
         .select({ n: count() })
+        .from(t.goals)
+        .where(and(eq(t.goals.userId, userId), isNull(t.goals.deletedAt))),
+    ),
+    n(
+      db
+        .select({ n: count() })
         .from(t.ideas)
         .where(and(eq(t.ideas.userId, userId), isNull(t.ideas.deletedAt))),
     ),
@@ -496,6 +516,7 @@ export async function summarize(db: Exec, userId = currentUserId()): Promise<Dat
       photos +
       outbox +
       dayLogs +
+      goals +
       ideas +
       shoppingItems +
       subscriptions +
@@ -539,6 +560,7 @@ export async function wipeData(tx: Tx, userId = currentUserId()) {
   await tx.delete(t.milestones).where(eq(t.milestones.userId, userId));
   await tx.delete(t.outbox).where(eq(t.outbox.userId, userId));
   await tx.delete(t.dayLogs).where(eq(t.dayLogs.userId, userId));
+  await tx.delete(t.goals).where(eq(t.goals.userId, userId));
   await tx.delete(t.ideas).where(eq(t.ideas.userId, userId));
   await tx.delete(t.shoppingItems).where(eq(t.shoppingItems.userId, userId));
   await tx.delete(t.subscriptions).where(eq(t.subscriptions.userId, userId));

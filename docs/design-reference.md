@@ -121,6 +121,8 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 30 Dec | Spheres, both themes — the constellation and the sphere screen follow the Frosted Light structure: Compact Stars with the list in view, and the same sphere page. Celestial Atlas keeps its own materials (owner). See [Compact Stars](#compact-stars) and [Sphere screen](#sphere-screen). |
 | 30 Dec | Spheres, both themes — “By default the constellation is expanded, with no sphere selected. It compresses only when a sphere is tapped, and then the data opens. A tap in the centre hides the sphere icon, expands the constellation and leaves stars without sphere icons. Both screens.” (owner, translated). See [Compact Stars](#compact-stars). |
 | 30 Dec | Celestial Atlas 2027 — owner approved modernizing the visual language to editorial ink-paper while keeping all screen structures and Compact Stars unchanged (classic 2026 brass edition archived in `docs/archive/retired-specs.md`): variable `Literata` for display titles and large numerals (replacing Georgia and Baskerville), deeper matte ink-navy surface ladder (`#0b1624` sky, `#132234 → #0f1c2c` panel, `#18293d` flat matte cards, `#0d1927` recessed inputs, `#1a2c40 → #122031` sheets, `#0c1725` unified `64 px` dock, unified `r 16` panel), quiet `1 px` translucent slate hairlines and matte neutral grab handle, restrained top brass rim on panels and sheets, flat warm brass (`#e8c68d`) reserved for primary actions/navigation/selected day/goals arc (no metallic bevels, coined buttons, or engraved inner rings), patinated sage (`#8ec7b8`) for completed task rings and active switches, warm terracotta (`#e69b7a`) for attention/danger, flat precision Dial and Sextant without drop-shadows or decorative `✦` glyphs, quieter Today coast (`0.42`) and marks (`0.22`), uniform `10 px` tinted sphere seals, active grouping label in `--ink` with `--accent` icon, and opaque Atlas preserved under Reduce Transparency. See [Shared shell](#shared-shell), [Colors](#colors), [Materials](#materials), [Today](#today), [Projects](#projects), [Spheres](#spheres), and secondary screens. |
+| 30 Dec | Projects, both themes — a place for goals that are not projects yet: written down, linked to projects and turned into them; “Let’s try!” (owner, translated). See [Goal sheet](#goal-sheet). |
+| 30 Dec | Projects summary, both themes — the time and its share are named `on projects`, no longer `on goals`: goals are records of their own now (owner). |
 | 30 Dec | Large screens — “да, мне нравится” (owner, translated: yes, I like it). Today in the list or on the shelf shows how many tasks are left and which one is next. In an open project, `Next step` stands above the tasks. The imprint of the day and the time by sphere lie on the water, without a panel; every sphere has its name and minutes in text. See [Large screens](design-spec.md#24-large-screens-planned). |
 | 30 Dec | Large screens — “Пока одна тема - фросте” (owner, translated: for now one theme, Frosted). The first large-screen mockup is Frosted Light only. Celestial Atlas stays open. See [Large screens](#large-screens). |
 | 30 Dec | Large screens — “Ок, все подтверждаю” (owner, translated: OK, I confirm everything). About 80/20 and 30/70; one menu of the five modes; `→ Today` and another day with `Undo`; the phone order of the project; the time by sphere as in the summary of the phone; a soft mark of the current part of the day; a narrow window returns to 440 px; the day strip stays on Today; type and proportions of Frosted Light stay those of the phone. |
@@ -224,7 +226,7 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 | Secondary text | `#dceaf7` | `#b6c4d2` |
 | Captions | on the glass of a panel `#d3e2f1` (owner, 26 Dec), in sheets `#bcd0e4` | `#8395a8` |
 | Accent | `#e2f2ff` | `#e8c68d` |
-| Progress toward goals | `#9ceee2` | `#e8c68d` |
+| Progress, time on projects | `#9ceee2` | `#e8c68d` |
 | Done | `#b8ecc8` | `#8ec7b8` (patinated sage, owner 30 Dec) |
 | Needs attention | `#ffd0ab` | `#e69b7a` |
 | Personal feeling | `#ffd4ab` | `#e8c68d` |
@@ -688,7 +690,7 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 
 All projects of a year: the ones in focus as large covers, the active ones as cards, the rest in three closed shelves. The theme mockups draw the header, the summary, the shelves and the rows; the gallery, the two columns and the card texts come from the layout. The application returns to them (owner, 24 Dec).
 
-**Structure, top to bottom:** title · years · panel: handle, `In focus`, `In progress`, `+ New project`, `Frozen`, `Completed`, `Archive` · bottom bar. When the panel is pulled down, the projects summary appears between the years and the panel.
+**Structure, top to bottom:** title · years · panel: handle, `Goals`, `In focus`, `In progress`, `+ New project`, `Frozen`, `Completed`, `Archive` · bottom bar. When the panel is pulled down, the projects summary appears between the years and the panel.
 
 **Header**
 
@@ -701,6 +703,7 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | Element | Geometry |
 | --- | --- |
 | Section heading | 11/16 w500 ls 1.6 caps, accent color at 92 %; the first at y 164. Count 12 at the right edge, caption color |
+| Goals (proposed) | the row of a future year (below) with a flag in the icon tile, a check for a reached goal; a long name wraps; the name of a goal with an outcome is in secondary text. `+ New goal` as `+ New project`. Empty: one line 14/20 in secondary text. The sections below keep their gaps |
 | In focus | gallery at y 190; cards 328 × 174, gap 10, one card per swipe; the next one looks in from the right edge |
 | Cover of a focus card | 119 tall; body 55 (owner, 24 Dec) |
 | In progress | heading 16 below the gallery, cards 25 below the top of the heading; two columns, gap 10, card 170.5 × 160, cover 105 |
@@ -717,7 +720,7 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | Place | Text |
 | --- | --- |
 | Handle | `Projects summary`, open: `Back to projects` |
-| Headings | `In focus`, `In progress · 2026`, `Awaiting attention`, `Planned for 2027` |
+| Headings | `Goals`, `In focus`, `In progress · 2026`, `Awaiting attention`, `Planned for 2027` |
 | Shelves | `Frozen`, `Completed`, `Archive` |
 | Caption of a card | stages, then one signal: `2 of 4 · Due 31 Dec`, `1 of 3 · No next step`, `1 of 3 · Quiet 16 d`, `2 of 4 · 2 d ago`; `No stages yet`; a focus card without stages `Health · 4 active days`, counted over the last 7 days (owner, 24 Dec) |
 | Order of signals | deadline, no next step, quiet for more than 14 days, last activity; one only (owner, 24 Dec) |
@@ -746,7 +749,7 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | Heading `Where time goes` | absent | y 134, 10.5/15 w500 ls 1.8 caps |
 | `7 d`, `30 d` | words at y 130, 11.5, gap 12; selected w500 `#ffffff` with a line 1.5 px, other `rgba(222,238,252,.78)` | control 88 × 30, x 281, y 126, r 10; cells 24 tall, 12, r 8 |
 | Gauge | halo 102 × 102, x 255, y 156 | sextant 158 × 88, x 212, y 160 |
-| Toward goals | `6 h 40 min goals` 11/14, y 263; time w500 in the progress color | `6 h 40 min` Literata 23, y 161, accent; `Toward goals` 12 below it |
+| Time on projects | `6 h 40 min projects` 11/14, y 263; time w500 in the progress color | `6 h 40 min` Literata 23, y 161, accent; `On projects` 12 below it |
 | Routine | `4 h 15 min routine` 11/14, y 278; time w500 `#ffffff` | Literata 19, y 209, main text; `Routine` 12 |
 | Nearest deadline | y 142: label 11, name 15.5/19 w500 `#ffffff`, stage dots 5.5 gap 4, `12 d left · 31 Dec` 12 | row 67 tall, y 257: label 10/13 w500 ls 1.4 caps, name Literata 16/19.5, dots; right `12 d left` 13 w500, `31 Dec` 11.5 |
 | Awaiting attention | y 211, 68 tall: label `Awaiting attention ›` 11, `2 projects` 15.5 w500, reasons `1 no next step · 1 quiet >14 d` 12 | row 67 tall, y 324, same texts in the type of the ledger, `›` 18 at the right |
@@ -770,13 +773,13 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | Instrument | Drawn as |
 | --- | --- |
 | Halo (F), field 120 drawn at 102 | pool of light r 51: `rgba(156,238,226,.16)`, `rgba(216,240,255,.07)` at 70 %, gone at the edge; track r 44, 5.2 wide, `rgba(232,246,255,.18)` |
-| Halo, share of goals | from the top clockwise, 5.2 wide, round ends, `#e0fffb`, `#9ceee2` at 52 %, `#78d4da`, with a glow of blur 3.4; at its end a white spark of four rays, 6.5, with a point 2.6 |
+| Halo, share of projects | from the top clockwise, 5.2 wide, round ends, `#e0fffb`, `#9ceee2` at 52 %, `#78d4da`, with a glow of blur 3.4; at its end a white spark of four rays, 6.5, with a point 2.6 |
 | Halo, routine | the rest of the circle, 2.1 wide, `rgba(234,246,255,.52)`, 3.5 free on both sides |
-| Halo, centre | `61%` 24 w300 ls −0.5, `on goals` 10.5 `#cfe4f7` |
+| Halo, centre | `61%` 24 w300 ls −0.5, `on projects` 10.5 `#cfe4f7` |
 | Sextant (A), field 164 × 90 drawn at 158 × 88 | flat precision half circle around (82, 80) without drop-shadow: 1 px outer rim r 70 `rgba(232,198,141,.38)`; inner r 53 at 22 %, base at 28 %; 25 ticks, every sixth longer in `#e8c68d` (1 px; others 24 %, 0.65 px) (owner, 30 Dec) |
-| Sextant, share of goals | flat warm brass arc r 62 from the left, 4.5 wide, `#e8c68d` (no metallic gradient or bevel highlights); the rest is routine, 4.2 wide, `rgba(182,196,210,.28)` (owner, 30 Dec) |
+| Sextant, share of projects | flat warm brass arc r 62 from the left, 4.5 wide, `#e8c68d` (no metallic gradient or bevel highlights); the rest is routine, 4.2 wide, `rgba(182,196,210,.28)` (owner, 30 Dec) |
 | Sextant, pointer | dashed line 2 / 2 `rgba(232,198,141,.50)`, flat brass knob r 3.5 (`#e8c68d`, stroke 0.7 `#0f1c2c`), flat brass axis r 2.5 (owner, 30 Dec) |
-| Sextant, centre | `61%` Literata 21 `#f5ede0`, `on goals` 10.5 `#8395a8`, backed by 2 px `#0f1c2c` paint-order stroke (owner, 30 Dec) |
+| Sextant, centre | `61%` Literata 21 `#f5ede0`, `on projects` 10.5 `#8395a8`, backed by 2 px `#0f1c2c` paint-order stroke (owner, 30 Dec) |
 
 **Taps and gestures**
 
@@ -794,6 +797,14 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | `Awaiting attention` | filters the list; a second tap or `Show all` removes the filter |
 
 **Motion.** The panel follows [Motion](#motion). Shelf arrow turns by 90° in 160 ms. The gauge does not animate on its own. With Reduce Motion the panel settles at once.
+
+#### Goal sheet
+
+(proposed) Built from the parts of [Project settings](#project-settings); the owner reviews the look in the application (30 Dec: “If anything, we will redesign it; the main thing is that there is structure and logic”, translated).
+
+**Structure, top to bottom:** handle · `Cancel`, `New goal` or `Goal`, `Save` · `What do you want?` · `Why` · `Year` · `Spheres` · `Projects`: linked ones, `→ Project` and `Link existing` in two equal columns · `Outcome` · `Delete goal`. The last two are absent for a new goal.
+
+On the `Project` tab of a project its goal is a card of the theme under the status card: flag 17, name 14 w500, `Goal · 2027` 12, `›`.
 
 #### Plate of a project without a photo
 
