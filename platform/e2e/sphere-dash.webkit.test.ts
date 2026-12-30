@@ -84,7 +84,11 @@ test("the summary opens expanded with no sphere; a tap on a star shows its detai
 test("a month shows View dates; the handle brings the list back", async () => {
   await period().getByRole("button", { name: copy.spheres.dash.showMonthPattern }).click();
   await dash().locator(".pearl-point").first().click({ scroll: "none", force: true });
-  await dash().getByText(copy.spheres.dash.viewDates, { exact: true }).waitFor();
+  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+  await dash()
+    .locator(".pearl-detail")
+    .getByText(copy.spheres.dash.viewDates, { exact: true })
+    .waitFor();
   await period().getByRole("button", { name: copy.spheres.dash.showWeekPattern }).click();
   await tapHandle(page, copy.spheres.dash.hideStars);
   await page.getByRole("button", { name: copy.spheres.dash.showStars }).waitFor();
