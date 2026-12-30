@@ -105,8 +105,20 @@ test("the way back to the stars fades the details as they were and keeps the key
 
 test("a month shows View dates; the handle brings the list back", async () => {
   await period().getByRole("button", { name: copy.spheres.dash.showMonthPattern }).click();
-  await dash().locator(".pearl-point").first().click({ scroll: "none", force: true });
-  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+  await period().getByRole("button", { name: copy.spheres.dash.showWeekPattern }).waitFor();
+  await page.locator('[data-slot="compact-stars"][data-wide]').waitFor();
+  const star = dash().locator(".pearl-point").first();
+  await star.waitFor();
+  // A tap during the month change can land on the moving map and leave the constellation wide.
+  for (let i = 0; i < 5; i++) {
+    await star.click({ scroll: "none", force: true });
+    try {
+      await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor({ timeout: 2000 });
+      break;
+    } catch (error) {
+      if (i === 4) throw error;
+    }
+  }
   await dash()
     .locator(".pearl-detail")
     .getByText(copy.spheres.dash.viewDates, { exact: true })
