@@ -242,6 +242,32 @@
       box-shadow: var(--strip-dot-sh);
     }
 
+    /* ── Project: vision and the pinned note side by side, so that the next step stays in view ── */
+    [data-slot="pj-about"]:has(> :nth-child(2)) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--sp-8);
+    }
+
+    /* ── Project: the day of a task and → Today ── */
+    [data-slot="task-day"] {
+      display: flex;
+      flex: none;
+      gap: var(--sp-7);
+      font-size: var(--fs-ui);
+    }
+    [data-slot="task-day"] > button {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      min-height: var(--btn-l);
+      white-space: nowrap;
+      color: var(--ink2);
+    }
+    [data-slot="task-day"] > [data-main-act] {
+      color: var(--accent);
+    }
+
     /* ── Timer: over the list of the surface, as on the phone, and never over the water ── */
     [data-slot="timer-pill"] {
       right: var(--ls-side);

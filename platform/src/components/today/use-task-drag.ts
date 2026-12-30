@@ -12,6 +12,7 @@ export const NOT_A_HANDLE = [
   "habit-value",
   "row-timer",
   "now-btn",
+  "task-day",
   "tnote",
   "tnote-btn",
 ]

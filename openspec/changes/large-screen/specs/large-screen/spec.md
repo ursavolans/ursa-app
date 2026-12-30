@@ -99,3 +99,19 @@ On a large screen a task of a project SHALL offer `→ Today` and the choice of 
 #### Scenario: Another day
 - **WHEN** the day of the task is tapped and 2 January is chosen
 - **THEN** the task moves to 2 January and `Undo` returns it
+
+#### Scenario: A repeating task
+- **WHEN** the day of a repeating task is tapped
+- **THEN** its sheet opens, where one day or the series is chosen, and the row has no `→ Today`
+
+#### Scenario: A frozen project
+- **GIVEN** a frozen project with an open task
+- **THEN** the task shows its day and no `→ Today`
+
+### Requirement: The next step stays in view
+On a large screen the vision and the pinned note SHALL stand side by side; without a pinned note the vision takes the full width. Source: `docs/design-spec.md` 2.4.
+
+#### Scenario: A pinned note
+- **GIVEN** a project with a vision and a pinned note
+- **WHEN** it is opened on a landscape iPad
+- **THEN** both stand side by side and `Next step` is in view without scrolling

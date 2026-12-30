@@ -76,7 +76,7 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 **Project**
 
 - The surface keeps the phone order of the `Project` tab: vision, pinned note, `Next step`, tasks, habits. Stages stay on the path above the tabs. Vision and the pinned note stand side by side.
-- A task has `→ Today` and a choice of another day; both answer with an `Undo` toast. `→ Today` is absent when the task is already on today.
+- A task has `→ Today` and a choice of another day; both answer with an `Undo` toast. `→ Today` is absent when the task is already on today. A repeating task opens its sheet instead, because only there one day or the series can be chosen ([§3.2](#32-task-row)); a frozen project has no `→ Today`.
 
 **Same application**
 

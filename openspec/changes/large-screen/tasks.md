@@ -16,8 +16,9 @@
 
 ## 3. Project
 
-- [ ] 3.1 Vision and the pinned note side by side; verify in `e2e/large-screen.webkit.test.ts`
-- [ ] 3.2 `→ Today` and another day with `Undo`; verify with touches in `e2e/large-screen.webkit.test.ts`
+- [x] 3.1 Vision and the pinned note side by side; verify in `e2e/large-screen-project.webkit.test.ts`
+- [x] 3.2 `→ Today` and another day with `Undo`; verify with touches in `e2e/large-screen-project.webkit.test.ts`
+- [ ] 3.3 The owner decides the proposed cases: repeating task, frozen project, finished task, menu with the month
 
 ## 4. Calendar and the page of a habit
 

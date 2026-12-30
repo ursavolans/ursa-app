@@ -51,6 +51,8 @@ import {
   removeFromYearPatch,
   statusOf,
 } from "~/lib/projects";
+import { dayDateLine } from "~/lib/format";
+import { todayPatch } from "~/lib/task-save";
 import { type BoardTask, cardDone, listCard } from "~/lib/today-board";
 
 export function ProjectScreen({ projectId }: { projectId: string }) {
@@ -101,6 +103,7 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
   const nowDay = today();
   const actions = useTodayActions(nowDay);
   const projects = useRecords("projects");
+  const taskRecords = useRecords("tasks");
   const cloud = useCloud(["projects", "tasks", "habits", "habitMarks", "spheres", "milestones"]);
   const { toggleFocus, removeFromYear } = useProjectActions();
   const setStatus = useProjectStatus();
@@ -193,6 +196,19 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
     if (pinned?.id === note.id) return void pin(null);
     if (pin(note.id))
       toast("Pinned to project", { action: { label: "Undo", run: () => void pin(was) } });
+  };
+  const moveTask = (taskId: string, day: Day) => {
+    const all = tasksQ.data ?? [];
+    const task = all.find((t) => t.id === taskId);
+    if (!task || task.date === day || !online()) return;
+    const { id, date, firstPlannedDate, carriedCount, order } = task;
+    taskRecords.save(todayPatch(task, all, day));
+    toast(day === nowDay ? "Added to Today" : `Moved to ${dayDateLine(day)}`, {
+      action: {
+        label: "Undo",
+        run: () => taskRecords.save({ id, date, firstPlannedDate, carriedCount, order }),
+      },
+    });
   };
   const openTask = (taskId: string, day: Day) => setSheet({ mode: "edit", taskId, day });
   const tabs: { value: ProjectTabName; label: string }[] = [
@@ -335,6 +351,7 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
               onPhoto={setViewer}
               onTask={(task) => openTask(task.id, (task.date as Day | null) || nowDay)}
               onToggleTask={actions.toggleDone}
+              onTaskDay={(task, day) => moveTask(task.id, day)}
               onStages={() => setStagesOpen(true)}
               onNewTask={() => {
                 if (!online()) return;
