@@ -1,6 +1,5 @@
-// Spheres visual layer of the Wave 1 themes (#543, #754, #758): the Stars constellation as a
-// pearl map in Frosted Light (tested with touch enabled so iOS Safari hit-retargeting is covered)
-// and an engraved chart in Celestial Atlas, plus the sphere list icons.
+// Spheres visual layer of the Wave 1 themes (#543, #754, #758): Compact Stars in both themes
+// (tested with touch enabled so iOS Safari hit-retargeting is covered), plus the sphere list icons.
 // WebKit, iPhone 390 width.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Page } from "playwright";
@@ -28,24 +27,6 @@ afterAll(async () => {
     await session?.close();
   }
 });
-
-/** How many elements of a constellation layer are displayed; the layers of the other theme are not. */
-async function shownCount(slot: string) {
-  return page.evaluate(
-    (s) =>
-      [...document.querySelectorAll(`[data-slot="stars"] [data-slot="${s}"]`)].filter((el) => {
-        const theme = el.closest("[data-theme-name]");
-        return !theme || getComputedStyle(theme).display !== "none";
-      }).length,
-    slot,
-  );
-}
-
-async function openStars() {
-  await tapHandle(page, copy.spheres.dash.showStars);
-  await waitPanel(page, true);
-  await page.locator('[data-slot="stars"][data-settled]').waitFor();
-}
 
 /** Sample rendered pixels inside a live clip while the wave is active and compare against hidden. */
 async function measureWavePixels(
@@ -371,7 +352,7 @@ test("Frosted list icons have no box", async () => {
   expect(shadow).toBe("none");
 });
 
-test("Celestial Atlas draws the engraved chart and seals in the list", async () => {
+test("Celestial Atlas draws Compact Stars and seals in the list", async () => {
   await pickTheme(page, copy.settings.themeAtlas);
   await page.goto(E2E_URL + "/spheres");
   await page.waitForLoadState("networkidle");
@@ -391,12 +372,12 @@ test("Celestial Atlas draws the engraved chart and seals in the list", async () 
   // Wave 2 (#778): brass-bezel seal frame
   expect(seal.bg.match(/linear-gradient/g)?.length).toBe(2);
   expect(seal.sh).toContain("inset");
-  await openStars();
-  expect(await shownCount("star-ticks")).toBe(2);
-  expect(await shownCount("star-ring")).toBe(3);
-  expect(await shownCount("star-outline")).toBe(1);
-  for (const slot of ["star-curve", "star-veil", "star-cool"])
-    expect(await shownCount(slot)).toBe(0);
+  await tapHandle(page, copy.spheres.dash.showStars);
+  await waitPanel(page, true);
+  await page.locator('[data-slot="compact-stars"]').waitFor();
+  expect((await page.locator('[data-slot="summary-grip"]').boundingBox())!.y).toBeCloseTo(330, 0);
+  expect(await page.locator('[data-slot="stars"]').count()).toBe(0);
+  expect(await page.locator(".pearl-point").count()).toBeGreaterThan(0);
   // Sphere screen: active tab carries brass inner rim, activity day circles are debossed
   await tapHandle(page, copy.spheres.dash.hideStars);
   await waitPanel(page, false);

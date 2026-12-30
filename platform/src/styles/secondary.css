@@ -199,6 +199,16 @@ html[data-timing] [data-slot="sec-scroll"] {
 [data-slot="notes-day"]:first-of-type h2 {
   margin-top: 0;
 }
+[data-skin="atlas"] [data-slot="notes-day"] h2::before,
+[data-skin="atlas"] [data-sec-page="ideas"] [data-slot="notes-day"] h2::before,
+[data-skin="atlas"] [data-slot="search-part"] h2::before {
+  content: var(--heading-star);
+  margin-right: var(--sp-4);
+  font-family: var(--font-display);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  color: var(--accent);
+}
 [data-slot="notes-day"] h2 time {
   font-family: var(--font);
   font-size: var(--fs-body);
@@ -261,6 +271,13 @@ html[data-timing] [data-slot="sec-scroll"] {
 [data-slot="search-field"]:focus {
   border-color: var(--field-on);
 }
+[data-skin="atlas"] [data-slot="search-field"] {
+  border-color: var(--search-edge);
+  box-shadow: var(--search-sh);
+}
+[data-skin="atlas"] [data-slot="search-field"]:focus {
+  border-color: var(--search-edge);
+}
 [data-slot="search-clear"] {
   position: absolute;
   inset: 0 0 0 auto;
@@ -310,6 +327,14 @@ html[data-timing] [data-slot="sec-scroll"] {
   font-size: var(--fs-input);
   font-weight: 400;
   line-height: var(--note-line);
+}
+[data-slot="search-hit"] mark {
+  padding: 0 1px;
+  border-radius: var(--mark-r);
+  background: var(--mark-bg);
+  box-shadow: var(--mark-lip);
+  color: var(--mark-ink);
+  font-weight: inherit;
 }
 [data-slot="search-hit"] :is(span, small) {
   font-size: var(--fs-ui);

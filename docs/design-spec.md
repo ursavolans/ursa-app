@@ -211,9 +211,9 @@ Rules: computed from task/habit `sphereIds`; every habit counts toward the balan
 - Initially select the sphere with the most active days. Break ties in list order, including a period with no activity. Keep activity, optional feelings and notes independent. A rating changes warmth only. Zero has its own ring. An unanswered rating has no warm mark. Notes and ratings belong to the sphere and period, with no carryover.
 - Follow the [shared panel rules](#35-pull-down-dashboards-and-sheets) for opening, closing, scrolling and restoring the list. The [design reference](design-reference.md#spheres) defines the open position for each theme.
 
-#### Compact Stars in Frosted Light
+#### Compact Stars
 
-The summary has two views within **one open panel position**. Opening it reveals the constellation beside the selected sphere's details and keeps the first part of the list visible. The expanded view uses that same space for the map and its labels. Neither view changes the panel height when the data changes.
+The summary has two views within **one open panel position**. Opening it reveals the constellation beside the selected sphere's details and keeps the first part of the list visible. The expanded view uses that same space for the map and its labels. Neither view changes the panel height when the data changes. Both themes use this structure (owner, 30 Dec).
 
 | Starting point and action | Result |
 | --- | --- |
@@ -233,10 +233,6 @@ Only direct star and constellation taps start [tap ripples](design-reference.md#
 - `Note` opens the period note sheet. `Save` keeps the edit; `Cancel` leaves the previous note intact. When a note is saved for the period, the detail-column button label changes from `Note` to `Notes` and reopens that period note (separate from `Menu → Notes`).
 - `Feeling` or the saved value opens the optional 0–10 scale. Tapping a number saves and closes it. Tapping the saved number again clears it. Return to the same details after closing any of these sheets. Keep the common [failed-save behavior](design-reference.md#loading-offline-and-failed-save).
 - Expose the full name, active days and selected state of each star. Provide an explicit expand/collapse button with its current state. Only visible controls participate in focus order. When targets overlap, use the nearest star centre. The decorative rings never intercept a tap.
-
-#### Stars in Celestial Atlas
-
-The activity hairline stays under the period. Opening Stars leaves the handle above the bottom bar. Tap a star or its name to select it. Show the selected name, active days, marks and period note below the map. The feeling question opens the inline scale. A repeated rating clears it.
 
 ## 6. Other screens and modules
 

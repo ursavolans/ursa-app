@@ -1,6 +1,5 @@
 /* Spheres (docs/design-reference.md, "Spheres"): the period and the activity hairline in the header, the
-   rows of the list, and the Stars summary. Frosted Light
-   draws the compact pearl map, Celestial Atlas as a star chart. Frame: main-screens.css. */
+   rows of the list, and the Compact Stars summary. Frame: main-screens.css. */
 
 /* Words and layers that belong to one theme */
 [data-skin="atlas"] [data-theme-name="frosted"],
@@ -191,16 +190,6 @@
 }
 
 /* ── Stars summary ──────────────────────────────────────────────────────── */
-[data-skin="atlas"] [data-main="spheres"] [data-slot="summary-box"] {
-  top: calc(var(--main-top) - var(--sph-over));
-  height: calc(var(--sph-over) + var(--span, 0px) + var(--under));
-  padding-top: var(--sph-over);
-}
-[data-skin="atlas"] [data-main="spheres"] [data-slot="summary-inner"] {
-  position: relative;
-  display: flex;
-  min-height: 100%;
-}
 [data-slot="sphere-dash"] {
   flex: 1;
   display: flex;
@@ -560,7 +549,7 @@
   container-type: inline-size;
   --c-lit: color-mix(in srgb, var(--c) 72%, var(--ink));
 }
-:root:not([data-skin="atlas"]) [data-main="spheres"] [data-slot="summary-inner"] {
+[data-main="spheres"] [data-slot="summary-inner"] {
   padding-top: var(--pearl-inset);
 }
 .pearl-field,
@@ -904,11 +893,11 @@
   }
 }
 
-:root:not([data-skin="atlas"]) [data-main="spheres"] {
+[data-main="spheres"] {
   --grip-box: var(--pearl-handle);
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-skin="atlas"]) [data-slot="sphere-range"] span {
+  [data-slot="sphere-range"] span {
     animation: pearl-show var(--pearl-date) both;
   }
 }

@@ -127,7 +127,7 @@ function DayCell({
       style={style}
       onClick={onOpen}
     >
-      <span>
+      <span style={{ ["--v" as string]: `${level * 100}%` }}>
         <i style={{ scale: `1 ${level}` }} />
         <b>{Number(day.slice(8))}</b>
       </span>

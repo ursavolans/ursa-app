@@ -117,6 +117,8 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 29 Dec | Photo of the day — “not as a sheet, but opening softly in the middle of the screen” (owner, translated); see [Photo of the day](#photo-of-the-day). |
 | 29 Dec | Celestial Atlas, materials and shell — owner's material decisions for struck brass (`+` with engraved inner ring and primary button), top-lit paper with fine grain, ink controls with brass switch knob, thin-framed Menu tiles, polished brass sheet rim, 2 px brass dock underline, smooth chips, engraved 2 px dividers, ink secondary buttons, wide warm Bear foil glint, golden Bear star halos, and slow golden wing shimmer on the Swift; no sideways shadows. See [Colors](#colors), [Materials](#materials), [Motion](#motion) and [Menu](#menu). |
 | 29 Dec | Celestial Atlas, main screens, instruments and spheres — owner's material decisions for diffuse golden star glow on Spheres constellation; sculpted task checkboxes (debossed open ring, embossed brass done dot) while keeping habit checkboxes and week dots flat; coined brass selected day and thin gold unselected-today ring in the Today day strip; thin-framed project cards, flat summary progress dots and coined brass stage marks; matte inline timer pill, light brass rim on the floating timer panel and plain timer icons; brass-rimmed deep-face dial with matte sphere arcs and crisp sphere stars in the day summary; brass-rimmed Projects sextant with beveled gold arc and brass rivet pointer/axis; thin Timeline line, light nodes and golden-halo `Now` star; brass-bezel sphere seals, flat activity hairline and framed period switcher; and italic vision with left gold bar, brass-rimmed active tabs and debossed active day circles on the sphere screen (and vision/tabs on the project screen). See [Today](#today), [Projects](#projects), [Spheres](#spheres), [Sphere screen](#sphere-screen), [Project screen](#project-screen) and [Floating timer](#floating-timer). |
+| 29 Dec | Celestial Atlas, habits, secondary screens and sheets — owner's material decisions for a flat year heatmap, deep debossed month day circles and a crisp bright rim on a partial level fill; gold stars before date and month headings and a plain ink `Remember this?` card; a brass-framed search field, gold stars before search sections and filled match highlighting in both themes; an engraved line on shopping category headings, a muted Bought list and a text-only Wishlist promote; a brass-rimmed monthly subscription summary, an outlined Trial badge and a golden upcoming renewal; a thin-bordered Quick add field, a hint with a left gold bar and golden secondary destinations; a plain ink Inbox card, a golden `+ Today` and a plain text Today label; brass-rimmed settings groups, a golden outline on the selected theme and light chevrons; a peach border on the offline notice and danger zones, a peach left stripe on a save error and an ink undo toast; a thin-bordered sphere action menu; a color-selection ring in the sphere or habit color; matte habit weekday toggles, an ink numeric goal and a debossed stepper; ink repeat interval fields, gold-bordered selected repeat weekdays, plain upcoming dates, golden series date text, ink scope cards and simple chevrons. See [Habit page](#habit-page), [Notes](#notes), [Idea catcher](#idea-catcher), [Search](#search), [Shopping](#shopping), [Subscriptions](#subscriptions), [Quick add](#quick-add), [Inbox](#inbox), [Settings](#settings) and [Bottom sheet and controls](#bottom-sheet-and-controls). |
+| 30 Dec | Spheres, both themes — the constellation and the sphere screen follow the Frosted Light structure: Compact Stars with the list in view, and the same sphere page. Celestial Atlas keeps its own materials (owner). See [Compact Stars](#compact-stars) and [Sphere screen](#sphere-screen). |
 
 ## How to read the tables
 
@@ -133,7 +135,7 @@ The panel (the sheet with the list) starts at a **different height on each scree
 | --- | --- | --- | --- | --- |
 | Today | F 190 · A 224 | day circles | F 19 · A 15 | F 386 on an empty day, 419 with one sphere, 447 with two, 475 with three or more · A 352, 388, 419, 450 |
 | Projects | 120 | row of years | F 36 · A 26 | F 343 · A 431 |
-| Spheres | 98 | F title and period · A activity hairline | F open sky · A 8 | F 330, see [Compact Stars](#compact-stars) · A 738, bottom bar top minus the 42 px handle zone |
+| Spheres | 98 | F title and period · A activity hairline | F open sky · A 8 | 330, see [Compact Stars](#compact-stars) |
 | Menu | no panel: tiles lie on the sky (owner, 24 Dec) | — | — | — |
 
 - The panel top is a fixed number per screen and theme. In Frosted Light the summary remains visible outside both rounded corners throughout the pull. The shading on Today, Projects and Spheres follows the arc through the full radius, even at full extension. No horizontal seam crosses the exposed corners.
@@ -353,13 +355,13 @@ Fills are in [Colors](#colors). A top line is the first 1 px of the part itself,
 | `↓ Now` | `rgba(48,72,104,.94)`, frame `rgba(240,249,255,.36)`, `0 4 14 rgba(12,24,44,.32)` | `#283d51`, frame `#ffdfb062`, `0 2 10 #030e1e88` |
 | Star of "Now" | glow 7 px `rgba(255,214,166,.88)` | warm three-layer golden halo (`#fff1bd`, `#ffbd55`, `#ffa539`; owner, 29 Dec) |
 | Bottom sheet | outside `0 −3 14 rgba(37,50,82,.19)` and `0 −16 42 rgba(45,70,104,.34)`. Inside top line `rgba(245,248,255,.38)`, light bevel `0 6 7 −6 rgba(202,235,255,.36)`, dark line `0 10 9 −8 rgba(37,50,82,.24)` (owner, 26 Dec), screen behind `rgba(6,14,28,.54)` | polished brass rim fading down the sides (`#ffe1a6`, `#c39554` at 8 px, `#f0d6a266` at 40 px), inner top glow `0 3 6 −4 #ffda95`, outside `0 −14 44 #040c187a`; brass handle `#ffebbf` to `#b88b54`; screen behind the same (owner, 29 Dec) |
-| Toast | `0 12 30 rgba(4,12,24,.45)`, top line `rgba(246,252,255,.22)` | same |
+| Toast | `0 12 30 rgba(4,12,24,.45)`, top line `rgba(246,252,255,.22)` | ink fill `#22364a`, frame `#f0d6a255` (owner, 29 Dec) |
 | Active tab | glow 12 px `rgba(176,220,252,.55)` | 2 px brass bar (`#ffebbf` upper half, `#bd894a` lower half, r 2), shadow `0 1 2 #030c18`, no text glow (owner, 29 Dec) |
 | Text over the picture | Today header `0 2 10 rgba(20,36,60,.36)`, the years of Projects also `0 1 3 rgba(20,36,60,.50)` (owner, 26 Dec), list `0 1 4 rgba(18,34,56,.34)`; titles of Projects and Spheres `0 2 12 rgba(24,40,66,.26)` | titles of Projects and Spheres `0 1 8 rgba(8,18,34,.45)` |
 
 **Reduce Transparency:** light, Cloud Shadow, blur, sheen, pearl edge and bent edge go; the tiles of Menu are plain dark cards; the Frosted panel is solid `#385174`, cards on Projects `#425e84`, "+" `#eaf4fc`. **Reduce Motion:** light, glass and grain stay, Cloud Shadow stops.
 
-Instruments of the summaries are described with their screens: bar of light and dial on [Today](#today), halo and sextant on [Projects](#projects), [Compact Stars](#compact-stars) and star chart on [Spheres](#spheres).
+Instruments of the summaries are described with their screens: bar of light and dial on [Today](#today), halo and sextant on [Projects](#projects), [Compact Stars](#compact-stars) on [Spheres](#spheres).
 
 ## Other phone sizes
 
@@ -724,7 +726,7 @@ Takes the place of the photo everywhere: on a card and at the head of the projec
 
 ### Spheres
 
-The Stars summary shows active days and an optional feeling for each sphere. The title and period stay above the list. The handle reveals [Compact Stars](#compact-stars) on the water in Frosted Light and a [full-screen star chart](#celestial-atlas-stars) in Celestial Atlas. Both use the shared [panel motion](#motion) and the [same activity and period rules](design-spec.md#stars-and-the-selected-period).
+The Stars summary shows active days and an optional feeling for each sphere. The title and period stay above the list. The handle reveals [Compact Stars](#compact-stars) in both themes. Both use the shared [panel motion](#motion) and the [same activity and period rules](design-spec.md#stars-and-the-selected-period).
 
 **Header and list**
 
@@ -754,7 +756,7 @@ The Stars summary shows active days and an optional feeling for each sphere. The
 
 #### Compact Stars
 
-**Frosted Light.** A compact summary leaves room for the list. A tap can give the entire summary area to the constellation. The panel has two stops, closed and open. The map has a distinct pearl edge, fine four-point stars, one persistent pictogram and tap ripples. The [interaction table](design-spec.md#compact-stars-in-frosted-light) defines what each tap does.
+A compact summary leaves room for the list. A tap can give the entire summary area to the constellation. The panel has two stops, closed and open. Frosted Light draws the map on the water, with a pearl edge, fine four-point stars, one persistent pictogram and tap ripples. Celestial Atlas uses the same structure, distances and taps, drawn on chart paper with brass lines, crisp stars and the diffuse golden feeling glow (owner, 30 Dec). The [interaction table](design-spec.md#compact-stars) defines what each tap does.
 
 **Review frame.** Coordinates use the [standard origin](#how-to-read-the-tables). In a 390 × 844 device frame with a 50 top status inset and a 28 bottom home-indicator inset (92 dock total), panel tops of 98 and 330 land at screen y 148 and 380, leaving 324 between the list start (y 378) and the dock (y 702). Status and home-indicator insets belong to the device.
 
@@ -807,76 +809,6 @@ One tap has one source. Replace the previous wave immediately. Both crests sit a
 
 At 390 px, use synthetic data. With one active day in seven, a star sits at r 27.43. With six it sits at r 49.57. With seven it sits exactly on the inner ring. Check both views at these distances and with all spheres quiet. At full activity the top and bottom icons must clear the labels. Compare the panel at both stops and halfway, with short and long lists. A quick second tap must leave one icon and two resting circles after the wave settles.
 
-#### Celestial Atlas Stars
-
-The open summary fills the space down to the handle above the bottom bar. The activity hairline stays visible.
-
-| Place | Text |
-| --- | --- |
-| Line above the list | `6 active spheres`, `Personal context` |
-| Legend | `Distance · active days`, `Warm glow · your feeling` |
-| Active days | `5 active days`, `1 active day`, `No days logged` |
-| Period without a note | `+ Add a note`; without active days `No records yet this week.`, `No records yet this month.` (owner, 24 Dec) |
-| Feeling, not rated | `How did it feel? ⌄` and `Optional · never carried forward`; unfolded `Optional · this week only` |
-| Feeling, rated | `Felt 9/10 ⌃` and `Tap 9 again to clear` |
-
-| Element | Celestial Atlas |
-| --- | --- |
-| Lies on | chart paper, padding 4 / 20 / 10 |
-| Map | x 20, y 102, 350 wide; as tall as the space left, at most 316 |
-| Legend | 11.5/15.5, left caption color, right the color of feeling. Share free space equally above and below. Position at y 445 with the scale, y 472 without |
-| Selected sphere | in a frame 1 px `#e6cb9938`, r 12, padding 14 / 15 / 13, fill `rgba(24,41,58,.92)` to `rgba(16,30,44,.94)`; y 495, y 550 |
-| Name, active days | Georgia 21/24 |
-| Days of the week | letter 11, bar 40 × 2.5 |
-| Note of the period | Georgia italic 14.5/20 |
-| Feeling | rule above; question 13/17.5 w500 in the color of feeling, hint 11.5 caption color on the right |
-| Scale | eleven stops 27 × 27, digit 12.5; chosen: filled with the color of feeling, digit w600 `#152438`, glow 14; chosen 0: ring 1.5 with a glow 8, no fill |
-| Ends of the scale | 10.5, caption color |
-
-**The map.** Field 350 × 292, centre (175, 146). Follow the [shared directions and active-day scale](design-spec.md#stars-and-the-selected-period). With six spheres the directions are 60° apart. From no active days to all eligible days the radius runs from 24 to 98. Names stand on r 124 in Georgia 12.5, secondary text. The selected name is w500, `#f2cd8c`.
-
-| Part | Drawing |
-| --- | --- |
-| Shape through the stars | straight lines 1.05 `rgba(242,205,140,.42)`, fill `.06` |
-| Around it | rings r 34, 66 (dashed 2 / 4) and 98, `#e6cb99` at 13, 13 and 24 %; 36 ticks on the outer ring; one ray per sphere at 14 % |
-| Star | crisp star of four rays, 6.8 `#dbe9f8`; selected 8.2; rated `#ffe4b0` |
-| Feeling | r 16 to 32, strength 42 to 95 %: `#f5cf8b` at 76 %, `#e8b86a` at 26 % at 52 %, gone |
-| Rated 0 | ring r 10.5, 1.5 px `#f2cd8c` on `#101b2b` |
-| Not rated | no glow |
-| Selected | ring r 15.5, 1.1 px `#faf0e0` at 85 % |
-
-**States**
-
-| State | Look |
-| --- | --- |
-| Quiet week | every star on r 24, the hairline is one line, the detail reads `No days logged` and `No records yet this week.` |
-| Sphere without a rating | the question is folded into one row; the map keeps the free space |
-| Sphere rated 0 | a ring, clearly different from a sphere that is not rated |
-| Month | letters give way to dates in the days of the selected sphere (the same marks in rows of seven; owner, 24 Dec) |
-| Current period | `›` cannot be used |
-| No spheres at all | [First run](#first-run) |
-
-**Taps and gestures**
-
-| Action | Result |
-| --- | --- |
-| Handle: pull or tap | the summary opens and closes |
-| `‹`, `›` | the previous or next period; a tap on the range switches week and month |
-| Row | the [sphere screen](#sphere-screen) |
-| `···` | the [menu of the sphere](#menu-of-a-sphere) |
-| `+ New sphere` | the [sphere form](#sphere-form) |
-| Star or its name | selects the sphere |
-| Question | unfolds the scale |
-| Number | saves at once; the same number again clears the rating |
-
-**Motion.** The panel follows [Motion](#motion).
-
-| Movement | Value |
-| --- | --- |
-| Hairline | 260 ms |
-| Stars | glide to a new place when the period changes, 320 ms, the easing of the panel (owner, 24 Dec) |
-| Reduce Motion | the panel, hairline and stars change at once |
-
 ### Menu of a sphere
 
 A floating card at the bottom, opened by `···` of a row in the list. The screen behind it is darkened. It is not the [small menu](#bottom-sheet-and-controls).
@@ -884,7 +816,7 @@ A floating card at the bottom, opened by `···` of a row in the list. The scre
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
 | Card | 366 × 246, x 12, 14 above the screen edge, over the bottom bar; r 20; padding 12 / 14 / 10 | same |
-| Fill, frame | opaque `#324a6d`, 1 px `rgba(240,249,255,.30)` | opaque `#18293b`, 1 px `#f0d6a255` |
+| Fill, frame | opaque `#324a6d`, 1 px `rgba(240,249,255,.30)` | opaque `#18293b`, 1 px `#f0d6a255` (owner, 29 Dec) |
 | Shadow | `0 18 42 rgba(0,0,0,.48)` | same |
 | Backdrop | `rgba(6,14,26,.54)` | same |
 | Head | 41 tall: name of the sphere 16/21.6 w500, `✕` 28 × 28 at x 331; rule 1 px `rgba(230,242,255,.14)`, 4 below it to the first row | name Georgia 16 w400 |
@@ -1579,7 +1511,7 @@ Opened by a tap on the title of a task anywhere, by `Edit` in Inbox, and by `+ A
 | --- | --- |
 | Presets | rows 49 tall, 16: `No repeat`, `Every day`, `Every Saturday`, `Every month · day 19`, `Every year · 19 Dec`, `Custom ›`; they follow the date of the task. The chosen one is in the accent color with a check |
 | Custom, interval | `‹ Presets` 44 tall; `Every`, number field 75 × 44, unit field: `days`, `weeks`, `months`, `years` |
-| `Repeat on` | weeks only: seven buttons 47 × 40, gap 4, `Mo` to `Su`; at least one stays chosen. Months: `Day of month` with a number field |
+| `Repeat on` | weeks only: seven buttons 47 × 40, gap 4, `Mo` to `Su`; at least one stays chosen. Months: `Day of month` with a number field. A interval fields stay ink; a chosen weekday is ink `#374f63` with a gold frame `#f2cd8c` and text `#ffdf9f`; upcoming dates stay plain text (owner, 29 Dec) |
 | `Ends` | segmented `Never`, `On date`, `After`; below it `Until` with a date field, or `After`, number field, `occurrences` |
 | `Upcoming dates` | at the bottom, above a rule: the next three dates in the accent color, 15. Otherwise one line: `One-time task`, `Check the interval and end date.`, `No dates before the end.`; with the last two `Apply` cannot be used |
 
@@ -1591,7 +1523,7 @@ Opened by a tap on the title of a task anywhere, by `Edit` in Inbox, and by `+ A
 | --- | --- |
 | Title | `Save changes` or `Move to Inbox`, as a sheet title |
 | What changes | 15/21: `Plan a family walk`; a moved day in the accent color `Sat 19 Dec → Sun 20 Dec`; for Inbox `Plan a family walk · Sat 19 Dec` |
-| Two choices | cards at least 80 tall, gap 9, padding 16: title 16.5, line 14 below it, chevron on the right |
+| Two choices | cards at least 80 tall, gap 9, padding 16: title 16.5, line 14 below it, chevron on the right; A ink cards with a thin frame and a simple chevron; a moved series date is golden text (owner, 29 Dec) |
 | `Only this time` | `Next walk · Sat 26 Dec`: this day becomes a task of its own, the series goes on |
 | `This and future` | `Next walk · Sun 27 Dec`; for Inbox `End the series. Keep one undated task.` |
 | `Back to task` | 44 tall, centred, accent color: returns to the sheet with the changes |
@@ -1656,7 +1588,7 @@ A sheet over the current screen, opened with `From Inbox ›` at the end of the 
 - Empty: `No open tasks` 16 and below it `What you save with + lands here.` 13, in the middle of the list (second line: owner, 24 Dec).
 - The message in the footer stays until the next action (owner, 24 Dec).
 
-**Look.** Sheet, card and buttons as in [Materials](#materials): the open row is a card of the panel. Titles of tasks are main text, chevrons caption color, headings, `Today`, `Undo` and `View Today →` accent.
+**Look.** Sheet, card and buttons as in [Materials](#materials): the open row is a card of the panel. Titles of tasks are main text, chevrons caption color, headings, `Today`, `Undo` and `View Today →` accent. In Celestial Atlas the open row is plain ink `#142637` with a thin frame `#e6cb9938`; `+ Today` is golden (`#ffda91` on `#f2cd8c20`, frame `#f2cd8c70`); `Today` stays plain text (owner, 29 Dec).
 
 **Motion.** A row opens and closes in 180 ms; a finished task leaves in 180 ms and the list closes up (owner, 24 Dec). With Reduce Motion both happen at once.
 
@@ -1692,7 +1624,7 @@ Opened with `+` of the bottom bar on every screen; closes back to the same scree
 - Closing without saving keeps the text until the next opening.
 - A tap on `+` inside a project does the same. A task for the project is added with its own `+ Add task`.
 
-**Look.** The main place has the fill of the primary button, the others are main text without a fill. The field is the common field; the switch as in [Controls](#bottom-sheet-and-controls).
+**Look.** The main place has the fill of the primary button, the others are main text without a fill. The field is the common field; the switch as in [Controls](#bottom-sheet-and-controls). In Celestial Atlas the field keeps a thin kant `#e6cb9948`; the hint has a 2 px left gold bar `#d5aa62`; the secondary places are golden `#f2cd8c` (owner, 29 Dec).
 
 ### Floating timer
 
@@ -1835,7 +1767,7 @@ All day notes in one list, opened from Menu. Reading and editing only: a new not
 | No notes at all | `No notes yet` 16 and below it `Save one with +, or on Today.` 13 in the middle of the panel (owner, 24 Dec) |
 
 - A note is shown in full with its line breaks. A tap opens the [note editor](#note-editor); after it the list stays at the same place.
-- Names of days are in the accent color, dates and times in secondary text, notes in main text. Background, panel and fades are those of the [calendar](#calendar) (owner, 24 Dec).
+- Names of days are in the accent color, dates and times in secondary text, notes in main text. Background, panel and fades are those of the [calendar](#calendar) (owner, 24 Dec). In Celestial Atlas a gold star `✦` stands before each day heading; the time of a note stays plain text (owner, 29 Dec).
 - On narrow phones only the text column gets narrower.
 
 ### Idea catcher
@@ -1880,7 +1812,7 @@ Everything that is not a task yet: an idea is written down in a second and waits
 - Toasts: `Idea updated`, `Idea deleted` with `Undo`, then `Restored` (proposed). A pull down keeps the changes as a draft, as in the task sheet.
 - The sheet opens without the keyboard.
 
-**Look.** Names of months are in the accent color, years and days in secondary text, ideas in main text. Background, panel and fades are those of the [notes](#notes), the sheet that of the note editor.
+**Look.** Names of months are in the accent color, years and days in secondary text, ideas in main text. Background, panel and fades are those of the [notes](#notes), the sheet that of the note editor. In Celestial Atlas a gold star `✦` stands before each month heading and before `Remember this?`; that card is plain ink with a thin frame (owner, 29 Dec).
 
 **Motion.** `Grown` opens and closes in 180 ms; with Reduce Motion at once.
 
@@ -1892,7 +1824,7 @@ Fast checklist for buying now and slow wants for later (owner, 2 Dec, 16 Dec, 29
 
 - **`Buy now`:** inline quick-add field with `+` button; compact action bar (`Paste list`, `+ Item with details`); unchecked items grouped by free-form store section (`General` when mixed with named sections, no heading when all ungrouped), each row with the circular checkbox of [Today](#today); checked items move under dimmed `Bought · N` at the bottom with `Clear bought` and `Undo` (owner, 29 Dec).
 - **`Paste list` sheet:** Markdown textarea where `#`/`##`/`###`, `**Heading**`, and `Heading:` lines become store sections and bullet, numbered, or checkbox lines become `Buy now` items in one step, with a live item and section count preview.
-- **`Wishlist`:** horizontal category filter chips (`All`, `Home`, `Stationery`, `Clothes`, `Craft`, `Books`, `Courses`, `Joy`), `+ Wish`, items grouped by category showing optional small thumbnail (tapping opens the photo full-screen), link host, and note, clickable link icon, and one-tap `→ Buy now` with `Undo`.
+- **`Wishlist`:** horizontal category filter chips (`All`, `Home`, `Stationery`, `Clothes`, `Craft`, `Books`, `Courses`, `Joy`), `+ Wish`, items grouped by category showing optional small thumbnail (tapping opens the photo full-screen), link host, and note, clickable link icon, and one-tap `→ Buy now` with `Undo`. In Celestial Atlas a category heading carries an engraved line `#e6cb9966` with lip `#071525`; `Bought` is a muted list in `#b5c3cf`; `→ Buy now` is a text button without a fill (owner, 29 Dec).
 - **Item sheet:** `Cancel`, title (`New item` / `New wish` / `Edit item`), `Save`; fields for name, list switch (`Buy now | Wishlist`), free-form section with chips of existing sections (for `Buy now`) or category chips (for `Wishlist`), optional small photo (`Choose photo`, `Replace`, `Remove`), link (with `Open <host> ↗`), and note; edit mode includes `→ Buy now` (on `Wishlist`) and `Delete item` with `Undo`.
 
 ### Subscriptions
@@ -1901,7 +1833,7 @@ Compact recurring service and trial monitor (owner, 29 Dec 2026). Opened from Me
 
 **Structure, top to bottom (proposed):** Back, title `Subscriptions`, and Search in one line · panel: top `Monthly average` summary card showing normalized active spend separately per currency without exchange rates (e.g. `€20 · $20`) and counts (`N active · M trial · K paused`) · `Upcoming` heading with `+ Subscription` beside it · rows sorted by nearest renewal date · folded `Paused · N` section at the bottom · bottom bar with `Menu` active.
 
-- **Row:** service name with distinct `Trial` pill badge for active trials; countdown (`Renews today`, `Ends in 2 days`, or date), exact date when relative, and payment method / note snippet underneath; price and cycle (`/ mo`, `/ yr`, `/ wk`) aligned right in tabular numerals.
+- **Row:** service name with distinct `Trial` pill badge for active trials; countdown (`Renews today`, `Ends in 2 days`, or date), exact date when relative, and payment method / note snippet underneath; price and cycle (`/ mo`, `/ yr`, `/ wk`) aligned right in tabular numerals. In Celestial Atlas the monthly summary has a brass rim `#ffe8b3` / `#c39456` / `#82694588`; `Trial` is an outline `#f2cd8c88` with text `#ffdd9e`; an upcoming renewal is golden `#ffdc99` with a line `#d5ad6a88` (owner, 29 Dec).
 - **Edit sheet:** `Cancel`, `New subscription` / `Edit subscription`, `Save`; fields for service name, price, currency (with quick chips `EUR`, `USD`, `GBP`, `RUB`), billing cycle (`Monthly | Yearly | Weekly`), next renewal date, status (`Active | Trial | Paused`), Today reminder lead days (default `3`, quick chips `Off`, `1d`, `3d`, `7d`, `14d` plus numeric input `0–30`), optional payment method, manage link (with `Open <host> ↗`), and note. Edit mode includes `Mark renewed` (advances renewal by one cycle and promotes `Trial` to `Active`, with `Undo`) and `Delete subscription` with `Undo`.
 - **On Today:** when any active or trial subscription with `remindDays > 0` falls within its reminder window (or is overdue on today), a quiet `Renewals` block appears above the day's tasks (`All` filter, non-Timeline); tapping a row opens the subscription sheet over Today.
 
@@ -1914,10 +1846,10 @@ One field over tasks, habits, projects, ideas, shopping items, subscriptions and
 | Element | Geometry |
 | --- | --- |
 | Back | as in [Notes](#notes) |
-| Field | from x 70 to x 370, 44 tall, text 16, frame of a field that takes the caret by itself; `✕` 16 in 44 × 44 at its right edge while there is text |
+| Field | from x 70 to x 370, 44 tall, text 16, frame of a field that takes the caret by itself; `✕` 16 in 44 × 44 at its right edge while there is text; A brass frame `#f2cd8c` (owner, 29 Dec) |
 | Panel | top 68; the results start 22 below it |
 | Section | name 19/24 in the accent color, 24 between sections |
-| Result | name 16/23; under it the part of the text with the match and the caption, 13/20 in secondary text; at most two lines each; 12 above and below, rule 1 px between results |
+| Result | name 16/23; under it the part of the text with the match and the caption, 13/20 in secondary text; at most two lines each; 12 above and below, rule 1 px between results. The match is a `<mark>`: F fill of the progress color, A fill `#e6bb6840`, text `#fff1d2`, r 3, lip `inset 0 −1 #efc78399` (owner, 29 Dec) |
 | `Show all 12` | 14, accent color, 44 tall; after five results, six are shown in full |
 
 | Place | Text |
@@ -1928,7 +1860,7 @@ One field over tasks, habits, projects, ideas, shopping items, subscriptions and
 | No results | `Nothing found` 16 and below it `Try another word or fewer words.` 13 |
 
 - The keyboard opens with the screen. A new opening from Menu is empty; `Back` from a result returns to the same place.
-- Background, panel and fades are those of the [notes](#notes).
+- Background, panel and fades are those of the [notes](#notes). In Celestial Atlas the field has a brass frame `#f2cd8c`; a gold star `✦` stands before each section heading (owner, 29 Dec).
 
 ### Note editor
 
@@ -2057,7 +1989,8 @@ A sheet for a new habit and for an existing one, opened by `+` and by `Edit habi
 | `Track`, `Part of day` | segmented controls 350 × 40, three and four equal parts |
 | Goal | 10 below `Track`, 44 tall: `At least / At most` 139 wide, number 74 wide in the middle of its field, then the unit field or `min a day` 15; gap 8 |
 | Explanation | 13/17.5, caption color, 8 below its control |
-| Days | seven circles 42, spread over the width; letters 14, chosen w600 |
+| Days | seven circles 42, spread over the width; letters 14, chosen w600; A chosen day matte `#f2cd8c` with ink `#162235` (owner, 29 Dec) |
+| Goal number | ink field of the theme; A keeps the ink fill, without a gold focus frame (owner, 29 Dec) |
 | Spheres | chips 34 tall, gap 8; `All 7 ›` on the right of the label, as in the task sheet (owner, 24 Dec) |
 | `Project` | row 48 tall under a rule, 14 below the chips; text 15, value on the right |
 | `In Today` | card of the theme, padding 2 × 12, with the row of the habit as on Today |
@@ -2068,7 +2001,7 @@ A sheet for a new habit and for an existing one, opened by `+` and by `Edit habi
 | --- | --- |
 | Icons | twelve, six in a row, 44 tall, gap 4, glyph 24; the chosen one in the habit color on the same color at 22 % |
 | `All icons ›` | row 40 tall, 14, accent color; opens the full set by groups in place (owner, 24 Dec) |
-| Colors | the ten colors of the palette in one row: circle 24, touch area 33 × 44; the chosen one with a ring 2, 2.5 outside (owner, 24 Dec; the layout has six) |
+| Colors | the ten colors of the palette in one row: circle 24, touch area 33 × 44; the chosen one with a ring 2, 2.5 outside (owner, 24 Dec; the layout has six); A ring in the sphere or habit color (owner, 29 Dec) |
 
 **Labels**
 
@@ -2178,8 +2111,9 @@ The softened color keeps the number readable: at least 4.9 : 1 on each of the te
 | --- | --- | --- |
 | Behind the header | sky, warm pool and beam; no landscape, no Cloud Shadow | night paper; no engraving, no grain |
 | Panel | glass body, grain, sheen, pearl edge, two shadows to the left | paper, grain, brass edge, shadow |
-| Day circles | flat, top line `rgba(246,252,255,.22)` | pressed in: inner `0 1 2 rgba(5,12,22,.38)` |
-| Year cells, level inside a day | flat, no edge | same |
+| Day circles | flat, top line `rgba(246,252,255,.22)` | deep deboss: inner `0 3 5 #050c1699`, lip `0 1 #fff3d64d` (owner, 29 Dec) |
+| Year cells | flat, no edge | same, flat (owner, 29 Dec) |
+| Level inside a day | fill from below at 50 % of the habit color | the same fill with a crisp 1.5 px rim of the habit color (owner, 29 Dec) |
 | Icon tile | flat, no frame | pressed in: inner `0 2 5 rgba(5,12,22,.45)`, frame |
 
 **Taps**
@@ -2197,7 +2131,7 @@ The softened color keeps the number readable: at least 4.9 : 1 on each of the te
 | Element | Geometry |
 | --- | --- |
 | Sheet | F 241, A 242 tall for a count or a time; 158.5 for yes/no (owner, 24 Dec); handle, title 22/26 at 29 below its top, caption 13/17.5 |
-| Stepper (count, time) | two circles 48 × 48 with signs 20, 18 to the value; value and goal `4 / 6`, F Manrope 30 w300, A Baskerville 30; block centred, 14 below the caption |
+| Stepper (count, time) | two circles 48 × 48 with signs 20, 18 to the value; value and goal `4 / 6`, F Manrope 30 w300, A Baskerville 30; block centred, 14 below the caption; A debossed `inset 0 3 4 #020e1dca`, lip `0 1 #ffe4ab44` (owner, 29 Dec) |
 | Unit | 12, 2 below the stepper: `glasses`; for a limit `at most 2 cups` (owner, 24 Dec) |
 | `Done`, `Not done` (yes/no) | two buttons in a row, 171 × 44, gap 8, text 15; w600 when chosen. `Done` takes the habit color; `Not done` takes the neutral fill of a chosen segment: F `rgba(242,250,255,.22)`, A `#263b50` with frame `#e6cc9d42` (owner, 24 Dec) |
 | `Done` that closes the sheet (count, time only) | primary button, full width, 44 tall, 16 below |
@@ -2266,9 +2200,9 @@ A sheet over Menu, opened with the gear. A choice works at once, there is nothin
 | Sheet | from y 104 to the bottom edge, 740 tall in all its pages; only the content scrolls |
 | Header | 52 tall: title in the middle as in the [task sheet](#task-sheet), `Done` 15 w600 in the accent color on the right, rule below; in a page also `‹ Back` 15 on the left |
 | Heading of a group | F 17/22 w500 · A Georgia 18/22 in the accent color; 24 above (18 under the header), 10 below; indented 4 |
-| Block | card 350 wide, r F 18 · A 10, side padding 14 |
-| Row | 54 tall, text 16/20; value 13 in secondary text and a chevron 15 at the right; a rule between rows |
-| `Theme` | 98 tall: the name, 10 below it a common segmented control 40 tall over the full width (owner, 24 Dec) |
+| Block | card 350 wide, r F 18 · A 10, side padding 14; A brass rim `#d4ad70a6`, inner `0 1 #ffe4ad55`, shadow `0 2 5 #06142680` (owner, 29 Dec) |
+| Row | 54 tall, text 16/20; value 13 in secondary text and a chevron 15 at the right; a rule between rows; A chevron `#b5c5d5` (owner, 29 Dec) |
+| `Theme` | 98 tall: the name, 10 below it a common segmented control 40 tall over the full width (owner, 24 Dec); A selected theme: gold outline `#edc37f`, text `#ffe1a7` (owner, 29 Dec) |
 | `Moving light` | 60 tall: name 16/20, caption 13/16, switch at the right (owner, 24 Dec) |
 | `Sign out` | text 15 in the accent color in the middle, 44 tall, 22 below the last block (owner, 24 Dec) |
 
@@ -2335,7 +2269,7 @@ Which AI agents may work with the records, opened from Settings.
 | --- | --- |
 | Back, title, panel | as in [Notes](#notes): circle x 14, y 6; title x 70, 32/38; panel top 68 (owner, 24 Dec) |
 | Heading of a group | as in [Settings](#settings), 22 below the panel top and 24 below a card; number of agents 12 at the right |
-| Card | dark card 350 wide, r F 18 · A 10, padding 15 |
+| Card | dark card 350 wide, r F 18 · A 10, padding 15; A brass rim as in [Settings](#settings) (owner, 29 Dec) |
 | Row of an agent | 66 tall; name 15/19, F w500 · A Georgia; beside it the access pill 21 tall, 11 w500; 4 below `Last used today, 18:15` 12.5/16; chevron at the right |
 | Pill | `Read & write` in the progress color with a frame of it; `Read only` in secondary text |
 | Text of the guide | 13/19, secondary |
@@ -2380,12 +2314,12 @@ Opened from Settings: a copy of all records in a file, and erasing.
 | Element | Geometry |
 | --- | --- |
 | Back, title, panel, headings | as in [Agents](#agents); heading of `Danger zone` in the attention color |
-| Card | dark card 350 wide, r F 18 · A 10, padding 15 |
+| Card | dark card 350 wide, r F 18 · A 10, padding 15; A brass rim as in [Settings](#settings) (owner, 29 Dec) |
 | First line | 12.5/18: `Cloud synced` w500 in the progress color with a dot 7, at the right `Last backup: 14 Dec, 20:10`; on narrow phones the second part goes to the next line |
 | Number | `412` F 26/30 w300 · A Baskerville 28/30, `records` 15 beside it; 8 below the first line |
 | Text | 13/19, secondary |
 | Buttons | 44 tall over the width of the card, gap 8, 14 below the text; the first is the primary button |
-| `Danger zone` | no fill, frame 1 px of the attention color; text 13/19, one dangerous button |
+| `Danger zone` | no fill, frame 1 px of the attention color; text 13/19, one dangerous button; A peach frame `#f0a98499` (owner, 29 Dec) |
 
 | Place | Text |
 | --- | --- |
@@ -2478,9 +2412,9 @@ Common states of every screen. There was no mockup for them; they were drawn ane
 | State | When | Look |
 | --- | --- | --- |
 | Loading | the list is not there after 300 ms (owner, 24 Dec) | grey rows in the places of the real ones: heading 74 × 9, ring 19, lines 13 and 9 tall, r 7, row 58; five rows in two groups. Color F `rgba(238,248,255,.16)` · A `#2f475d`; they breathe between full and 55 % in 1.8 s |
-| No connection, records are shown | the last request failed | a notice as the first row of the list: dark card, r F 18 · A 10, F 62 · A 64 tall, icon of a crossed cloud 20 in the attention color, `No connection` 14/18, `Changes will not be saved` 12.5/17, `Try again` 14 w500 in the accent color, 40 tall; 16 below it |
+| No connection, records are shown | the last request failed | a notice as the first row of the list: dark card, r F 18 · A 10, F 62 · A 64 tall, icon of a crossed cloud 20 in the attention color, `No connection` 14/18, `Changes will not be saved` 12.5/17, `Try again` 14 w500 in the accent color, 40 tall; 16 below it; A peach frame `#f0a98499` (owner, 29 Dec) |
 | No connection, nothing to show | the first request failed | in the middle of the panel: the same icon 30, `Could not load the day` 16/21, `Check the connection. Your records are safe.` 14/20, secondary button `Try again` 44 tall |
-| Not saved, in a sheet | `Save` failed | the sheet stays open with everything typed. Under the header a strip 40 tall, r F 12 · A 8, colors of a dangerous button: warning sign 18 and `Not saved. Tap Save to try again.` 13.5/18 |
+| Not saved, in a sheet | `Save` failed | the sheet stays open with everything typed. Under the header a strip 40 tall, r F 12 · A 8, colors of a dangerous button: warning sign 18 and `Not saved. Tap Save to try again.` 13.5/18; A peach left stripe 3 px `#f0a984` on `#f0a9840d` (owner, 29 Dec) |
 | Not saved, on a screen | a mark, a move or a switch failed | the change goes back and a toast says `Not saved: Buy two shelf brackets` with `Try again` |
 | Changed on another device | the record on the server is newer | the newer one is shown and a toast says `Changed on another device. The newer version is shown.` (owner, 24 Dec) |
 | Signed out by the server | the session is over | [Sign in](#sign-in-and-out); after it the same screen opens |

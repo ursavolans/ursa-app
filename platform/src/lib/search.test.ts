@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { search, type SearchEntry, searchWords, snippetOf } from "./search";
+import { highlightParts, search, type SearchEntry, searchWords, snippetOf } from "./search";
 
 const entry = (id: string, fields: Partial<SearchEntry> = {}): SearchEntry => ({
   kind: "tasks",
@@ -68,5 +68,30 @@ describe("part of the text", () => {
     expect(part.startsWith("…dummy")).toBe(true);
     expect(part.endsWith("…")).toBe(true);
     expect(part.indexOf("Käsityöt")).toBeLessThan(40);
+  });
+});
+
+describe("highlightParts", () => {
+  test("marks every match, ignoring case and accents", () => {
+    expect(highlightParts("Käsityöt shop", ["kasityot"])).toEqual([
+      { text: "Käsityöt", hit: true },
+      { text: " shop", hit: false },
+    ]);
+  });
+
+  test("marks each query word and joins overlaps", () => {
+    expect(highlightParts("Buy wool for the coat", ["buy", "wool"])).toEqual([
+      { text: "Buy", hit: true },
+      { text: " ", hit: false },
+      { text: "wool", hit: true },
+      { text: " for the coat", hit: false },
+    ]);
+    expect(highlightParts("yarn", ["yarn", "yar"])).toEqual([{ text: "yarn", hit: true }]);
+  });
+
+  test("leaves the line whole when nothing matches", () => {
+    expect(highlightParts("Quiet harbour", ["yarn"])).toEqual([
+      { text: "Quiet harbour", hit: false },
+    ]);
   });
 });

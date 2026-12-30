@@ -145,6 +145,23 @@
 [data-slot="sub-row"][data-soon] [data-slot="sub-row-main"] > small {
   color: var(--accent);
 }
+[data-skin="atlas"] [data-slot="sub-summary"] {
+  border-color: transparent;
+  background: var(--sub-sum-fill);
+  box-shadow: var(--sub-sum-sh);
+}
+[data-skin="atlas"] [data-slot="sub-trial-badge"] {
+  border-color: var(--sub-trial-edge);
+  background: none;
+  font-weight: 400;
+  color: var(--sub-trial-ink);
+}
+[data-skin="atlas"] [data-slot="sub-row"][data-soon] [data-slot="sub-row-main"] > small {
+  color: var(--sub-soon-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--sub-soon-line);
+  text-underline-offset: 1px;
+}
 [data-slot="sub-row"][data-muted] [data-slot="sub-row-title"] > b,
 [data-slot="sub-row"][data-muted] [data-slot="sub-row-price"] strong {
   color: var(--ink2);
