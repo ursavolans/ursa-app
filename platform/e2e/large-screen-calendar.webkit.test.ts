@@ -1,7 +1,8 @@
 // Calendar and the page of a habit on a large screen (#525): both stand on the working surface, the list,
-// the water and the bottom bar stay in use. Real touches, fictitious records of the seed.
+// the water and the bottom bar stay in use. Real touches; own fictitious records are removed at the end.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import type { Locator, Page } from "playwright";
+import postgres from "postgres";
 import { addMonths, monthGrid } from "~/lib/calendar";
 import { addDays, monthOf, today, weekStart } from "~/lib/dates";
 import { dayMonth } from "~/lib/format";
@@ -14,15 +15,28 @@ const LOW = { width: 1133, height: 660 };
 const NARROW = { width: 744, height: 1000 };
 const HABIT = "/habits/seed-habit-water";
 
+const STAMP = `e2e-week-${Date.now().toString(36)}`;
+/** A week before all records of other tests: only own tasks stand in it, three on every day */
+const WEEKS_AGO = 8;
+const PAST = addDays(weekStart(today()), -7 * WEEKS_AGO);
+
 let app: AppSession;
 let page: Page;
+const db = postgres(process.env.DATABASE_URL ?? "", { max: 1, onnotice: () => {} });
 
 beforeAll(async () => {
+  for (let i = 0; i < 21; i++) {
+    const day = addDays(PAST, Math.floor(i / 3));
+    await db`insert into ursa.tasks (id, title, date, first_planned_date, status, "order")
+      values (${`${STAMP}-${i}`}, ${`Dummy task ${i}`}, ${day}, ${day}, 'done', ${i})`;
+  }
   app = await openApp({ hasTouch: true });
   page = app.page;
 }, 60_000);
 afterAll(async () => {
   await app?.close();
+  await db`delete from ursa.tasks where id like ${`${STAMP}-%`}`;
+  await db.end();
 });
 
 const cal = () => page.locator('[data-slot="cal"]');
@@ -156,11 +170,18 @@ test("the list stays in use: Today closes the calendar, a project opens", async 
   await closed();
 }, 60_000);
 
-test("the week stands in two columns and fits", async () => {
+test("the week stands in two columns; three tasks on every day fit", async () => {
   await openCalendar(LANDSCAPE);
   await tapAt(view(copy.calendar.week));
+  const back = page.getByRole("button", { name: copy.calendar.previousWeek });
+  for (let i = 1; i <= WEEKS_AGO; i++) {
+    await tapAt(back);
+    await page
+      .locator(`[data-slot="wk-day"][data-d="${addDays(weekStart(today()), -7 * i)}"]`)
+      .waitFor();
+  }
   const days = page.locator('[data-slot="wk-day"]');
-  await days.last().waitFor();
+  expect(await days.locator('[data-slot="wk-task"]').count()).toBe(21);
   const boxes = await days.evaluateAll((all) =>
     all.map((el) => {
       const r = el.getBoundingClientRect();
@@ -170,11 +191,7 @@ test("the week stands in two columns and fits", async () => {
   expect(boxes.map((b) => b.left)).toEqual([390, 390, 390, 390, 771, 771, 771]);
   expect(boxes[4]!.top).toBe(boxes[0]!.top);
   expect(await overflow(page.locator('[data-slot="wk-scroll"]'))).toBeLessThanOrEqual(0);
-  const next = page.getByRole("button", { name: copy.calendar.nextWeek });
-  await tapAt(next);
-  const monday = addDays(weekStart(today()), 7);
-  await page.locator(`[data-slot="wk-day"][data-d="${monday}"]`).waitFor();
-  await tapAt(page.locator(`[data-slot="wk-day"][data-d="${addDays(monday, 5)}"]`));
+  await tapAt(page.locator(`[data-slot="wk-day"][data-d="${addDays(PAST, 5)}"]`));
   await closed();
 }, 60_000);
 
