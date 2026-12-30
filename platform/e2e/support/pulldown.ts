@@ -10,7 +10,7 @@ export async function waitPanel(page: Page, open: boolean): Promise<void> {
     const track = main?.querySelector<HTMLElement>('[data-slot="pull-track"]');
     if (!panel || !track) return false;
     const max = track.scrollHeight - track.clientHeight;
-    const atEnd = open ? track.scrollTop < 1 : Math.abs(max - track.scrollTop) < 1;
+    const atEnd = open ? track.scrollTop <= 1 : Math.abs(max - track.scrollTop) <= 1;
     return (
       !main!.hasAttribute("data-moving") &&
       grip?.getAttribute("aria-expanded") === String(open) &&

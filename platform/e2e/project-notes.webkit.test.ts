@@ -36,7 +36,13 @@ beforeAll(async () => {
   await signIn(page);
   await page.goto(BASE + "/projects");
   await page.waitForLoadState("networkidle");
-  await page.getByRole("button", { name: copy.projects.addButton }).click();
+  await page.getByRole("heading", { level: 1, name: copy.projects.title, exact: true }).waitFor();
+  const sheet = page.locator('[data-slot="sheet"][data-state="open"]');
+  // A tap before hydration is lost, so the New project sheet is asked for until it opens
+  for (let i = 0; i < 10 && !(await sheet.isVisible()); i++) {
+    await page.getByRole("button", { name: copy.projects.addButton }).click();
+    await sheet.waitFor({ timeout: 1000 }).catch(() => {});
+  }
   await page.getByPlaceholder(copy.projects.sheet.titlePlaceholder).fill(PROJECT);
   await page.getByRole("button", { name: copy.projects.sheet.create }).click();
   await page.getByRole("heading", { level: 1, name: PROJECT, exact: true }).waitFor();

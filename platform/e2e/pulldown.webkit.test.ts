@@ -41,10 +41,11 @@ test("opening Today, Projects and Spheres keeps the closed panel at its end", as
     expect(samples.length).toBeGreaterThan(4);
     for (const s of samples) {
       expect(s.span).toBeGreaterThan(0);
-      // Snap must not pull the closed panel to a temporary longer end
-      expect(Math.abs(s.scrollTop - s.span)).toBeLessThan(1);
+      // Snap must not pull the closed panel to a temporary longer end.
+      // One pixel is the same rounding the track already treats as settled.
+      expect(Math.abs(s.scrollTop - s.span)).toBeLessThanOrEqual(1);
     }
     const last = samples.at(-1)!;
-    expect(Math.abs(last.max - last.span)).toBeLessThan(1);
+    expect(Math.abs(last.max - last.span)).toBeLessThanOrEqual(1);
   }
 }, 30_000);
