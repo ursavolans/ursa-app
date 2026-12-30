@@ -77,3 +77,10 @@ The search SHALL find subscriptions by name, currency, payment method, and note 
 - **GIVEN** a subscription `Cloud backup` with payment method `Nordea Visa`
 - **WHEN** `nordea backup` is searched for and the result is tapped
 - **THEN** the subscription sheet opens over the results
+
+### Requirement: Match highlighting
+Under docs/design-reference.md Search, a result SHALL mark the matched words of the query in the title, snippet and caption.
+
+#### Scenario: Query words
+- **WHEN** the owner searches for one or more words
+- **THEN** each matching stretch of a result is marked, ignoring case and accents
