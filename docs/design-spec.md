@@ -23,7 +23,7 @@
 - **Core + Light Modules architecture:**
   - The three primary tabs form one coherent horizon family: **Today** (daily execution and pulse) → **Projects** (goals and trajectory) → **Spheres** (life balance and perspective).
   - **Menu** houses live utilities (**Habits**, **Inbox**, **Idea catcher**, **Notes**, **Shopping**, **Subscriptions**) plus planned specialized life modules (`Events & Trips`, `Medicine`, `Pets`, `Breathing`). Modules store their own domain data in Menu without duplicating the task/habit engine, surfacing gently on Today only when relevant on that day.
-- **Top bar of Today:** the day title with the date line, then the day strip; the grouping row sits under the panel handle (§3.1). Settings opens from the gear in the Menu header.
+- **Top bar of Today:** the day title with the date line, the Settings gear, then the day strip; the grouping row sits under the panel handle (§3.1). Settings opens from the gear in the Today header and from the gear in the Menu header (owner, 30 Dec).
 - **Global Search:** a quiet search button in the header of Menu opens one field over tasks, habits, projects, ideas, project notes and day notes; the other parts of Menu join it when they are built.
   - Every word must be found, in any order, in the name or in the text; case and accents do not matter. Search begins with two letters. Undated and completed tasks and archived habits are found too, cancelled and deleted ones are not.
   - Results stand by section, current entries before completed ones. A task, a day note and an idea open their sheet over the results; a habit and a project open their page, a project note opens `History` of its project. `Back` returns to the same results. Look: [Search](design-reference.md#search).
@@ -52,22 +52,42 @@ Look, labels and the screen after skipping: [First run](design-reference.md#firs
 
 ### 2.4 Large screens (planned)
 
-The same application and the same data on an iPad and in a desktop browser. The phone layout does not change. Decided by the owner on 24 December 2026 ("Стоят на месте"): the columns stay in place.
+The same application and the same data on an iPad and in a desktop browser. The phone layout does not change. Sizes, colors and materials: [Large screens](design-reference.md#large-screens). Task: [#525](../../../issues/525).
 
-- **Landscape:** two columns. The left one is a constant list: Today, then the projects. The right one is the only working surface and shows what is chosen in the list: the day or a project. **Columns never change their width or place**; only the content of the right one changes.
+Decided by the owner on 24 December ("Стоят на месте") and 30 December 2026 ("да, мне нравится", "Пока одна тема - фросте", "Ок, все подтверждаю", "Ручку убираем, остальное утверждаю").
+
+**Layout**
+
+- **Landscape:** two columns, about 30 / 70. The left one is a constant list: Today, then the projects. The right one is the only working surface and shows what is chosen in the list: the day or a project. Every other screen of the application opens on the same surface.
 - **Portrait:** one wide working surface, and under it a constant shelf of cards: Today first, then the projects.
+- **Columns never change their width or place**; only the content of the surface changes.
+- Tasks and projects come first and take about 80 % of the screen; spheres and the imprint of the day take the remaining 20 %.
+- The imprint of the day and the time by sphere lie on the water below the columns, without a panel. Every sphere has its name and minutes in text, so color is never the only sign. The list of spheres follows the [summary of the phone](#35-pull-down-dashboards-and-sheets).
+- A narrow window returns to the phone-width column of 440 px. The large layout needs a window of 744 × 600 px, two columns need 1024 px in landscape.
 
-Details shown in the mockup, to be confirmed in its section of the design reference before building:
+**Today**
 
-- Tasks and projects come first and take about 80 % of the screen; spheres and the imprint of the day (photo, time, mood, energy, note) take the remaining 20 % `(proposed)`.
-- Landscape columns are about 30 / 70 `(proposed)`.
-- Today in the list shows how many tasks are left and which one is next `(proposed)`.
-- On the wide surface one menu beside the panel title replaces the row of mode icons; all five modes of [§3.1](#31-parts-of-the-day-and-view-modes) stay available `(proposed)`.
-- A task of a project has `→ Today` and a choice of another day; both answer with an `Undo` toast. `Next step` stands above the tasks; stages, notes and links stand beside them `(proposed)`.
-- The imprint of the day and the time by sphere lie on the water below the columns, without a panel. Every sphere has its name and minutes in text, so color is never the only sign `(proposed)`.
-- Reduce Motion replaces the content of the working surface without a transition `(proposed)`.
+- Today in the list or on the shelf shows how many tasks are left and which one is next.
+- One menu beside the panel title replaces the row of mode icons; all five modes of [§3.1](#31-parts-of-the-day-and-view-modes) stay available.
+- The current part of the day is marked softly.
+- The day strip stays on Today.
+- The panel has no summary handle, because the summary is already in view.
 
-Open: habits, `History`, Now and Later, Timeline, Spheres and Menu on a large screen, Celestial Atlas, and the width at which the layout begins.
+**Project**
+
+- The surface keeps the phone order of the `Project` tab: vision, pinned note, `Next step`, tasks, habits. Stages stay on the path above the tabs. Vision and the pinned note stand side by side.
+- A task has `→ Today` and a choice of another day; both answer with an `Undo` toast. `→ Today` is absent when the task is already on today.
+
+**Same application**
+
+- The functions of the phone stay reachable: the day strip, `+`, `From Inbox ›`, the habits of the day, and the bottom bar.
+- Rows, habits, notes, the project head and the bottom bar keep the type and proportions of the phone.
+- Sheets keep the width of the phone and open in the middle of the window.
+- Reduce Motion replaces the content of the surface without a transition.
+
+**Order of work:** the shell with its list and water first, then Today, then the project. The large layout is not released before Calendar and the page of a habit are drawn and built.
+
+**Open:** Celestial Atlas; Calendar and the page of a habit, whose frames do not fit the surface by themselves; own compositions for `History`, Now and Later, Timeline, Spheres and Menu, which until then show the content of the phone on the surface.
 
 ### 2.5 New versions
 
@@ -273,7 +293,7 @@ Only direct star and constellation taps start [tap ripples](design-reference.md#
 ### 6.4 Weekly Review, Settings, and Task Rating
 
 - **Weekly Review (planned):** a lightweight 3-step guided sheet tying the three horizons together — (1) triage Inbox and carried-over tasks, (2) review active projects missing a Next step, (3) glance at the upcoming week load and sphere balance/feelings.
-- **Settings sheet:** opens from the round gear in the Menu header. **Personalisation:** theme, moving light, visibility of **Menu items** (hiding keeps the data), **Task notes**. **Data & access:** [Data and backups](design-reference.md#data-and-backups) with upload preview and erasing (scoped to the signed-in user), plus owner-only [Agents](design-reference.md#agents) and [Friends](design-reference.md#friends), all as screens of their own. Invited friends see `Signed in as <email>` above `Sign out` and do not see `Agents` or `Friends`. Rows, texts and states: [Settings](design-reference.md#settings).
+- **Settings sheet:** opens from the round gear in the Today header and from the round gear in the Menu header (owner, 30 Dec). **Personalisation:** theme, moving light, visibility of **Menu items** (hiding keeps the data), **Task notes**. **Data & access:** [Data and backups](design-reference.md#data-and-backups) with upload preview and erasing (scoped to the signed-in user), plus owner-only [Agents](design-reference.md#agents) and [Friends](design-reference.md#friends), all as screens of their own. Invited friends see `Signed in as <email>` above `Sign out` and do not see `Agents` or `Friends`. Rows, texts and states: [Settings](design-reference.md#settings).
 - **Sign-in, friend invites, and agent access:** see [Sign in and out](design-reference.md#sign-in-and-out) (owner password plus quiet `Sign in with email` for invited friends, and `/invite/<token>` onboarding) and [Access of an agent](design-reference.md#access-of-an-agent).
 - **Task rating (planned):** optional subjective rating shown quietly beside spent time on completed tasks only (exact scale and placement to be validated with the owner).
 

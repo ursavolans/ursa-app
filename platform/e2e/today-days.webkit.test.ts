@@ -97,8 +97,14 @@ test("header: title, date line and one-tap groupings", async () => {
   expect(await page.locator('[data-slot="date-btn"]').textContent()).toBe(dayDateLine(today()));
   const modes = page.getByRole("group", { name: copy.today.groupingsLabel }).getByRole("button");
   expect(await modes.count()).toBe(5);
-  // Settings live in the Menu header (#536)
-  expect(await page.getByRole("button", { name: copy.settings.openButton }).count()).toBe(0);
+  // Settings open from the gear in the Today header (owner, 30 Dec) and from Menu
+  await page.getByRole("button", { name: copy.settings.openButton }).click();
+  await page.locator('[data-slot="sheet"][data-state="open"]').waitFor();
+  expect(await page.getByRole("heading", { name: copy.settings.title }).textContent()).toBe(
+    copy.settings.title,
+  );
+  await page.keyboard.press("Escape");
+  await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
 }, 30_000);
 
 test("tap a day of the week: it is chosen in place, Today in the bottom bar brings today back", async () => {
