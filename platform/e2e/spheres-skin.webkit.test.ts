@@ -28,6 +28,13 @@ afterAll(async () => {
   }
 });
 
+/** Tap a star centre with real touch after geometry settles (adjacent 44 px targets overlap when quiet). */
+async function tapStar(index: number) {
+  await page.locator('[data-slot="compact-stars"][data-settled]').waitFor();
+  const box = (await page.locator(".pearl-point").nth(index).boundingBox())!;
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+}
+
 /** Sample rendered pixels inside a live clip while the wave is active and compare against hidden. */
 async function measureWavePixels(
   trigger: () => Promise<void>,
@@ -243,8 +250,9 @@ test("Compact Stars keeps list rows visible, renders glass orb & layers, and pin
   expect(await toggle.getAttribute("aria-expanded")).toBe("true");
 
   // A star compresses the map; the zoom button expands it again without a wave
-  await star.first().click({ scroll: "none", force: true });
+  await tapStar(0);
   await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+  await page.locator('[data-slot="compact-stars"][data-settled]').waitFor();
   await toggle.tap();
   expect(await toggle.getAttribute("aria-expanded")).toBe("true");
   expect(await page.locator(".pearl-detail").evaluate((el) => el.hasAttribute("inert"))).toBe(true);
@@ -269,10 +277,8 @@ test("Compact Stars keeps list rows visible, renders glass orb & layers, and pin
   await page.getByRole("button", { name: copy.spheres.dash.nextWeek }).click();
 
   // Activating an expanded label selects that sphere and returns to compact details without moving panel
-  await page.waitForFunction(
-    () => Number(getComputedStyle(document.querySelector(".pearl-label")!).opacity) > 0.99,
-  );
-  await page.locator(".pearl-label").nth(1).click({ scroll: "none", force: true });
+  await page.locator('[data-slot="compact-stars"][data-settled]').waitFor();
+  await page.locator(".pearl-label").nth(1).click({ scroll: "none" });
   expect(await star.nth(1).getAttribute("aria-pressed")).toBe("true");
   expect(await toggle.getAttribute("aria-expanded")).toBe("false");
   expect(await wave.count()).toBe(0);
@@ -309,8 +315,9 @@ test("Dates, notes and zero rating belong to the selected sphere", async () => {
   const actions = page.locator(".pearl-actions button");
   const range = page.locator('[data-slot="sphere-range"]');
   const star = page.locator(".pearl-point");
-  await star.first().click({ scroll: "none", force: true });
+  await tapStar(0);
   await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+  await page.locator('[data-slot="compact-stars"][data-settled]').waitFor();
   expect(await page.locator(".pearl-week span").count()).toBe(7);
   // Dragging across week marks stays passive: period and selection do not change
   const weekBox = (await page.locator(".pearl-week").boundingBox())!;
@@ -334,8 +341,9 @@ test("Dates, notes and zero rating belong to the selected sphere", async () => {
   await range.click();
   await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
   if (await page.locator('[data-slot="compact-stars"][data-wide]').count()) {
-    await star.first().click({ scroll: "none", force: true });
+    await tapStar(0);
     await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+    await page.locator('[data-slot="compact-stars"][data-settled]').waitFor();
   }
   await actions.first().click({ scroll: "none" });
   const note = page.locator(".pearl-sheet textarea");
