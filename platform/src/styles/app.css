@@ -42,6 +42,7 @@
 @import "./day-summary.css";
 @import "./spheres-skin.css";
 @import "./pulldown.css";
+@import "./large-screen.css";
 
 @theme {
   --color-*: initial;

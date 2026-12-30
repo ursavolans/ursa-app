@@ -742,6 +742,12 @@ export const copy = {
     toast: "Toast with an action",
     toastAfterUndo: "Returned",
   },
+  largeScreen: {
+    list: "Today and projects",
+    summary: "Day summary",
+    left: "left · ",
+    next: "Next · ",
+  },
   seed: {
     spheres: {
       family: "Family & friends",

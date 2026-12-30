@@ -19,6 +19,7 @@ import { ListGate } from "~/components/cloud-notice";
 import { SkyAir, SkyArt } from "~/components/shell/sky-art";
 import { GlassPlants } from "~/components/shell/sky-life";
 import { useKeptEntry } from "~/components/shell/use-kept";
+import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { SettingsSheet } from "~/components/settings/settings-sheet";
 import { TodayHeader } from "~/components/today/today-header";
 import { useGroupMode } from "~/components/today/use-group-mode";
@@ -98,6 +99,7 @@ function Today() {
   const [filter, setFilter] = useDayFilter();
   const activeFilter = effectiveDayFilter(filter, mode);
   const calendar = useCalendarSlide();
+  const large = useLargeScreen();
   const now = today();
   const board = useTodayBoard(selected);
   const actions = useTodayActions(selected);
@@ -207,16 +209,19 @@ function Today() {
             show: "Show day summary",
             hide: "Hide day summary",
           }}
+          // On a large screen the summary lies on the water (shell/large-shell.tsx)
           summary={
-            <DaySummary
-              day={selected}
-              tasks={board.tasks}
-              habits={board.habits}
-              habitMarks={board.habitMarksById}
-              projects={board.projects}
-              spheres={board.spheres}
-              onOpenPhoto={() => setPhotoDay(selected)}
-            />
+            large ? null : (
+              <DaySummary
+                day={selected}
+                tasks={board.tasks}
+                habits={board.habits}
+                habitMarks={board.habitMarksById}
+                projects={board.projects}
+                spheres={board.spheres}
+                onOpenPhoto={() => setPhotoDay(selected)}
+              />
+            )
           }
           bar={
             <GroupModes

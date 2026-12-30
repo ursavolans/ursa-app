@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
+  activeProjects,
   closedAtForStatus,
   continuedFrom,
   currentYear,
@@ -29,6 +30,7 @@ import {
   reorderWithin,
   shelfCaption,
 } from "./projects";
+import type { ProjectRow } from "~/data/collections";
 
 describe("projects: cover and color", () => {
   test("okCover accepts data URLs and covers/", () => {
@@ -467,4 +469,32 @@ describe("projects: moving between years and ordering (#617)", () => {
     ]);
     expect(reorderWithin(all, ["a", "b", "c"])).toEqual([]);
   });
+});
+
+test("active projects of a year: in focus first, each part in list order", () => {
+  const row = (id: string, order: number, over: Partial<ProjectRow> = {}) =>
+    ({
+      id,
+      order,
+      year: 2026,
+      status: "active",
+      starred: false,
+      deletedAt: null,
+      ...over,
+    }) as ProjectRow;
+  const { inFocus, rest } = activeProjects(
+    [
+      row("c", 3),
+      row("a", 1),
+      row("b", 2, { starred: true }),
+      row("frozen", 4, { status: "frozen" }),
+      row("done", 5, { status: "done" }),
+      row("next year", 6, { year: 2027 }),
+      row("removed", 7, { deletedAt: new Date() }),
+    ],
+    2026,
+    2026,
+  );
+  expect(inFocus.map((p) => p.id)).toEqual(["b"]);
+  expect(rest.map((p) => p.id)).toEqual(["a", "c"]);
 });

@@ -16,12 +16,12 @@ import { addDays, timeOf, today } from "~/lib/dates";
 import {
   PROJECT_SHELVES,
   type ProjectShelfKey,
+  activeProjects,
   continuedFrom,
   currentYear,
   liveProjects,
   mainSphere,
   projectCaption,
-  projectInFocus,
   projectInYear,
   projectRowSub,
   projectStageCount,
@@ -70,9 +70,7 @@ export function ProjectList({
 
   const live = liveProjects(projects);
   const inYear = live.filter((p) => projectInYear(p, year, cy));
-  const active = inYear.filter((p) => statusOf(p) === "active");
-  const inFocus = active.filter((p) => projectInFocus(p, year, cy));
-  const rest = active.filter((p) => !projectInFocus(p, year, cy));
+  const { inFocus, rest } = activeProjects(projects, year, cy);
   const ahead = year > cy;
   const past = year < cy;
 

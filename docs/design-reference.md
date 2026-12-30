@@ -431,7 +431,7 @@ The safe areas of the device are added at the top and at the bottom.
 
 ### Header
 
-- **Today:** title at y 14, date with its chevron at y 60, both 24 from the left edge, over the list. The day strip is 440 wide at the right edge, y 20 (12 in a low window), with a soft dark veil behind it.
+- **Today:** title at y 14, date with its chevron at y 60, both 24 from the left edge, over the list. The Settings gear stands at the right margin, in the place it has on Menu (proposed). The day strip is 440 wide, y 20 (12 in a low window), 12 to the left of the gear (proposed), with a soft dark veil behind it.
 - **Projects, Spheres, Menu:** the title in the same place, the controls at the right margin.
 - **Project and other screens with Back:** Back and the actions stand 8 above the surface, at its edges. On All habits Back, the title, the grouping and `+` share that line.
 
@@ -453,6 +453,8 @@ The safe areas of the device are added at the top and at the bottom.
 - **Project:** vision on the left and the pinned note on the right in two equal columns with a gap of 20, so that `Next step` is in view without scrolling. Without a pinned note the vision takes the full width. The rest keeps the order of the phone (owner, 30 Dec).
 - **Task of a project:** at its right end a calendar 16 with the day (`Today`, `Sat, 2 Jan`, `No date`), then `→ Today` in the accent color, 16 apart, both 44 tall. `→ Today` is absent on a task of today (owner, 30 Dec). The day opens the month picker.
 - **Toast:** `Added to Today` or `Moved to Sat, 2 Jan`, with `Undo`.
+- **Open summary of Projects and Spheres:** opens inside the surface, beside the list; the panel goes down to the water, and the lower corners stay round (proposed).
+- **Timer:** its panel lies over the lower end of the surface and never covers the water (proposed). `↓ Now` of Timeline stands in the middle of the surface.
 - **Menu:** its tiles stand on the same surface; padding 20.
 
 ### Water
