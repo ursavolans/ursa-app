@@ -120,6 +120,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 29 Dec | Celestial Atlas, habits, secondary screens and sheets — owner's material decisions for a flat year heatmap, deep debossed month day circles and a crisp bright rim on a partial level fill; gold stars before date and month headings and a plain ink `Remember this?` card; a brass-framed search field, gold stars before search sections and filled match highlighting in both themes; an engraved line on shopping category headings, a muted Bought list and a text-only Wishlist promote; a brass-rimmed monthly subscription summary, an outlined Trial badge and a golden upcoming renewal; a thin-bordered Quick add field, a hint with a left gold bar and golden secondary destinations; a plain ink Inbox card, a golden `+ Today` and a plain text Today label; brass-rimmed settings groups, a golden outline on the selected theme and light chevrons; a peach border on the offline notice and danger zones, a peach left stripe on a save error and an ink undo toast; a thin-bordered sphere action menu; a color-selection ring in the sphere or habit color; matte habit weekday toggles, an ink numeric goal and a debossed stepper; ink repeat interval fields, gold-bordered selected repeat weekdays, plain upcoming dates, golden series date text, ink scope cards and simple chevrons. See [Habit page](#habit-page), [Notes](#notes), [Idea catcher](#idea-catcher), [Search](#search), [Shopping](#shopping), [Subscriptions](#subscriptions), [Quick add](#quick-add), [Inbox](#inbox), [Settings](#settings) and [Bottom sheet and controls](#bottom-sheet-and-controls). |
 | 30 Dec | Spheres, both themes — the constellation and the sphere screen follow the Frosted Light structure: Compact Stars with the list in view, and the same sphere page. Celestial Atlas keeps its own materials (owner). See [Compact Stars](#compact-stars) and [Sphere screen](#sphere-screen). |
 | 30 Dec | Celestial Atlas 2027 — owner approved modernizing the visual language to editorial ink-paper while keeping all screen structures and Compact Stars unchanged (classic 2026 brass edition archived in `docs/archive/retired-specs.md`): variable `Literata` for display titles and large numerals (replacing Georgia and Baskerville), deeper matte ink-navy surface ladder (`#0b1624` sky, `#132234 → #0f1c2c` panel, `#18293d` flat matte cards, `#0d1927` recessed inputs, `#1a2c40 → #122031` sheets, `#0c1725` unified `64 px` dock, unified `r 16` panel), quiet `1 px` translucent slate hairlines and matte neutral grab handle, restrained top brass rim on panels and sheets, flat warm brass (`#e8c68d`) reserved for primary actions/navigation/selected day/goals arc (no metallic bevels, coined buttons, or engraved inner rings), patinated sage (`#8ec7b8`) for completed task rings and active switches, warm terracotta (`#e69b7a`) for attention/danger, flat precision Dial and Sextant without drop-shadows or decorative `✦` glyphs, quieter Today coast (`0.42`) and marks (`0.22`), uniform `10 px` tinted sphere seals, active grouping label in `--ink` with `--accent` icon, and opaque Atlas preserved under Reduce Transparency. See [Shared shell](#shared-shell), [Colors](#colors), [Materials](#materials), [Today](#today), [Projects](#projects), [Spheres](#spheres), and secondary screens. |
+| 30 Dec | Today — “И мне нужна шестеренка настроек на экране тудей” (owner, translated: and I need a Settings gear on the Today screen). The same Settings sheet opens from a gear in the Today header. The Menu gear stays. See [Today](#today) and [Settings](#settings). |
 
 ## How to read the tables
 
@@ -387,13 +388,14 @@ Screens measured element by element. A section is complete when it answers all o
 
 One day: what is planned, what is done, and a summary behind the list. The header, the day strip, Timeline and the summary come from the theme mockups. The other four groupings come from the layouts; the theme mockups do not draw them, so their look was drawn anew and accepted (owner, 24 Dec).
 
-**Structure, top to bottom:** title, date · day strip · panel with the handle, the grouping row and the list · bottom bar. When the panel is pulled down, the day summary appears between the strip and the panel.
+**Structure, top to bottom:** title, date, Settings gear · day strip · panel with the handle, the grouping row and the list · bottom bar. When the panel is pulled down, the day summary appears between the strip and the panel.
 
 **Header and day strip**
 
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
 | Date line | y 64, 13.5/18, chevron after it | y 69, 13/18 |
+| Settings button | circle 44 × 44, x 332, y 11; gear 21; the same button as in [Menu](#menu) (owner, 30 Dec) | same place and look as Menu |
 | Day strip, closed | y 122, x 16, width 359; weekday 12/16 | y 160 |
 | Day strip, summary open | does not move | rises to y 122 |
 | Week | Monday to Sunday, always one whole week; the selected day does not move to the centre (owner, 24 Dec) | same |
@@ -2192,7 +2194,7 @@ The fourth tab: a door to the parts that have no tab of their own. Everything th
 
 ### Settings
 
-A sheet over Menu, opened with the gear. A choice works at once, there is nothing to save.
+A sheet over Today or Menu, opened with the gear. A choice works at once, there is nothing to save.
 
 **Structure, top to bottom:** handle · title and `Done` · `Personalisation`: theme, moving light, menu items, task notes · `Data & access`: data, agents · `Sign out`.
 
