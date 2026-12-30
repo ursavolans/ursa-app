@@ -128,6 +128,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 30 Dec | Large screens — “Ок, все подтверждаю” (owner, translated: OK, I confirm everything). About 80/20 and 30/70; one menu of the five modes; `→ Today` and another day with `Undo`; the phone order of the project; the time by sphere as in the summary of the phone; a soft mark of the current part of the day; a narrow window returns to 440 px; the day strip stays on Today; type and proportions of Frosted Light stay those of the phone. |
 | 30 Dec | Large screens, Frosted Light — “Ручку убираем, остальное утверждаю” (owner, translated: we remove the handle, I approve the rest). The section is approved from the mockup; the panel of Today has no summary handle there. Calendar, the page of a habit and Celestial Atlas are not drawn yet. See [Large screens](#large-screens). |
 | 30 Dec | Today — “И мне нужна шестеренка настроек на экране тудей” (owner, translated: and I need a Settings gear on the Today screen). The same Settings sheet opens from a gear in the Today header. The Menu gear stays. See [Today](#today) and [Settings](#settings). |
+| 31 Dec | Celestial Atlas — “Да, убираем шум совсем, остальное как предлагаешь” (owner, translated: yes, we remove the noise completely, the rest as you propose). No grain anywhere in this theme; the Bear of the sign-in screen is flat brass; the Swift stands at 72 %; the glow of the `Now` star stays. See [Grain](#grain). |
 
 ## How to read the tables
 
@@ -201,7 +202,7 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 | Backdrop of a sheet | as light as the sheet is far from its place, also under the finger |
 | Handle caption | crossfades while the panel moves. Old text leaves / new one arrives, in % of the travel: Today A 36–56 / 44–64, Today F 48–60 / 56–68, both with a 2 px shift; Projects and Spheres 0–48 / 32–80, 4 px |
 | Summary content | appears while the panel moves: Today A from 14 % of the travel, Today F between 6 and 68 % |
-| Bear, Swift | with the summary opening the bear shrinks by 21 % while its right edge stays in place, left of the Settings gear (`x 182–324, y 20–102`) and its labels 01–03 fade in the first 38 % of the travel; the swift fades to .30. With Reduce Motion the bear turns into a blind impression (owner, 30 Dec) |
+| Bear, Swift | with the summary opening the bear shrinks by 21 % while its right edge stays in place, left of the Settings gear (`x 182–324, y 20–102`) and its labels 01–03 fade in the first 38 % of the travel; the swift fades from .72 to .30. With Reduce Motion the bear turns into a blind impression (owner, 30 Dec) |
 | Segmented thumb | 260 ms, `cubic-bezier(.22, 1, .36, 1)`; label color 180 ms |
 | Switch knob | 260 ms with a light overshoot, `cubic-bezier(.22, 1.25, .36, 1)`; track 220 ms |
 | Checkbox | 200 ms with an overshoot, `cubic-bezier(.22, 1.4, .36, 1)`; fill 180 ms; the mark appears in 150 ms |
@@ -248,7 +249,7 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 
 ## Materials
 
-Layers from back to front. One light and one grain run through a whole theme. Shadows are written as `x y blur`.
+Layers from back to front. One light runs through a whole theme, and in Frosted Light one grain. Shadows are written as `x y blur`.
 
 ### Light
 
@@ -296,7 +297,7 @@ A still texture of equal numbers of black and white specks. It never moves with 
 | Theme | Today | Other screens |
 | --- | --- | --- |
 | Frosted Light | above the bottom bar, including the text, at 28 % strength (owner, 27 Dec); speck .67 px, source opacity 0–5.1 %, 2.5 % on average | on the panel, bottom sheet and bottom bar; speck .67 px (owner, 25 Dec; drawn 1), opacity 0–3.5 %, 1.8 % on average; tile 120 × 120 |
-| Celestial Atlas | on the panel, summary, bottom sheet, Menu tiles and bottom bar: strengthened fine grain (`grain-fine.png`), tile 120 × 120 (owner, 29 Dec) | same |
+| Celestial Atlas | none: clean matte paper (owner, 31 Dec) | none |
 
 Frosted Light list panels on Projects and Spheres and bottom sheets on every screen use the 120 × 120 texture at 24 % strength (owner, 26 Dec).
 
@@ -330,11 +331,11 @@ Frosted Light list panels on Projects and Spheres and bottom sheets on every scr
 | # | Layer | Drawn as |
 | --- | --- | --- |
 | 1 | Night paper | deep ink-navy `#0b1624` with subtle vertical gradient (`#0b1624`, `#0f1d2e`, `#0a1421`; secondary `#0b1624`, `#122132`, `#0b1624`) |
-| 2 | Engraving | Bear on Today, about 180 × 104 at x 144–324, y 26–130 (x 182–324, y 20–102 with Day summary open), between the title and the Settings gear and never under the gear, over quieter coast (`opacity .42`) and faint chart marks (`opacity .22`, fading on pull), with a wide warm foil glint and soft golden screen-blended halos around its 10 stars; Swift on Projects at x 195–372, y 20–120, with top light `#fff4c9b0` and a slow golden wing shimmer; star chart on Spheres. Secondary screens have none (owner, 29 and 30 Dec) |
-| 3 | Panel paper | opaque matte vertical gradient `#132234` to `#0f1c2c` across all panels; sheets `#1a2c40` to `#122031` (owner, 30 Dec). Fine grain (`grain-fine.png`) lies on it |
-| 3 | Paper under the day strip | lies over the engraving of the sky and over its grain |
+| 2 | Engraving | Bear on Today, about 180 × 104 at x 144–324, y 26–130 (x 182–324, y 20–102 with Day summary open), between the title and the Settings gear and never under the gear, over quieter coast (`opacity .42`) and faint chart marks (`opacity .22`, fading on pull), with a wide warm foil glint and soft golden screen-blended halos around its 10 stars; Swift on Projects at x 195–372, y 20–120, at 72 % (owner, 31 Dec), with top light `#fff4c9b0` and a slow golden wing shimmer; star chart on Spheres. Secondary screens have none (owner, 29 and 30 Dec) |
+| 3 | Panel paper | opaque matte vertical gradient `#132234` to `#0f1c2c` across all panels; sheets `#1a2c40` to `#122031` (owner, 30 Dec), without grain (owner, 31 Dec) |
+| 3 | Paper under the day strip | lies over the engraving of the sky |
 | 3 | Paper of the day summary | `#162639` → `#111f30` → `#0d1927`; continues behind the rounded corners of the panel |
-| 4 | Lines on the paper | faint engraved lines over the grain. Today: circles of an astrolabe around 447 / 278 of the panel. Projects and Spheres: faint arcs. Day summary: circles around the dial. Secondary screens have none |
+| 4 | Lines on the paper | faint engraved lines over the paper. Today: circles of an astrolabe around 447 / 278 of the panel. Projects and Spheres: faint arcs. Day summary: circles around the dial. Secondary screens have none |
 | 4 | Brass edge | 1 px restrained warm rim on top, `rgba(236,214,176,.22)` |
 | 5 | Panel shadow | `0 −8 24 rgba(3,9,18,.36)` |
 | 6 | Bottom bar | opaque ink `#0c1725`, top line `rgba(218,229,240,.10)` |
@@ -2220,7 +2221,7 @@ The softened color keeps the number readable: at least 4.9 : 1 on each of the te
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
 | Behind the header | sky, warm pool and beam; no landscape, no Cloud Shadow | night paper; no engraving, no grain |
-| Panel | glass body, grain, sheen, pearl edge, two shadows to the left | paper, grain, brass edge, shadow |
+| Panel | glass body, grain, sheen, pearl edge, two shadows to the left | paper, brass edge, shadow |
 | Day circles | flat, top line `rgba(246,252,255,.22)` | flat matte `#1b2d42`, no deboss (owner, 30 Dec) |
 | Year cells | flat, no edge | same, flat (owner, 29 Dec) |
 | Level inside a day | fill from below at 50 % of the habit color | the same fill with a crisp 1.5 px rim of the habit color (owner, 29 Dec) |
@@ -2472,7 +2473,7 @@ The door of the application: one password, no names and no registration. There w
 
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Picture | stars of the Bear over the lake, horizon at y 338; the constellation 216 × 129 at y 58 | the Bear with its stars, 216 × 129 at y 58, foil gold; paper as in [Menu](#menu) |
+| Picture | stars of the Bear over the lake, horizon at y 338; the constellation 216 × 129 at y 58 | the Bear with its stars, 216 × 129 at y 58, flat brass `#e8c68d` (owner, 31 Dec); paper as in [Menu](#menu) |
 | `Ursa Life` | y 194, 38/42 w300, in the middle | Literata 38/42 |
 | Card | x 20, y 372, 350 wide, padding 20, r 26, fill of a bottom sheet | r 16, subtle brass rim |
 | Field | 44 tall, text 16, placeholder `Password` | same |

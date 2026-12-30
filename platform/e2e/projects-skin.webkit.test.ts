@@ -80,8 +80,13 @@ test("Celestial Atlas shows the swift and the Sextant instead", async () => {
   expect(
     await page.locator('[data-slot="sky-art"][data-screen="projects"] [data-art="swift"]').count(),
   ).toBe(1);
+  // The Swift stays quiet beside the title and steps back further behind the summary (#811)
+  const swift = () =>
+    page.locator('[data-art="swift"]').evaluate((el) => Number(getComputedStyle(el).opacity));
+  expect(await swift()).toBeCloseTo(0.72, 2);
   await tapHandle(page, copy.projects.showSummary);
   await waitPanel(page, true);
+  expect(await swift()).toBeCloseTo(0.3, 2);
   await page.locator('[data-slot="goals-gauge"]').waitFor();
   expect(await shown('[data-slot="goals-gauge"] > svg', "gauge")).toEqual(["sextant"]);
   // Deadline and attention are ruled ledger rows with small-caps labels (#551)
