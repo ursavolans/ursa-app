@@ -69,20 +69,48 @@ test("the handle opens Compact Stars and keeps the list in view", async () => {
   expect(await page.locator('[data-slot="stars"]').count()).toBe(0);
 }, 30_000);
 
-test("the brightest sphere is shown first; a tap on another star changes the detail", async () => {
+test("the summary opens expanded with no sphere; a tap on a star shows its detail", async () => {
   await openStars();
+  expect(await dash().getAttribute("data-wide")).toBe("true");
+  expect(await dash().locator('.pearl-point[aria-pressed="true"]').count()).toBe(0);
+  await dash().locator(".pearl-point").nth(1).click({ scroll: "none", force: true });
+  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
   const detail = dash().locator(".pearl-detail");
   expect(await detail.locator(".pearl-metric").textContent()).toMatch(/\d+\s*\/\s*\d+/);
   expect(await detail.locator(".pearl-week span").count()).toBe(7);
-  const before = await detail.locator("h2").textContent();
-  await dash().locator(".pearl-point").nth(1).click({ scroll: "none" });
-  expect(await detail.locator("h2").textContent()).not.toBe(before);
   expect(await dash().locator('.pearl-point[aria-pressed="true"]').count()).toBe(1);
+}, 30_000);
+
+test("the way back to the stars fades the details as they were and keeps the keyboard focus", async () => {
+  await dash().locator(".pearl-point").nth(1).click({ scroll: "none", force: true });
+  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+  await page.waitForTimeout(700);
+  const title = await dash().locator(".pearl-detail h2").textContent();
+  const fading = await dash()
+    .locator(".pearl-toggle")
+    .evaluate(async (el) => {
+      (el as HTMLButtonElement).focus();
+      (el as HTMLButtonElement).click();
+      await new Promise(requestAnimationFrame);
+      return document.querySelector(".pearl-ghost h2")?.textContent;
+    });
+  expect(title).toBeTruthy();
+  expect(fading).toBe(title!);
+  await page.locator('[data-slot="compact-stars"][data-wide]').waitFor();
+  await page.waitForFunction(
+    () => document.activeElement === document.querySelectorAll(".pearl-label")[1],
+  );
+  await page.locator(".pearl-ghost").waitFor({ state: "detached" });
 }, 30_000);
 
 test("a month shows View dates; the handle brings the list back", async () => {
   await period().getByRole("button", { name: copy.spheres.dash.showMonthPattern }).click();
-  await dash().getByText(copy.spheres.dash.viewDates, { exact: true }).waitFor();
+  await dash().locator(".pearl-point").first().click({ scroll: "none", force: true });
+  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+  await dash()
+    .locator(".pearl-detail")
+    .getByText(copy.spheres.dash.viewDates, { exact: true })
+    .waitFor();
   await period().getByRole("button", { name: copy.spheres.dash.showWeekPattern }).click();
   await tapHandle(page, copy.spheres.dash.hideStars);
   await page.getByRole("button", { name: copy.spheres.dash.showStars }).waitFor();
@@ -97,6 +125,8 @@ test("a month shows View dates; the handle brings the list back", async () => {
 
 test("feeling 0–10 rating and period note persist on Compact Stars", async () => {
   await openStars();
+  await dash().locator(".pearl-point").first().click({ scroll: "none", force: true });
+  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
   const actions = dash().locator(".pearl-actions button");
   await actions.last().click({ scroll: "none" });
   await page.locator(".pearl-scores button").filter({ hasText: /^8$/ }).click();

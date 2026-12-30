@@ -1,5 +1,5 @@
-// Stars summary of Spheres (docs/design-reference.md, "Compact Stars"): the constellation sits beside
-// the selected sphere, the list stays in view, and a tap can give the map the whole summary area.
+// Stars summary of Spheres (docs/design-reference.md, "Compact Stars"): the constellation opens
+// expanded with no sphere selected; a tap on a star compresses it and shows that sphere.
 import { useMemo, useState } from "react";
 import { useCollection, useRecords } from "~/data/use-data";
 import { addDays, type Day, diffDays } from "~/lib/dates";
@@ -12,12 +12,7 @@ import {
   spherePeriodNoteId,
   sphereRatingId,
 } from "~/lib/sphere-feeling";
-import {
-  brightestRow,
-  constellationScaleDays,
-  type PeriodKind,
-  type WheelRow,
-} from "~/lib/sphere-wheel";
+import { constellationScaleDays, type PeriodKind, type WheelRow } from "~/lib/sphere-wheel";
 import { CompactStars } from "./compact-stars";
 
 export function SphereDash({
@@ -46,12 +41,11 @@ export function SphereDash({
     return map;
   }, [rows, ratings, from, to]);
 
-  // Until a star is tapped, the sphere with the most active days is shown
-  const picked = rows.find((row) => row.id === sel) ?? brightestRow(rows);
-  if (!picked) return null;
+  const picked = rows.find((row) => row.id === sel) ?? null;
+  if (!rows.length) return null;
   const days = Array.from({ length: diffDays(from, to) + 1 }, (_, i) => addDays(from, i));
-  const rating = feelings.get(picked.id) ?? null;
-  const note = periodNoteFor(periodNotes, picked.id, from, to);
+  const rating = picked ? (feelings.get(picked.id) ?? null) : null;
+  const note = picked ? periodNoteFor(periodNotes, picked.id, from, to) : undefined;
 
   return (
     <CompactStars
@@ -60,6 +54,7 @@ export function SphereDash({
       note={note?.text ?? ""}
       onPick={setSel}
       onRate={async (stop) => {
+        if (!picked) return false;
         if (stop === rating) {
           for (const r of ratingsInPeriod(ratings, picked.id, from, to))
             if (!(await ratingRec.removeAsync(r.id, { silent: true }))) return false;
@@ -71,8 +66,9 @@ export function SphereDash({
           { silent: true },
         );
       }}
-      onNote={async (text) =>
-        text.trim()
+      onNote={async (text) => {
+        if (!picked) return false;
+        return text.trim()
           ? noteRec.saveAsync(
               {
                 id: spherePeriodNoteId(picked.id, from, to),
@@ -82,8 +78,8 @@ export function SphereDash({
               },
               { silent: true },
             )
-          : !note || noteRec.removeAsync(note.id, { silent: true })
-      }
+          : !note || noteRec.removeAsync(note.id, { silent: true });
+      }}
     />
   );
 }

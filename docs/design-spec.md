@@ -228,25 +228,25 @@ Rules: computed from task/habit `sphereIds`; every habit counts toward the balan
 
 - With no spheres, show [First run](design-reference.md#first-run) or the quiet list state. Omit the period, handle and constellation. With spheres, keep the title and period fixed. The arrows move one week or month. Disable forward navigation at the current period. Tap the date range to switch between the week and its month.
 - One active day counts once per sphere, even with multiple qualifying events. Start at the top and proceed clockwise in sphere order. Keep directions fixed across periods. Distance encodes the fraction of active days. Use elapsed days including today for a period in progress and the full length for a completed period. Two active days on Tuesday reach the same boundary as seven in a completed week. This boundary is a scale, never a personal target.
-- Initially select the sphere with the most active days. Break ties in list order, including a period with no activity. Keep activity, optional feelings and notes independent. A rating changes warmth only. Zero has its own ring. An unanswered rating has no warm mark. Notes and ratings belong to the sphere and period, with no carryover.
+- The summary opens with no sphere selected. A rating changes warmth only. Zero has its own ring. An unanswered rating has no warm mark. Notes and ratings belong to the sphere and period, with no carryover.
 - Follow the [shared panel rules](#35-pull-down-dashboards-and-sheets) for opening, closing, scrolling and restoring the list. The [design reference](design-reference.md#spheres) defines the open position for each theme.
 
 #### Compact Stars
 
-The summary has two views within **one open panel position**. Opening it reveals the constellation beside the selected sphere's details and keeps the first part of the list visible. The expanded view uses that same space for the map and its labels. Neither view changes the panel height when the data changes. Both themes use this structure (owner, 30 Dec).
+The summary has two views within **one open panel position**. Opening it reveals the expanded constellation and keeps the first part of the list visible. A tap on a sphere compresses the map and shows that sphere's details. Neither view changes the panel height when the data changes. Both themes use this structure (owner, 30 Dec).
 
 | Starting point and action | Result |
 | --- | --- |
-| Summary closed → tap or pull the handle | Show the compact view. Keep the list visible below it. |
-| Either view → tap a star | Select that sphere in place. Its icon replaces the star and stays until the next selection. The previous icon returns to a star. Keep the current view. |
-| Compact → tap empty map space or `Expand constellation` | Hide the details and show the expanded map with short names and counts. Keep the same selection and period. |
-| Expanded → tap a name or count | Select that sphere and return to compact details. |
-| Expanded → tap empty map space or `Show selected sphere` | Return to details for the current selection. |
-| Either view → change period | Keep the selected sphere and view. Update distances, counts, marks, note and feeling for the new period. |
+| Summary closed → tap or pull the handle | Show the expanded map of stars, with no sphere selected. Keep the list visible below it. |
+| Either view → tap a star | Select that sphere. Its icon replaces the star. The map compresses and the details of that sphere open. |
+| Compact → tap the centre, empty map space or `Expand constellation` | Clear the selection, hide the sphere icon and show the expanded map of stars, with short names and counts. |
+| Expanded → tap a name or count | Select that sphere and show compact details. |
+| Expanded → tap the centre or empty map space | Keep the expanded map of stars, with no sphere icon. |
+| Either view → change period | Keep the current view and selection, including none. Update distances, counts, marks, note and feeling for the new period. |
 | Either view → tap the handle | Close the summary. |
 | Tap a visible list row | Open the [sphere screen](design-reference.md#sphere-screen). Its `···` menu remains a separate action. |
 
-Only direct star and constellation taps start [tap ripples](design-reference.md#tap-ripples). Resolve star targets before testing the pearl boundary. A tap outside the shape can still toggle the view silently.
+Only direct star and constellation taps start [tap ripples](design-reference.md#tap-ripples). Resolve star targets before testing the pearl boundary. A tap outside the shape can still expand the map silently.
 
 **Details.** Show the full sphere name, active day count and denominator, followed by the days and two actions. Use `6 / 7` for six active days in a finished week and `2 / 2` for both elapsed days on Tuesday. The seven Monday-first marks are read-only. Dragging over them never scrubs the chart or changes the period. For a month, `View dates` opens a read-only calendar with active dates in seven columns. A period with no records keeps the selector and both actions available.
 

@@ -7,22 +7,22 @@ Spheres lets the owner compare activity across life areas and record a reflectio
 ## Requirements
 
 ### Requirement: Compact summary
-Under docs/design-spec.md §5.1 Compact Stars, the summary SHALL open beside the selected details within a single open panel position and leave the list usable in both themes.
+Under docs/design-spec.md §5.1 Compact Stars, the summary SHALL open on the expanded constellation within a single open panel position and leave the list usable in both themes.
 
 #### Scenario: Open and close
 - **WHEN** the owner taps or pulls the closed handle
-- **THEN** the compact map and details appear above visible list rows and tapping the handle closes the summary
+- **THEN** the expanded map of stars appears above visible list rows, with no sphere selected, and tapping the handle closes the summary
 
 #### Scenario: Expand and return
-- **WHEN** the owner taps map space away from stars or uses the map control
-- **THEN** compact details and the expanded map with names and counts alternate without moving the panel or changing selection or period
+- **WHEN** the owner taps a star, then taps the centre of the map
+- **THEN** the first tap shows compact details for that sphere and the second tap expands the map of stars without a sphere icon
 
 ### Requirement: Star selection
-Under docs/design-spec.md §5.1 Compact Stars, the map SHALL initially select the most active sphere in list order and show one persistent icon at the selected point.
+Under docs/design-spec.md §5.1 Compact Stars, the map SHALL open with no sphere selected and SHALL show one icon only after a sphere is chosen.
 
 #### Scenario: Overlapping targets
 - **WHEN** a tap falls within several star targets in either view
-- **THEN** the nearest centre wins, the previous icon becomes a star and the selected icon stays in the same view until selection changes
+- **THEN** the nearest centre wins, that sphere becomes the only selected icon and the map compresses to its details
 
 #### Scenario: Expanded label
 - **WHEN** the owner activates an expanded name or count
@@ -37,7 +37,7 @@ Under docs/design-spec.md §5.1, the summary SHALL count each active day once pe
 
 #### Scenario: Quiet period
 - **WHEN** a completed period with no activity is initially displayed
-- **THEN** the first sphere is selected, the outline is absent and the zero count, selector and reflection actions remain available
+- **THEN** no sphere is selected, the outline is absent and the expanded stars remain visible
 
 ### Requirement: Period navigation
 Under docs/design-spec.md §5.1 Compact Stars, changing period SHALL preserve view and selection while updating points, counts, dates, notes and feelings.

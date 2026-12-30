@@ -21,14 +21,6 @@ export function wheelRows(
   return spheres.map((s) => ({ ...s, active: balanceActiveDays(s.id, from, to, data) }));
 }
 
-/** The sphere with the most active days; the first one when the period is empty or tied. */
-export function brightestRow(rows: readonly WheelRow[]): WheelRow | undefined {
-  return rows.reduce<WheelRow | undefined>(
-    (best, row) => (best && best.active.length >= row.active.length ? best : row),
-    undefined,
-  );
-}
-
 export function activeDaysLabel(days: number): string {
   if (days === 0) return "No days logged";
   return days === 1 ? "1 active day" : `${days} active days`;

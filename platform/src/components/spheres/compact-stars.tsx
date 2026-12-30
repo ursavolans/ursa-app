@@ -32,14 +32,14 @@ import {
 
 type Props = {
   rows: WheelRow[];
-  picked: WheelRow;
+  picked: WheelRow | null;
   feelings: Map<string, number>;
   kind: PeriodKind;
   days: Day[];
   rating: number | null;
   total: number;
   note: string;
-  onPick: (id: string) => void;
+  onPick: (id: string | null) => void;
   onRate: (n: number) => Promise<boolean>;
   onNote: (s: string) => Promise<boolean>;
 };
@@ -93,7 +93,7 @@ type SimState = {
 
 function makeInitialSim(props: Props): SimState {
   const { rows, picked, feelings, total, days } = props;
-  const activeIdx = Math.max(0, rows.indexOf(picked));
+  const activeIdx = picked ? rows.indexOf(picked) : -1;
   const values = rows.map((r) => r.active.length);
   const fraction = rows.map((r) => r.active.length / Math.max(1, total));
   const focus = rows.map((_, i) => +(i === activeIdx));
@@ -105,8 +105,8 @@ function makeInitialSim(props: Props): SimState {
     raf: 0,
     now: 0,
     last: 0,
-    wide: false,
-    phase: 0,
+    wide: true,
+    phase: 1,
     activeIdx,
     rowIdsKey: rows.map((r) => r.id).join(","),
     periodKey: days.join(","),
@@ -138,7 +138,7 @@ export function CompactStars(props: Props) {
   const refId = (name: string) => `${uid}-${name}`;
   const refUrl = (name: string) => `url(#${uid}-${name})`;
 
-  const [wide, setWide] = useState(false);
+  const [wide, setWide] = useState(true);
   const [sheet, setSheet] = useState({ section: "Note", open: false, id: 0 });
   const opener = useRef<HTMLElement | null>(null);
 
@@ -522,7 +522,7 @@ export function CompactStars(props: Props) {
   );
 
   const mapView = useCallback(
-    (next: boolean, keyboard = false) => {
+    (next: boolean, keyboard = false, focusIdx = simRef.current!.activeIdx) => {
       const sim = simRef.current!;
       sim.wide = next;
       setWide(next);
@@ -535,7 +535,7 @@ export function CompactStars(props: Props) {
       if (next) gleam();
       if (keyboard) {
         queueMicrotask(() => {
-          const target = next ? labelRefs.current[sim.activeIdx] : hitRefs.current[sim.activeIdx];
+          const target = next ? labelRefs.current[focusIdx] : hitRefs.current[focusIdx];
           target?.focus({ preventScroll: true });
         });
       }
@@ -574,6 +574,25 @@ export function CompactStars(props: Props) {
     [animate, mapView, releaseWater, startDetailCrossfade, startRipple],
   );
 
+  /** Leaves no sphere selected; says which one was, for the focus of a keyboard */
+  const clearPick = useCallback(() => {
+    const sim = simRef.current!;
+    const was = sim.activeIdx;
+    // The details fade out as they were, not as an empty name and a zero
+    if (was >= 0) startDetailCrossfade(true);
+    const startReveal = sim.reveal.slice();
+    const startFocus = sim.focus.slice();
+    animate("emblem", 310, (t) => {
+      sim.reveal = startReveal.map((v) => v * (1 - pearlWindow(0, 0.64, t)));
+    });
+    animate("selection", 335, (t) => {
+      sim.focus = startFocus.map((f) => mix(f, 0, pearlSpring(t)));
+    });
+    sim.activeIdx = -1;
+    propsRef.current.onPick(null);
+    return was;
+  }, [animate, startDetailCrossfade]);
+
   function show(section: string | null) {
     if (section) {
       releaseWater();
@@ -596,7 +615,7 @@ export function CompactStars(props: Props) {
     const countsKey = nextValues.join(",") + "/" + total;
     const nextWarmth = rows.map((r) => (feelings.get(r.id) || 0) / 10);
     const nextEmpty = rows.map((r) => +(feelings.get(r.id) === 0));
-    const pickedIdx = Math.max(0, rows.indexOf(picked));
+    const pickedIdx = picked ? rows.indexOf(picked) : -1;
     const isOpen = !!rootRef.current
       ?.closest('[data-slot="summary-box"]')
       ?.hasAttribute("data-open");
@@ -708,15 +727,17 @@ export function CompactStars(props: Props) {
     if (!box) return;
     const observer = new MutationObserver(() => {
       const sim = simRef.current!;
-      if (box.hasAttribute("data-open")) {
-        propsRef.current.onPick(propsRef.current.picked.id);
-      } else {
+      if (!box.hasAttribute("data-open")) {
         releaseWater();
         clearGhost();
         sim.running.delete("map");
-        sim.wide = false;
-        sim.phase = 0;
-        setWide(false);
+        sim.wide = true;
+        sim.phase = 1;
+        sim.activeIdx = -1;
+        sim.reveal = sim.reveal.map(() => 0);
+        sim.focus = sim.focus.map(() => 0);
+        setWide(true);
+        propsRef.current.onPick(null);
         paint();
       }
     });
@@ -733,15 +754,16 @@ export function CompactStars(props: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || sheetOpenRef.current) return;
-      if (simRef.current?.wide) {
+      if (document.querySelector('[data-slot="sheet"]')) return;
+      if (simRef.current && !simRef.current.wide) {
         e.stopPropagation();
         releaseWater();
-        mapView(false, true);
+        mapView(true, true, clearPick());
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mapView, releaseWater]);
+  }, [clearPick, mapView, releaseWater]);
 
   function resolvePointer(event: MouseEvent<HTMLElement>) {
     const rect = fieldRef.current?.getBoundingClientRect();
@@ -765,13 +787,14 @@ export function CompactStars(props: Props) {
   function handleFieldTarget(target: number | "center" | null, fx: number) {
     const sim = simRef.current!;
     if (typeof target === "number") {
-      selectSphere(target, false, true, true);
+      selectSphere(target, false, false, true);
       return;
     }
     if (!sim.wide && fx > 244) return;
     if (target === "center") startRipple(-1);
     else releaseWater();
-    mapView(!sim.wide, false);
+    clearPick();
+    mapView(true, false);
   }
 
   function onFieldClick(event: MouseEvent<HTMLButtonElement>) {
@@ -782,12 +805,12 @@ export function CompactStars(props: Props) {
 
   function onStarClick(event: MouseEvent<HTMLButtonElement>, index: number) {
     if (event.detail === 0) {
-      selectSphere(index, true, true, true);
+      selectSphere(index, true, false, true);
       return;
     }
     const res = resolvePointer(event);
     if (!res) {
-      selectSphere(index, false, true, true);
+      selectSphere(index, false, false, true);
       return;
     }
     // Circular hit-test ensures overlapping stars pick nearest centre and corners outside
@@ -801,7 +824,7 @@ export function CompactStars(props: Props) {
       data-slot="compact-stars"
       aria-label="Sphere balance"
       data-wide={wide || undefined}
-      style={{ "--c": picked.color } as CSSProperties}
+      style={{ "--c": picked?.color ?? "transparent" } as CSSProperties}
     >
       <div ref={fieldRef} className="pearl-field">
         <div ref={mistRef} className="pearl-mist" aria-hidden="true" />
@@ -1076,7 +1099,7 @@ export function CompactStars(props: Props) {
           </g>
         </svg>
         {rows.map((row, i) => {
-          const selected = row.id === picked.id;
+          const selected = row.id === picked?.id;
           return (
             <button
               key={row.id}
@@ -1092,7 +1115,7 @@ export function CompactStars(props: Props) {
           );
         })}
         {rows.map((row, i) => {
-          const selected = row.id === picked.id;
+          const selected = row.id === picked?.id;
           return (
             <button
               key={row.id}
@@ -1119,10 +1142,17 @@ export function CompactStars(props: Props) {
         type="button"
         className="pearl-toggle"
         aria-expanded={wide}
-        aria-label={wide ? "Show selected sphere" : "Expand constellation"}
+        aria-label={
+          wide
+            ? picked
+              ? "Show selected sphere"
+              : "Expanded constellation"
+            : "Expand constellation"
+        }
         onClick={(e) => {
           releaseWater();
-          mapView(!wide, e.detail === 0);
+          if (wide) return;
+          mapView(true, e.detail === 0, clearPick());
         }}
       >
         <svg
@@ -1139,10 +1169,15 @@ export function CompactStars(props: Props) {
           <path ref={zoomPathRef} d={INITIAL_ZOOM_PATH} />
         </svg>
       </button>
-      <div ref={detailRef} className="pearl-detail" inert={wide} onClick={() => releaseWater()}>
-        <h2>{picked.title}</h2>
+      <div
+        ref={detailRef}
+        className="pearl-detail"
+        inert={wide || !picked}
+        onClick={() => releaseWater()}
+      >
+        <h2>{picked?.title}</h2>
         <div className="pearl-metric">
-          <strong ref={metricValRef}>{picked.active.length}</strong>
+          <strong ref={metricValRef}>{picked?.active.length ?? 0}</strong>
           <span> / {total}</span>
           <small>active days</small>
         </div>
@@ -1150,7 +1185,7 @@ export function CompactStars(props: Props) {
           {kind === "week" ? (
             <div className="pearl-week" aria-label="Active days">
               {days.map((day, i) => {
-                const on = picked.active.includes(day);
+                const on = !!picked?.active.includes(day);
                 return (
                   <span
                     key={day}
@@ -1191,7 +1226,15 @@ export function CompactStars(props: Props) {
         }}
         split
       >
-        <Reflection key={sheet.id} {...props} section={sheet.section} close={() => show(null)} />
+        {picked ? (
+          <Reflection
+            key={sheet.id}
+            {...props}
+            picked={picked}
+            section={sheet.section}
+            close={() => show(null)}
+          />
+        ) : null}
       </SheetFrame>
     </section>
   );
@@ -1206,7 +1249,7 @@ function Reflection({
   rating,
   onRate,
   onNote,
-}: Props & { section: string; close: () => void }) {
+}: Props & { picked: WheelRow; section: string; close: () => void }) {
   const save = useSheetSave();
   const [draft, setDraft] = useState(note);
   async function submit(write: () => Promise<boolean>) {
