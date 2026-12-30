@@ -390,7 +390,7 @@ Instruments of the summaries are described with their screens: bar of light and 
 
 An iPad and a desktop browser, Frosted Light only; Celestial Atlas has no drawing yet. Behavior and the open questions: [design-spec.md §2.4](design-spec.md#24-large-screens-planned).
 
-Approved by the owner on 30 December 2026. Not drawn yet: Calendar and the page of a habit, whose frames do not fit the surface by themselves.
+Approved by the owner on 30 December 2026.
 
 Everything this section does not name keeps its size, type, color and material from the phone: rows, habits, buttons, the project head, tabs, sheets, menus, the toast.
 
@@ -457,6 +457,41 @@ The safe areas of the device are added at the top and at the bottom.
 - **Open summary of Projects and Spheres:** opens inside the surface, beside the list; the panel goes down to the water, and the lower corners stay round (owner, 30 Dec).
 - **Timer:** its panel lies over the lower end of the surface and never covers the water (owner, 30 Dec). `↓ Now` of Timeline stands in the middle of the surface.
 - **Menu:** its tiles stand on the same surface; padding 20.
+
+### Calendar on the surface
+
+Drawn and approved on 30 December 2026. It takes the place of Today on the surface: the list with `Today` chosen, the water, the landscape and the bottom bar stay in view and in use. Texts, states of a day and taps are those of the [Calendar](#calendar) of the phone.
+
+| Part | Geometry |
+| --- | --- |
+| Title `Calendar` | in the place of the title of Today, 38 w300; the day strip and the gear give way |
+| `Today`, `Close` | in the same line, at the right margin |
+| `Week`, `Month` | 300 wide at y 14, in landscape from the left edge of the surface, in portrait 160 from the right edge of the window |
+| Months | the left 61 % of the surface (484 of 790), padding 20, gap 4; the cards stay square and grow with the surface: 60 at 1180 |
+| Weekday initials | 16 below the top of the surface; the months scroll under them from 32 |
+| Preview of a day | a column on the right, a little darker, after a vertical hairline that fades at its ends; padding 20 |
+| Photo of the preview | a square as wide as the column (266 at 1180), 16 above the text; in a low window it gets lower, not narrower |
+| Text of the preview | 172 tall, with `Open day ›` and the arrows at its foot, so they stay in place from day to day |
+| Week with its arrows | 6 below the top of the surface and 6 from its sides |
+| Cards of the week | two columns, Monday to Thursday and Friday to Sunday; gap 8 between the cards, 12 between the columns, padding 20 |
+
+- The water keeps the day chosen on Today, not the one in the preview.
+- An ordinary week fits a landscape iPad without scrolling; in a low window it scrolls.
+- **Motion:** no slide. The panel stays and its content appears in 250 ms, with Reduce Motion at once.
+
+### Page of a habit on the surface
+
+Drawn and approved on 30 December 2026. Texts, states and the sheet of a day are those of the [Habit page](#habit-page) of the phone.
+
+| Part | Geometry |
+| --- | --- |
+| Header | Back, 12, tile 46, name and caption, `···` at the right edge, all in one line above the surface; the name and the caption take one line each and end with an ellipsis |
+| Year map | the full width of the surface, padding 20; its cells grow with it (12.7 at 1180) |
+| Under the year | two columns 1 : 2 with a gap of 32 |
+| Left column | name of the month, `N of M days` and the arrows; under them the week line |
+| Right column | weekday initials and the month; circle 34, number 13, the pitch of the weeks stays 46 |
+
+- No row of the list is chosen, `Menu` is active in the bottom bar. A month of six weeks fits a landscape iPad; in a low window the surface scrolls.
 
 ### Water
 

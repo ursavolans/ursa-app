@@ -2721,6 +2721,20 @@
     --ls-shelf-h: 72px;
     --ls-shelf-card: 212px;
     --ls-strip-w: 440px;
+    /* Calendar: its switch in the header, the months beside the preview of a day (484 of 790) */
+    --ls-view-w: 300px;
+    --ls-view-right: 160px;
+    --ls-months-w: calc((100vw - 2 * var(--ls-side) - var(--ls-work-x)) * 0.6125);
+    --ls-pv-info: 172px;
+    --ls-pv-bg: linear-gradient(90deg, rgba(36, 55, 82, 0.45), rgba(31, 48, 74, 0.6));
+    --ls-pv-line: linear-gradient(
+      transparent,
+      rgba(232, 246, 255, 0.28) 15%,
+      rgba(232, 246, 255, 0.28) 85%,
+      transparent
+    );
+    /* Page of a habit: circles of the month */
+    --ls-hp-day: 34px;
     /* Where the working surface begins and how much is under it */
     --ls-work-x: 0px;
     --ls-under: calc(var(--ls-foot) + var(--ls-shelf-h) + var(--ls-gap));

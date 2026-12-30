@@ -22,8 +22,8 @@
 
 ## 4. Calendar and the page of a habit
 
-- [ ] 4.1 Draw both, show them to the owner, record the decision in `docs/design-reference.md`
-- [ ] 4.2 Build both; verify in `e2e/large-screen.webkit.test.ts`
+- [x] 4.1 Draw both, show them to the owner, record the decision in `docs/design-reference.md`
+- [x] 4.2 Build both; verify with touches in `e2e/large-screen-calendar.webkit.test.ts`
 
 ## 5. Acceptance
 

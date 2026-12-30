@@ -115,3 +115,46 @@ On a large screen the vision and the pinned note SHALL stand side by side; witho
 - **GIVEN** a project with a vision and a pinned note
 - **WHEN** it is opened on a landscape iPad
 - **THEN** both stand side by side and `Next step` is in view without scrolling
+
+### Requirement: The calendar opens beside the list
+On a large screen Calendar SHALL open on the working surface in place of Today; the list, the summary and the bottom bar SHALL stay in use. Source: `docs/design-spec.md` 2.4.
+
+#### Scenario: Opening
+- **WHEN** the date on Today is tapped on a landscape iPad
+- **THEN** the months stand on the surface, the list and the water keep their place, and Today is not in view
+
+#### Scenario: Back to today from the list
+- **GIVEN** the calendar is open
+- **WHEN** `Today` is tapped in the list
+- **THEN** the calendar closes and Today shows today
+
+#### Scenario: A project from the list
+- **GIVEN** the calendar is open
+- **WHEN** a project is tapped in the list
+- **THEN** the project is on the surface and the calendar is closed
+
+### Requirement: The preview of a day stands beside the months
+On a large screen the preview of a day SHALL stand beside the months, with its buttons at the same place for every day; the summary on the water SHALL keep the day chosen on Today. Source: `docs/design-spec.md` 2.4.
+
+#### Scenario: Looking at another day
+- **GIVEN** the calendar is open on today
+- **WHEN** another day of the month is tapped
+- **THEN** the preview names that day, `Open day` has not moved, and the water still shows today
+
+#### Scenario: Opening the day
+- **WHEN** `Open day` is tapped
+- **THEN** the calendar closes and Today shows that day
+
+### Requirement: The week stands in two columns
+On a large screen the week SHALL show Monday to Thursday in the left column and Friday to Sunday in the right one. Source: `docs/design-spec.md` 2.4.
+
+#### Scenario: A week on a landscape iPad
+- **GIVEN** a week whose days have up to three tasks
+- **THEN** all seven days are in view without scrolling
+
+### Requirement: The page of a habit uses the width
+On a large screen the page of a habit SHALL show the year over the full width of the surface and, under it, the count of the month beside its days. Source: `docs/design-spec.md` 2.4.
+
+#### Scenario: Opening a habit
+- **WHEN** a habit is opened on a landscape iPad
+- **THEN** its name stands in the line of Back, and the year and the whole month are in view without scrolling

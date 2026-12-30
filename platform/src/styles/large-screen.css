@@ -268,6 +268,205 @@
       color: var(--accent);
     }
 
+    /* ── Calendar: in the place of Today on the surface, its header in the place of the day strip ── */
+    [data-slot="today-screen"][data-cal] {
+      visibility: hidden;
+      transform: none;
+      transition: none;
+      will-change: auto;
+    }
+    /* Only its own parts take touches: the list, the water and the bottom bar stay in use */
+    [data-slot="cal"] {
+      inset: 0;
+      overflow: visible;
+      transform: none;
+      transition: none;
+      will-change: auto;
+      pointer-events: none;
+    }
+    [data-slot="cal-col"] {
+      position: static;
+      max-width: none;
+    }
+    [data-slot="cal-col"] > * {
+      pointer-events: auto;
+    }
+    [data-slot="cal-col"] > [data-slot="cal-head"] {
+      top: calc(env(safe-area-inset-top) + var(--title-y-today));
+      right: calc(var(--ls-side) - var(--cal-word-px));
+      left: calc(var(--ls-side) + var(--sp-2));
+      pointer-events: none;
+    }
+    [data-slot="cal-head"] button {
+      pointer-events: auto;
+    }
+    [data-slot="cal-head"] h1 {
+      font-size: var(--fs-today);
+      letter-spacing: -0.017em;
+      line-height: 1.05;
+      text-shadow: var(--title-sh);
+    }
+    [data-slot="cal-view"] {
+      top: calc(env(safe-area-inset-top) + var(--title-y-today));
+      right: auto;
+      left: calc(var(--ls-side) + var(--ls-work-x));
+      width: var(--ls-view-w);
+    }
+    [data-slot="cal-col"] > [data-slot="sec-panel"],
+    [data-slot="cal-col"] > [data-slot="wk-nav"] + [data-slot="sec-panel"] {
+      inset: var(--ls-y) var(--ls-side) var(--ls-under) calc(var(--ls-side) + var(--ls-work-x));
+      border-radius: var(--main-r);
+      background: var(--grain), var(--ls-panel-veil), var(--sec-panel);
+      -webkit-backdrop-filter: var(--main-blur);
+      backdrop-filter: var(--main-blur);
+    }
+    /* The panel stays, only what lies in it appears */
+    :is(
+      [data-slot="cal-head"],
+      [data-slot="cal-months"],
+      [data-slot="wk-scroll"],
+      [data-slot="cal-wd"],
+      [data-slot="wk-nav"]
+    ) {
+      animation: ls-enter 0.25s ease;
+    }
+
+    /* Month: the months on the left, the preview of a day as a column on the right */
+    [data-slot="cal-wd"] {
+      z-index: 1;
+      top: calc(var(--ls-y) + var(--sp-7));
+      right: auto;
+      left: calc(var(--ls-side) + var(--ls-work-x));
+      width: var(--ls-months-w);
+      padding: 0 var(--sp-8);
+    }
+    [data-slot="cal-months"] {
+      flex-direction: row;
+    }
+    /* A scrolled month ends under the initials, and its fade does not reach a name at the top */
+    [data-slot="cal-months"] > [data-slot="cal-scroll"] {
+      flex: none;
+      width: var(--ls-months-w);
+      height: calc(100% - var(--sp-10));
+      margin-top: var(--sp-10);
+    }
+    [data-slot="cal-grid"] {
+      padding: 0 var(--sp-8);
+    }
+    [data-slot="cal-month"] {
+      padding-top: var(--sp-7);
+    }
+    [data-slot="cal-preview"] {
+      flex: 1;
+      flex-direction: column;
+      min-width: 0;
+      padding: var(--sp-8);
+      background: var(--ls-pv-bg);
+    }
+    [data-slot="cal-preview"]::before {
+      inset: 0 auto 0 0;
+      width: 1px;
+      height: auto;
+      background: var(--ls-pv-line);
+    }
+    /* A square as wide as the column, lower in a low window. The words keep their height, so the buttons
+       stay under the finger from day to day */
+    [data-slot="cal-pv-photo"] {
+      position: relative;
+      flex: 0 1 auto;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 1;
+    }
+    [data-slot="cal-pv-photo"] img {
+      position: absolute;
+      inset: 0;
+    }
+    [data-slot="cal-pv-info"] {
+      flex: 0 0 var(--ls-pv-info);
+    }
+
+    /* Week: Monday to Thursday, then Friday to Sunday, each card as wide as on the phone */
+    [data-slot="wk-nav"] {
+      z-index: 1;
+      top: calc(var(--ls-y) + var(--sp-3));
+      right: calc(var(--ls-side) + var(--sp-3));
+      left: calc(var(--ls-side) + var(--ls-work-x) + var(--sp-3));
+    }
+    [data-slot="wk-scroll"] {
+      display: grid;
+      grid-template-rows: repeat(4, auto);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: column;
+      align-content: start;
+      gap: var(--sp-4) var(--sp-6);
+      height: calc(100% - var(--btn-l) + var(--sp-4));
+      margin-top: calc(var(--btn-l) - var(--sp-4));
+      padding: var(--sp-7) var(--sp-8) var(--sp-4);
+    }
+
+    /* ── Page of a habit: its name in the line of Back, the year over the full width, the month under it ── */
+    [data-sec-page="habit"] {
+      --hp-day: var(--ls-hp-day);
+      --hp-text-top: var(--sp-1);
+      display: block;
+      padding-bottom: 0;
+    }
+    [data-sec-page="habit"] > [data-slot="sec-panel"] {
+      position: absolute;
+    }
+    [data-slot="habit-title"] {
+      position: absolute;
+      right: calc(var(--ls-side) + var(--btn-l) + var(--sp-7));
+      bottom: calc(100% - var(--ls-top) + var(--sp-3));
+      left: calc(var(--ls-side) + var(--ls-work-x) + var(--btn-l) + var(--sp-6));
+      padding: 0;
+    }
+    [data-slot="habit-title"] h1 {
+      -webkit-line-clamp: 1;
+    }
+    [data-slot="habit-title"] p > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    [data-sec-page="habit"] [data-slot="sec-scroll"] {
+      --sec-top: var(--sp-8);
+      --sec-bottom: var(--sp-6);
+      display: grid;
+      /* Notice without a connection, year, head of the month with its initials, month */
+      grid-template-rows: auto auto auto 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      column-gap: var(--sp-10);
+    }
+    [data-sec-page="habit"] [data-slot="sec-scroll"] > * {
+      grid-column: 1 / -1;
+    }
+    [data-sec-page="habit"] [data-slot="hyear"] {
+      grid-row: 2;
+    }
+    [data-sec-page="habit"] [data-slot="hmonth-head"] {
+      grid-area: 3 / 1 / span 2;
+      align-self: start;
+      margin: var(--sp-6) 0 0;
+    }
+    [data-sec-page="habit"] [data-slot="hweek"] {
+      grid-area: 4 / 1;
+      margin-top: var(--btn-l);
+    }
+    [data-sec-page="habit"] [data-slot="hmonth-week"] {
+      grid-area: 3 / 2;
+      margin-top: var(--hp-month-top);
+    }
+    [data-sec-page="habit"] [data-slot="hmonth"] {
+      grid-area: 4 / 2;
+      align-self: start;
+    }
+    [data-slot="hmonth"] > button > span {
+      font-size: var(--fs-ui);
+    }
+
     /* ── Timer: over the list of the surface, as on the phone, and never over the water ── */
     [data-slot="timer-pill"] {
       right: var(--ls-side);
@@ -378,6 +577,11 @@
     [data-slot="ls-list"] [data-slot="prow"] {
       height: 100%;
     }
+    /* The title of Calendar stands over the surface here, so its switch moves to the words at the right */
+    [data-slot="cal-view"] {
+      right: var(--ls-view-right);
+      left: auto;
+    }
   }
 }
 
@@ -428,6 +632,8 @@
     [data-slot="ls-list"],
     [data-main]:not([data-main="today"]) [data-slot="panel"],
     [data-main="menu"]::after,
+    [data-slot="cal-col"] > [data-slot="sec-panel"],
+    [data-slot="cal-col"] > [data-slot="wk-nav"] + [data-slot="sec-panel"],
     [data-sec-page] > [data-slot="sec-panel"] {
       background: var(--frost-fallback-panel);
       -webkit-backdrop-filter: none;

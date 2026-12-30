@@ -19,10 +19,11 @@ The screens are drawn for a phone. The approved mockup showed that their compone
 - **The track of the panel is the surface.** The summary of Projects and Spheres opens beside the list, and a panel that has gone down still ends at round corners. The header is fixed, because the track would cut it.
 - **From one project to another the history entry is replaced.** `Back` leads out of the projects and not through all that were looked at.
 - **Carry-over runs with the list.** The list counts the tasks of today also when another route was opened first.
+- **The calendar is not modal here.** It stays the same component in the same portal, but lets touches through to the list, the water and the bottom bar, and opens without a slide. Today under it is hidden and inert, not moved.
+- **The preview and the months share the surface by proportion.** Fixed cards of 60 would leave a wide window half empty.
 - **No entrance of a whole route.** Only the content of the surface fades in: an opacity on the parent of the glass would switch its blur off for that time.
 
 ## Risks / Trade-offs
 
-- [Calendar and the page of a habit do not fit] → the change is not merged before they are drawn, approved and built.
 - [WebKit without a screen does not show the blur of the glass] → the look is compared in Chromium, the blur is accepted on an iPad.
 - [Celestial Atlas has no large screen] → it keeps the phone column.

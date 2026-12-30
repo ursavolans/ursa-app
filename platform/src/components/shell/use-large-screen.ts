@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from "react";
 import { LARGE_SCREEN } from "~/lib/large-screen";
 
-const isLarge = () =>
+export const isLargeScreen = () =>
   matchMedia(LARGE_SCREEN).matches && document.documentElement.dataset.skin !== "atlas";
 
 function onChange(run: () => void) {
@@ -18,4 +18,4 @@ function onChange(run: () => void) {
   };
 }
 
-export const useLargeScreen = () => useSyncExternalStore(onChange, isLarge, () => false);
+export const useLargeScreen = () => useSyncExternalStore(onChange, isLargeScreen, () => false);
