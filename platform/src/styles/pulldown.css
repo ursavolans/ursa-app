@@ -286,17 +286,21 @@
     --fade-over: 0.001;
   }
 }
-/* Behind-glass option (#787): keep the Frosted Light summary always visible behind the glass panel and
-   bring the open-air veil in early once the panel starts moving, without darkening the closed glass. */
+/* Behind the panel (owner, 30 Dec): the summary stays fully opaque, already in place when the
+   curtain opens. In Frosted Light the veil still comes in early, without darkening the closed glass. */
 :root:not([data-skin="atlas"]) [data-slot="pull-track"][data-summary-glass="behind"] {
   --fade-from: 0;
   --fade-over: 0.14;
 }
-:root:not([data-skin="atlas"])
-  [data-slot="pull-track"][data-summary-glass="behind"]
-  [data-slot="summary-box"] {
+[data-slot="pull-track"][data-summary-glass="behind"] [data-slot="summary-box"] {
   visibility: visible;
   opacity: 1;
+  animation: none;
+}
+[data-skin="atlas"]
+  [data-main="today"]
+  [data-slot="pull-track"][data-summary-glass="behind"]
+  [data-slot="summary-box"] {
   animation: none;
 }
 /* The other end of each is the rule of the element itself: the panel is closed there */
