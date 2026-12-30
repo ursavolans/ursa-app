@@ -1,4 +1,4 @@
-// Spheres head and the full-screen Stars summary (#544, #568) on real weekly data.
+// Spheres head and Compact Stars in Celestial Atlas, on real weekly data.
 // WebKit, iPhone 390×844.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
@@ -30,16 +30,17 @@ afterAll(async () => {
   }
 });
 
-const dash = () => page.getByRole("region", { name: copy.spheres.dash.regionLabel });
-
-/** The Stars summary is open and its stars have settled. */
-async function openStars() {
-  await tapHandle(page, copy.spheres.dash.showStars);
-  await waitPanel(page, true);
-  await dash().locator('[data-slot="stars"][data-settled]').waitFor();
-}
-
+const dash = () => page.locator('[data-slot="compact-stars"]');
 const period = () => page.getByRole("group", { name: copy.spheres.dash.periodGroup });
+
+async function openStars() {
+  const show = page.getByRole("button", { name: copy.spheres.dash.showStars });
+  if (await show.count()) {
+    await tapHandle(page, copy.spheres.dash.showStars);
+    await waitPanel(page, true);
+  }
+  await dash().waitFor();
+}
 
 test("the period sits beside the title; tapping the range switches week and month", async () => {
   const title = (await page.locator('[data-main="spheres"] h1').boundingBox())!;
@@ -56,45 +57,32 @@ test("the period sits beside the title; tapping the range switches week and mont
   await period().getByRole("button", { name: copy.spheres.dash.previousWeek }).waitFor();
 }, 30_000);
 
-test("the handle opens a full-screen summary without tiles, and the page does not scroll", async () => {
+test("the handle opens Compact Stars and keeps the list in view", async () => {
   await openStars();
-  // Only the handle stays, right above the bottom bar
-  const gap = await page.evaluate(() => {
-    const box = (slot: string) =>
-      document.querySelector(`[data-slot="${slot}"]`)!.getBoundingClientRect();
-    return Math.abs(box("summary-grip").bottom - box("navdock").top);
-  });
-  expect(gap).toBeLessThanOrEqual(3);
+  const grip = (await page.locator('[data-slot="summary-grip"]').boundingBox())!;
+  expect(grip.y).toBeCloseTo(330, 0);
+  expect(await page.locator("[data-sphere-card]").count()).toBeGreaterThan(0);
   expect(
     await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight),
   ).toBeLessThanOrEqual(0);
-  expect(await dash().locator('[data-slot="segmented"]').count()).toBe(0);
-  expect(await dash().locator('[data-slot="star"]').count()).toBeGreaterThan(0);
+  expect(await dash().locator(".pearl-point").count()).toBeGreaterThan(0);
+  expect(await page.locator('[data-slot="stars"]').count()).toBe(0);
 }, 30_000);
 
 test("the brightest sphere is shown first; a tap on another star changes the detail", async () => {
-  const detail = dash().locator('[data-slot="star-detail"]');
-  expect(await detail.locator('[data-slot="star-days"]').textContent()).toMatch(
-    copy.spheres.dash.activeDaysPattern,
-  );
-  expect(await detail.locator('[data-slot="star-marks"] > span').count()).toBe(7);
+  await openStars();
+  const detail = dash().locator(".pearl-detail");
+  expect(await detail.locator(".pearl-metric").textContent()).toMatch(/\d+\s*\/\s*\d+/);
+  expect(await detail.locator(".pearl-week span").count()).toBe(7);
   const before = await detail.locator("h2").textContent();
-  // Quiet stars rest near the centre and stay pickable
-  await dash()
-    .locator('[data-slot="star"][data-quiet] [data-theme-name="atlas"] [data-slot="star-core"]')
-    .first()
-    .click();
+  await dash().locator(".pearl-point").nth(1).click({ scroll: "none" });
   expect(await detail.locator("h2").textContent()).not.toBe(before);
-  expect(await detail.locator('[data-slot="star-days"]').textContent()).toBe(
-    copy.spheres.dash.noDays,
-  );
-  expect(await dash().locator('[data-slot="star"][aria-pressed="true"]').count()).toBe(1);
+  expect(await dash().locator('.pearl-point[aria-pressed="true"]').count()).toBe(1);
 }, 30_000);
 
-test("a month shows one mark per day; the handle brings the list back", async () => {
+test("a month shows View dates; the handle brings the list back", async () => {
   await period().getByRole("button", { name: copy.spheres.dash.showMonthPattern }).click();
-  await dash().locator('[data-slot="star-marks"][data-kind="month"]').waitFor();
-  expect(await dash().locator('[data-slot="star-marks"] > span').count()).toBeGreaterThan(27);
+  await dash().getByText(copy.spheres.dash.viewDates, { exact: true }).waitFor();
   await period().getByRole("button", { name: copy.spheres.dash.showWeekPattern }).click();
   await tapHandle(page, copy.spheres.dash.hideStars);
   await page.getByRole("button", { name: copy.spheres.dash.showStars }).waitFor();
@@ -107,40 +95,27 @@ test("a month shows one mark per day; the handle brings the list back", async ()
   expect(errors).toEqual([]);
 }, 30_000);
 
-test("feeling 0–10 rating adds warm glow and period note persists (#155, #545)", async () => {
-  const stop = "8";
-  const noteText = "Quiet and steady week";
+test("feeling 0–10 rating and period note persist on Compact Stars", async () => {
   await openStars();
-  // The scale is folded until it is asked for
-  expect(await dash().locator('[data-slot="star-feel-row"]').count()).toBe(0);
-  await dash().getByRole("button", { name: copy.spheres.dash.feelQuestion }).click();
+  const actions = dash().locator(".pearl-actions button");
+  await actions.last().click({ scroll: "none" });
+  await page.locator(".pearl-scores button").filter({ hasText: /^8$/ }).click();
+  await page.locator(".pearl-scores").waitFor({ state: "detached" });
+  expect(await actions.last().textContent()).toContain("8/10");
 
-  const feelBtn = dash()
-    .locator('[data-slot="star-feel-row"] button')
-    .filter({ hasText: new RegExp(`^${stop}$`) });
-  // Saved values appear through the data layer, so wait for them instead of reading at once.
-  const pressed = (on: boolean) =>
-    dash()
-      .locator(`[data-slot="star-feel-row"] button[aria-pressed="${on}"]`)
-      .filter({ hasText: new RegExp(`^${stop}$`) })
-      .waitFor();
-  await feelBtn.press("Enter");
-  await pressed(true);
-  await dash().locator('[data-slot="star-warm"]').first().waitFor({ state: "attached" });
+  await actions.first().click({ scroll: "none" });
+  const note = page.locator(".pearl-sheet textarea");
+  await note.fill("Quiet and steady week");
+  await page.getByRole("button", { name: copy.common.save, exact: true }).click();
+  await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
+  expect(await actions.first().textContent()).toContain(copy.spheres.dash.notes);
 
-  await dash().locator('[data-slot="star-note"]').click();
-  const input = dash().locator('[data-slot="star-note-input"]');
-  await input.fill(noteText);
-  await input.press("Enter");
-  await dash().locator('[data-slot="star-note"]').getByText(noteText, { exact: true }).waitFor();
-
-  // Clean up: clear feeling and note
-  await feelBtn.press("Enter");
-  await pressed(false);
-  await dash().locator('[data-slot="star-note"]').click();
-  await input.fill("");
-  await input.press("Enter");
-  await dash().locator('[data-slot="star-note"][data-empty]').waitFor();
+  await actions.last().click({ scroll: "none" });
+  await page.locator(".pearl-scores button").filter({ hasText: /^8$/ }).click();
+  await actions.first().click({ scroll: "none" });
+  await note.fill("");
+  await page.getByRole("button", { name: copy.common.save, exact: true }).click();
+  await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
 
   await tapHandle(page, copy.spheres.dash.hideStars);
   expect(errors).toEqual([]);

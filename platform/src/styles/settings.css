@@ -144,6 +144,22 @@
 [data-slot="set-value"] svg {
   color: var(--ink3);
 }
+[data-skin="atlas"] [data-slot="set-block"] {
+  border-color: var(--set-brass-edge);
+  box-shadow: var(--set-brass-sh);
+}
+[data-skin="atlas"] [data-slot="set-value"] svg,
+[data-skin="atlas"] [data-slot="set-row"] > svg {
+  color: var(--set-chev);
+}
+[data-skin="atlas"] [data-slot="set-theme"] [data-slot="seg-thumb"],
+[data-skin="atlas"]
+  [data-slot="set-theme"]
+  [data-slot="segmented"]:not([data-thumb])
+  > :is(button[aria-pressed="true"], [data-on]) {
+  box-shadow: var(--set-theme-rim);
+  color: var(--set-theme-ink);
+}
 [data-slot="set-theme"] {
   --seg-h: var(--btn-m);
   display: flex;

@@ -30,6 +30,7 @@ import { dayMonth, dayMonthYear } from "~/lib/format";
 import { PROJECT_STATUSES } from "~/lib/projects";
 import { currentOccurrence, repeatLabel } from "~/lib/repeat";
 import {
+  highlightParts,
   search,
   SEARCH_FIRST,
   SEARCH_TITLES,
@@ -158,6 +159,7 @@ export function SearchScreen() {
                   <Hits
                     kind={kind}
                     hits={all ? hits : hits.slice(0, SEARCH_FIRST)}
+                    words={searchWords(asked)}
                     onTask={setTask}
                     onNote={setNote}
                     onIdea={setIdea}
@@ -206,6 +208,7 @@ export function SearchScreen() {
 function Hits({
   kind,
   hits,
+  words,
   onTask,
   onNote,
   onIdea,
@@ -214,6 +217,7 @@ function Hits({
 }: {
   kind: SearchKind;
   hits: SearchHit[];
+  words: readonly string[];
   onTask: (target: TaskSheetTarget) => void;
   onNote: (target: DayLogTarget) => void;
   onIdea: (id: string) => void;
@@ -257,7 +261,7 @@ function Hits({
           data-slot="search-hit"
           onClick={() => onTask({ mode: "edit", taskId: id, day })}
         >
-          <Lines title={title} snippet={snippet} caption={taskLine(t)} />
+          <Lines title={title} snippet={snippet} caption={taskLine(t)} words={words} />
         </button>
       );
     }
@@ -271,7 +275,7 @@ function Hits({
           data-slot="search-hit"
           onClick={() => onNote({ mode: "edit", id })}
         >
-          <Lines title={snippet} caption={line(dateText(l.day, now), l.time)} />
+          <Lines title={snippet} caption={line(dateText(l.day, now), l.time)} words={words} />
         </button>
       );
     }
@@ -284,6 +288,7 @@ function Hits({
             title={title}
             snippet={snippet}
             caption={line(`Caught ${dateText(i.day, now)}`, i.grownId && "Grown")}
+            words={words}
           />
         </button>
       );
@@ -297,7 +302,7 @@ function Hits({
           : line("Buy now", s.section || null, s.checked && "Bought");
       return (
         <button key={id} type="button" data-slot="search-hit" onClick={() => onShopping(id)}>
-          <Lines title={title} snippet={snippet} caption={where} />
+          <Lines title={title} snippet={snippet} caption={where} words={words} />
         </button>
       );
     }
@@ -315,6 +320,7 @@ function Hits({
               sub.status !== "paused" && dateText(sub.nextRenewal, now),
               sub.paymentMethod || null,
             )}
+            words={words}
           />
         </button>
       );
@@ -322,7 +328,7 @@ function Hits({
     if (kind === "habits") {
       return (
         <Link key={id} to="/habits/$habitId" params={{ habitId: id }} data-slot="search-hit">
-          <Lines title={title} caption={habits.get(id)?.archived ? "Archived" : ""} />
+          <Lines title={title} caption={habits.get(id)?.archived ? "Archived" : ""} words={words} />
         </Link>
       );
     }
@@ -338,12 +344,17 @@ function Hits({
         onClick={() => openNextOn(n ? "history" : "project")}
       >
         {n ? (
-          <Lines title={snippet} caption={line(dateText(n.date, now), projectName(projectId))} />
+          <Lines
+            title={snippet}
+            caption={line(dateText(n.date, now), projectName(projectId))}
+            words={words}
+          />
         ) : (
           <Lines
             title={title}
             snippet={snippet}
             caption={status === "active" ? "" : PROJECT_STATUSES[status].t}
+            words={words}
           />
         )}
       </Link>
@@ -354,12 +365,38 @@ function Hits({
 const useById = <T extends { id: string }>(rows: T[] | undefined) =>
   useMemo(() => new Map((rows ?? []).map((r) => [r.id, r])), [rows]);
 
-function Lines({ title, snippet, caption }: { title: string; snippet?: string; caption: string }) {
+function Lines({
+  title,
+  snippet,
+  caption,
+  words,
+}: {
+  title: string;
+  snippet?: string;
+  caption: string;
+  words: readonly string[];
+}) {
   return (
     <>
-      <b>{title}</b>
-      {snippet ? <span>{snippet}</span> : null}
-      {caption ? <small>{caption}</small> : null}
+      <b>
+        <Marked text={title} words={words} />
+      </b>
+      {snippet ? (
+        <span>
+          <Marked text={snippet} words={words} />
+        </span>
+      ) : null}
+      {caption ? (
+        <small>
+          <Marked text={caption} words={words} />
+        </small>
+      ) : null}
     </>
+  );
+}
+
+function Marked({ text, words }: { text: string; words: readonly string[] }) {
+  return highlightParts(text, words).map((part, i) =>
+    part.hit ? <mark key={i}>{part.text}</mark> : part.text,
   );
 }

@@ -36,10 +36,10 @@ function observeTheme(change: () => void) {
 }
 function Spheres() {
   const { skin } = Route.useRouteContext();
-  const compact = useSyncExternalStore(
+  const atlas = useSyncExternalStore(
     observeTheme,
-    () => document.documentElement.dataset.skin !== "atlas",
-    () => skin !== "atlas",
+    () => document.documentElement.dataset.skin === "atlas",
+    () => skin === "atlas",
   );
   const { data, isSuccess } = useCollection("spheres");
   const settingsQ = useCollection("settings");
@@ -64,7 +64,6 @@ function Spheres() {
       <SkyArt screen="spheres" front={front} />
       <Pulldown
         screen="spheres"
-        whole={!compact}
         head={
           <>
             <h1>Spheres</h1>
@@ -77,7 +76,7 @@ function Spheres() {
                   onKind={sky.setKind}
                   onShift={sky.shift}
                 />
-                {!compact && <SphereHairline bands={sky.bands} />}
+                {atlas ? <SphereHairline bands={sky.bands} /> : null}
               </>
             ) : null}
           </>
@@ -97,13 +96,7 @@ function Spheres() {
         }}
         summary={
           has ? (
-            <SphereDash
-              compact={compact}
-              rows={sky.rows}
-              kind={sky.kind}
-              from={sky.range.from}
-              to={sky.range.to}
-            />
+            <SphereDash rows={sky.rows} kind={sky.kind} from={sky.range.from} to={sky.range.to} />
           ) : null
         }
       >

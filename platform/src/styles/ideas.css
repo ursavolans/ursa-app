@@ -36,6 +36,11 @@
 [data-remember] > [data-slot="ib-row"] {
   margin-top: var(--sp-4);
 }
+[data-skin="atlas"] [data-remember] > [data-slot="ib-row"] > div {
+  border-color: var(--ib-open-edge);
+  background: var(--ib-open-bg);
+  box-shadow: var(--ib-open-sh);
+}
 /* The first line up to two rows, under it one row of the rest */
 [data-slot="ib-title"] > [data-idea-text] {
   display: block;

@@ -212,6 +212,23 @@
     transform-origin: 50% 100%;
     transition: scale 0.26s var(--spring);
   }
+  /* Atlas: height keeps the bright rim from being squashed */
+  [data-skin="atlas"] [data-slot="hmonth"] > button i {
+    inset: auto 0 0;
+    height: var(--v, 0%);
+    background: var(--hp-level-fill);
+    opacity: 1;
+    scale: none;
+    transition: height 0.26s var(--spring);
+  }
+  [data-skin="atlas"] [data-slot="hmonth"] > button[data-state="part"] i,
+  [data-skin="atlas"] [data-slot="hmonth"] > button[data-state="used"] i {
+    background: linear-gradient(
+      to top,
+      var(--hp-level-fill) calc(100% - var(--hp-level-rim)),
+      var(--hc) calc(100% - var(--hp-level-rim))
+    );
+  }
   [data-slot="hmonth"] > button[data-today] > span {
     outline: 2px solid var(--hp-today);
     outline-offset: 2px;

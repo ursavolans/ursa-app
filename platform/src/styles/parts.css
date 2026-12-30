@@ -156,6 +156,9 @@
     border: 1px solid var(--seg-edge);
     background: var(--seg-track);
   }
+  [data-skin="atlas"] [data-slot="stepper"] {
+    box-shadow: var(--stepper-deep);
+  }
   [data-slot="stepper"] > button {
     background: var(--seg-on);
     color: var(--ink);
@@ -304,5 +307,13 @@
     background: var(--dark-card);
     background-origin: border-box;
     box-shadow: var(--card-sh);
+  }
+  [data-skin="atlas"] [data-slot="notice"] {
+    border-color: var(--notice-peach);
+    box-shadow: var(--notice-peach-sh);
+  }
+  [data-skin="atlas"] [data-slot="toast"] {
+    border-color: var(--toast-edge);
+    background: var(--frost-toast-fill);
   }
 }

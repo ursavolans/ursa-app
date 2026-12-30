@@ -175,7 +175,7 @@ Specialized geometry tokens kept in `tokens.css` so no raw pixel numbers appear 
 | — | `--pj-*` | cover 132, row of a link 67 px | project screen (`src/styles/project-screen.css`) |
 | — | `--pf-*` | cover 72, in the settings 92 px | New project and Project settings (`src/styles/project-sheets.css`) |
 | — | `--stage-row-h`, `--status-row-h`, `--roll-*` | rows 64, 67, 65 px | Stages, Project status and `Continue into YYYY` (`project-sheets.css`) |
-| — | `--pearl-*`, `--water-*` | handle 48, hit 44, disc 32, toggle 36 px; see `tokens.css` | Compact Stars in Frosted Light (`src/styles/spheres-skin.css`, `compact-stars.tsx`) |
+| — | `--pearl-*`, `--water-*` | handle 48, hit 44, disc 32, toggle 36 px; see `tokens.css` | Compact Stars in both themes (`src/styles/spheres-skin.css`, `compact-stars.tsx`) |
 
 ## Active Themes — Wave 1
 
@@ -192,6 +192,7 @@ Both active themes consume the same semantic tokens in `platform/src/styles/toke
 ### Celestial Atlas (`atlas`)
 
 - **Character:** opaque top-lit ink-navy chart paper with strengthened fine grain (`grain-fine.png`), struck brass primary button and `+` disc (with engraved inner ring), 2 px brass active dock underline, polished brass top rim on bottom sheets, 2 px engraved dividers (`--divider-h`, `--frost-divider-grad`), ink controls with brass switch knob, sculpted task checkboxes (with flat habit marks), coined brass day-strip coin and project milestones, light-brass-rimmed floating timer, brass-rimmed day dial (matte arcs) and beveled Projects sextant with rivet pointer, brass-bezel sphere seals, Georgia display serif titles, Baskerville lining numerals, wide warm foil light and golden star halos on the engraved Bear, slow golden wing shimmer on the engraved Swift (ambient lights controlled by Settings → Moving light), and **zero `backdrop-blur`**. All relief is lit straight from above (`--az: 0`); no shadow falls sideways.
+- **Wave 3 materials (owner, 29 Dec):** deep debossed habit-month circles with a crisp rim on a partial fill; gold stars on Notes, Idea catcher and Search headings; a brass-framed search field and filled `<mark>` highlighting (`--mark-*`, both themes); engraved shopping category lines, a muted Bought list and a text-only Wishlist promote; a brass-rimmed subscription summary, an outlined Trial badge and a golden upcoming renewal; a thin-bordered Quick add field, a gold-bar hint and golden secondary places; a plain ink Inbox card and a golden `+ Today`; brass-rimmed settings groups and a golden outline on the selected theme; peach notice and danger frames, a peach save-error stripe and an ink undo toast; a color ring in the sphere or habit color; matte habit weekdays, an ink numeric goal and a debossed stepper; gold-bordered selected repeat weekdays.
 - **Surface framing:** keeps the same `[data-slot="sky"]`, `[data-slot="panel"]`, dock, and sheet hierarchy as Frosted Light while swapping tokens and typography for crisp paper contrast.
 
 ### Sky artwork
@@ -209,7 +210,7 @@ Exact values are defined once in `platform/src/styles/tokens.css` (and checked b
 
 - **Text & strokes:** `--ink`, `--ink2`, `--ink3`, `--ink4`, `--line`, `--sel-ink`, `--sel-ink-muted`.
 - **Surfaces & elevation:** `--bg`, `--card`, `--edge`, `--note`, `--soft`, `--chip`, `--gray-soft`, `--field-*`, `--sel`, `--sel-strong`, `--seg-*`, `--tab-on-*`, `--chip-on-*`, `--sw-*`, `--card-*`, `--dark-card`, `--mn-tile-atlas`, `--sheet-rim`, `--sheet-grab`, `--dock-bar*`, `--fab-ring-*`, `--tp-edge`, `--tp-sh`, `--divider-h`, `--divider-lip*`, `--sheet-task-*`, plus shadow tokens (`--sh`, `--sh-lift`, `--pop-sh`, `--drag-sh`).
-- **Semantic accents & statuses:** `--accent` (links, headings, actions), `--goal` (progress, chosen chip, switch, running timer), `--warn`, `--danger`, `--danger-soft`, `--danger-edge`, `--late`, `--st-done*`, `--st-frozen*`, `--st-cancelled*`, `--st-closed*`.
+- **Semantic accents & statuses:** `--accent` (links, headings, actions), `--goal` (progress, chosen chip, switch, running timer), `--warn`, `--danger`, `--danger-soft`, `--danger-edge`, `--late`, `--st-done*`, `--st-frozen*`, `--st-cancelled*`, `--st-closed*`, `--mark-*` (search match highlighting in both themes).
 - **Data colors (`--sphere-1` … `--sphere-10`):** synced with `platform/src/lib/spheres.ts`. A sphere, project, or habit's own color is **data** from the database, not styling, so it may be passed via `style={{ color: sphere.color }}` or a custom property such as `--c`.
 
 ### Component surface rules

@@ -1325,6 +1325,10 @@
   --notes-panel-y: 68px;
   --notes-list-top: 22px;
   --notes-date-gap: 9px;
+  --mark-ink: var(--ink);
+  --mark-bg: rgba(156, 238, 226, 0.28);
+  --mark-r: 3px;
+  --mark-lip: none;
   --note-row-pad: 14px;
   --note-time-col: 48px;
   --note-line: 23px;
@@ -1383,6 +1387,7 @@
   --tile-page: 46px;
   --hp-off: rgba(232, 246, 255, 0.18);
   --hp-off-sh: inset 0 1px rgba(246, 252, 255, 0.22);
+  --hp-level-fill: color-mix(in srgb, var(--hc) 50%, transparent);
   --act-off-sh: var(--hp-off-sh);
   --act-on-sh: var(--hp-off-sh);
   --hp-ahead: rgba(232, 246, 255, 0.3);
@@ -2182,7 +2187,9 @@
   --hab-gap-edge: #3a5066;
   --tile-empty-r: 14px;
   --hp-off: #24384c;
-  --hp-off-sh: inset 0 1px 2px rgba(5, 12, 22, 0.38);
+  --hp-off-sh: inset 0 3px 5px #050c1699, 0 1px #fff3d64d;
+  --hp-level-rim: 1.5px;
+  --hp-level-fill: color-mix(in srgb, var(--hc) 50%, var(--hp-off));
   --act-off-sh: inset 0 2px 4px #050c1673;
   --act-on-sh: inset 0 3px 5px #050c1699, 0 1px #fff3d64d;
   --hp-ahead: rgba(230, 203, 153, 0.28);
@@ -2219,6 +2226,49 @@
   --set-diff-fs: 25px;
   --set-diff-w: 400;
   --skel-bg: #2f475d;
+
+  /* Wave 3 — habits, secondary screens and sheets (owner, 29 Dec) */
+  --mark-ink: #fff1d2;
+  --mark-bg: #e6bb6840;
+  --mark-r: 3px;
+  --mark-lip: inset 0 -1px #efc78399;
+  --search-edge: #f2cd8c;
+  --search-sh: inset 0 2px 5px #010d1ba8, 0 1px #ffe4ab55;
+  --heading-star: "✦";
+  --shop-head-line: #e6cb9966;
+  --shop-head-lip: 0 1px #071525;
+  --shop-bought-ink: #b5c3cf;
+  --shop-bought-rule: #e6cb9938;
+  --sub-sum-fill:
+    linear-gradient(#253b4d, #142637) padding-box,
+    linear-gradient(#ffe8b3, #c39456 14%, #82694588) border-box;
+  --sub-sum-sh: inset 0 2px 4px #fff3cc19, 0 3px 6px #04101c80;
+  --sub-trial-ink: #ffdd9e;
+  --sub-trial-edge: #f2cd8c88;
+  --sub-soon-ink: #ffdc99;
+  --sub-soon-line: #d5ad6a88;
+  --qa-hint-bar: #d5aa62;
+  --ib-open-bg: #142637;
+  --ib-open-edge: #e6cb9938;
+  --ib-open-sh: inset 0 2px 4px #010d1b80, 0 1px #ffe4ab38;
+  --ib-today-ink: #ffda91;
+  --ib-today-bg: #f2cd8c20;
+  --ib-today-edge: #f2cd8c70;
+  --set-brass-edge: #d4ad70a6;
+  --set-brass-sh: inset 0 1px #ffe4ad55, 0 2px 5px #06142680;
+  --set-theme-rim: inset 0 0 0 1px #edc37f;
+  --set-theme-ink: #ffe1a7;
+  --set-chev: #b5c5d5;
+  --notice-peach: #f0a98499;
+  --notice-peach-sh: inset 0 1px #ffdbb433, 0 4px 12px #040c1866;
+  --err-stripe: 3px;
+  --err-stripe-bg: #f0a9840d;
+  --repeat-on-bg: #374f63;
+  --repeat-on-ink: #ffdf9f;
+  --repeat-on-edge: #f2cd8c;
+  --hf-day-on: #f2cd8c;
+  --hf-day-on-ink: #162235;
+  --stepper-deep: inset 0 3px 4px #020e1dca, 0 1px #ffe4ab44;
 }
 
 /* Desktop (> 440 px): float the main panel cleanly over the full-viewport sky with rounded
@@ -2589,4 +2639,81 @@
   --water-light-5: #e9ffff;
   --water-light-6: #e1fbff;
   --water-haze-ink: #9df5fa;
+}
+
+/* Compact Stars in Celestial Atlas: the same map as Frosted Light, drawn on chart paper */
+[data-skin="atlas"] {
+  --pearl-zoom-bg: #f2cd8c14;
+  --pearl-zoom-hover: #f2cd8c33;
+  --pearl-zoom-edge: #e6cb9938;
+  --pearl-zoom-ink: #f2cd8c;
+  --pearl-mist-1: #f2cd8c1f;
+  --pearl-mist-2: #d5aa620a;
+  --pearl-warm-1: #fff0c1;
+  --pearl-warm-2: #f2cd8c;
+  --pearl-warm-3: #d5aa62;
+  --pearl-bloom-1: #fff6d7;
+  --pearl-bloom-2: #f2cd8c;
+  --pearl-bloom-3: #c49b58;
+  --pearl-ring-fill: #162637;
+  --pearl-spark-ink: #f7f0e5;
+  --orb-base: #1c3043;
+  --orb-cup-1: #ffe6b4;
+  --orb-cup-2: #c49b58;
+  --orb-cup-3: #1c3043;
+  --orb-cup-4: #f2cd8c;
+  --orb-rim-1: #fff0c1;
+  --orb-rim-2: #d5aa62;
+  --orb-rim-3: #966332;
+  --orb-rim-4: #e6cb99;
+  --orb-glare: #fff6d7;
+  --orb-shadow: #06111f80;
+  --pearl-zero: #f2cd8c;
+  --pearl-label-ink: #f3f0e9;
+  --pearl-sub-ink: #b0becb;
+  --pearl-denom-ink: #c5d0dc;
+  --pearl-action-ink: #f2cd8c;
+  --pearl-divider: #e6cb9944;
+  --pearl-dot-off: #e6cb9933;
+  --pearl-dot-off-sh: #ffe4ab22;
+  --pearl-dot-glow: 0px;
+  --pearl-feeling: #f2cd8c;
+  --pearl-feel-glow: #f2cd8c5c;
+  --pearl-field: #142232d4;
+  --pearl-active: #f2cd8c44;
+  --water-crest: #f2cd8c;
+  --water-sheen-1: #fff0c1;
+  --water-sheen-2: #f2cd8c;
+  --water-sheen-3: #d5aa62;
+  --water-sheen-4: #c49b58;
+  --water-trough: #101b2b;
+  --water-pearl-1: #fff0c1;
+  --water-pearl-2: #f2cd8c;
+  --water-pearl-3: #d5aa62;
+  --water-pearl-4: #e6cb99;
+  --water-pearl-5: #c49b58;
+  --water-edge-1: #fff0c1;
+  --water-edge-2: #f2cd8c;
+  --water-edge-3: #d5aa62;
+  --water-edge-4: #e6cb99;
+  --water-edge-5: #c49b58;
+  --water-ripple-1: #fff6d7;
+  --water-ripple-2: #f2cd8c;
+  --water-ripple-3: #e6cb99;
+  --water-ripple-4: #d5aa62;
+  --water-ripple-5: #f2cd8c;
+  --water-ripple-6: #c49b58;
+  --water-drift-1: #f2cd8c;
+  --water-drift-2: #e6cb99;
+  --water-drift-3: #d5aa62;
+  --water-drift-4: #c49b58;
+  --water-drift-5: #e6cb99;
+  --water-drift-6: #f2cd8c;
+  --water-light-1: #fff6d7;
+  --water-light-2: #f2cd8c;
+  --water-light-3: #e6cb99;
+  --water-light-4: #d5aa62;
+  --water-light-5: #f2cd8c;
+  --water-light-6: #c49b58;
+  --water-haze-ink: #f2cd8c;
 }
