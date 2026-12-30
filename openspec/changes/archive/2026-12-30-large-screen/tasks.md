@@ -27,7 +27,7 @@
 
 ## 5. Acceptance
 
-- [x] 5.1 Visual acceptance of `AGENTS.md`: Chromium and WebKit, enlarged and mid-motion frames, Reduce Motion, Reduce Transparency, and the phone in both themes equal to `main` pixel by pixel
+- [x] 5.1 Visual acceptance of `AGENTS.md`: Chromium and WebKit, full and mid-motion frames, Reduce Motion, Reduce Transparency, and the phone in both themes equal to `main` pixel by pixel
 - [x] 5.2 Update `docs/design-spec.md`, `docs/design-reference.md`, `docs/design-system.md`, `docs/tech-spec.md`, `docs/product-spec.md` and the code map
 
 The owner looks at it on an iPad after the release (owner, 30 Dec); the result goes to #525.
