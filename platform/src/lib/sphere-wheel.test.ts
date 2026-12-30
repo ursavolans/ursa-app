@@ -13,7 +13,6 @@ import {
   starVeil,
   activeDaysLabel,
   activityBands,
-  brightestRow,
   wheelRows,
   pearlPoints,
   pearlHit,
@@ -70,13 +69,6 @@ describe("sphere wheel", () => {
     expect(constellationScaleDays("2026-12-21", "2026-12-27", rows, "2026-12-22")).toBe(2);
     // Completed past week: full 7 days
     expect(constellationScaleDays("2026-12-14", "2026-12-20", rows, "2026-12-22")).toBe(7);
-  });
-
-  test("the brightest sphere has the most active days; the first one wins a tie", () => {
-    const rows = wheelRows(spheres, "2026-12-07", "2026-12-13", data);
-    expect(brightestRow(rows)?.id).toBe("s1");
-    expect(brightestRow(wheelRows(spheres, "2026-11-02", "2026-11-08", data))?.id).toBe("s1");
-    expect(brightestRow([])).toBeUndefined();
   });
 
   test("week and month ranges, and a compact label", () => {
@@ -236,10 +228,9 @@ test("Finland 04:00 boundary, duplicate events on one day, and elapsed vs comple
     today: tuesday,
   };
   const rows = wheelRows(spheres, "2026-12-21", "2026-12-27", dupData);
-  // Multiple qualifying events on Monday count once; tie breaks in sphere list order
+  // Multiple qualifying events on Monday count once
   expect(rows[0]?.active).toEqual(["2026-12-21", "2026-12-22"]);
   expect(rows[1]?.active).toEqual(["2026-12-21", "2026-12-22"]);
-  expect(brightestRow(rows)?.id).toBe("s1");
   // Tuesday elapsed week scales to 2, elapsed December scales to 22, completed November to 30
   expect(constellationScaleDays("2026-12-21", "2026-12-27", rows, tuesday)).toBe(2);
   expect(constellationScaleDays("2026-12-01", "2026-12-31", rows, tuesday)).toBe(22);

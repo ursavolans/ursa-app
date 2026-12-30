@@ -81,6 +81,28 @@ test("the summary opens expanded with no sphere; a tap on a star shows its detai
   expect(await dash().locator('.pearl-point[aria-pressed="true"]').count()).toBe(1);
 }, 30_000);
 
+test("the way back to the stars fades the details as they were and keeps the keyboard focus", async () => {
+  await dash().locator(".pearl-point").nth(1).click({ scroll: "none", force: true });
+  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+  await page.waitForTimeout(700);
+  const title = await dash().locator(".pearl-detail h2").textContent();
+  const fading = await dash()
+    .locator(".pearl-toggle")
+    .evaluate(async (el) => {
+      (el as HTMLButtonElement).focus();
+      (el as HTMLButtonElement).click();
+      await new Promise(requestAnimationFrame);
+      return document.querySelector(".pearl-ghost h2")?.textContent;
+    });
+  expect(title).toBeTruthy();
+  expect(fading).toBe(title!);
+  await page.locator('[data-slot="compact-stars"][data-wide]').waitFor();
+  await page.waitForFunction(
+    () => document.activeElement === document.querySelectorAll(".pearl-label")[1],
+  );
+  await page.locator(".pearl-ghost").waitFor({ state: "detached" });
+}, 30_000);
+
 test("a month shows View dates; the handle brings the list back", async () => {
   await period().getByRole("button", { name: copy.spheres.dash.showMonthPattern }).click();
   await dash().locator(".pearl-point").first().click({ scroll: "none", force: true });

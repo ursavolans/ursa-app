@@ -522,7 +522,7 @@ export function CompactStars(props: Props) {
   );
 
   const mapView = useCallback(
-    (next: boolean, keyboard = false) => {
+    (next: boolean, keyboard = false, focusIdx = simRef.current!.activeIdx) => {
       const sim = simRef.current!;
       sim.wide = next;
       setWide(next);
@@ -535,7 +535,7 @@ export function CompactStars(props: Props) {
       if (next) gleam();
       if (keyboard) {
         queueMicrotask(() => {
-          const target = next ? labelRefs.current[sim.activeIdx] : hitRefs.current[sim.activeIdx];
+          const target = next ? labelRefs.current[focusIdx] : hitRefs.current[focusIdx];
           target?.focus({ preventScroll: true });
         });
       }
@@ -574,8 +574,12 @@ export function CompactStars(props: Props) {
     [animate, mapView, releaseWater, startDetailCrossfade, startRipple],
   );
 
+  /** Leaves no sphere selected; says which one was, for the focus of a keyboard */
   const clearPick = useCallback(() => {
     const sim = simRef.current!;
+    const was = sim.activeIdx;
+    // The details fade out as they were, not as an empty name and a zero
+    if (was >= 0) startDetailCrossfade(true);
     const startReveal = sim.reveal.slice();
     const startFocus = sim.focus.slice();
     animate("emblem", 310, (t) => {
@@ -586,7 +590,8 @@ export function CompactStars(props: Props) {
     });
     sim.activeIdx = -1;
     propsRef.current.onPick(null);
-  }, [animate]);
+    return was;
+  }, [animate, startDetailCrossfade]);
 
   function show(section: string | null) {
     if (section) {
@@ -753,8 +758,7 @@ export function CompactStars(props: Props) {
       if (simRef.current && !simRef.current.wide) {
         e.stopPropagation();
         releaseWater();
-        clearPick();
-        mapView(true, true);
+        mapView(true, true, clearPick());
       }
     };
     window.addEventListener("keydown", onKey);
@@ -1148,8 +1152,7 @@ export function CompactStars(props: Props) {
         onClick={(e) => {
           releaseWater();
           if (wide) return;
-          clearPick();
-          mapView(true, e.detail === 0);
+          mapView(true, e.detail === 0, clearPick());
         }}
       >
         <svg
