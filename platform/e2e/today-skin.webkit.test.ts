@@ -476,7 +476,21 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     const px = await redChannel(page, clip);
     return px.reduce((sum, v) => sum + v, 0) / px.length;
   };
-  const starClip = { x: 140, y: 76, width: 36, height: 36 };
+  const starClip = await page
+    .locator('[data-art="stars"] > i')
+    .first()
+    .evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return {
+        x: Math.max(0, Math.round(r.left)),
+        y: Math.max(0, Math.round(r.top)),
+        width: Math.max(16, Math.round(r.width)),
+        height: Math.max(16, Math.round(r.height)),
+      };
+    });
+  // Bear sits clear of the Today title on the left and stays inside the right edge (#798)
+  expect(starClip.x).toBeGreaterThan(170);
+  expect(starClip.x + starClip.width).toBeLessThanOrEqual(390);
   const freezeFoil = await page.addStyleTag({
     content: '[data-art="foil"] > i::after { animation: none !important; }',
   });
