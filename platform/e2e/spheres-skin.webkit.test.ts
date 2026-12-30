@@ -90,7 +90,56 @@ test("Compact Stars keeps list rows visible, renders glass orb & layers, and pin
   expect(await page.locator(".pearl-mist").count()).toBe(1);
   expect(await page.locator(".pearl-crests path").count()).toBe(2);
   expect(await page.locator(".pearl-field-btn").count()).toBe(1);
-  // Selected node shows the 3-layer SVG glass medallion while unselected nodes show 4-point sparks
+  // The summary opens expanded: every node is a star, none is a sphere icon
+  expect(await page.locator('[data-slot="compact-stars"][data-wide]').count()).toBe(1);
+  const opened = await page.evaluate(() => {
+    const nodes = [...document.querySelectorAll('[data-slot="pearl-node"]')];
+    const shownMedallions = nodes.filter(
+      (n) =>
+        Number(n.querySelector('[data-slot="pearl-medallion"]')?.getAttribute("opacity")) > 0.9,
+    );
+    const shownSparks = nodes.filter(
+      (n) => Number(n.querySelector(".pearl-spark")?.getAttribute("opacity")) > 0.9,
+    );
+    return {
+      total: nodes.length,
+      medallions: shownMedallions.length,
+      sparks: shownSparks.length,
+    };
+  });
+  expect(opened.medallions).toBe(0);
+  expect(opened.sparks).toBe(opened.total);
+
+  // Touch tap off-centre inside the first star target pins one local ripple to the exact star centre
+  const target = (await star.first().boundingBox())!;
+  await page.touchscreen.tap(target.x + 25, target.y + 20);
+  await wave.waitFor();
+  const [wx, wy] = await wave.evaluate((el) => {
+    const m = (el as SVGGraphicsElement).getScreenCTM()!;
+    return [m.e, m.f];
+  });
+  const starCentre = await page
+    .locator('[data-slot="pearl-node"]')
+    .first()
+    .evaluate((el) => {
+      const m = (el as SVGGraphicsElement).getScreenCTM()!;
+      return [m.e, m.f];
+    });
+  expect(wx).toBeCloseTo(starCentre[0]!, 0);
+  expect(wy).toBeCloseTo(starCentre[1]!, 0);
+  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+  const compactStar = (await star.first().boundingBox())!;
+  await page.touchscreen.tap(
+    compactStar.x + compactStar.width / 2,
+    compactStar.y + compactStar.height / 2,
+  );
+  expect(await wave.count()).toBe(1);
+  expect(await star.first().getAttribute("aria-pressed")).toBe("true");
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('[data-slot="pearl-medallion"]')].some(
+      (n) => Number(n.getAttribute("opacity")) > 0.9,
+    ),
+  );
   const medallionCounts = await page.evaluate(() => {
     const nodes = [...document.querySelectorAll('[data-slot="pearl-node"]')];
     const shownMedallions = nodes.filter(
@@ -112,24 +161,10 @@ test("Compact Stars keeps list rows visible, renders glass orb & layers, and pin
   expect(medallionCounts.sparks).toBe(medallionCounts.total - 1);
   expect(medallionCounts.medCircles).toBeGreaterThanOrEqual(3);
 
-  // Touch tap off-centre inside the first star target pins one local ripple to the exact star centre
-  const target = (await star.first().boundingBox())!;
-  await page.touchscreen.tap(target.x + 25, target.y + 20);
-  await wave.waitFor();
-  const [wx, wy] = await wave.evaluate((el) => {
-    const m = (el as SVGGraphicsElement).getScreenCTM()!;
-    return [m.e, m.f];
-  });
-  expect(wx).toBeCloseTo(target.x + 22, 0);
-  expect(wy).toBeCloseTo(target.y + 22, 0);
-  await page.touchscreen.tap(target.x + 22, target.y + 22);
-  expect(await wave.count()).toBe(1);
-  expect(await star.first().getAttribute("aria-pressed")).toBe("true");
-
   // Rendered pixel proof for the local star ripple
   const localClip = {
-    x: Math.round(target.x) - 16,
-    y: Math.round(target.y) - 16,
+    x: Math.round(compactStar.x) - 16,
+    y: Math.round(compactStar.y) - 16,
     width: 76,
     height: 76,
   };
@@ -153,7 +188,8 @@ test("Compact Stars keeps list rows visible, renders glass orb & layers, and pin
   await page.touchscreen.tap(centerX, centerY);
   await page.locator('[data-slot="compact-stars"][data-wide]').waitFor();
   expect(await toggle.getAttribute("aria-expanded")).toBe("true");
-  expect(await star.first().getAttribute("aria-pressed")).toBe("true");
+  expect(await star.first().getAttribute("aria-pressed")).toBe("false");
+  await wave.waitFor();
   expect(await wave.count()).toBe(1);
   expect(
     await wave.evaluate((el) => {
@@ -200,13 +236,15 @@ test("Compact Stars keeps list rows visible, renders glass orb & layers, and pin
     );
   }
 
-  // Tapping empty water outside the polygon cancels any ripple and toggles back to compact
+  // Tapping empty water outside the polygon cancels any ripple and keeps the expanded stars
   const box = (await field.boundingBox())!;
   await page.touchscreen.tap(box.x + 18, box.y + 50);
   expect(await wave.count()).toBe(0);
-  expect(await toggle.getAttribute("aria-expanded")).toBe("false");
+  expect(await toggle.getAttribute("aria-expanded")).toBe("true");
 
-  // Zoom button toggles expand without starting a wave and marks details inert
+  // A star compresses the map; the zoom button expands it again without a wave
+  await star.first().click({ scroll: "none", force: true });
+  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
   await toggle.tap();
   expect(await toggle.getAttribute("aria-expanded")).toBe("true");
   expect(await page.locator(".pearl-detail").evaluate((el) => el.hasAttribute("inert"))).toBe(true);
@@ -218,7 +256,7 @@ test("Compact Stars keeps list rows visible, renders glass orb & layers, and pin
   await page.getByRole("button", { name: copy.spheres.dash.previousWeek }).click();
   await page.getByRole("button", { name: copy.spheres.dash.previousWeek }).click();
   expect(await toggle.getAttribute("aria-expanded")).toBe("true");
-  expect(await star.first().getAttribute("aria-pressed")).toBe("true");
+  expect(await star.first().getAttribute("aria-pressed")).toBe("false");
   expect(await wave.count()).toBe(0);
   expect(await page.locator('[data-slot="sphere-range"]').textContent()).not.toBe(prevLabel);
   await page.locator('[data-slot="compact-stars"][data-still]').waitFor();
@@ -234,7 +272,7 @@ test("Compact Stars keeps list rows visible, renders glass orb & layers, and pin
   await page.waitForFunction(
     () => Number(getComputedStyle(document.querySelector(".pearl-label")!).opacity) > 0.99,
   );
-  await page.locator(".pearl-label").nth(1).click({ scroll: "none" });
+  await page.locator(".pearl-label").nth(1).click({ scroll: "none", force: true });
   expect(await star.nth(1).getAttribute("aria-pressed")).toBe("true");
   expect(await toggle.getAttribute("aria-expanded")).toBe("false");
   expect(await wave.count()).toBe(0);
@@ -271,6 +309,8 @@ test("Dates, notes and zero rating belong to the selected sphere", async () => {
   const actions = page.locator(".pearl-actions button");
   const range = page.locator('[data-slot="sphere-range"]');
   const star = page.locator(".pearl-point");
+  await star.first().click({ scroll: "none", force: true });
+  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
   expect(await page.locator(".pearl-week span").count()).toBe(7);
   // Dragging across week marks stays passive: period and selection do not change
   const weekBox = (await page.locator(".pearl-week").boundingBox())!;
@@ -293,6 +333,10 @@ test("Dates, notes and zero rating belong to the selected sphere", async () => {
   await page.keyboard.press("Escape");
   await range.click();
   await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
+  if (await page.locator('[data-slot="compact-stars"][data-wide]').count()) {
+    await star.first().click({ scroll: "none", force: true });
+    await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+  }
   await actions.first().click({ scroll: "none" });
   const note = page.locator(".pearl-sheet textarea");
   await note.fill("A test reflection");

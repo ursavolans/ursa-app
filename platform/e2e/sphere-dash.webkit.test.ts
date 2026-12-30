@@ -69,19 +69,21 @@ test("the handle opens Compact Stars and keeps the list in view", async () => {
   expect(await page.locator('[data-slot="stars"]').count()).toBe(0);
 }, 30_000);
 
-test("the brightest sphere is shown first; a tap on another star changes the detail", async () => {
+test("the summary opens expanded with no sphere; a tap on a star shows its detail", async () => {
   await openStars();
+  expect(await dash().getAttribute("data-wide")).toBe("true");
+  expect(await dash().locator('.pearl-point[aria-pressed="true"]').count()).toBe(0);
+  await dash().locator(".pearl-point").nth(1).click({ scroll: "none", force: true });
+  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
   const detail = dash().locator(".pearl-detail");
   expect(await detail.locator(".pearl-metric").textContent()).toMatch(/\d+\s*\/\s*\d+/);
   expect(await detail.locator(".pearl-week span").count()).toBe(7);
-  const before = await detail.locator("h2").textContent();
-  await dash().locator(".pearl-point").nth(1).click({ scroll: "none" });
-  expect(await detail.locator("h2").textContent()).not.toBe(before);
   expect(await dash().locator('.pearl-point[aria-pressed="true"]').count()).toBe(1);
 }, 30_000);
 
 test("a month shows View dates; the handle brings the list back", async () => {
   await period().getByRole("button", { name: copy.spheres.dash.showMonthPattern }).click();
+  await dash().locator(".pearl-point").first().click({ scroll: "none", force: true });
   await dash().getByText(copy.spheres.dash.viewDates, { exact: true }).waitFor();
   await period().getByRole("button", { name: copy.spheres.dash.showWeekPattern }).click();
   await tapHandle(page, copy.spheres.dash.hideStars);
@@ -97,6 +99,8 @@ test("a month shows View dates; the handle brings the list back", async () => {
 
 test("feeling 0–10 rating and period note persist on Compact Stars", async () => {
   await openStars();
+  await dash().locator(".pearl-point").first().click({ scroll: "none", force: true });
+  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
   const actions = dash().locator(".pearl-actions button");
   await actions.last().click({ scroll: "none" });
   await page.locator(".pearl-scores button").filter({ hasText: /^8$/ }).click();
