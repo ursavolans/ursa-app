@@ -48,12 +48,16 @@
   overflow: hidden scroll;
   overscroll-behavior: contain;
   overflow-anchor: none;
-  scroll-snap-type: y mandatory;
+  /* Snap waits until the closed place matches --span: the first layout can be a few pixels longer (#791) */
+  scroll-snap-type: none;
   scroll-timeline: --panel block;
   scrollbar-width: none;
 }
 [data-slot="pull-track"]::-webkit-scrollbar {
   display: none;
+}
+[data-slot="pull-track"][data-ready] {
+  scroll-snap-type: y mandatory;
 }
 [data-slot="pull-space"] {
   height: calc(var(--safe) + var(--main-top) + var(--span, 0px));
