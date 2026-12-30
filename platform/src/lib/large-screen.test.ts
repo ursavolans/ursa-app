@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { LARGE_SCREEN, nextStepCaption, todayCaption } from "./large-screen";
+import { currentPart, LARGE_SCREEN, nextStepCaption, todayCaption } from "./large-screen";
 import type { BoardProject, BoardTask } from "./today-board";
 
 const DAY = "2026-12-30";
@@ -49,6 +49,17 @@ test("nothing left, and tasks of a frozen project", () => {
   expect(todayCaption([], none, DAY)).toBe("All done");
   const frozen = new Map([["p", { id: "p", title: "Later", status: "frozen", deletedAt: null }]]);
   expect(todayCaption([task({ id: "a", projectId: "p" })], frozen, DAY)).toBe("All done");
+});
+
+test("the current part of the day belongs to today, and the night to the evening before it", () => {
+  // Finland is two hours ahead of UTC in winter
+  const at = (iso: string) => currentPart(DAY, Date.parse(iso));
+  expect(at("2026-12-30T01:59:00Z")).toBeNull();
+  expect(at("2026-12-30T02:00:00Z")).toBe("morning");
+  expect(at("2026-12-30T10:00:00Z")).toBe("day");
+  expect(at("2026-12-30T16:00:00Z")).toBe("evening");
+  expect(at("2026-12-31T01:59:00Z")).toBe("evening");
+  expect(at("2026-12-31T12:00:00Z")).toBeNull();
 });
 
 test("a project names its next step or asks for one", () => {

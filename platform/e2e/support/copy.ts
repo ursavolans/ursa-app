@@ -68,6 +68,7 @@ export const copy = {
     title: "Today",
     calendarTodayButton: "Today",
     groupingsLabel: "Groupings",
+    groupingMenu: (name: string) => `Grouping: ${name}`,
     groupModes: {
       parts: "Parts of day",
       spheres: "By spheres",

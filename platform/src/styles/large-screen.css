@@ -217,6 +217,31 @@
       scrollbar-width: none;
     }
 
+    /* ── Today: one menu of modes; until the script runs, the phone row shows the chosen one ── */
+    [data-slot="modes"] [data-mode]:not([aria-pressed="true"]) {
+      display: none;
+    }
+    [data-slot="modes"] [data-slot="modes-menu"] {
+      color: var(--modes-on);
+    }
+    [data-slot="modes-menu"] > svg:last-child {
+      color: var(--date-chev);
+    }
+
+    /* ── Today: soft mark of the current part of the day ── */
+    [data-slot="part"][aria-current="time"] > [data-slot="part-name"] {
+      opacity: 1;
+      color: var(--ink);
+    }
+    [data-slot="part"][aria-current="time"] > [data-slot="part-name"]::after {
+      content: "";
+      width: var(--sp-2);
+      height: var(--sp-2);
+      border-radius: 50%;
+      background: var(--strip-dot-bg);
+      box-shadow: var(--strip-dot-sh);
+    }
+
     /* ── Timer: over the list of the surface, as on the phone, and never over the water ── */
     [data-slot="timer-pill"] {
       right: var(--ls-side);

@@ -3,9 +3,10 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import type { Locator, Page } from "playwright";
 import { addDays, today } from "~/lib/dates";
+import { currentPart } from "~/lib/large-screen";
 import { copy } from "./support/copy";
 import { redChannel } from "./support/pixels";
-import { type AppSession, DEFAULT_VIEWPORT, E2E_URL, openApp, setMode } from "./support/session";
+import { type AppSession, DEFAULT_VIEWPORT, E2E_URL, openApp } from "./support/session";
 
 const LANDSCAPE = { width: 1180, height: 820 };
 const PORTRAIT = { width: 820, height: 1180 };
@@ -34,6 +35,13 @@ const tab = (name: string) =>
 async function tapAt(target: Locator) {
   const box = (await target.boundingBox())!;
   await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+}
+
+/** Chooses one of the five modes in their menu */
+async function chooseMode(name: string) {
+  await tapAt(page.locator('[data-slot="modes-menu"]'));
+  await page.getByRole("menuitemradio", { name, exact: true }).tap();
+  await page.getByRole("button", { name: copy.today.groupingMenu(name) }).waitFor();
 }
 
 /** left, right, top, bottom of the four parts of the shell */
@@ -163,14 +171,16 @@ test("from project to project Back does not walk through those that were looked 
 test("the water shows the day of Today, elsewhere today; Today has no handle", async () => {
   await open("/", LANDSCAPE);
   const total = water().locator('[data-slot="sum-total"] b');
-  await total.filter({ hasText: "45 min" }).waitFor();
+  await total.filter({ hasNotText: /^0 min$/ }).waitFor();
+  // The seed and the tests before this one decide how much it is
+  const tracked = await total.innerText();
   expect(await water().getByText(copy.seed.spheres.home, { exact: true }).count()).toBe(1);
   expect(await page.locator('[data-main="today"] [data-slot="summary-grip"]').count()).toBe(0);
   await page.locator(`[data-slot="days"] [data-d="${addDays(today(), 1)}"]`).tap();
   await total.filter({ hasText: /^0 min$/ }).waitFor();
   await tapAt(tab(copy.nav.projects));
   await page.waitForURL(E2E_URL + "/projects");
-  await total.filter({ hasText: "45 min" }).waitFor();
+  await total.filter({ hasText: tracked }).waitFor();
 }, 60_000);
 
 test("an open summary of Spheres stays beside the list, the panel keeps to the surface", async () => {
@@ -197,10 +207,41 @@ test("an open summary of Spheres stays beside the list, the panel keeps to the s
   ).not.toBeNull();
 }, 60_000);
 
+test("one menu holds the five modes and marks the chosen one", async () => {
+  await open("/", LANDSCAPE);
+  const { parts, projects, spheres, now, timeline } = copy.today.groupModes;
+  // The row of the phone is not there
+  expect(await page.getByRole("group", { name: copy.today.groupingsLabel }).count()).toBe(0);
+  await chooseMode(spheres);
+  await page.locator('[data-slot="parts"][data-mode="spheres"]').waitFor();
+  await tapAt(page.locator('[data-slot="modes-menu"]'));
+  const items = page.getByRole("menuitemradio");
+  expect(await items.allInnerTexts()).toEqual([parts, projects, spheres, now, timeline]);
+  expect(
+    await page.getByRole("menuitemradio", { name: spheres }).getAttribute("aria-checked"),
+  ).toBe("true");
+  const menu = (await page.getByRole("menu").boundingBox())!;
+  const surface = (await page.locator('[data-slot="panel"]').boundingBox())!;
+  expect(menu.x).toBeGreaterThanOrEqual(surface.x);
+  await page.keyboard.press("Escape");
+  await items.first().waitFor({ state: "detached" });
+  await chooseMode(parts);
+}, 60_000);
+
+test("only the current part of today is marked", async () => {
+  await open("/", LANDSCAPE);
+  const marked = page.locator('[data-slot="part"][aria-current="time"]');
+  await marked.waitFor({ state: "attached" });
+  expect(await marked.count()).toBe(1);
+  expect(await marked.getAttribute("data-g")).toBe(currentPart(today(), Date.now()));
+  await page.locator(`[data-slot="days"] [data-d="${addDays(today(), 1)}"]`).tap();
+  await marked.waitFor({ state: "detached" });
+}, 60_000);
+
 test("the timer and the way back to Now lie over the surface, never over the water", async () => {
   // A low window leaves Timeline something to scroll
   await open("/", { width: 1133, height: 660 });
-  await setMode(page, copy.today.groupModes.timeline);
+  await chooseMode(copy.today.groupModes.timeline);
   await page
     .locator('[data-slot="panel-scroll"]')
     .evaluate((el) => (el.scrollTop = el.scrollHeight));
@@ -211,7 +252,7 @@ test("the timer and the way back to Now lie over the surface, never over the wat
   const at = (await way.boundingBox())!;
   expect(Math.abs(at.x + at.width / 2 - (surface.x + surface.width / 2))).toBeLessThanOrEqual(1);
   expect(at.y + at.height).toBeLessThan(end);
-  await setMode(page, copy.today.groupModes.parts);
+  await chooseMode(copy.today.groupModes.parts);
 
   await page.locator('[data-slot="row-timer"]').first().tap();
   const timer = page.locator('[data-slot="timer-pill"]');

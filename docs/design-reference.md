@@ -125,6 +125,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 30 Dec | Large screens — “Пока одна тема - фросте” (owner, translated: for now one theme, Frosted). The first large-screen mockup is Frosted Light only. Celestial Atlas stays open. See [Large screens](#large-screens). |
 | 30 Dec | Large screens — “Ок, все подтверждаю” (owner, translated: OK, I confirm everything). About 80/20 and 30/70; one menu of the five modes; `→ Today` and another day with `Undo`; the phone order of the project; the time by sphere as in the summary of the phone; a soft mark of the current part of the day; a narrow window returns to 440 px; the day strip stays on Today; type and proportions of Frosted Light stay those of the phone. |
 | 30 Dec | Large screens, Frosted Light — “Ручку убираем, остальное утверждаю” (owner, translated: we remove the handle, I approve the rest). The section is approved from the mockup; the panel of Today has no summary handle there. Calendar, the page of a habit and Celestial Atlas are not drawn yet. See [Large screens](#large-screens). |
+| 30 Dec | Large screens — “Подходят, если что - подправим в следующем выкате” (owner, translated: they fit; if anything, we will adjust in the next release). The Settings gear right of the day strip; the timer over the lower end of the surface; the open summary of Projects and Spheres beside the list. See [Large screens](#large-screens). |
 | 30 Dec | Today — “И мне нужна шестеренка настроек на экране тудей” (owner, translated: and I need a Settings gear on the Today screen). The same Settings sheet opens from a gear in the Today header. The Menu gear stays. See [Today](#today) and [Settings](#settings). |
 
 ## How to read the tables
@@ -431,7 +432,7 @@ The safe areas of the device are added at the top and at the bottom.
 
 ### Header
 
-- **Today:** title at y 14, date with its chevron at y 60, both 24 from the left edge, over the list. The Settings gear stands at the right margin, in the place it has on Menu (proposed). The day strip is 440 wide, y 20 (12 in a low window), 12 to the left of the gear (proposed), with a soft dark veil behind it.
+- **Today:** title at y 14, date with its chevron at y 60, both 24 from the left edge, over the list. The Settings gear stands at the right margin, in the place it has on Menu (owner, 30 Dec). The day strip is 440 wide, y 20 (12 in a low window), 12 to the left of the gear, with a soft dark veil behind it.
 - **Projects, Spheres, Menu:** the title in the same place, the controls at the right margin.
 - **Project and other screens with Back:** Back and the actions stand 8 above the surface, at its edges. On All habits Back, the title, the grouping and `+` share that line.
 
@@ -453,8 +454,8 @@ The safe areas of the device are added at the top and at the bottom.
 - **Project:** vision on the left and the pinned note on the right in two equal columns with a gap of 20, so that `Next step` is in view without scrolling. Without a pinned note the vision takes the full width. The rest keeps the order of the phone (owner, 30 Dec).
 - **Task of a project:** at its right end a calendar 16 with the day (`Today`, `Sat, 2 Jan`, `No date`), then `→ Today` in the accent color, 16 apart, both 44 tall. `→ Today` is absent on a task of today (owner, 30 Dec). The day opens the month picker.
 - **Toast:** `Added to Today` or `Moved to Sat, 2 Jan`, with `Undo`.
-- **Open summary of Projects and Spheres:** opens inside the surface, beside the list; the panel goes down to the water, and the lower corners stay round (proposed).
-- **Timer:** its panel lies over the lower end of the surface and never covers the water (proposed). `↓ Now` of Timeline stands in the middle of the surface.
+- **Open summary of Projects and Spheres:** opens inside the surface, beside the list; the panel goes down to the water, and the lower corners stay round (owner, 30 Dec).
+- **Timer:** its panel lies over the lower end of the surface and never covers the water (owner, 30 Dec). `↓ Now` of Timeline stands in the middle of the surface.
 - **Menu:** its tiles stand on the same surface; padding 20.
 
 ### Water

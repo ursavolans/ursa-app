@@ -7,12 +7,12 @@
 - [x] 1.3 Imprint of the day on the water, no summary handle on Today; verify in `e2e/large-screen.webkit.test.ts`
 - [x] 1.4 One landscape for all routes; verify by rendered pixels in `e2e/large-screen.webkit.test.ts`
 - [x] 1.5 Summary of Projects and Spheres inside the surface, timer over the surface; verify in `e2e/large-screen.webkit.test.ts`
-- [ ] 1.6 The owner looks at the shell and decides the proposed values
+- [x] 1.6 The owner looks at the shell and decides the proposed values
 
 ## 2. Today
 
-- [ ] 2.1 One menu of the five modes; verify with touches in `e2e/large-screen.webkit.test.ts`
-- [ ] 2.2 Soft mark of the current part of the day; verify by unit test and in `e2e/large-screen.webkit.test.ts`
+- [x] 2.1 One menu of the five modes; verify with touches in `e2e/large-screen.webkit.test.ts`
+- [x] 2.2 Soft mark of the current part of the day; verify by unit test and in `e2e/large-screen.webkit.test.ts`
 
 ## 3. Project
 
