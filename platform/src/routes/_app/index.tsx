@@ -23,10 +23,16 @@ import { TodayHeader } from "~/components/today/today-header";
 import { useGroupMode } from "~/components/today/use-group-mode";
 import { showRow, useListPlace } from "~/components/today/use-list-place";
 import type { TaskDropResult } from "~/components/today/use-task-drag";
+import { timeRangeQuery } from "~/data/sphere-activity";
 import { useAutoshift } from "~/data/use-autoshift";
-import { useCollection } from "~/data/use-data";
-import { useTodayActions, useTodayBoard } from "~/data/use-today-board";
-import { type Day, today } from "~/lib/dates";
+import { collectionQuery, useCollection, waitOnServer } from "~/data/use-data";
+import {
+  dayTimeQuery,
+  taskSpheresQuery,
+  useTodayActions,
+  useTodayBoard,
+} from "~/data/use-today-board";
+import { addDays, type Day, today, weekStart } from "~/lib/dates";
 import { effectiveDayFilter } from "~/lib/day-filter";
 import {
   forgetWantedDay,
@@ -43,6 +49,26 @@ import { type BoardHabit, type BoardTask, habitRecord } from "~/lib/today-board"
 // stays in place, the list scrolls inside the panel.
 export const Route = createFileRoute("/_app/")({
   staticData: { view: "today" },
+  loader: ({ context }) => {
+    const day = today();
+    const weekFrom = weekStart(day);
+    return waitOnServer(
+      Promise.all([
+        context.queryClient.prefetchQuery(collectionQuery("tasks")),
+        context.queryClient.prefetchQuery(collectionQuery("habits")),
+        context.queryClient.prefetchQuery(collectionQuery("habitMarks")),
+        context.queryClient.prefetchQuery(collectionQuery("projects")),
+        context.queryClient.prefetchQuery(collectionQuery("spheres")),
+        context.queryClient.prefetchQuery(collectionQuery("dayLogs")),
+        context.queryClient.prefetchQuery(collectionQuery("diary")),
+        context.queryClient.prefetchQuery(collectionQuery("milestones")),
+        context.queryClient.prefetchQuery(collectionQuery("subscriptions")),
+        context.queryClient.prefetchQuery(taskSpheresQuery),
+        context.queryClient.prefetchQuery(dayTimeQuery(day)),
+        context.queryClient.prefetchQuery(timeRangeQuery(weekFrom, addDays(weekFrom, 6))),
+      ]),
+    );
+  },
   component: Today,
 });
 

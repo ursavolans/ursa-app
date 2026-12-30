@@ -91,6 +91,8 @@ test("appointments: the time before the checkbox, in order; Timeline opens with 
   // A low window leaves the list something to scroll; a new load forgets where the list was left
   await page.setViewportSize({ width: 390, height: 600 });
   await page.reload();
+  // Wait for hydration so useListPlace scrolls Now and the next appointment into view (#785).
+  await page.waitForLoadState("networkidle");
   const row = (title: string) => page.locator('[data-slot="tl-open"]').filter({ hasText: title });
   await row(late).waitFor();
   const box = async (l: ReturnType<typeof row>) => (await l.boundingBox())!;

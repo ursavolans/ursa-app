@@ -1,14 +1,13 @@
 // Project task minutes: shown on project list cards and the project screen.
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { listProjectDayMinutes, listProjectTimeMinutes } from "~/data/today-data";
 import { RELOAD_MS } from "~/data/use-data";
 
 const LOAD_TIMEOUT_MS = 10_000;
 
-/** Minutes indexed by task ID: for a single project or, without projectId, across all projects. */
-export function useProjectMinutes(projectId?: string): ReadonlyMap<string, number> {
-  const { data } = useQuery({
+export const projectTimeQuery = (projectId?: string) =>
+  queryOptions({
     queryKey: ["project-time", projectId ?? null] as const,
     queryFn: ({ signal }) =>
       listProjectTimeMinutes({
@@ -19,6 +18,10 @@ export function useProjectMinutes(projectId?: string): ReadonlyMap<string, numbe
     refetchOnWindowFocus: true,
     retry: false,
   });
+
+/** Minutes indexed by task ID: for a single project or, without projectId, across all projects. */
+export function useProjectMinutes(projectId?: string): ReadonlyMap<string, number> {
+  const { data } = useQuery(projectTimeQuery(projectId));
   return useMemo(() => new Map((data ?? []).map((e) => [e.taskId, e.minutes])), [data]);
 }
 
