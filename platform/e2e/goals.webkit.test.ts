@@ -87,15 +87,15 @@ test("a goal of the coming year is written down with its name and why", async ()
 test("→ Project fills in New project and links it, the goal stays", async () => {
   await openGoal(LAKE);
   await button(goals.toProject).tap();
-  const name = page.getByLabel("Project name", { exact: true });
+  const name = page.getByLabel(goals.projectName, { exact: true });
   await name.waitFor();
   await sheetSettled(name);
   expect(await name.inputValue()).toBe(LAKE);
-  expect(await page.getByLabel("Vision", { exact: true }).inputValue()).toBe(WHY);
+  expect(await page.getByLabel(goals.projectVision, { exact: true }).inputValue()).toBe(WHY);
   expect(await button(String(CY + 1)).getAttribute("aria-pressed")).toBe("true");
   // Nothing exists before Create
   expect((await db`select 1 from ursa.projects where title = ${LAKE}`).length).toBe(0);
-  await button("Create").tap();
+  await button(goals.createProject).tap();
   await page.waitForURL(/\/projects\/.+/);
   const [made] = await db`select id, year from ursa.projects where title = ${LAKE}`;
   expect(made?.year).toBe(CY + 1);
@@ -115,7 +115,7 @@ test("cancelling New project of one goal does not carry it into the next goal", 
   for (const title of [LAKE, CHOIR]) {
     await openGoal(title);
     await button(goals.toProject).tap();
-    const name = page.getByLabel("Project name", { exact: true });
+    const name = page.getByLabel(goals.projectName, { exact: true });
     await name.waitFor();
     await sheetSettled(name);
     expect(await name.inputValue()).toBe(title);
@@ -145,7 +145,7 @@ test("Reached closes the goal, Undo opens it again", async () => {
   await closed();
   await until(async () => (await saved(CHOIR))?.status === "reached");
   expect(await row(CHOIR).textContent()).toContain(goals.reached);
-  await button("Undo").tap();
+  await button(goals.undo).tap();
   await until(async () => (await saved(CHOIR))?.status === "open");
 });
 
@@ -169,7 +169,7 @@ test("a deleted goal comes back with Undo, its project is not touched", async ()
   await button(goals.deleteButton).tap();
   await closed();
   await until(async () => !(await saved(CHOIR)));
-  await button("Undo").tap();
+  await button(goals.undo).tap();
   await until(async () => (await saved(CHOIR))?.project_ids?.[0] === "e2e-goal-project");
   expect(app.errors).toEqual([]);
 });

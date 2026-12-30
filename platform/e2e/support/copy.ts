@@ -254,7 +254,10 @@ export const copy = {
     continued: (year: number) => `Continued into ${year}`,
     noProject: "No project yet",
     deleteButton: "Delete goal",
-    deleted: "Goal deleted",
+    undo: "Undo",
+    projectName: "Project name",
+    projectVision: "Vision",
+    createProject: "Create",
     ofProject: (title: string) => `Goal: ${title}`,
   },
   shopping: {
