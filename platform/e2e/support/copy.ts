@@ -643,6 +643,7 @@ export const copy = {
     themeFrosted: "Frosted Light",
     themeAtlas: "Celestial Atlas",
     movingLight: "Moving light",
+    summaryBehindGlass: "Summary behind glass",
     menuItems: /^Menu items/,
     taskNotes: /^Task notes/,
     data: /^Data/,

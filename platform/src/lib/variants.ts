@@ -29,6 +29,16 @@ export const VARIANTS = {
     ],
     fallback: "icon",
   },
+  summaryGlass: {
+    key: "lifeapp.v.summaryGlass",
+    title: "Summary behind glass",
+    hint: "In Frosted Light, keep the summary behind the panel so it shows through the glass",
+    options: [
+      { value: "fade", label: "Fade in" },
+      { value: "behind", label: "Behind glass" },
+    ],
+    fallback: "fade",
+  },
 } as const satisfies Record<string, VariantDef>;
 
 export type VariantName = keyof typeof VARIANTS;
