@@ -105,6 +105,7 @@ test("the way back to the stars fades the details as they were and keeps the key
     .evaluate((el) => {
       (el as HTMLButtonElement).focus();
       (el as HTMLButtonElement).click();
+      // Read at once: the fade takes 0.12 s, and one slow frame on CI outlasts it
       return document.querySelector(".pearl-ghost h2")?.textContent;
     });
   expect(title).toBeTruthy();
