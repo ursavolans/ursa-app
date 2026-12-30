@@ -31,6 +31,8 @@ async function pickNotes(label: string) {
   expect(await group.getByRole("radio", { name: label }).getAttribute("aria-checked")).toBe("true");
   await page.getByRole("button", { name: copy.common.done, exact: true }).click();
   await page.goto(E2E_URL + "/");
+  // Today arrives populated from SSR: wait for hydration so taps are live (#785).
+  await page.waitForLoadState("networkidle");
   await page.locator('[data-slot="parts"]').waitFor();
 }
 
@@ -55,6 +57,7 @@ test("two lines: the note stands under the caption without a button; the choice 
   expect(await page.locator('[role="dialog"]').count()).toBe(0);
 
   await page.reload();
+  await page.waitForLoadState("networkidle");
   await page.locator('[data-slot="parts"]').waitFor();
   await page.waitForFunction(() => document.querySelector('[data-note-mode="show"]'));
 }, 30_000);

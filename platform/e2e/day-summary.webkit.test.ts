@@ -331,6 +331,7 @@ test("Today opens with the summary closed: after another section, Back and a rel
 
   await open();
   await page.reload();
+  await page.waitForLoadState("networkidle");
   await closed();
 }, 30_000);
 
