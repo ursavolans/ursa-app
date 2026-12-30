@@ -120,6 +120,10 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 29 Dec | Celestial Atlas, habits, secondary screens and sheets — owner's material decisions for a flat year heatmap, deep debossed month day circles and a crisp bright rim on a partial level fill; gold stars before date and month headings and a plain ink `Remember this?` card; a brass-framed search field, gold stars before search sections and filled match highlighting in both themes; an engraved line on shopping category headings, a muted Bought list and a text-only Wishlist promote; a brass-rimmed monthly subscription summary, an outlined Trial badge and a golden upcoming renewal; a thin-bordered Quick add field, a hint with a left gold bar and golden secondary destinations; a plain ink Inbox card, a golden `+ Today` and a plain text Today label; brass-rimmed settings groups, a golden outline on the selected theme and light chevrons; a peach border on the offline notice and danger zones, a peach left stripe on a save error and an ink undo toast; a thin-bordered sphere action menu; a color-selection ring in the sphere or habit color; matte habit weekday toggles, an ink numeric goal and a debossed stepper; ink repeat interval fields, gold-bordered selected repeat weekdays, plain upcoming dates, golden series date text, ink scope cards and simple chevrons. See [Habit page](#habit-page), [Notes](#notes), [Idea catcher](#idea-catcher), [Search](#search), [Shopping](#shopping), [Subscriptions](#subscriptions), [Quick add](#quick-add), [Inbox](#inbox), [Settings](#settings) and [Bottom sheet and controls](#bottom-sheet-and-controls). |
 | 30 Dec | Spheres, both themes — the constellation and the sphere screen follow the Frosted Light structure: Compact Stars with the list in view, and the same sphere page. Celestial Atlas keeps its own materials (owner). See [Compact Stars](#compact-stars) and [Sphere screen](#sphere-screen). |
 | 30 Dec | Celestial Atlas 2027 — owner approved modernizing the visual language to editorial ink-paper while keeping all screen structures and Compact Stars unchanged (classic 2026 brass edition archived in `docs/archive/retired-specs.md`): variable `Literata` for display titles and large numerals (replacing Georgia and Baskerville), deeper matte ink-navy surface ladder (`#0b1624` sky, `#132234 → #0f1c2c` panel, `#18293d` flat matte cards, `#0d1927` recessed inputs, `#1a2c40 → #122031` sheets, `#0c1725` unified `64 px` dock, unified `r 16` panel), quiet `1 px` translucent slate hairlines and matte neutral grab handle, restrained top brass rim on panels and sheets, flat warm brass (`#e8c68d`) reserved for primary actions/navigation/selected day/goals arc (no metallic bevels, coined buttons, or engraved inner rings), patinated sage (`#8ec7b8`) for completed task rings and active switches, warm terracotta (`#e69b7a`) for attention/danger, flat precision Dial and Sextant without drop-shadows or decorative `✦` glyphs, quieter Today coast (`0.42`) and marks (`0.22`), uniform `10 px` tinted sphere seals, active grouping label in `--ink` with `--accent` icon, and opaque Atlas preserved under Reduce Transparency. See [Shared shell](#shared-shell), [Colors](#colors), [Materials](#materials), [Today](#today), [Projects](#projects), [Spheres](#spheres), and secondary screens. |
+| 30 Dec | Large screens — “да, мне нравится” (owner, translated: yes, I like it). Today in the list or on the shelf shows how many tasks are left and which one is next. In an open project, `Next step` stands above the tasks. The imprint of the day and the time by sphere lie on the water, without a panel; every sphere has its name and minutes in text. See [Large screens](design-spec.md#24-large-screens-planned). |
+| 30 Dec | Large screens — “Пока одна тема - фросте” (owner, translated: for now one theme, Frosted). The first large-screen mockup is Frosted Light only. Celestial Atlas stays open. See [Large screens](#large-screens). |
+| 30 Dec | Large screens — “Ок, все подтверждаю” (owner, translated: OK, I confirm everything). About 80/20 and 30/70; one menu of the five modes; `→ Today` and another day with `Undo`; the phone order of the project; the time by sphere as in the summary of the phone; a soft mark of the current part of the day; a narrow window returns to 440 px; the day strip stays on Today; type and proportions of Frosted Light stay those of the phone. |
+| 30 Dec | Large screens, Frosted Light — “Ручку убираем, остальное утверждаю” (owner, translated: we remove the handle, I approve the rest). The section is approved from the mockup; the panel of Today has no summary handle there. Calendar, the page of a habit and Celestial Atlas are not drawn yet. See [Large screens](#large-screens). |
 | 30 Dec | Today — “И мне нужна шестеренка настроек на экране тудей” (owner, translated: and I need a Settings gear on the Today screen). The same Settings sheet opens from a gear in the Today header. The Menu gear stays. See [Today](#today) and [Settings](#settings). |
 
 ## How to read the tables
@@ -379,6 +383,97 @@ Instruments of the summaries are described with their screens: bar of light and 
 
 - The photo of the day has its own sizes, see [Today](#today).
 - On a low screen the panel starts higher. Today, below 712 px: F 166, A 188, bottom bar 54. Below 640 px: Projects 92, Spheres 76, bottom bar 52.
+
+## Large screens
+
+An iPad and a desktop browser, Frosted Light only; Celestial Atlas has no drawing yet. Behavior and the open questions: [design-spec.md §2.4](design-spec.md#24-large-screens-planned).
+
+Approved by the owner on 30 December 2026. Not drawn yet: Calendar and the page of a habit, whose frames do not fit the surface by themselves.
+
+Everything this section does not name keeps its size, type, color and material from the phone: rows, habits, buttons, the project head, tabs, sheets, menus, the toast.
+
+### Window and layout
+
+| Window | Layout |
+| --- | --- |
+| narrower than 744, or lower than 600 (a phone on its side) | the phone column of 440 (owner, 30 Dec) |
+| from 744, portrait, or narrower than 1024 | one surface, the shelf under it |
+| from 1024, landscape | the list on the left, the surface on the right |
+| lower than 712 | the same layout with lower parts, see the last column below |
+
+An iPad window of any size follows the same rows: half of a landscape iPad (590) is the phone column.
+
+### Geometry
+
+Four parts of the shell stand still on every route; only the content of the surface changes (owner, 24 Dec).
+
+| Part | Landscape | Portrait | Window lower than 712 |
+| --- | --- | --- | --- |
+| Side margin | 20 | 20 | 20 |
+| Gap between parts | 12 | 12 | 12 |
+| List and surface begin | 100 | 100 | 88 |
+| List | 30 % of the width without margins and gap (owner, 30 Dec: about 30 / 70) | shelf, 72 tall | as landscape |
+| Surface | the rest | full width without margins | as landscape |
+| Water | 20 % of the height, 148 to 184 (owner, 30 Dec: about 20 %) | the same | 112 |
+| Bottom bar | 64, full width | 64 | 54 on every route |
+
+Checked frames, left–right × top–bottom:
+
+| Window | List | Surface | Water | Bottom bar |
+| --- | --- | --- | --- | --- |
+| 1180 × 820 | 20–358 × 100–592 | 370–1160 × 100–592 | 592–756 | 756–820 |
+| 820 × 1180 | 20–800 × 860–932 | 20–800 × 100–848 | 932–1116 | 1116–1180 |
+| 1440 × 900 | 20–436 × 100–656 | 448–1420 × 100–656 | 656–836 | 836–900 |
+| 1133 × 660 | 20–344 × 88–494 | 356–1113 × 88–494 | 494–606 | 606–660 |
+
+The safe areas of the device are added at the top and at the bottom.
+
+### Header
+
+- **Today:** title at y 14, date with its chevron at y 60, both 24 from the left edge, over the list. The day strip is 440 wide at the right edge, y 20 (12 in a low window), with a soft dark veil behind it.
+- **Projects, Spheres, Menu:** the title in the same place, the controls at the right margin.
+- **Project and other screens with Back:** Back and the actions stand 8 above the surface, at its edges. On All habits Back, the title, the grouping and `+` share that line.
+
+### List and shelf
+
+- Rows look like the rows of Projects: icon 40, title, one quiet line. Padding 10 / 12, radius 18. The chosen row is a card; the others have no fill.
+- **Today** comes first: `4 left · Water seedlings`, the number of open tasks of today and the next one (owner, 30 Dec). With none left: `All done`.
+- **Projects** follow in the order of the Projects screen: in focus, then in progress. Line: `Next · Water seedlings`, or `Choose the next step`. Finished and frozen projects are not in the list; when one is open, no row is chosen.
+- A long name ends with an ellipsis. The list scrolls inside itself and dissolves over the last 32.
+- **Shelf:** the same rows as cards 212 wide, scrolled sideways, dissolving at the right.
+
+### Surface
+
+- **Panel:** the glass of the phone with all four corners rounded. It ends at the water, not under the bottom bar.
+- **Veil at the right edge:** from 55 % of the width `rgba(27,48,74,0)` to `.42`, so that times and dates stay readable over the sun.
+- **Today:** one button with the icon and the name of the mode and a chevron 12; it opens the shared menu with the five modes and a check at the current one (owner, 30 Dec). Filter stays at the right.
+- **Current part of the day:** its heading takes the full ink and a dot of 4, the dot of the day strip (owner, 30 Dec: softly).
+- **Handle of the summary:** Today has none, because the summary already lies on the water (owner, 30 Dec). Projects and Spheres keep theirs.
+- **Project:** vision on the left and the pinned note on the right in two equal columns with a gap of 20, so that `Next step` is in view without scrolling. Without a pinned note the vision takes the full width. The rest keeps the order of the phone (owner, 30 Dec).
+- **Task of a project:** at its right end a calendar 16 with the day (`Today`, `Sat, 2 Jan`, `No date`), then `→ Today` in the accent color, 16 apart, both 44 tall. `→ Today` is absent on a task of today (owner, 30 Dec). The day opens the month picker.
+- **Toast:** `Added to Today` or `Moved to Sat, 2 Jan`, with `Undo`.
+- **Menu:** its tiles stand on the same surface; padding 20.
+
+### Water
+
+- No panel (owner, 30 Dec). Three columns: photo with mood, energy and facts; the total with its bar of light; the spheres. Shares 1.2 / .8 / 1.4, gap 32.
+- Contents, labels and taps are those of the [summary of Today](#today). All spheres of a full day scroll inside the column; the water does not grow.
+- **Veil:** from `rgba(38,60,90,.3)` at the left to `rgba(34,54,82,.72)` at the right, dissolving over the upper third.
+- It shows today on every route, and the shown day on Today.
+
+### Landscape
+
+- One lake for every route. The picture of Today keeps the scale of the phone, stands at the right edge, and its sky continues to the left. Artwork width: 390 / 1280 of the window, at least 640.
+- Waterline at 58 % of the height. The trees of the shore keep their size and repeat to the left. Aurora, plants and lights stay with the right part.
+
+### Bottom bar
+
+Full width; the four sections and `+` stand in the middle within 440.
+
+### Motion
+
+- Choosing a row replaces the content of the surface; the list, the water and the landscape do not move.
+- **Reduce Motion:** the content changes without a transition.
 
 ## Complete screens
 
