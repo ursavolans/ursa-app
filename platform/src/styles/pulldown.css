@@ -297,11 +297,15 @@
   opacity: 1;
   animation: none;
 }
-[data-skin="atlas"]
-  [data-main="today"]
-  [data-slot="pull-track"][data-summary-glass="behind"]
-  [data-slot="summary-box"] {
-  animation: none;
+/* On Today in Celestial Atlas the summary still rises together with its sheet of paper */
+@supports (animation-timeline: scroll()) {
+  [data-skin="atlas"]
+    [data-main="today"]
+    [data-slot="pull-track"][data-summary-glass="behind"]
+    [data-slot="summary-box"] {
+    animation: pull-paper linear both;
+    animation-timeline: --panel;
+  }
 }
 /* The other end of each is the rule of the element itself: the panel is closed there */
 @keyframes pull-out {
