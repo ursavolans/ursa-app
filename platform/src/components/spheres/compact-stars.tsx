@@ -253,7 +253,15 @@ export function CompactStars(props: Props) {
     const pts = pearlPoints(sim.fraction);
     const sumValues = sim.values.reduce((acc, v) => acc + v, 0);
     const quiet = sumValues < 0.01;
-    if (rootRef.current) rootRef.current.toggleAttribute("data-still", quiet);
+    const settled =
+      !sim.running.has("map") &&
+      !sim.running.has("period") &&
+      !sim.running.has("detail") &&
+      !sim.running.has("emblem");
+    if (rootRef.current) {
+      rootRef.current.toggleAttribute("data-still", quiet);
+      rootRef.current.toggleAttribute("data-settled", settled);
+    }
 
     const d =
       pts.length > 1
@@ -341,6 +349,8 @@ export function CompactStars(props: Props) {
         labelBtn.style.top = `${ty / 2.18}%`;
         labelBtn.style.opacity = String(v);
         labelBtn.style.transform = `translate(-50%,-50%) scale(${0.82 + 0.18 * v})`;
+        // Keep invisible emerging labels from stealing taps over stars while expanding.
+        labelBtn.style.pointerEvents = sim.wide && v >= 0.5 ? "" : "none";
         const countEl = labelBtn.lastElementChild;
         const txt = String(Math.round(sim.values[i] ?? 0));
         if (countEl && countEl.textContent !== txt) countEl.textContent = txt;
@@ -731,6 +741,9 @@ export function CompactStars(props: Props) {
         releaseWater();
         clearGhost();
         sim.running.delete("map");
+        sim.running.delete("period");
+        sim.running.delete("detail");
+        sim.running.delete("emblem");
         sim.wide = true;
         sim.phase = 1;
         sim.activeIdx = -1;
@@ -797,7 +810,8 @@ export function CompactStars(props: Props) {
     mapView(true, false);
   }
 
-  function onFieldClick(event: MouseEvent<HTMLButtonElement>) {
+  function onFieldClick(event: MouseEvent<HTMLDivElement>) {
+    if (event.detail === 0) return;
     const res = resolvePointer(event);
     if (!res) return;
     handleFieldTarget(res.target, res.fx);
@@ -805,17 +819,11 @@ export function CompactStars(props: Props) {
 
   function onStarClick(event: MouseEvent<HTMLButtonElement>, index: number) {
     if (event.detail === 0) {
+      event.stopPropagation();
       selectSphere(index, true, false, true);
-      return;
     }
-    const res = resolvePointer(event);
-    if (!res) {
-      selectSphere(index, false, false, true);
-      return;
-    }
-    // Circular hit-test ensures overlapping stars pick nearest centre and corners outside
-    // the 22 px circle never steal taps from the constellation interior.
-    handleFieldTarget(res.target, res.fx);
+    // Pointer clicks bubble to .pearl-field so circular pearlHit handles overlapping stars,
+    // iOS Safari touch fuzzing (#758), and split mousedown/mouseup during motion in one place.
   }
 
   return (
@@ -826,15 +834,9 @@ export function CompactStars(props: Props) {
       data-wide={wide || undefined}
       style={{ "--c": picked?.color ?? "transparent" } as CSSProperties}
     >
-      <div ref={fieldRef} className="pearl-field">
+      <div ref={fieldRef} className="pearl-field" onClick={onFieldClick}>
         <div ref={mistRef} className="pearl-mist" aria-hidden="true" />
-        <button
-          type="button"
-          className="pearl-field-btn"
-          tabIndex={-1}
-          aria-hidden="true"
-          onClick={onFieldClick}
-        />
+        <button type="button" className="pearl-field-btn" tabIndex={-1} aria-hidden="true" />
         <svg viewBox="0 0 390 218" aria-hidden="true">
           <defs>
             <linearGradient id={refId("pearl")} x1=".18" y1="0" x2=".75" y2="1">
@@ -1129,7 +1131,10 @@ export function CompactStars(props: Props) {
               inert={!wide}
               aria-hidden={!wide}
               style={{ "--c": row.color } as CSSProperties}
-              onClick={(e) => selectSphere(i, e.detail === 0, false, false)}
+              onClick={(e) => {
+                e.stopPropagation();
+                selectSphere(i, e.detail === 0, false, false);
+              }}
             >
               <span>{shortTitle(row.title)}</span>
               <b>{row.active.length}</b>

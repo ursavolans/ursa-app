@@ -164,7 +164,7 @@ export function DataScreen() {
               <span>{records === 1 ? "record" : "records"}</span>
             </div>
             <p>
-              Tasks, habits, projects, spheres, milestones, day notes, ideas, shopping and
+              Tasks, habits, projects, goals, spheres, milestones, day notes, ideas, shopping and
               subscriptions in one portable JSON file.
             </p>
             <div data-slot="data-actions">

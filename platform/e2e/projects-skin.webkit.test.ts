@@ -62,7 +62,7 @@ test("the summary shows totals beside the Halo, without tiles (#565)", async () 
   await waitPanel(page, true);
   const gauge = page.locator('[data-slot="goals-gauge"]');
   await gauge.waitFor();
-  expect(await gauge.getAttribute("aria-label")).toMatch(/on goals$|^No time/);
+  expect(await gauge.getAttribute("aria-label")).toMatch(/on projects$|^No time/);
   expect(await page.locator('[data-slot="pd-totals"] b').count()).toBe(2);
   expect(await shown('[data-slot="goals-gauge"] > svg', "gauge")).toEqual(["halo"]);
   expect(await page.locator('[data-slot="projects-dash"] [data-slot="sum-tile"]').count()).toBe(0);

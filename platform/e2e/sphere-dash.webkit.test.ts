@@ -32,6 +32,14 @@ afterAll(async () => {
 
 const dash = () => page.locator('[data-slot="compact-stars"]');
 const period = () => page.getByRole("group", { name: copy.spheres.dash.periodGroup });
+const waitSettled = () => page.locator('[data-slot="compact-stars"][data-settled]').waitFor();
+
+/** Tap a star centre with real touch after geometry settles (adjacent 44 px targets overlap when quiet). */
+async function tapStar(index: number) {
+  await waitSettled();
+  const box = (await dash().locator(".pearl-point").nth(index).boundingBox())!;
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+}
 
 async function openStars() {
   const show = page.getByRole("button", { name: copy.spheres.dash.showStars });
@@ -40,6 +48,7 @@ async function openStars() {
     await waitPanel(page, true);
   }
   await dash().waitFor();
+  await waitSettled();
 }
 
 test("the period sits beside the title; tapping the range switches week and month", async () => {
@@ -73,25 +82,30 @@ test("the summary opens expanded with no sphere; a tap on a star shows its detai
   await openStars();
   expect(await dash().getAttribute("data-wide")).toBe("true");
   expect(await dash().locator('.pearl-point[aria-pressed="true"]').count()).toBe(0);
-  await dash().locator(".pearl-point").nth(1).click({ scroll: "none", force: true });
+  await tapStar(1);
   await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+  await waitSettled();
   const detail = dash().locator(".pearl-detail");
   expect(await detail.locator(".pearl-metric").textContent()).toMatch(/\d+\s*\/\s*\d+/);
   expect(await detail.locator(".pearl-week span").count()).toBe(7);
   expect(await dash().locator('.pearl-point[aria-pressed="true"]').count()).toBe(1);
+  expect(await dash().locator(".pearl-point").nth(1).getAttribute("aria-pressed")).toBe("true");
 }, 30_000);
 
 test("the way back to the stars fades the details as they were and keeps the keyboard focus", async () => {
-  await dash().locator(".pearl-point").nth(1).click({ scroll: "none", force: true });
-  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
-  await page.waitForTimeout(700);
+  await waitSettled();
+  if (await page.locator('[data-slot="compact-stars"][data-wide]').count()) {
+    await tapStar(1);
+    await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+    await waitSettled();
+  }
   const title = await dash().locator(".pearl-detail h2").textContent();
   const fading = await dash()
     .locator(".pearl-toggle")
-    .evaluate(async (el) => {
+    .evaluate((el) => {
       (el as HTMLButtonElement).focus();
       (el as HTMLButtonElement).click();
-      await new Promise(requestAnimationFrame);
+      // Read at once: the fade takes 0.12 s, and one slow frame on CI outlasts it
       return document.querySelector(".pearl-ghost h2")?.textContent;
     });
   expect(title).toBeTruthy();
@@ -101,24 +115,35 @@ test("the way back to the stars fades the details as they were and keeps the key
     () => document.activeElement === document.querySelectorAll(".pearl-label")[1],
   );
   await page.locator(".pearl-ghost").waitFor({ state: "detached" });
+  await waitSettled();
+}, 30_000);
+
+test("a split pointer click across a star and the field still selects the star", async () => {
+  await waitSettled();
+  const starBox = (await dash().locator(".pearl-point").nth(2).boundingBox())!;
+  const fieldBox = (await dash().locator(".pearl-field").boundingBox())!;
+  const starX = starBox.x + starBox.width / 2;
+  const starY = starBox.y + starBox.height / 2;
+  // mousedown on empty water + mouseup on the star dispatches click on their ancestor .pearl-field
+  await page.mouse.move(fieldBox.x + 12, fieldBox.y + 12);
+  await page.mouse.down();
+  await page.mouse.move(starX, starY);
+  await page.mouse.up();
+  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+  await waitSettled();
+  expect(await dash().locator(".pearl-point").nth(2).getAttribute("aria-pressed")).toBe("true");
+  await dash().locator(".pearl-toggle").click({ scroll: "none" });
+  await page.locator('[data-slot="compact-stars"][data-wide]').waitFor();
+  await waitSettled();
 }, 30_000);
 
 test("a month shows View dates; the handle brings the list back", async () => {
   await period().getByRole("button", { name: copy.spheres.dash.showMonthPattern }).click();
   await period().getByRole("button", { name: copy.spheres.dash.showWeekPattern }).waitFor();
-  await page.locator('[data-slot="compact-stars"][data-wide]').waitFor();
-  const star = dash().locator(".pearl-point").first();
-  await star.waitFor();
-  // A tap during the month change can land on the moving map and leave the constellation wide.
-  for (let i = 0; i < 5; i++) {
-    await star.click({ scroll: "none", force: true });
-    try {
-      await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor({ timeout: 2000 });
-      break;
-    } catch (error) {
-      if (i === 4) throw error;
-    }
-  }
+  await tapStar(0);
+  await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+  await waitSettled();
+  expect(await dash().locator(".pearl-point").first().getAttribute("aria-pressed")).toBe("true");
   await dash()
     .locator(".pearl-detail")
     .getByText(copy.spheres.dash.viewDates, { exact: true })
@@ -137,8 +162,9 @@ test("a month shows View dates; the handle brings the list back", async () => {
 
 test("feeling 0–10 rating and period note persist on Compact Stars", async () => {
   await openStars();
-  await dash().locator(".pearl-point").first().click({ scroll: "none", force: true });
+  await tapStar(0);
   await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
+  await waitSettled();
   const actions = dash().locator(".pearl-actions button");
   await actions.last().click({ scroll: "none" });
   await page.locator(".pearl-scores button").filter({ hasText: /^8$/ }).click();

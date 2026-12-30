@@ -74,6 +74,13 @@ export function sphereIdsOf(v: unknown): string[] {
   return out;
 }
 
+/** Years of a goal: whole numbers a board can have, without repeats, in order. */
+export function yearsOf(v: unknown): number[] {
+  if (!Array.isArray(v)) return [];
+  const fine = v.filter((n): n is number => Number.isInteger(n) && n >= 1 && n <= 9999);
+  return [...new Set(fine)].sort((a, b) => a - b);
+}
+
 export function linksOf(v: unknown): { url: string; title: string }[] {
   if (!Array.isArray(v)) return [];
   const out: { url: string; title: string }[] = [];
