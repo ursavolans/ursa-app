@@ -3,7 +3,7 @@
 // drawn when the panel appears, changes its size or moves, and costs nothing while it stands still.
 // The maths is in lib/glass-edge.ts, the place in styles/main-screens.css.
 import { useEffect, useRef } from "react";
-import { type EdgeMap, type Lake, drawEdge, edgeMap } from "~/lib/glass-edge";
+import { type EdgeMap, type Lake, drawEdge, edgeMap, pictureBox } from "~/lib/glass-edge";
 
 /** Points of the canvas per px; more is not seen in a picture as soft as this */
 const MAX_DPR = 2;
@@ -27,9 +27,12 @@ async function readLake(soft: number): Promise<Lake | null> {
   c.imageSmoothingQuality = "high";
   c.fillStyle = style.backgroundColor;
   c.fillRect(0, 0, w, h);
-  const wide = el.offsetWidth / soft;
-  const tall = (wide * picture.naturalHeight) / picture.naturalWidth;
-  c.drawImage(picture, 0, px(style.backgroundPositionY) / soft, wide, tall);
+  const lake = pictureBox(el.offsetWidth, picture.naturalWidth / picture.naturalHeight, {
+    size: style.backgroundSize,
+    x: style.backgroundPositionX,
+    y: style.backgroundPositionY,
+  });
+  c.drawImage(picture, lake.x / soft, lake.y / soft, lake.w / soft, lake.h / soft);
   // Sample the same fixed reflection that lies behind the list. Only resize
   // rebuilds the composite; a drag merely changes the lookup coordinates.
   const reflection = el.querySelector<HTMLElement>('[data-slot="lake-reflection"]');
@@ -42,6 +45,7 @@ async function readLake(soft: number): Promise<Lake | null> {
       try {
         await mirror.decode();
         c.globalAlpha = Number(material.opacity);
+        const wide = el.offsetWidth / soft;
         c.drawImage(mirror, 0, reflection.offsetTop / soft, wide, reflection.offsetHeight / soft);
       } catch {
         // If only the reflection fails, the lake still supplies the rim.

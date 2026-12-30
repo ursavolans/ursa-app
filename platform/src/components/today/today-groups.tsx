@@ -2,13 +2,16 @@
 // (docs/design-reference.md, Today). A part without rows appears only while a row is dragged.
 import { useRef } from "react";
 import { Icon } from "~/components/icons/icon";
+import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { HabitDayRow } from "~/components/today/habit-day-row";
 import { TaskRow } from "~/components/today/task-row";
+import { useMinute } from "~/components/today/use-minute";
 import { useTaskDrag, type TaskDropResult } from "~/components/today/use-task-drag";
-import type { Day } from "~/lib/dates";
+import { type Day, today } from "~/lib/dates";
 import type { DayFilter } from "~/lib/day-filter";
 import type { GroupMode } from "~/lib/group-mode";
 import type { HabitMarkRecord } from "~/lib/habits";
+import { currentPart } from "~/lib/large-screen";
 import {
   type BoardHabit,
   type BoardItem,
@@ -63,6 +66,11 @@ export function TodayGroups({
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   useTaskDrag({ boxRef, enabled: dragEnabled, onDrop });
+
+  // On a large screen the current part of the day is marked (docs/design-spec.md, 2.4)
+  const marksPart = useLargeScreen() && mode === "parts";
+  const now = useMinute(marksPart && day === today());
+  const partNow = marksPart ? currentPart(day, now) : null;
 
   const items: BoardItem[] = [
     ...(filter === "habits" ? [] : tasksForDay(tasks, projects, day)),
@@ -131,6 +139,7 @@ export function TodayGroups({
             data-g={g.key}
             data-empty={g.items.length ? undefined : ""}
             data-inner-scroll={g.key === "now" ? "" : undefined}
+            aria-current={g.key === partNow ? "time" : undefined}
             aria-label={g.title}
           >
             <h2 data-slot="part-name">

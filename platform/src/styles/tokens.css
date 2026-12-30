@@ -2705,3 +2705,83 @@
   --water-light-6: #b8945e;
   --water-haze-ink: #e8c68d;
 }
+
+/* ── Large screen (#525), Frosted Light only ──
+   An iPad and a desktop browser: styles/large-screen.css, components/shell/large-shell.tsx.
+   Celestial Atlas keeps the phone column until its large screen is drawn. */
+@media (min-width: 744px) and (min-height: 600px) {
+  :root:not([data-skin="atlas"]) {
+    /* ── New tokens ── */
+    --ls-side: var(--sp-8);
+    --ls-gap: var(--sp-6);
+    --ls-top: 100px;
+    --ls-y: calc(env(safe-area-inset-top) + var(--ls-top));
+    --ls-water-h: clamp(148px, 20dvh, 184px);
+    --ls-foot: calc(var(--dock-h) + env(safe-area-inset-bottom) + var(--ls-water-h));
+    --ls-shelf-h: 72px;
+    --ls-shelf-card: 212px;
+    --ls-strip-w: 440px;
+    /* Calendar: its switch in the header, the months beside the preview of a day (484 of 790) */
+    --ls-view-w: 300px;
+    --ls-view-right: 160px;
+    --ls-months-w: calc((100vw - 2 * var(--ls-side) - var(--ls-work-x)) * 0.6125);
+    --ls-pv-info: 172px;
+    --ls-pv-bg: linear-gradient(90deg, rgba(36, 55, 82, 0.45), rgba(31, 48, 74, 0.6));
+    --ls-pv-line: linear-gradient(
+      transparent,
+      rgba(232, 246, 255, 0.28) 15%,
+      rgba(232, 246, 255, 0.28) 85%,
+      transparent
+    );
+    /* Page of a habit: circles of the month */
+    --ls-hp-day: 34px;
+    /* Where the working surface begins and how much is under it */
+    --ls-work-x: 0px;
+    --ls-under: calc(var(--ls-foot) + var(--ls-shelf-h) + var(--ls-gap));
+    /* The picture keeps the scale of a phone and stands at the right edge; the sky goes on to the left */
+    --ls-art-w: max(640px, 100vw * 390 / 1280);
+    --ls-lake: url("/art/frosted-landscape-wide.webp");
+    --ls-horizon: 58dvh;
+
+    /* Under the text, where the light of the sun or a big star lies behind it: veils, not panels */
+    --ls-water-veil: linear-gradient(90deg, rgba(38, 60, 90, 0.3), rgba(34, 54, 82, 0.72));
+    --ls-strip-veil: radial-gradient(closest-side, rgba(34, 54, 82, 0.5) 10%, rgba(34, 54, 82, 0));
+    --ls-sides: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
+    --ls-panel-veil: linear-gradient(90deg, rgba(27, 48, 74, 0) 55%, rgba(27, 48, 74, 0.42));
+
+    /* ── Tokens of the application that get another value here ── */
+    --art-unit: calc(var(--ls-art-w) / 390);
+    --art-horizon: var(--ls-horizon);
+    --title-y-today: 14px;
+    --date-y: 60px;
+    --strip-y: 20px;
+  }
+
+  /* One lake for every route has one sun, that of Today */
+  :root:not([data-skin="atlas"]):has([data-main]) {
+    --az: 0.68;
+    --frost-sky-tint: #324b6d;
+    --dock-line: rgba(255, 255, 255, 0.15);
+  }
+}
+
+@media (min-width: 744px) and (min-height: 600px) and (max-height: 711px) {
+  :root:not([data-skin="atlas"]) {
+    --ls-top: 88px;
+    --ls-water-h: 112px;
+    --strip-y: 12px;
+  }
+
+  :root:not([data-skin="atlas"]):has(:is([data-main], [data-sec-page])) {
+    --dock-h: 54px;
+    --dock-btn: 37px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
+  :root:not([data-skin="atlas"]) {
+    --ls-list-w: calc((100vw - 2 * var(--ls-side) - var(--ls-gap)) * 0.3);
+    --ls-work-x: calc(var(--ls-list-w) + var(--ls-gap));
+    --ls-under: var(--ls-foot);
+  }
+}

@@ -28,6 +28,7 @@ Purpose: nothing drifts from screen to screen, and a change of appearance ("make
 | `src/styles/pulldown.css` | How the panel of these screens moves: the native scroll area with its two places, what stands still behind it (header, light, veil, summary), what fades on the way |
 | `src/styles/day-summary.css`, `projects-list.css`, `projects-dash.css`, `spheres-skin.css` | Contents of the main screens: the day summary, the list and the summary of Projects, the list and the summary of Spheres |
 | `src/styles/rows.css`, `timeline.css` | Rows of tasks and habits with the parts of the day; the Timeline mode |
+| `src/styles/large-screen.css` | Large screens of Frosted Light: the frame around the routes (list or shelf, working surface, water). Loaded last; one media query, equal to `LARGE_SCREEN` in `src/lib/large-screen.ts` |
 | `src/styles/ideas.css` | Idea catcher over the frame of the notes and the rows of Inbox; the sheet of an idea |
 | `src/styles/sheets.css`, `timer.css` | Contents of the task sheet, the repeat settings, Inbox and Quick add; the floating timer panel and the list of timers |
 | `src/styles/secondary.css`, `calendar.css` | Frame of the secondary screens: sky, round buttons, title, panel with a list that scrolls inside it (Calendar, Notes, All habits, habit page, project screen, sphere screen, Agents, Data & backups); month calendar |
@@ -40,7 +41,7 @@ Purpose: nothing drifts from screen to screen, and a change of appearance ("make
 | `src/lib/skin.ts` | Theme entry point: `frosted` (default) and `atlas`, plus per-device Moving light preference; legacy stored values (A–D) resolve to `frosted` |
 | `components.json` | shadcn/ui settings |
 | `src/components/ui/` | Base components, see [Components](#components) |
-| `src/components/shell/`, `src/styles/shell.css` | Shell: bottom bar, quick-add button and sheet (`quick-add-sheet`), pull-down, floating timer panel (`timer`), sky artwork (`sky-art`, masks from `public/art/*.svg`), app column (`data-slot="app"`, `"top"`) |
+| `src/components/shell/`, `src/styles/shell.css` | Shell: bottom bar, quick-add button and sheet (`quick-add-sheet`), pull-down, floating timer panel (`timer`), sky artwork (`sky-art`, masks from `public/art/*.svg`), list and water of a large screen (`large-shell`), app column (`data-slot="app"`, `"top"`) |
 | `src/components/icons/` | Icons: UI icons, Lucide sphere/project icons, the ten pictograms of the spheres |
 | `/design` | Showcase page displaying tokens, components, and icons (after sign-in) |
 
@@ -121,7 +122,7 @@ Specialized geometry tokens kept in `tokens.css` so no raw pixel numbers appear 
 
 | Class | Variable | Value | Where |
 | --- | --- | --- | --- |
-| `max-w-app-width` | `--app-width` | 440 px | width of the application column (centered on wide screens until the large-screen layout) |
+| `max-w-app-width` | `--app-width` | 440 px | width of the application column on a phone, in a narrow window and in Celestial Atlas; of the sections of the bottom bar on a large screen |
 | `px-toast-px`, `py-toast-py` | `--toast-*`, `--toast-lift` | padding 11 × 14; 12 px above the bottom bar | toast |
 | `min-h-notice-h` | `--notice-h`, `--dark-card` | 62 · Atlas 64 px | notice on a dark card |
 | `h-seg-h`, `p-seg-pad` | `--seg-*` | 38 · Atlas 40 px, padding 3 | segmented control; its track is also the fill of chips and steppers |
@@ -199,6 +200,7 @@ Both active themes consume the same semantic tokens in `platform/src/styles/toke
 - `platform/src/components/shell/sky-art.tsx` (`src/styles/sky-art.css`) renders per-screen artwork from `platform/public/art/` behind the panel. Layers from back to front: `landscape` (still picture, softened water, aurora, independent reflection and diffuse light), `sky-art` (chart or shore, stars, stems), `sky-air` (window light and Cloud Shadow of Today, nearest stem, fireflies; cut at the edge of the panel), then the header and the panel. The panel of Today holds its own copies of the stems around the glass: `glass-far`, `glass-near`, `glass-body`, `glass-front`. Between the last two, and on Projects and Spheres alone, lies `glass-edge` (`shell/glass-edge.tsx`, maths in `src/lib/glass-edge.ts`): the still picture, including the reflection on Projects and Spheres, drawn again, bent, along the top edge of the panel. It replaces `backdrop-filter: url()`, which Safari does not support; it is drawn only when the panel appears, changes its size or moves:
   - Frosted Light: a still picture per screen (`frosted-landscape.webp`, `frosted-lake-projects.webp`, `frosted-lake-spheres.webp`) and shore masks (`frosted-treeline.svg`, `frosted-shore.svg`). The independent `reflection-projects.webp` and `reflection-spheres.webp` layers sample each sky above the waterline. Each has its own baked soft mask and extends from the waterline to the bottom of the viewport. The edge canvas samples the same layer at the same opacity. Aurora, plants and lights are never painted into a picture: they are canvases in `sky-life.tsx`, with the motion maths in `src/lib/sky-scene.ts` and colors in the `--life-*` tokens.
   - Celestial Atlas: a night sky per screen with an engraved figure (`atlas-today-*.webp`, `atlas-projects-*.webp`, `atlas-spheres-sky.webp`), golden screen-blended star halos (`[data-art="stars"]`) synchronized with the Bear figure, a masked top-light and GPU-composited wing shimmer (`[data-art="swift-glint"]`) on the Swift, and faint lines on the paper of the panels (`atlas-lines-*.svg`).
+- **Large screens** (Frosted Light): the shell draws one landscape for all routes (`LargeSky`, picture `frosted-landscape-wide.webp`), and the routes leave theirs out. Sizes, veils and the one sun are the `--ls-*` tokens and overrides at the end of `tokens.css`.
 - **Plates of projects without a photo:** `plate-frosted-1.svg` … `-4` and `plate-atlas-1.svg` … `-4`, chosen by `src/lib/project-plate.ts`.
 - All pieces of a screen are placed from its waterline (`--art-horizon`, `--art-projects-horizon`, `--art-spheres-horizon`) in `--art-unit`, 1/390 of the column.
 - **Motion budget of living layers:** aurora about 12 frames per second at a third of the resolution, lights about 20, plants redrawn only while they move; full frame rate only while the nearest stem settles.

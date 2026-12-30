@@ -135,15 +135,25 @@ function tasksOf(projectId: string, tasks: readonly DashTask[]): DashTask[] {
   return tasks.filter((t) => !t.deletedAt && t.projectId === projectId);
 }
 
-export function hasOpenNext(project: DashProject, tasks: readonly DashTask[]): boolean {
-  if (!project.nextTaskId) return false;
-  return tasks.some(
-    (t) =>
-      t.id === project.nextTaskId &&
-      t.projectId === project.id &&
-      !t.deletedAt &&
-      t.status === "open",
+/** The chosen next step of a project while it is open. */
+export function nextTask<T extends DashTask>(
+  project: Pick<DashProject, "id" | "nextTaskId">,
+  tasks: readonly T[],
+): T | null {
+  if (!project.nextTaskId) return null;
+  return (
+    tasks.find(
+      (t) =>
+        t.id === project.nextTaskId &&
+        t.projectId === project.id &&
+        !t.deletedAt &&
+        t.status === "open",
+    ) ?? null
   );
+}
+
+export function hasOpenNext(project: DashProject, tasks: readonly DashTask[]): boolean {
+  return nextTask(project, tasks) !== null;
 }
 
 function milestonesOf(projectId: string, rows: readonly DashMilestone[]): DashMilestone[] {

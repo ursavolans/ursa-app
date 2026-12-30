@@ -123,10 +123,12 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 30 Dec | Celestial Atlas 2027 — owner approved modernizing the visual language to editorial ink-paper while keeping all screen structures and Compact Stars unchanged (classic 2026 brass edition archived in `docs/archive/retired-specs.md`): variable `Literata` for display titles and large numerals (replacing Georgia and Baskerville), deeper matte ink-navy surface ladder (`#0b1624` sky, `#132234 → #0f1c2c` panel, `#18293d` flat matte cards, `#0d1927` recessed inputs, `#1a2c40 → #122031` sheets, `#0c1725` unified `64 px` dock, unified `r 16` panel), quiet `1 px` translucent slate hairlines and matte neutral grab handle, restrained top brass rim on panels and sheets, flat warm brass (`#e8c68d`) reserved for primary actions/navigation/selected day/goals arc (no metallic bevels, coined buttons, or engraved inner rings), patinated sage (`#8ec7b8`) for completed task rings and active switches, warm terracotta (`#e69b7a`) for attention/danger, flat precision Dial and Sextant without drop-shadows or decorative `✦` glyphs, quieter Today coast (`0.42`) and marks (`0.22`), uniform `10 px` tinted sphere seals, active grouping label in `--ink` with `--accent` icon, and opaque Atlas preserved under Reduce Transparency. See [Shared shell](#shared-shell), [Colors](#colors), [Materials](#materials), [Today](#today), [Projects](#projects), [Spheres](#spheres), and secondary screens. |
 | 30 Dec | Projects, both themes — a place for goals that are not projects yet: written down, linked to projects and turned into them; “Let’s try!” (owner, translated). See [Goal sheet](#goal-sheet). |
 | 30 Dec | Projects summary, both themes — the time and its share are named `on projects`, no longer `on goals`: goals are records of their own now (owner). |
-| 30 Dec | Large screens — “да, мне нравится” (owner, translated: yes, I like it). Today in the list or on the shelf shows how many tasks are left and which one is next. In an open project, `Next step` stands above the tasks. The imprint of the day and the time by sphere lie on the water, without a panel; every sphere has its name and minutes in text. See [Large screens](design-spec.md#24-large-screens-planned). |
+| 30 Dec | Large screens — “да, мне нравится” (owner, translated: yes, I like it). Today in the list or on the shelf shows how many tasks are left and which one is next. In an open project, `Next step` stands above the tasks. The imprint of the day and the time by sphere lie on the water, without a panel; every sphere has its name and minutes in text. See [Large screens](design-spec.md#24-large-screens). |
 | 30 Dec | Large screens — “Пока одна тема - фросте” (owner, translated: for now one theme, Frosted). The first large-screen mockup is Frosted Light only. Celestial Atlas stays open. See [Large screens](#large-screens). |
 | 30 Dec | Large screens — “Ок, все подтверждаю” (owner, translated: OK, I confirm everything). About 80/20 and 30/70; one menu of the five modes; `→ Today` and another day with `Undo`; the phone order of the project; the time by sphere as in the summary of the phone; a soft mark of the current part of the day; a narrow window returns to 440 px; the day strip stays on Today; type and proportions of Frosted Light stay those of the phone. |
 | 30 Dec | Large screens, Frosted Light — “Ручку убираем, остальное утверждаю” (owner, translated: we remove the handle, I approve the rest). The section is approved from the mockup; the panel of Today has no summary handle there. Calendar, the page of a habit and Celestial Atlas are not drawn yet. See [Large screens](#large-screens). |
+| 30 Dec | Large screens — “Подходят, если что - подправим в следующем выкате” (owner, translated: they fit; if anything, we will adjust in the next release). The Settings gear right of the day strip; the timer over the lower end of the surface; the open summary of Projects and Spheres beside the list. See [Large screens](#large-screens). |
+| 30 Dec | Large screens — “Да, всё подходит, рисуй календарь и страницу привычки”, then “да” to the drawings (owner, translated: yes, everything fits, draw the calendar and the page of a habit; yes). The day of a task in a small menu, a repeating, a frozen and a finished task; Calendar and the page of a habit on the surface. See [Large screens](#large-screens). |
 | 30 Dec | Today — “И мне нужна шестеренка настроек на экране тудей” (owner, translated: and I need a Settings gear on the Today screen). The same Settings sheet opens from a gear in the Today header. The Menu gear stays. See [Today](#today) and [Settings](#settings). |
 
 ## How to read the tables
@@ -389,9 +391,9 @@ Instruments of the summaries are described with their screens: bar of light and 
 
 ## Large screens
 
-An iPad and a desktop browser, Frosted Light only; Celestial Atlas has no drawing yet. Behavior and the open questions: [design-spec.md §2.4](design-spec.md#24-large-screens-planned).
+An iPad and a desktop browser, Frosted Light only; Celestial Atlas has no drawing yet. Behavior and the open questions: [design-spec.md §2.4](design-spec.md#24-large-screens).
 
-Approved by the owner on 30 December 2026. Not drawn yet: Calendar and the page of a habit, whose frames do not fit the surface by themselves.
+Approved by the owner on 30 December 2026.
 
 Everything this section does not name keeps its size, type, color and material from the phone: rows, habits, buttons, the project head, tabs, sheets, menus, the toast.
 
@@ -433,7 +435,7 @@ The safe areas of the device are added at the top and at the bottom.
 
 ### Header
 
-- **Today:** title at y 14, date with its chevron at y 60, both 24 from the left edge, over the list. The day strip is 440 wide at the right edge, y 20 (12 in a low window), with a soft dark veil behind it.
+- **Today:** title at y 14, date with its chevron at y 60, both 24 from the left edge, over the list. The Settings gear stands at the right margin, in the place it has on Menu (owner, 30 Dec). The day strip is 440 wide, y 20 (12 in a low window), 12 to the left of the gear, with a soft dark veil behind it.
 - **Projects, Spheres, Menu:** the title in the same place, the controls at the right margin.
 - **Project and other screens with Back:** Back and the actions stand 8 above the surface, at its edges. On All habits Back, the title, the grouping and `+` share that line.
 
@@ -453,9 +455,46 @@ The safe areas of the device are added at the top and at the bottom.
 - **Current part of the day:** its heading takes the full ink and a dot of 4, the dot of the day strip (owner, 30 Dec: softly).
 - **Handle of the summary:** Today has none, because the summary already lies on the water (owner, 30 Dec). Projects and Spheres keep theirs.
 - **Project:** vision on the left and the pinned note on the right in two equal columns with a gap of 20, so that `Next step` is in view without scrolling. Without a pinned note the vision takes the full width. The rest keeps the order of the phone (owner, 30 Dec).
-- **Task of a project:** at its right end a calendar 16 with the day (`Today`, `Sat, 2 Jan`, `No date`), then `→ Today` in the accent color, 16 apart, both 44 tall. `→ Today` is absent on a task of today (owner, 30 Dec). The day opens the month picker.
+- **Task of a project:** at its right end a calendar 16 with the day (`Today`, `Sat, 2 Jan`, `No date`), then `→ Today` in the accent color, 16 apart, both 44 tall. `→ Today` is absent on a task of today (owner, 30 Dec). The day opens the month picker, in a small menu of 254 under it (owner, 30 Dec). A repeating task has only its day, and the day opens the task sheet, which asks about one day or the series; a frozen project has no `→ Today`, because Today hides its tasks; a finished task has neither (owner, 30 Dec).
 - **Toast:** `Added to Today` or `Moved to Sat, 2 Jan`, with `Undo`.
+- **Open summary of Projects and Spheres:** opens inside the surface, beside the list; the panel goes down to the water, and the lower corners stay round (owner, 30 Dec).
+- **Timer:** its panel lies over the lower end of the surface and never covers the water (owner, 30 Dec). `↓ Now` of Timeline stands in the middle of the surface.
 - **Menu:** its tiles stand on the same surface; padding 20.
+
+### Calendar on the surface
+
+Drawn and approved on 30 December 2026. It takes the place of Today on the surface: the list with `Today` chosen, the water, the landscape and the bottom bar stay in view and in use. Texts, states of a day and taps are those of the [Calendar](#calendar) of the phone.
+
+| Part | Geometry |
+| --- | --- |
+| Title `Calendar` | in the place of the title of Today, 38 w300; the day strip and the gear give way |
+| `Today`, `Close` | in the same line, at the right margin |
+| `Week`, `Month` | 300 wide at y 14, in landscape from the left edge of the surface, in portrait 160 from the right edge of the window |
+| Months | the left 61 % of the surface (484 of 790), padding 20, gap 4; the cards stay square and grow with the surface: 60 at 1180 |
+| Weekday initials | 16 below the top of the surface; the months scroll under them from 32 |
+| Preview of a day | a column on the right, a little darker, after a vertical hairline that fades at its ends; padding 20 |
+| Photo of the preview | a square as wide as the column (266 at 1180), 16 above the text; in a low window it gets lower, not narrower |
+| Text of the preview | 172 tall, with `Open day ›` and the arrows at its foot, so they stay in place from day to day |
+| Week with its arrows | 6 below the top of the surface and 6 from its sides |
+| Cards of the week | two columns, Monday to Thursday and Friday to Sunday; gap 8 between the cards, 12 between the columns, padding 20 |
+
+- The water keeps the day chosen on Today, not the one in the preview.
+- An ordinary week fits a landscape iPad without scrolling; in a low window it scrolls.
+- **Motion:** no slide. The panel stays and its content appears in 250 ms, with Reduce Motion at once.
+
+### Page of a habit on the surface
+
+Drawn and approved on 30 December 2026. Texts, states and the sheet of a day are those of the [Habit page](#habit-page) of the phone.
+
+| Part | Geometry |
+| --- | --- |
+| Header | Back, 12, tile 46, name and caption, `···` at the right edge, all in one line above the surface; the name and the caption take one line each and end with an ellipsis |
+| Year map | the full width of the surface, padding 20; its cells grow with it (12.7 at 1180) |
+| Under the year | two columns 1 : 2 with a gap of 32 |
+| Left column | name of the month, `N of M days` and the arrows; under them the week line |
+| Right column | weekday initials and the month; circle 34, number 13, the pitch of the weeks stays 46 |
+
+- No row of the list is chosen, `Menu` is active in the bottom bar. A month of six weeks fits a landscape iPad; in a low window the surface scrolls.
 
 ### Water
 

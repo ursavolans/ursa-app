@@ -133,3 +133,21 @@ export function drawEdge(
 }
 /** The light on the rim is slightly warm */
 const WARM = [1, 0.98, 0.94];
+
+/** Where a background picture lies in a box `width` wide, from its computed style: over the full width on a
+ *  phone ("100% auto"), by its height and at the right edge on a large screen ("auto 1900px", #525). */
+export function pictureBox(
+  width: number,
+  ratio: number,
+  style: { size: string; x: string; y: string },
+): { x: number; y: number; w: number; h: number } {
+  const [wide = "", tall = "auto"] = style.size.split(" ");
+  const w = tall.endsWith("px") ? parseFloat(tall) * ratio : (parseFloat(wide) / 100) * width;
+  const x = parseFloat(style.x) || 0;
+  return {
+    x: style.x.endsWith("%") ? ((width - w) * x) / 100 : x,
+    y: parseFloat(style.y) || 0,
+    w,
+    h: w / ratio,
+  };
+}

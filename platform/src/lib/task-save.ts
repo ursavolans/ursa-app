@@ -336,7 +336,7 @@ export function undatedDraft({
   };
 }
 
-/** "+ Today" in Inbox: the task goes to the end of its part of the day. */
+/** "+ Today" in Inbox, another day in a project: the task goes to the end of its part of that day. */
 export function todayPatch(
   task: { id: string; dayPart: string },
   tasks: OrderTasks,

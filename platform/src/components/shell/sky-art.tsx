@@ -7,6 +7,7 @@
 // Projects, a star chart on Spheres; Menu shows the lake and the paper of Spheres.
 // CSS picks the layers per theme and screen, and moves them with the summary panel: styles/sky-art.css.
 import { type RefObject, useRef } from "react";
+import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { type SceneName, SkyAurora, SkyFront, SkyLife } from "~/components/shell/sky-life";
 
 type Front = RefObject<HTMLCanvasElement | null>;
@@ -42,7 +43,11 @@ function WindowLight() {
 }
 
 /** In front of the landscape and behind the panel (Pulldown `air`) */
-export function SkyAir({ screen, front }: { screen: SceneName; front: Front }) {
+export function SkyAir(props: { screen: SceneName; front: Front }) {
+  return useLargeScreen() ? null : <Air {...props} />;
+}
+
+function Air({ screen, front }: { screen: SceneName; front: Front }) {
   return (
     <>
       {screen === "today" ? <WindowLight /> : null}
@@ -51,9 +56,20 @@ export function SkyAir({ screen, front }: { screen: SceneName; front: Front }) {
   );
 }
 
-/** `front`: the canvas of the SkyAir that lies in the panel of the screen; Menu has no panel and shows
+/** The landscape of a screen. On a large screen one landscape stands behind all of them: LargeSky.
+ *  `front`: the canvas of the SkyAir that lies in the panel of the screen; Menu has no panel and shows
  *  its own */
-export function SkyArt({ screen, front }: { screen: SceneName; front?: Front }) {
+export function SkyArt(props: { screen: SceneName; front?: Front }) {
+  return useLargeScreen() ? null : <Scene {...props} />;
+}
+
+/** The lake of Today behind every route of a large screen (#525): the shell keeps it, a route does not
+ *  move it */
+export function LargeSky() {
+  return useLargeScreen() ? <Scene screen="today" /> : null;
+}
+
+function Scene({ screen, front }: { screen: SceneName; front?: Front }) {
   const own = useRef<HTMLCanvasElement>(null);
   return (
     <>
@@ -100,7 +116,7 @@ export function SkyArt({ screen, front }: { screen: SceneName; front?: Front }) 
       </div>
       {front ? null : (
         <div data-slot="sky-air" data-screen={screen} aria-hidden="true">
-          <SkyAir screen={screen} front={own} />
+          <Air screen={screen} front={own} />
         </div>
       )}
     </>
