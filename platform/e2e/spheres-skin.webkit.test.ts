@@ -364,21 +364,22 @@ test("Celestial Atlas draws Compact Stars and seals in the list", async () => {
       return {
         bl: s.borderBottomLeftRadius,
         tl: s.borderTopLeftRadius,
-        bg: s.backgroundImage,
+        bg: s.backgroundColor,
         sh: s.boxShadow,
       };
     });
-  expect(seal.bl).not.toBe(seal.tl);
-  // Wave 2 (#778): brass-bezel seal frame
-  expect(seal.bg.match(/linear-gradient/g)?.length).toBe(2);
-  expect(seal.sh).toContain("inset");
+  // Atlas 2027 (#789): uniform 10 px flat tinted matte sphere seals
+  expect(seal.tl).toBe("10px");
+  expect(seal.bl).toBe("10px");
+  expect(seal.bg).not.toBe("rgba(0, 0, 0, 0)");
+  expect(seal.sh).toBe("none");
   await tapHandle(page, copy.spheres.dash.showStars);
   await waitPanel(page, true);
   await page.locator('[data-slot="compact-stars"]').waitFor();
   expect((await page.locator('[data-slot="summary-grip"]').boundingBox())!.y).toBeCloseTo(330, 0);
   expect(await page.locator('[data-slot="stars"]').count()).toBe(0);
   expect(await page.locator(".pearl-point").count()).toBeGreaterThan(0);
-  // Sphere screen: active tab carries brass inner rim, activity day circles are debossed
+  // Sphere screen: active tab carries subtle brass rim, activity day circles stay flat
   await tapHandle(page, copy.spheres.dash.hideStars);
   await waitPanel(page, false);
   await page.locator('[data-sphere-card] [data-slot="sphere-open"]').first().click();
@@ -394,6 +395,6 @@ test("Celestial Atlas draws Compact Stars and seals in the list", async () => {
   await page.locator('[data-slot="act-days"]').waitFor();
   const actOn = page.locator('[data-slot="act-days"] > [data-state="on"] i').first();
   if ((await actOn.count()) > 0) {
-    expect(await actOn.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("inset");
+    expect(await actOn.evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none");
   }
 });

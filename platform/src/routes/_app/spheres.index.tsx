@@ -97,7 +97,7 @@ function Spheres() {
         names={{
           closed: (
             <>
-              <span data-theme-name="atlas">✦ Stars &amp; reflection</span>
+              <span data-theme-name="atlas">Stars &amp; reflection</span>
               <span data-theme-name="frosted">Light &amp; balance</span>
             </>
           ),

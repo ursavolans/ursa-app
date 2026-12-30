@@ -392,19 +392,15 @@
   border-radius: var(--r-pill);
   background: var(--pd-routine);
 }
-[data-skin="atlas"] [data-slot="pd-totals"] [data-k="goals"] span::before,
-[data-skin="atlas"] [data-slot="pd-beads"] i[data-status="done"] {
-  width: var(--sp-4);
-  height: var(--sp-4);
-  border-radius: 0;
+[data-skin="atlas"] [data-slot="pd-totals"] [data-k="goals"] span::before {
   background: var(--goal);
-  clip-path: var(--star-shape);
+}
+[data-skin="atlas"] [data-slot="pd-beads"] i[data-status="done"] {
+  background: var(--pd-bead-done);
 }
 [data-skin="atlas"] [data-slot="pd-dots"] i[data-on] {
   width: var(--pd-dot-on);
   height: var(--pd-dot-on);
-  border-radius: 0;
-  clip-path: var(--star-shape);
 }
 [data-skin="atlas"] [data-slot="pd-signals"] {
   border-top: 1px solid var(--frost-divider);
@@ -565,7 +561,7 @@
   stroke-opacity: 0.22;
 }
 [data-gauge="sextant"] [data-g="outer"] {
-  stroke-width: 1.55;
+  stroke-width: var(--gauge-outer-w);
 }
 [data-gauge="sextant"] [data-g="base"] {
   stroke-opacity: 0.28;
@@ -602,8 +598,12 @@
   stroke-dasharray: 2 2;
 }
 [data-gauge="sextant"] [data-g="knob"] {
+  fill: var(--gauge-knob);
   stroke: var(--gauge-knob-line);
   stroke-width: 0.7;
+}
+[data-gauge="sextant"] [data-g="axis"] {
+  fill: var(--gauge-knob);
 }
 [data-gauge="sextant"] text {
   paint-order: stroke;

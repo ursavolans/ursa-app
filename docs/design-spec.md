@@ -5,17 +5,17 @@
 > - **Layout and appearance of every screen:** [design-reference.md](design-reference.md), the approved design and the target of all design work. **Where this document disagrees with it, the reference wins.**
 > - Product scope, principles, and module map: [product-spec.md](product-spec.md).
 > - Tokens, surface rules, shared components, and icons: [design-system.md](design-system.md).
-> - Retired concepts (legacy Themes A–C, Night Glass, standalone Diary, prototype notes): [archive/retired-specs.md](archive/retired-specs.md).
+> - Retired concepts (legacy Themes A–C, Night Glass, Classic Celestial Atlas 2026, standalone Diary, prototype notes): [archive/retired-specs.md](archive/retired-specs.md).
 
 ## 1. Feel and principles
 
 - **Feel on opening:** airy, calm, minimalist, harmonious.
 - **Visual direction (Wave 1, 2026-12-21):** two paired active themes switched in Settings:
   - **Frosted Light** ("Quiet Air", default) — light northern mist glass with Window Light, Pearl Edge, and slow moving light that can be switched off per device.
-  - **Celestial Atlas** — opaque ink-navy chart paper, brass gold rules, serif display titles, lining numerals, and zero `backdrop-blur`.
+  - **Celestial Atlas** — opaque matte ink-navy editorial chart paper, quiet slate hairlines, warm brass accents, patinated sage completion accents, variable `Literata` display serif titles and tabular numerals, and zero `backdrop-blur`.
   - Stored legacy theme values (A–D) resolve to **Frosted Light**. Daytime appearances are planned for a later wave.
 - **Unwanted:** visual noise, nested card-in-card borders ("Russian-doll" framing), sub-tasks (they hide part of the work), a complex priority system, and stressful gamified percentages or red guilt indicators.
-- **Surfaces:** **Frosted Light** uses layered northern mist glass over subtle sky artwork; **Celestial Atlas** uses opaque engraved chart paper over navy sky artwork. All typography, spacing, surfaces, and blur budgets come strictly from [design-system.md](design-system.md).
+- **Surfaces:** **Frosted Light** uses layered northern mist glass over subtle sky artwork; **Celestial Atlas** uses opaque matte ink-navy chart paper over navy sky artwork. All typography, spacing, surfaces, and blur budgets come strictly from [design-system.md](design-system.md).
 
 ## 2. Screen map
 

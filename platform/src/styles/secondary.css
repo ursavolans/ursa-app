@@ -276,7 +276,7 @@ html[data-timing] [data-slot="sec-scroll"] {
   box-shadow: var(--search-sh);
 }
 [data-skin="atlas"] [data-slot="search-field"]:focus {
-  border-color: var(--search-edge);
+  border-color: var(--field-on);
 }
 [data-slot="search-clear"] {
   position: absolute;

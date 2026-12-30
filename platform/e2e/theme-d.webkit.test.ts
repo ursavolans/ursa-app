@@ -91,7 +91,7 @@ test("Settings switches live between Frosted Light and Celestial Atlas", async (
   // The crossfade applies the theme a frame later
   await page.locator('html[data-skin="atlas"]').waitFor();
   expect(await page.locator("html").getAttribute("data-skin")).toBe("atlas");
-  expect(await page.locator('meta[name="theme-color"]').getAttribute("content")).toBe("#101B2B");
+  expect(await page.locator('meta[name="theme-color"]').getAttribute("content")).toBe("#0B1624");
 
   // "Moving light" updates the data-cloud attribute immediately
   const cloudSwitch = page.getByRole("switch", { name: copy.settings.movingLight });
@@ -124,10 +124,10 @@ test("Settings switches live between Frosted Light and Celestial Atlas", async (
       };
     });
   expect(atlasLook.blur).toBe("none");
-  expect(atlasLook.radius).toBe("17px");
-  expect(atlasLook.h1Font.toLowerCase()).toContain("georgia");
+  expect(atlasLook.radius).toBe("16px");
+  expect(atlasLook.h1Font.toLowerCase()).toContain("literata variable");
   expect(atlasLook.h1Weight).toBe("400");
-  expect(atlasLook.page).toBe("rgb(18, 29, 46)");
+  expect(atlasLook.page).toBe("rgb(11, 22, 36)");
   expect(atlasLook.windowLightDisplay).toBe("none");
 
   // Restore Frosted Light so subsequent tests see the default skin
