@@ -9,6 +9,7 @@ export const Route = createFileRoute("/_app/projects/$projectId")({
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.prefetchQuery(collectionQuery("projects")),
+      context.queryClient.prefetchQuery(collectionQuery("goals")),
       context.queryClient.prefetchQuery(collectionQuery("spheres")),
       context.queryClient.prefetchQuery(collectionQuery("tasks")),
       context.queryClient.prefetchQuery(taskSpheresQuery),

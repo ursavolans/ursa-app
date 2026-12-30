@@ -132,6 +132,23 @@ const FIXTURE: SnapshotFile = {
       { id: "fx-idea-2", day: "2026-10-08", text: "", ...stamps },
       { id: "fx-idea-3", day: "2026-10-09", text: "Fictitious café", grownKind: "trip", ...stamps },
     ],
+    // Goals (#804): the second belongs to no year and is skipped.
+    goals: [
+      {
+        id: "fx-goal-1",
+        title: "Fictitious year by the lake",
+        why: "To rest",
+        years: [2027, 2026],
+        status: "reached",
+        closedAt: T,
+        projectIds: ["fx-project-1"],
+        sphereIds: ["fx-sphere-1"],
+        order: 2,
+        ...stamps,
+      },
+      { id: "fx-goal-2", title: "Fictitious nowhere", years: [], ...stamps },
+      { id: "fx-goal-3", title: "Fictitious choir", years: [2027], status: "odd", ...stamps },
+    ],
     // Shopping (#72): the third has an empty title and is skipped.
     shoppingItems: [
       {
@@ -234,6 +251,7 @@ describe.skipIf(!hasDb)("download, erase, and upload", () => {
         expect(ids(before, "tasks")).toEqual(["fx-task-1", "fx-task-2", "fx-task-3"]);
         expect(ids(before, "dayLogs")).toEqual(["fx-log-1"]);
         expect(ids(before, "ideas")).toEqual(["fx-idea-1", "fx-idea-3"]);
+        expect(ids(before, "goals")).toEqual(["fx-goal-1", "fx-goal-3"]);
         expect(ids(before, "shoppingItems")).toEqual(["fx-shop-1", "fx-shop-2"]);
         expect(ids(before, "subscriptions")).toEqual(["fx-sub-1", "fx-sub-2"]);
 
@@ -257,6 +275,7 @@ describe.skipIf(!hasDb)("download, erase, and upload", () => {
           "habitMarks",
           "projectNotes",
           "dayLogs",
+          "goals",
           "ideas",
           "shoppingItems",
           "subscriptions",
@@ -325,6 +344,19 @@ describe.skipIf(!hasDb)("download, erase, and upload", () => {
         expect(after.data.ideas?.find((i) => i.id === "fx-idea-3")).toMatchObject({
           grownKind: null,
           grownId: null,
+        });
+        expect(after.data.goals?.find((g) => g.id === "fx-goal-1")).toMatchObject({
+          why: "To rest",
+          years: [2026, 2027],
+          status: "reached",
+          closedAt: T,
+          projectIds: ["fx-project-1"],
+          sphereIds: ["fx-sphere-1"],
+          order: 2,
+        });
+        expect(after.data.goals?.find((g) => g.id === "fx-goal-3")).toMatchObject({
+          status: "open",
+          projectIds: [],
         });
         expect(after.data.shoppingItems?.find((s) => s.id === "fx-shop-1")).toMatchObject({
           list: "buy",
@@ -416,8 +448,8 @@ describe.skipIf(!hasDb)("download, erase, and upload", () => {
         await wipeData(tx);
         const plan = planImport(broken, {});
         const done = await applyPlan(tx, plan.items, new Date("2026-12-08T12:00:00.000Z"));
-        // Skipped: conflicting mark and five invalid records from FIXTURE (day note, idea, shopping, subscription, diary).
-        expect(done).toBe(plan.items.length - 6);
+        // Skipped: conflicting mark and six invalid records from FIXTURE (day note, goal, idea, shopping, subscription, diary).
+        expect(done).toBe(plan.items.length - 7);
 
         const after = await loadSnapshot(tx, new Date("2026-12-08T12:00:00.000Z"));
         expect(ids(after, "tasks")).toContain("fx-task-big");

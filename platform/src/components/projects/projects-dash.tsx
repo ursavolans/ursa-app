@@ -100,7 +100,7 @@ export function ProjectsDash({
           <p data-k="goals">
             <b>{fmtHours(model.goalsMinutes)}</b>{" "}
             <span>
-              <em>Toward </em>goals
+              <em>On </em>projects
             </span>
           </p>
           <p data-k="routine">

@@ -14,6 +14,7 @@ import {
   text,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
+import type { GoalStatus } from "~/lib/goals";
 import type { HabitDir, HabitKind, HabitPlan } from "~/lib/habits";
 import type { GrownKind } from "~/lib/ideas";
 import type { UserRole, UserStatus } from "~/lib/invites";
@@ -355,6 +356,25 @@ export const ideas = ursa.table(
     grownId: text(),
     // The last day it was kept in "Remember this?"
     keptDay: day(),
+  },
+  (t) => [index().on(t.userId)],
+);
+
+/** Goals of a year (#804): above projects, without a deadline or progress. Links are lists of IDs, so a
+    project deleted and brought back with "Undo" finds its goal again; readers skip missing records. */
+export const goals = ursa.table(
+  "goals",
+  {
+    ...record,
+    title: text().notNull(),
+    why: text().notNull().default(""),
+    // Every year it belongs to; continuing adds a year and keeps the earlier ones
+    years: integer().array().notNull(),
+    status: text().$type<GoalStatus>().notNull().default("open"),
+    closedAt: stamp(),
+    projectIds: text().array().notNull().default([]),
+    sphereIds: text().array().notNull().default([]),
+    order: doublePrecision(),
   },
   (t) => [index().on(t.userId)],
 );

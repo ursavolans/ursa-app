@@ -1,0 +1,89 @@
+/* Goals of a year (#804): what the rows of projects-list.css and the form of project-sheets.css do not
+   give already. Components: components/goals/. No @layer, like the files it refines. */
+
+[data-slot="goals"] [data-slot="prow-title"] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+[data-slot="prow-wrap"][data-goal]:not([data-goal="open"]) [data-slot="prow-title"] {
+  color: var(--ink2);
+}
+[data-slot="prow-wrap"][data-goal="reached"] [data-slot="prow-icon"] {
+  color: var(--goal);
+}
+[data-slot="goals"] + [data-slot="pempty-year"] {
+  padding-top: var(--sp-7);
+}
+[data-slot="goals"] + [data-slot="pactions"],
+[data-slot="goals"] + [data-slot="pshelves"] {
+  margin-top: var(--sp-5);
+}
+
+/* ── Sheet ──────────────────────────────────────────────────────────────── */
+[data-slot="goal-acts"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-5);
+}
+[data-slot="pf-rows"] + [data-slot="goal-acts"] {
+  margin-top: var(--sp-3);
+}
+[data-goal-form] [data-slot="pf-rows"] a {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: var(--btn-l);
+  text-decoration: none;
+  color: var(--ink);
+}
+[data-goal-form] [data-slot="pf-options"] > button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Project screen ─────────────────────────────────────────────────────── */
+[data-slot="pj-goals"] {
+  margin-top: var(--pj-inset);
+  border: var(--frame-w) solid var(--card-edge);
+  border-radius: var(--r-card);
+  background: var(--card-fill);
+  box-shadow: var(--card-sh);
+}
+[data-slot="pj-goals"] > button {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  width: 100%;
+  min-height: var(--btn-l);
+  padding: var(--sp-4) var(--pj-inset);
+  text-align: left;
+  color: var(--ink);
+}
+[data-slot="pj-goals"] svg {
+  flex: none;
+  color: var(--accent);
+}
+[data-slot="pj-goals"] span {
+  flex: 1;
+  min-width: 0;
+}
+[data-slot="pj-goals"] b {
+  display: block;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+[data-slot="pj-goals"] small {
+  display: block;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--ink2);
+}
+[data-slot="pj-goals"] i {
+  font-style: normal;
+  color: var(--ink3);
+}

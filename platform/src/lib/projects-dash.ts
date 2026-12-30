@@ -1,4 +1,4 @@
-// Projects pull-down (#465): toward goals vs routine, nearest deadline, awaiting attention,
+// Projects pull-down (#465): time on projects vs routine, nearest deadline, awaiting attention,
 // and the selected-year summary. Pure functions — the screen passes live records in.
 import type { ProjectStatus } from "~/data/collections";
 import { addDays, type Day, dayOf, diffDays, timeOf } from "./dates";
@@ -328,7 +328,7 @@ export function projectsDash(input: DashInput): ProjectsDash {
   return { goalsMinutes, routineMinutes, nearest, latestMilestone, awaiting, year };
 }
 
-/** Share of tracked time that went toward goals, in whole percent; null when nothing was tracked (#540). */
+/** Share of tracked time that went to projects, in whole percent; null when nothing was tracked (#540). */
 export function goalsShare(goals: number, routine: number): number | null {
   const total = goals + routine;
   if (total <= 0) return null;

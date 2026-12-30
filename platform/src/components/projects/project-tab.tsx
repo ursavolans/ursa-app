@@ -1,6 +1,7 @@
 // "Project" tab: status card, vision, pinned note, next step, tasks, habits, two buttons.
 // Target: docs/design-reference.md, "Project screen". Look: styles/project-screen.css.
 import { useState } from "react";
+import { ProjectGoals } from "~/components/goals/project-goals";
 import { Icon } from "~/components/icons/icon";
 import { HabitDaySheet, type HabitDayTarget } from "~/components/habits/habit-day-sheet";
 import { HabitWeekRow } from "~/components/habits/habit-week-row";
@@ -96,6 +97,8 @@ export function ProjectTab({
           </button>
         </div>
       )}
+
+      <ProjectGoals projectId={project.id} />
 
       {/* Side by side on a large screen */}
       <div data-slot="pj-about">
