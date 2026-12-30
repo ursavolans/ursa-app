@@ -4,11 +4,13 @@
 // while launching from Home Screen opens "Сегодня" (Today, start_url = "/").
 import { useQuery } from "@tanstack/react-query";
 import { Outlet, createFileRoute, useMatches } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { NavDock } from "~/components/shell/nav";
 import { PullRefresh } from "~/components/shell/pull-refresh";
+import { LargeSky } from "~/components/shell/sky-art";
 import { TimerPill } from "~/components/shell/timer";
 import { useAppVersion } from "~/components/shell/use-app-version";
+import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { currentAccountQuery } from "~/data/session-fns";
 import { collectionQuery, useOffline, waitOnServer } from "~/data/use-data";
 import { timersQuery } from "~/data/use-timers";
@@ -50,8 +52,18 @@ const PULL_VIEWS = new Set([
   "data",
 ]);
 
+// The list and the summary of a large screen (#525), which a phone does not load
+const LargeShell = lazy(() =>
+  import("~/components/shell/large-shell").catch((e: unknown) => {
+    // Without them the screen itself still works
+    console.error("large-shell:", e);
+    return { default: () => null };
+  }),
+);
+
 function Shell() {
   const view = useView();
+  const large = useLargeScreen();
   useQuery(currentAccountQuery);
   // Skip section entrance animation on initial load after SSR (#86):
   // enables after the first navigation to another section and stays enabled afterward.
@@ -78,11 +90,17 @@ function Shell() {
   return (
     <>
       <PullRefresh enabled={PULL_VIEWS.has(view)} />
+      <LargeSky />
       <main data-slot="app">
         <div key={view} data-slot="view" {...(moved ? { "data-enter": "" } : {})}>
           <Outlet />
         </div>
       </main>
+      {large ? (
+        <Suspense fallback={null}>
+          <LargeShell />
+        </Suspense>
+      ) : null}
       <TimerPill />
       <NavDock />
     </>

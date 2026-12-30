@@ -19,9 +19,9 @@ const nameOf = (project: ProjectRow) => project.title || "Untitled";
 const labelOf = (project: ProjectRow) =>
   `${nameOf(project)}, ${PROJECT_STATUSES[statusOf(project)].t.toLowerCase()}`;
 
-function useOpen(project: ProjectRow) {
+function useOpen(project: ProjectRow, replace = false) {
   const navigate = useNavigate();
-  return () => navigate({ to: "/projects/$projectId", params: { projectId: project.id } });
+  return () => navigate({ to: "/projects/$projectId", params: { projectId: project.id }, replace });
 }
 
 /** Photo of the project or, without one, its plate with the icon. */
@@ -104,6 +104,7 @@ export function ProjectListRow({
   onToggleStar,
   onRemove,
   removeLabel,
+  list,
 }: {
   project: ProjectRow;
   /** Color of the main sphere */
@@ -115,8 +116,10 @@ export function ProjectListRow({
   onToggleStar?: () => void;
   onRemove?: () => void;
   removeLabel?: string;
+  /** Row of the constant list of a large screen: whether its project is open, and how it is opened */
+  list?: { current: boolean; replace: boolean };
 }) {
-  const open = useOpen(project);
+  const open = useOpen(project, list?.replace);
   return (
     <div data-slot="prow-wrap" style={{ "--p-c": color } as CSSProperties}>
       <button
@@ -125,6 +128,7 @@ export function ProjectListRow({
         data-project-card
         data-id={project.id}
         aria-label={labelOf(project)}
+        aria-current={list?.current ? "page" : undefined}
         onClick={open}
       >
         <span data-slot="prow-icon" data-tint={onToggleStar ? "" : undefined} aria-hidden="true">

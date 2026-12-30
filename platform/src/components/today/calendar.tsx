@@ -3,12 +3,15 @@
 // A day of the month is a card with its photo (month-day.tsx, #770). A tap shows the day in the preview
 // at the bottom (day-preview.tsx), a second one opens it on Today; "Today" selects today and stays;
 // "Close" changes nothing.
+// On a large screen (#525) it takes the place of Today on the surface, without a slide; the list, the
+// water and the bottom bar stay in use beside it (styles/large-screen.css).
 // Months form one vertical list opening on the month of the selected day: whole years, each under its
 // own heading (#776). Days render as you scroll: distant months keep an empty placeholder
 // of the same height, so the list never jumps.
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { SecondarySky } from "~/components/shell/secondary-sky";
+import { isLargeScreen, useLargeScreen } from "~/components/shell/use-large-screen";
 import { Segmented } from "~/components/ui/segmented";
 import { useCollection } from "~/data/use-data";
 import { useDayPhotoMap } from "~/data/use-day-photos";
@@ -39,6 +42,9 @@ const DRAW_AHEAD = 2;
 const reducedMotion = () =>
   typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** The calendar opens and closes in place, without the slide */
+const inPlace = () => reducedMotion() || isLargeScreen();
+
 /** Screen transition: Today attaches phase to itself, and the calendar attaches it to its panel. */
 export function useCalendarSlide() {
   const [phase, setPhase] = useState<CalendarPhase>("closed");
@@ -47,11 +53,11 @@ export function useCalendarSlide() {
     setPhase((p) => {
       if (p === "leave") return "open";
       if (p !== "closed") return p;
-      return reducedMotion() ? "open" : "enter";
+      return inPlace() ? "open" : "enter";
     });
   }, []);
   const close = useCallback(() => {
-    setPhase((p) => (p === "closed" ? p : reducedMotion() ? "closed" : "leave"));
+    setPhase((p) => (p === "closed" ? p : inPlace() ? "closed" : "leave"));
   }, []);
   const done = useCallback(() => {
     setPhase((p) => (p === "leave" ? "closed" : p));
@@ -136,6 +142,7 @@ function CalendarPanel({
   onClose: () => void;
   onDone: () => void;
 }) {
+  const large = useLargeScreen();
   const tasksQ = useCollection("tasks");
   const logsQ = useCollection("dayLogs");
   const diaryQ = useCollection("diary");
@@ -271,7 +278,7 @@ function CalendarPanel({
       data-state={phase}
       data-no-ptr=""
       role="dialog"
-      aria-modal="true"
+      aria-modal={large ? undefined : true}
       aria-label="Calendar"
       tabIndex={-1}
       onTransitionEnd={(e) => {

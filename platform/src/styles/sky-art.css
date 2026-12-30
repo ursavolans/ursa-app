@@ -143,7 +143,7 @@ html[data-cloud="off"] [data-art="swift-glint"] > i {
 /* Paper under the strip of days hides the coast; it rises with the strip */
 [data-art="chart"] [data-art="paper"] {
   height: var(--chart-paper-h);
-  background: var(--chart-paper), var(--grain);
+  background: var(--chart-paper);
   transform: translate3d(0, calc(var(--chart-paper-y) - var(--pull, 0) * var(--today-rise)), 0);
 }
 
@@ -161,7 +161,7 @@ html[data-cloud="off"] [data-art="swift-glint"] > i {
   left: calc(190 * var(--art-unit));
   width: calc(200 * var(--art-unit));
   aspect-ratio: 200 / 130;
-  opacity: calc(1 - var(--pull, 0) * 0.7);
+  opacity: calc(0.72 - var(--pull, 0) * 0.42);
 }
 [data-art="chart"] [data-art="swift-glint"] {
   --art-src: none;

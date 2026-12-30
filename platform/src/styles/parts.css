@@ -275,7 +275,10 @@
     border: var(--frame-w) solid var(--menu-edge);
     background: var(--menu-bg);
     box-shadow: var(--menu-sh);
-    transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+    transform-origin: var(
+      --radix-dropdown-menu-content-transform-origin,
+      var(--radix-popover-content-transform-origin)
+    );
   }
   [data-slot="menu-item"][data-danger]:not(:first-child) {
     border-top: 1px solid var(--frost-divider);

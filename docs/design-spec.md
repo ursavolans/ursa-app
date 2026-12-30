@@ -28,7 +28,7 @@
   - Every word must be found, in any order, in the name or in the text; case and accents do not matter. Search begins with two letters. Undated and completed tasks and archived habits are found too, cancelled and deleted ones are not.
   - Results stand by section, current entries before completed ones. A task, a day note and an idea open their sheet over the results; a habit and a project open their page, a project note opens `History` of its project. `Back` returns to the same results. Look: [Search](design-reference.md#search).
 - **Project:** three tabs (`Project`, `History`, `Links`), with a `Notes only` filter inside `History`. A "lifetime" mode is deferred.
-- **Large screens** (iPad, desktop browser): a layout of their own, see [Large screens](#24-large-screens-planned). Until it is built, a centered phone-width column floats over the full-viewport sky.
+- **Large screens** (iPad, desktop browser): a layout of their own in Frosted Light, see [Large screens](#24-large-screens). In Celestial Atlas a centered phone-width column floats over the full-viewport sky.
 
 ### 2.1 Inbox
 
@@ -50,7 +50,7 @@ Offers the eight classic wheel-of-life spheres as tap-to-pick chips with nothing
 
 Look, labels and the screen after skipping: [First run](design-reference.md#first-run).
 
-### 2.4 Large screens (planned)
+### 2.4 Large screens
 
 The same application and the same data on an iPad and in a desktop browser. The phone layout does not change. Sizes, colors and materials: [Large screens](design-reference.md#large-screens). Task: [#525](../../../issues/525).
 
@@ -76,7 +76,14 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 **Project**
 
 - The surface keeps the phone order of the `Project` tab: vision, pinned note, `Next step`, tasks, habits. Stages stay on the path above the tabs. Vision and the pinned note stand side by side.
-- A task has `→ Today` and a choice of another day; both answer with an `Undo` toast. `→ Today` is absent when the task is already on today.
+- A task has `→ Today` and a choice of another day; both answer with an `Undo` toast. `→ Today` is absent when the task is already on today. A repeating task opens its sheet instead, because only there one day or the series can be chosen ([§3.2](#32-task-row)); a frozen project has no `→ Today`.
+
+**Calendar and the page of a habit**
+
+- The calendar opens on the surface in place of Today; its title and `Week | Month` take the place of the day strip. The list, the summary and the bottom bar stay in use: `Today` in the list closes the calendar, a project opens in its place.
+- In `Month` the preview of a day stands beside the months, in `Week` the seven days stand in two columns. A tap does what it does on the phone ([§3.3](#33-day-strip-and-calendar)).
+- The summary on the water keeps the day chosen on Today; the calendar tells about another day in its preview.
+- The page of a habit shows the year over the full width, and the month with its count side by side.
 
 **Same application**
 
@@ -85,9 +92,7 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 - Sheets keep the width of the phone and open in the middle of the window.
 - Reduce Motion replaces the content of the surface without a transition.
 
-**Order of work:** the shell with its list and water first, then Today, then the project. The large layout is not released before Calendar and the page of a habit are drawn and built.
-
-**Open:** Celestial Atlas; Calendar and the page of a habit, whose frames do not fit the surface by themselves; own compositions for `History`, Now and Later, Timeline, Spheres and Menu, which until then show the content of the phone on the surface.
+**Open:** Celestial Atlas; own compositions for `History`, Now and Later, Timeline, Spheres and Menu, which until then show the content of the phone on the surface.
 
 ### 2.5 New versions
 

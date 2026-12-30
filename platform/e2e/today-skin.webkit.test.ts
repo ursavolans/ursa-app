@@ -367,7 +367,7 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     "glass-edge",
   ])
     expect(await page.locator(`[data-slot="${slot}"]`).isVisible()).toBe(false);
-  // Engraved lines lie on fine grain, fine grain lies on top-lit paper (#678, #702)
+  // Engraved lines lie on clean top-lit paper, without grain (#678, #702, #811)
   const fabs: Array<{ bg: string; sh: string; ring: string }> = [];
   for (const [path, name] of [
     ["/", "today"],
@@ -379,9 +379,10 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     const layers = await page
       .locator('[data-main] [data-slot="panel"]')
       .evaluate((el) => getComputedStyle(el).backgroundImage);
-    const order = [`atlas-lines-${name}.svg`, "/art/grain-fine.png", "linear-gradient"].map(
-      (layer) => layers.indexOf(layer),
+    const order = [`atlas-lines-${name}.svg`, "linear-gradient"].map((layer) =>
+      layers.indexOf(layer),
     );
+    expect(layers).not.toContain("grain");
     expect(order[0]).toBeGreaterThanOrEqual(0);
     expect(order).toEqual([...order].sort((a, b) => a - b));
 
@@ -560,7 +561,7 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
   await freezeShimmer.evaluate((el) => el.parentNode?.removeChild(el));
   expect(withShimmer).toBeGreaterThan(withoutShimmer + 2);
 
-  // Menu tiles in Atlas carry fine grain and shallow top-lit deboss
+  // Menu tiles in Atlas are clean matte paper under a thin top light (#811)
   await page.goto(E2E_URL + "/menu");
   await page.waitForLoadState("networkidle");
   const menuTile = await page
@@ -570,7 +571,8 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
       const s = getComputedStyle(el);
       return { bg: s.backgroundImage, sh: s.boxShadow };
     });
-  expect(menuTile.bg).toContain("/art/grain-fine.png");
+  expect(menuTile.bg).toContain("linear-gradient");
+  expect(menuTile.bg).not.toContain("grain");
   expect(menuTile.sh).toContain("inset");
 
   await pickTheme(page, copy.settings.themeFrosted);
