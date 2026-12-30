@@ -23,7 +23,7 @@ test("opening Today, Projects and Spheres keeps the closed panel at its end", as
     const samples = await page.evaluate(async () => {
       const out: { scrollTop: number; span: number; max: number }[] = [];
       const start = performance.now();
-      while (performance.now() - start < 280) {
+      while (performance.now() - start < 600) {
         const track = document.querySelector<HTMLElement>("[data-main] [data-slot='pull-track']");
         if (track) {
           out.push({
@@ -31,8 +31,9 @@ test("opening Today, Projects and Spheres keeps the closed panel at its end", as
             span: parseFloat(getComputedStyle(track).getPropertyValue("--span")) || 0,
             max: track.scrollHeight - track.clientHeight,
           });
+          if (track.hasAttribute("data-ready") && out.length > 4) break;
         }
-        await new Promise((r) => requestAnimationFrame(r));
+        await new Promise((r) => setTimeout(r, 16));
       }
       return out;
     });

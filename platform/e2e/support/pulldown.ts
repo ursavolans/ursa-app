@@ -7,11 +7,15 @@ export async function waitPanel(page: Page, open: boolean): Promise<void> {
     const main = document.querySelector("[data-main]");
     const grip = main?.querySelector('[data-slot="summary-grip"]');
     const panel = main?.querySelector<HTMLElement>('[data-slot="panel"]');
+    const track = main?.querySelector<HTMLElement>('[data-slot="pull-track"]');
+    if (!panel || !track) return false;
+    const max = track.scrollHeight - track.clientHeight;
+    const atEnd = open ? track.scrollTop < 1 : Math.abs(max - track.scrollTop) < 1;
     return (
-      !!panel &&
       !main!.hasAttribute("data-moving") &&
       grip?.getAttribute("aria-expanded") === String(open) &&
-      main!.hasAttribute("data-pulled") === open
+      main!.hasAttribute("data-pulled") === open &&
+      atEnd
     );
   }, open);
 }
