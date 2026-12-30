@@ -88,10 +88,10 @@ test("the way back to the stars fades the details as they were and keeps the key
   const title = await dash().locator(".pearl-detail h2").textContent();
   const fading = await dash()
     .locator(".pearl-toggle")
-    .evaluate(async (el) => {
+    .evaluate((el) => {
       (el as HTMLButtonElement).focus();
       (el as HTMLButtonElement).click();
-      await new Promise(requestAnimationFrame);
+      // Read at once: the fade takes 0.12 s, and one slow frame on CI outlasts it
       return document.querySelector(".pearl-ghost h2")?.textContent;
     });
   expect(title).toBeTruthy();
