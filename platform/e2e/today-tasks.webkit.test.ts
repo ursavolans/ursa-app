@@ -3,7 +3,7 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
 import { addDays, today } from "../src/lib/dates";
 import { copy } from "./support/copy";
-import { setMode, showToday, signIn } from "./support/session";
+import { E2E_URL, setMode, showToday, signIn } from "./support/session";
 
 let browser: Browser;
 let page: Page;
@@ -218,6 +218,55 @@ test("a day without rows says so (owner, 24 Dec)", async () => {
   await showToday(page);
   await page.locator('[data-slot="twrap"][data-habit]').first().waitFor();
 }, 30_000);
+
+test("Today, Projects and Spheres arrive populated from SSR without client data waterfalls (#785)", async () => {
+  await setMode(page, copy.today.groupModes.parts);
+  await page.locator('[data-slot="parts"][data-mode="parts"]').waitFor();
+  await page.waitForLoadState("networkidle");
+
+  // 1. Raw SSR HTML for Today already includes rendered rows and day notes before JS executes.
+  const html = await (await page.request.get(E2E_URL + "/")).text();
+  expect(html).toContain('data-slot="parts"');
+  expect(html).toContain(copy.seed.tasks.waterSeedlings);
+  expect(html).toContain('data-slot="daylogs"');
+
+  // 2. Full reloads of the three main screens hydrate from SSR without redundant GET server-fn calls
+  //    (timersQuery intentionally uses staleTime: 0 for cross-device timer sync).
+  for (const path of ["/", "/projects", "/spheres"] as const) {
+    const serverGets: string[] = [];
+    const hydrationErrors: string[] = [];
+    const pending: Promise<void>[] = [];
+    const onRes = (res: import("playwright").Response) => {
+      if (res.request().method() !== "GET" || !res.url().includes("/_serverFn/")) return;
+      pending.push(
+        res
+          .text()
+          .then((body) => {
+            if (body.includes('"sessions"') && body.includes('"focusedKey"')) return;
+            serverGets.push(`${res.url()} -> ${body.slice(0, 120)}`);
+          })
+          .catch(() => {}),
+      );
+    };
+    const onConsole = (msg: import("playwright").ConsoleMessage) => {
+      if (msg.type() === "error" && /hydrat/i.test(msg.text())) hydrationErrors.push(msg.text());
+    };
+    page.on("response", onRes);
+    page.on("console", onConsole);
+    try {
+      await page.goto(E2E_URL + path, { waitUntil: "networkidle" });
+      await Promise.all(pending);
+    } finally {
+      page.off("response", onRes);
+      page.off("console", onConsole);
+    }
+    expect(serverGets).toEqual([]);
+    expect(hydrationErrors).toEqual([]);
+  }
+
+  // Return to Today for any subsequent check.
+  await page.goto(E2E_URL + "/", { waitUntil: "networkidle" });
+}, 45_000);
 
 test("no page errors", () => {
   expect(errors).toEqual([]);

@@ -9,23 +9,34 @@ import { SphereDash } from "~/components/spheres/sphere-dash";
 import { SphereForm, type SphereFormTarget } from "~/components/spheres/sphere-form";
 import { SphereHairline, SpherePeriod, useSphereSky } from "~/components/spheres/sphere-horizon";
 import { SphereList } from "~/components/spheres/sphere-list";
+import { timeRangeQuery } from "~/data/sphere-activity";
 import { collectionQuery, useCollection, waitOnServer } from "~/data/use-data";
+import { taskSpheresQuery } from "~/data/use-today-board";
+import { today } from "~/lib/dates";
+import { periodContaining } from "~/lib/sphere-wheel";
 import { liveSpheres } from "~/lib/spheres";
 
 // Spheres: the list, the Stars summary behind it and the first-run choice.
 // Without any sphere the panel holds the first run or, once that was answered, a quiet state.
 export const Route = createFileRoute("/_app/spheres/")({
   staticData: { view: "spheres" },
-  loader: ({ context }) =>
-    waitOnServer(
+  loader: ({ context }) => {
+    const range = periodContaining("week", today());
+    return waitOnServer(
       Promise.all([
         context.queryClient.prefetchQuery(collectionQuery("spheres")),
         context.queryClient.prefetchQuery(collectionQuery("projects")),
+        context.queryClient.prefetchQuery(collectionQuery("tasks")),
+        context.queryClient.prefetchQuery(collectionQuery("habits")),
+        context.queryClient.prefetchQuery(collectionQuery("habitMarks")),
         context.queryClient.prefetchQuery(collectionQuery("sphereRatings")),
         context.queryClient.prefetchQuery(collectionQuery("spherePeriodNotes")),
         context.queryClient.prefetchQuery(collectionQuery("settings")),
+        context.queryClient.prefetchQuery(taskSpheresQuery),
+        context.queryClient.prefetchQuery(timeRangeQuery(range.from, range.to)),
       ]),
-    ),
+    );
+  },
   component: Spheres,
 });
 
