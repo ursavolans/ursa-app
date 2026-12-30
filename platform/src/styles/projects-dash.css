@@ -266,7 +266,7 @@
 :root:not([data-skin="atlas"]) [data-slot="pd-totals"] [data-k="goals"] b {
   color: var(--goal);
 }
-/* One narrow line under the halo: "6 h 40 min goals" */
+/* One narrow line under the halo: "6 h 40 min projects" */
 :root:not([data-skin="atlas"]) [data-slot="pd-totals"] span {
   text-transform: lowercase;
 }
