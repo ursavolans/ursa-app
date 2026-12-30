@@ -516,7 +516,6 @@
   }
   [data-slot="daylog"] + [data-slot="daylog"] {
     border-top: 1px solid var(--frost-divider);
-    box-shadow: var(--divider-lip);
   }
   [data-slot="daylog"] time {
     flex: none;

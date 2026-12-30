@@ -704,7 +704,7 @@ Takes the place of the photo everywhere: on a card and at the head of the projec
 | Element | Geometry |
 | --- | --- |
 | Size, radius, frame | those of the photo it replaces |
-| Icon | the icon of the project, stroke 1.45, F `#ffffff` · A `#f2cd8c`, shadow `0 1 5 rgba(14,28,50,.5)`; on a card 24 at 10 / 10, at the head 30 at 14 / 14 |
+| Icon | the icon of the project, stroke 1.45, F `#ffffff` · A `#e8c68d`, shadow `0 1 5 rgba(14,28,50,.5)`; on a card 24 at 10 / 10, at the head 30 at 14 / 14 |
 | Darkening | at the head only: from 34 % of the height down to `rgba(16,30,52,.58)` |
 | Crop | drawn on a field 351 × 132; a card shows the right part of it |
 | Choice | one of the four of the theme, taken from the identity of the project: looks random, never changes, the same on every device |
@@ -1542,8 +1542,8 @@ Opened by a tap on the title of a task anywhere, by `Edit` in Inbox, and by `+ A
 | `All 7 ›`, repeat rule, `Apply` | accent | accent |
 | `Save` | primary button | primary button |
 | `Start`, `Stop`, two time fields | secondary button, field | same |
-| Running time | `#9ceee2` | `#f2cd8c` |
-| Chosen day of the calendar | milky white as a primary button, number `#223854` w600 | `#f2cd8c`, number `#162235` w600 |
+| Running time | `#9ceee2` | `#e8c68d` |
+| Chosen day of the calendar | milky white as a primary button, number `#223854` w600 | `#e8c68d`, number `#101d2e` w600 |
 | Rules between groups | fade at both ends | full width |
 
 **Motion**
@@ -1657,7 +1657,7 @@ A panel over the list with the running timer, on every screen with the bottom ba
 | --- | --- | --- |
 | Fill | `rgba(46,68,98,.97)` (owner, 24 Dec) | flat matte `#1b2d42` inside a 1 px subtle brass frame `rgba(236,214,176,.24)` (owner, 30 Dec) |
 | Frame, shadow, top line | as a toast (owner, 24 Dec) | `0 8 22 rgba(3,9,18,.48)`; plain icon buttons without discs (owner, 30 Dec) |
-| Time, check | `#9ceee2` | `#f2cd8c` |
+| Time, check | `#9ceee2` | `#e8c68d` |
 | Pause, stop, title | main text | main text |
 
 **Motion.** Appears and leaves as a toast: 260 ms and 200 ms (owner, 24 Dec). The time changes once a second without movement.
@@ -1688,7 +1688,7 @@ The whole-screen month calendar, opened from the date on Today. The theme mockup
 | Usual | quiet card: F `rgba(238,248,255,.048)` with an edge .75 `rgba(246,252,255,.068)`, A `rgba(18,32,48,.54)` with an edge .75 `rgba(230,203,153,.13)`; number in the third text color, A in the number font |
 | Has a photo | the photo fills the card without a veil, with a thin rim: F .75 `rgba(255,255,255,.24)`, A 1 `rgba(230,203,153,.28)`; number white on a plate `rgba(11,20,34,.64)` |
 | Today | ring outside the card in the progress color, F 1.8, A 1.7; plate in the same color, number dark w700 |
-| Day of the preview | the card at 1.03 with a frame outside it: F 2 px `rgba(255,255,255,.94)`, A `#ffdf9f` 1.5 px after a dark ring 2 px; plate F `rgba(246,251,255,.94)`, A `#f2cd8c`, number dark w700 |
+| Day of the preview | the card at 1.03 with a frame outside it: F 2 px `rgba(255,255,255,.94)`, A `#e8c68d` 1.5 px after a dark ring 2 px; plate F `rgba(246,251,255,.94)`, A `#e8c68d`, number dark w700 |
 
 - Today that is also in the preview looks as the day of the preview.
 - The name of the current month is in the main text color (F w500), the other names in the accent color (F w300).
@@ -1967,7 +1967,7 @@ The list of every habit, opened from Menu: to find one, to set the order for Tod
 
 **Empty state.** In the middle of the panel, 96 below its top and without the switch: icon tile 72, r F 22 · A 14, glyph 34 · `No habits yet` 22/28, 18 below · `Small things you want to come back to. They appear in Today with a week of dots.` 15/20 · primary button `New habit` 44 tall, 20 below · three chips 40 tall: `Morning walk`, `Water`, `Read 20 min`. A chip opens the form already filled in with the name, the icon and the tracking.
 
-**Look** (owner, 24 Dec). Background, panel and fades are those of the [calendar](#calendar). The tile is filled with the habit color: F 24 % on the glass, A 16 % on `#1c2e40`, pressed in, with an engraved frame. The habit color is lightened as on the habit page. Names are Manrope w400 in both themes.
+**Look** (owner, 24 and 30 Dec). Background, panel and fades are those of the [calendar](#calendar). The tile is filled with the habit color: F 24 % on the glass, A 14 % on `#18293d`, flat matte, with a quiet slate frame. The habit color is lightened as on the habit page. Names are Manrope w400 in both themes.
 
 **Motion.** A row rises in 120 ms, the others make room in 180 ms (owner, 24 Dec); the archive opens in 180 ms (owner, 24 Dec). With Reduce Motion rows change places at once.
 
@@ -2092,16 +2092,16 @@ On other widths the year cells and the day columns stretch; circles, text and ga
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
 | Header background | sky and window light of the project screen | night paper of the project screen, no engraving |
-| Habit color on this page | the stored color with 30 % white (owner, 24 Dec) | the stored color with 22 % `#faf0e0` (owner, 24 Dec) |
-| Year, month name | `#e2f2ff` | `#f2cd8c` |
-| Counts, caption, week line, arrows | `#dceaf7` | `#b0becb` |
-| Weekday and month initials | `#d3e2f1` | `#8b9cae` |
-| Neutral circle and cell | `rgba(232,246,255,.18)`, light line on top (owner, 24 Dec) | `#24384c`, pressed in (owner, 24 Dec) |
-| Future circle | 1 px `rgba(232,246,255,.30)` (owner, 24 Dec) | 1 px `#e6cb9948` (owner, 24 Dec) |
-| Ring of today | `#f7fbff` | `#f2cd8c` (owner, 24 Dec) |
-| Number on a full circle | `#223854` (owner, 24 Dec) | `#162235` (owner, 24 Dec) |
-| Round buttons | `rgba(238,248,255,.12)`, no frame | `#1c2e40`, frame `#e6cb9938` |
-| Icon tile | habit color at 24 % (owner, 24 Dec) | habit color at 16 % over `#1c2e40`, frame `#e6cb9938`, pressed in (owner, 24 Dec) |
+| Habit color on this page | the stored color with 30 % white (owner, 24 Dec) | the stored color with 36 % `#f5ede0` (owner, 30 Dec) |
+| Year, month name | `#e2f2ff` | `#e8c68d` |
+| Counts, caption, week line, arrows | `#dceaf7` | `#b6c4d2` |
+| Weekday and month initials | `#d3e2f1` | `#8395a8` |
+| Neutral circle and cell | `rgba(232,246,255,.18)`, light line on top (owner, 24 Dec) | `#1b2d42`, flat matte (owner, 30 Dec) |
+| Future circle | 1 px `rgba(232,246,255,.30)` (owner, 24 Dec) | 1 px `rgba(218,229,240,.22)` (owner, 30 Dec) |
+| Ring of today | `#f7fbff` | `#e8c68d` (owner, 30 Dec) |
+| Number on a full circle | `#223854` (owner, 24 Dec) | `#111e2f` (owner, 30 Dec) |
+| Round buttons | `rgba(238,248,255,.12)`, no frame | `rgba(18,34,52,.84)`, frame `rgba(218,229,240,.14)` |
+| Icon tile | habit color at 24 % (owner, 24 Dec) | habit color at 14 % over `#18293d`, frame `rgba(218,229,240,.10)`, flat matte (owner, 30 Dec) |
 | Arrow that cannot be used | 28 % | 28 % |
 
 The softened color keeps the number readable: at least 4.9 : 1 on each of the ten habit colors. The stored colors alone go down to 3.1 : 1.
@@ -2320,7 +2320,7 @@ Opened from Settings: a copy of all records in a file, and erasing.
 | Number | `412` F 26/30 w300 · A Literata 28/30, `records` 15 beside it; 8 below the first line |
 | Text | 13/19, secondary |
 | Buttons | 44 tall over the width of the card, gap 8, 14 below the text; the first is the primary button |
-| `Danger zone` | no fill, frame 1 px of the attention color; text 13/19, one dangerous button; A peach frame `#f0a98499` (owner, 29 Dec) |
+| `Danger zone` | no fill, frame 1 px of the attention color; text 13/19, one dangerous button; A terracotta frame `rgba(230,155,122,.44)` (owner, 30 Dec) |
 
 | Place | Text |
 | --- | --- |
@@ -2412,10 +2412,10 @@ Common states of every screen. There was no mockup for them; they were drawn ane
 
 | State | When | Look |
 | --- | --- | --- |
-| Loading | the list is not there after 300 ms (owner, 24 Dec) | grey rows in the places of the real ones: heading 74 × 9, ring 19, lines 13 and 9 tall, r 7, row 58; five rows in two groups. Color F `rgba(238,248,255,.16)` · A `#2f475d`; they breathe between full and 55 % in 1.8 s |
-| No connection, records are shown | the last request failed | a notice as the first row of the list: dark card, r F 18 · A 10, F 62 · A 64 tall, icon of a crossed cloud 20 in the attention color, `No connection` 14/18, `Changes will not be saved` 12.5/17, `Try again` 14 w500 in the accent color, 40 tall; 16 below it; A peach frame `#f0a98499` (owner, 29 Dec) |
+| Loading | the list is not there after 300 ms (owner, 24 Dec) | grey rows in the places of the real ones: heading 74 × 9, ring 19, lines 13 and 9 tall, r 7, row 58; five rows in two groups. Color F `rgba(238,248,255,.16)` · A `#21354c`; they breathe between full and 55 % in 1.8 s |
+| No connection, records are shown | the last request failed | a notice as the first row of the list: dark card, r F 18 · A 10, F 62 · A 64 tall, icon of a crossed cloud 20 in the attention color, `No connection` 14/18, `Changes will not be saved` 12.5/17, `Try again` 14 w500 in the accent color, 40 tall; 16 below it; A terracotta frame `rgba(230,155,122,.44)` (owner, 30 Dec) |
 | No connection, nothing to show | the first request failed | in the middle of the panel: the same icon 30, `Could not load the day` 16/21, `Check the connection. Your records are safe.` 14/20, secondary button `Try again` 44 tall |
-| Not saved, in a sheet | `Save` failed | the sheet stays open with everything typed. Under the header a strip 40 tall, r F 12 · A 8, colors of a dangerous button: warning sign 18 and `Not saved. Tap Save to try again.` 13.5/18; A peach left stripe 3 px `#f0a984` on `#f0a9840d` (owner, 29 Dec) |
+| Not saved, in a sheet | `Save` failed | the sheet stays open with everything typed. Under the header a strip 40 tall, r F 12 · A 8, colors of a dangerous button: warning sign 18 and `Not saved. Tap Save to try again.` 13.5/18; A terracotta left stripe 3 px `#e69b7a` on `rgba(230,155,122,.08)` (owner, 30 Dec) |
 | Not saved, on a screen | a mark, a move or a switch failed | the change goes back and a toast says `Not saved: Buy two shelf brackets` with `Try again` |
 | Changed on another device | the record on the server is newer | the newer one is shown and a toast says `Changed on another device. The newer version is shown.` (owner, 24 Dec) |
 | Signed out by the server | the session is over | [Sign in](#sign-in-and-out); after it the same screen opens |

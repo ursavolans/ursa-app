@@ -83,7 +83,7 @@ The application on the Home Screen keeps itself current; the owner does nothing 
 ### 3.1 Parts of the day and view modes
 
 - Default grouping: **Morning / Day / Evening / Any time** under plain headings. New tasks come from the common `+` of the bottom bar.
-- **Header:** a large light day title (Georgia in Celestial Atlas), the date line `Sat, 19 Dec ⌄` under it, which opens the month calendar. On another day the title reads Yesterday, Tomorrow or the weekday, and a tap on `Today` in the bottom bar returns to today.
+- **Header:** a large light day title (Literata in Celestial Atlas), the date line `Sat, 19 Dec ⌄` under it, which opens the month calendar. On another day the title reads Yesterday, Tomorrow or the weekday, and a tap on `Today` in the bottom bar returns to today.
 - **Grouping row:** directly under the panel handle, five icons switch the mode in one tap; the current one shows its label. A compact filter icon on the right opens `All / Tasks / Habits / Notes` (hidden in Timeline, which always shows the complete day story). The handle is captioned `Day summary`, and `Back to timeline` or `Back to the day` while the summary is open.
 - **Five modes:**
   1. **Parts of the day** (default every morning)
@@ -284,7 +284,7 @@ Only direct star and constellation taps start [tap ripples](design-reference.md#
 
 ## 8. Visual language
 
-- **Type scale:** Manrope body/UI scale (`44 / 24 / 18 / 16 / 16 input / 14 / 13 / 12 / 11 px`; see [design-system.md](design-system.md)). **Celestial Atlas** swaps display titles to serif (`Georgia`) and numerals to lining figures (`Baskerville`) via tokens. **Weights:** bold headings (`700`, `-0.015em` tracking), medium row titles (`500`), light display totals (`300`).
+- **Type scale:** Manrope body/UI scale (`44 / 24 / 18 / 16 / 16 input / 14 / 13 / 12 / 11 px`; see [design-system.md](design-system.md)). **Celestial Atlas** swaps display titles and large numerals to variable `Literata` (optical sizing, tabular lining figures) via tokens. **Weights:** bold headings (`700`, `-0.015em` tracking), medium row titles (`500`), light display totals (`300`).
 - **Themes:** two paired Wave 1 themes (**Frosted Light**, default, and **Celestial Atlas**), switched in Settings; stored legacy values (A–D) resolve to Frosted Light.
 - **Screen consistency:** all active screens — Today, Projects, Spheres, Menu, Habits, Notes, detail views, and Sign-in — share one cohesive sky-and-panel framing appropriate to the active theme (mist glass over sky artwork in Frosted Light; opaque engraved chart paper over navy artwork in Celestial Atlas). On wide desktop viewports (`> 440 px`), the panel floats cleanly with rounded corners on all sides; on Today, Projects and Spheres it ends at the bottom bar, as on the phone.
 - **Sphere & habit colors:** color lives in icons, dots, progress segments, and accents rather than heavy card backgrounds. Palette values live in `platform/src/styles/tokens.css`.

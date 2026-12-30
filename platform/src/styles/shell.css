@@ -78,7 +78,7 @@
     font-weight: 500;
     text-shadow: var(--dock-on-glow);
   }
-  /* Celestial Atlas: 2 px struck brass underline with a short shadow below */
+  /* Celestial Atlas: 2 px flat warm brass underline */
   [data-skin="atlas"] [data-slot="nav"] a span {
     position: relative;
     border-bottom-color: transparent;

@@ -633,7 +633,6 @@ html:has([data-main]) [data-slot="navdock"]::before {
 }
 [data-slot="filter-opt"] + [data-slot="filter-opt"] {
   border-top: 1px solid var(--frost-divider);
-  box-shadow: var(--divider-lip);
 }
 [data-slot="filter-opt"][aria-checked="true"] {
   color: var(--ink);

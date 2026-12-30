@@ -74,7 +74,7 @@
   text-decoration: none;
   transition: scale 0.14s var(--press);
 }
-/* Celestial Atlas: fine-grained dark chart tile with a thin frame and shallow deboss */
+/* Celestial Atlas: flat matte chart tile with fine grain and a quiet slate frame */
 [data-skin="atlas"] [data-slot="menu-grid"] > * {
   --tile-bg: var(--mn-tile-atlas);
   --tile-sh: var(--card-sh);

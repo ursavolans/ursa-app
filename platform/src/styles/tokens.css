@@ -427,8 +427,6 @@
 
   /* Hairlines, tracks, handles, directional Fresnel Pearl Edge */
   --divider-h: 1px;
-  --divider-lip: none;
-  --divider-lip-out: none;
   --frost-divider: rgba(232, 246, 255, 0.18);
   --frost-divider-grad: linear-gradient(
     90deg,
@@ -569,8 +567,6 @@
   --task-done-top: var(--task-done);
   --task-done-bottom: var(--task-done);
   --task-done-sh: inset 0 0 0 var(--task-ring-in-w) var(--task-ring-in);
-  --task-dot-bg: none;
-  --task-dot-sh: none;
   --task-check-w: 9px;
   --task-check-h: 5px;
   --task-check-stroke: 1.5px;
@@ -1698,7 +1694,6 @@
   --dial-track: rgba(218, 229, 240, 0.14);
   --dial-start: #e8c68d;
   --dial-ink: #f5ede0;
-  --dial-star-empty: transparent;
   --dial-total-empty: #b6c4d2;
   /* Projects: years, summary, sextant and the list */
   --years-y: 62px;
@@ -1739,8 +1734,6 @@
   --gauge-arc-1: #e8c68d;
   --gauge-arc-2: #e8c68d;
   --gauge-arc-3: #e8c68d;
-  --gauge-arc-hi: transparent;
-  --gauge-arc-lo: transparent;
   --gauge-needle: rgba(232, 198, 141, 0.5);
   --gauge-knob: #e8c68d;
   --gauge-knob-line: #0f1c2c;
@@ -1940,8 +1933,6 @@
 
   /* Quiet 1 px slate hairlines & matte neutral grab handle */
   --divider-h: 1px;
-  --divider-lip: none;
-  --divider-lip-out: none;
   --frost-divider: rgba(218, 229, 240, 0.1);
   --frost-divider-grad: rgba(218, 229, 240, 0.1);
   --frost-track: rgba(218, 229, 240, 0.14);
@@ -1980,8 +1971,6 @@
   --fab-bg: var(--btn-pri);
   --fab-ink: #111e2f;
   --fab-sh: 0 2px 10px rgba(3, 9, 18, 0.36);
-  --fab-ring-edge: transparent;
-  --fab-ring-sh: none;
   --fab-rim: none;
   --fab-glint-bg: conic-gradient(
     from 18deg,
@@ -2013,8 +2002,6 @@
   --task-done-top: var(--task-done);
   --task-done-bottom: var(--task-done);
   --task-done-sh: none;
-  --task-dot-bg: none;
-  --task-dot-sh: none;
   --task-check-ink: #9ed6c7;
   --row-done: #8395a8;
 
@@ -2244,7 +2231,6 @@
   --mark-lip: inset 0 -1px rgba(232, 198, 141, 0.55);
   --search-edge: rgba(218, 229, 240, 0.14);
   --search-sh: none;
-  --heading-star: none;
   --shop-head-line: rgba(218, 229, 240, 0.12);
   --shop-head-lip: none;
   --shop-bought-ink: #8395a8;
@@ -2276,7 +2262,6 @@
   --repeat-on-edge: rgba(232, 198, 141, 0.55);
   --hf-day-on: #e8c68d;
   --hf-day-on-ink: #101d2e;
-  --stepper-deep: none;
 }
 
 /* Desktop (> 440 px): float the main panel cleanly over the full-viewport sky with rounded

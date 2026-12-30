@@ -335,9 +335,6 @@ button[data-slot="sum-total"]::after {
 [data-slot="dial"] [data-ring="word"] {
   fill: var(--ink3);
 }
-[data-slot="dial"][data-empty] [data-ring="star"] {
-  fill: var(--dial-star-empty);
-}
 [data-slot="dial"][data-empty] [data-ring="total"] {
   fill: var(--dial-total-empty);
 }

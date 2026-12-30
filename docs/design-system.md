@@ -208,7 +208,7 @@ Both active themes consume the same semantic tokens in `platform/src/styles/toke
 Exact values are defined once in `platform/src/styles/tokens.css` (and checked by `tokens.test.ts`):
 
 - **Text & strokes:** `--ink`, `--ink2`, `--ink3`, `--ink4`, `--line`, `--sel-ink`, `--sel-ink-muted`.
-- **Surfaces & elevation:** `--bg`, `--card`, `--edge`, `--note`, `--soft`, `--chip`, `--gray-soft`, `--field-*`, `--sel`, `--sel-strong`, `--seg-*`, `--tab-on-*`, `--chip-on-*`, `--sw-*`, `--card-*`, `--dark-card`, `--mn-tile-atlas`, `--sheet-rim`, `--sheet-grab`, `--dock-bar*`, `--fab-ring-*`, `--tp-edge`, `--tp-sh`, `--divider-h`, `--divider-lip*`, `--sheet-task-*`, plus shadow tokens (`--sh`, `--sh-lift`, `--pop-sh`, `--drag-sh`).
+- **Surfaces & elevation:** `--bg`, `--card`, `--edge`, `--note`, `--soft`, `--chip`, `--gray-soft`, `--field-*`, `--sel`, `--sel-strong`, `--seg-*`, `--tab-on-*`, `--chip-on-*`, `--sw-*`, `--card-*`, `--dark-card`, `--mn-tile-atlas`, `--sheet-rim`, `--sheet-grab`, `--dock-bar*`, `--tp-edge`, `--tp-sh`, `--divider-h`, `--sheet-task-*`, plus shadow tokens (`--sh`, `--sh-lift`, `--pop-sh`, `--drag-sh`).
 - **Semantic accents & statuses:** `--accent` (links, headings, actions), `--goal` (progress, chosen chip, switch, running timer), `--warn`, `--danger`, `--danger-soft`, `--danger-edge`, `--late`, `--st-done*`, `--st-frozen*`, `--st-cancelled*`, `--st-closed*`, `--mark-*` (search match highlighting in both themes).
 - **Data colors (`--sphere-1` … `--sphere-10`):** synced with `platform/src/lib/spheres.ts`. A sphere, project, or habit's own color is **data** from the database, not styling, so it may be passed via `style={{ color: sphere.color }}` or a custom property such as `--c`.
 

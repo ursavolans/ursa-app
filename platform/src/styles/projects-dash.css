@@ -404,14 +404,12 @@
 }
 [data-skin="atlas"] [data-slot="pd-signals"] {
   border-top: 1px solid var(--frost-divider);
-  box-shadow: var(--divider-lip);
 }
 [data-skin="atlas"] [data-slot="pd-row"] {
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--sp-5);
   padding: var(--row-pad-s) 0;
   border-bottom: 1px solid var(--frost-divider);
-  box-shadow: var(--divider-lip-out);
 }
 [data-skin="atlas"] [data-slot="pd-row"] > :not([data-slot="pd-due"]) {
   grid-column: 1;
@@ -583,14 +581,6 @@
 }
 [data-gauge="sextant"] [data-g="arc"] {
   stroke-width: 4.5;
-}
-[data-gauge="sextant"] [data-g="arc-hi"] {
-  stroke: var(--gauge-arc-hi);
-  stroke-width: 1;
-}
-[data-gauge="sextant"] [data-g="arc-lo"] {
-  stroke: var(--gauge-arc-lo);
-  stroke-width: 1;
 }
 [data-gauge="sextant"] [data-g="needle"] {
   stroke: var(--gauge-needle);
