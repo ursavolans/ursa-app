@@ -141,12 +141,30 @@ export function Pulldown({
     if (next !== span.current) {
       span.current = next;
       track.style.setProperty("--span", `${next}px`);
-      track.scrollTop = goal.current ? 0 : next;
     }
+    // A standing panel keeps its end even when the scroll range is still settling
+    if (!finger.current) track.scrollTop = goal.current ? 0 : span.current;
+    const max = track.scrollHeight - track.clientHeight;
+    track.toggleAttribute("data-ready", Math.abs(max - span.current) <= 1);
     follow();
   }, [follow, whole]);
 
   useLayoutEffect(fit, [fit, has, behind]);
+
+  // The first frames can still change the scroll range: measure again until snap can take over
+  useLayoutEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    let frames = 0;
+    let raf = 0;
+    const settle = () => {
+      fit();
+      if (track.hasAttribute("data-ready") || frames++ > 30) return;
+      raf = requestAnimationFrame(settle);
+    };
+    raf = requestAnimationFrame(settle);
+    return () => cancelAnimationFrame(raf);
+  }, [fit, has, behind]);
 
   /** The panel goes to an end, or already stands there */
   const turn = useCallback(
