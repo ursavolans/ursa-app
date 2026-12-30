@@ -457,6 +457,12 @@ html:has([data-main]) [data-slot="navdock"]::before {
   position: absolute;
   inset: calc(-1 * var(--sp-6));
 }
+/* The same gear as in the Menu header (owner, 30 Dec) */
+[data-main="today"] [data-slot="today-head"] [data-slot="round"] {
+  position: absolute;
+  top: var(--mn-gear-top);
+  right: var(--mn-gear-right);
+}
 
 /* ── Today: strip of whole weeks ────────────────────────────────────────── */
 [data-slot="days"] {

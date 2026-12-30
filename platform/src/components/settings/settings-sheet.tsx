@@ -1,4 +1,4 @@
-// Settings sheet over Menu (#661): Personalisation, Data & access and Sign out, with the pages
+// Settings sheet over Today or Menu (#661, owner 30 Dec): Personalisation, Data & access and Sign out, with the pages
 // "Menu items" and "Task notes" inside the same sheet. A choice works at once, nothing is saved.
 // Target: docs/design-reference.md, "Settings", "Menu items", "Task notes"; styles in settings.css.
 import { useQuery } from "@tanstack/react-query";

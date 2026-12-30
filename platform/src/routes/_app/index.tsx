@@ -19,6 +19,7 @@ import { ListGate } from "~/components/cloud-notice";
 import { SkyAir, SkyArt } from "~/components/shell/sky-art";
 import { GlassPlants } from "~/components/shell/sky-life";
 import { useKeptEntry } from "~/components/shell/use-kept";
+import { SettingsSheet } from "~/components/settings/settings-sheet";
 import { TodayHeader } from "~/components/today/today-header";
 import { useGroupMode } from "~/components/today/use-group-mode";
 import { showRow, useListPlace } from "~/components/today/use-list-place";
@@ -92,6 +93,7 @@ function Today() {
   const [habitMark, setHabitMark] = useState<HabitDayTarget>(null);
   const [subSheetId, setSubSheetId] = useState<string | null>(null);
   const [inboxOpen, setInboxOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const { mode, setMode } = useGroupMode();
   const [filter, setFilter] = useDayFilter();
   const activeFilter = effectiveDayFilter(filter, mode);
@@ -192,6 +194,7 @@ function Today() {
                 today={now}
                 calendarOpen={calendar.phase === "enter" || calendar.phase === "open"}
                 onOpenCalendar={calendar.open}
+                onOpenSettings={() => setSettingsOpen(true)}
               />
               <DayStrip selected={selected} motionNonce={motionNonce} onSelect={selectDay} />
             </>
@@ -278,6 +281,7 @@ function Today() {
             </ListGate>
           </div>
         </Pulldown>
+        <SettingsSheet open={settingsOpen} onOpenChange={setSettingsOpen} />
         <InboxSheet open={inboxOpen} onOpenChange={setInboxOpen} onOpenTask={openInboxEdit} />
         <TaskSheet target={sheet} onOpenChange={(o) => !o && setSheet(null)} onTop={inboxOpen} />
         <DayLogSheet target={noteSheet} onOpenChange={(o) => !o && setNoteSheet(null)} />

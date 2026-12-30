@@ -124,6 +124,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 30 Dec | Large screens — “Пока одна тема - фросте” (owner, translated: for now one theme, Frosted). The first large-screen mockup is Frosted Light only. Celestial Atlas stays open. See [Large screens](#large-screens). |
 | 30 Dec | Large screens — “Ок, все подтверждаю” (owner, translated: OK, I confirm everything). About 80/20 and 30/70; one menu of the five modes; `→ Today` and another day with `Undo`; the phone order of the project; the time by sphere as in the summary of the phone; a soft mark of the current part of the day; a narrow window returns to 440 px; the day strip stays on Today; type and proportions of Frosted Light stay those of the phone. |
 | 30 Dec | Large screens, Frosted Light — “Ручку убираем, остальное утверждаю” (owner, translated: we remove the handle, I approve the rest). The section is approved from the mockup; the panel of Today has no summary handle there. Calendar, the page of a habit and Celestial Atlas are not drawn yet. See [Large screens](#large-screens). |
+| 30 Dec | Today — “И мне нужна шестеренка настроек на экране тудей” (owner, translated: and I need a Settings gear on the Today screen). The same Settings sheet opens from a gear in the Today header. The Menu gear stays. See [Today](#today) and [Settings](#settings). |
 
 ## How to read the tables
 
@@ -482,13 +483,14 @@ Screens measured element by element. A section is complete when it answers all o
 
 One day: what is planned, what is done, and a summary behind the list. The header, the day strip, Timeline and the summary come from the theme mockups. The other four groupings come from the layouts; the theme mockups do not draw them, so their look was drawn anew and accepted (owner, 24 Dec).
 
-**Structure, top to bottom:** title, date · day strip · panel with the handle, the grouping row and the list · bottom bar. When the panel is pulled down, the day summary appears between the strip and the panel.
+**Structure, top to bottom:** title, date, Settings gear · day strip · panel with the handle, the grouping row and the list · bottom bar. When the panel is pulled down, the day summary appears between the strip and the panel.
 
 **Header and day strip**
 
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
 | Date line | y 64, 13.5/18, chevron after it | y 69, 13/18 |
+| Settings button | circle 44 × 44, x 332, y 11; gear 21; the same button as in [Menu](#menu) (owner, 30 Dec) | same place and look as Menu |
 | Day strip, closed | y 122, x 16, width 359; weekday 12/16 | y 160 |
 | Day strip, summary open | does not move | rises to y 122 |
 | Week | Monday to Sunday, always one whole week; the selected day does not move to the centre (owner, 24 Dec) | same |
@@ -2287,7 +2289,7 @@ The fourth tab: a door to the parts that have no tab of their own. Everything th
 
 ### Settings
 
-A sheet over Menu, opened with the gear. A choice works at once, there is nothing to save.
+A sheet over Today or Menu, opened with the gear. A choice works at once, there is nothing to save.
 
 **Structure, top to bottom:** handle · title and `Done` · `Personalisation`: theme, moving light, menu items, task notes · `Data & access`: data, agents · `Sign out`.
 
