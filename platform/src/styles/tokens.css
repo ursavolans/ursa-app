@@ -2135,13 +2135,13 @@
   --chart-coast-op: 0.42;
   --chart-marks-op: 0.22;
   --chart-figure-h: 510px;
-  --chart-figure-y: -32px;
-  --chart-figure-dy: 3px;
-  --chart-figure-sy: 0.568;
-  --chart-figure-dsy: 0.118;
+  --chart-figure-y: -31px;
+  --chart-figure-dy: 6px;
+  --chart-figure-sy: 0.518;
+  --chart-figure-dsy: 0.108;
   --chart-paper-h: 112px;
-  --chart-paper-y: 120px;
-  --chart-paper: linear-gradient(transparent, rgba(11, 22, 36, 0.94) 40%, #0b1624 78%);
+  --chart-paper-y: 134px;
+  --chart-paper: linear-gradient(transparent, rgba(11, 22, 36, 0.94) 28%, #0b1624 66%);
   --chart-light: linear-gradient(
     90deg,
     transparent,
@@ -2453,10 +2453,10 @@
     --today-rise: 40px;
     --chart-coast-y: 12px;
     --chart-coast-dy: -40px;
-    --chart-figure-y: -20px;
-    --chart-figure-sy: 0.44;
+    --chart-figure-y: -28px;
+    --chart-figure-sy: 0.413;
     --chart-figure-dsy: 0.095;
-    --chart-paper-y: 84px;
+    --chart-paper-y: 96px;
   }
   :root:has([data-main="today"]) {
     --dock-h: 54px;

@@ -4,7 +4,7 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Page } from "playwright";
 import { redChannel } from "./support/pixels";
 import { copy } from "./support/copy";
-import { tapHandle } from "./support/pulldown";
+import { holdPanel, letGo, tapHandle, waitPanel } from "./support/pulldown";
 import { type AppSession, openApp, E2E_URL, pickTheme } from "./support/session";
 
 let session: AppSession;
@@ -476,7 +476,40 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     const px = await redChannel(page, clip);
     return px.reduce((sum, v) => sum + v, 0) / px.length;
   };
-  const starClip = { x: 140, y: 76, width: 36, height: 36 };
+  // The Bear stands between the title and the Settings gear on the whole way of the panel (#798).
+  // Its outline takes this part of the figure: the box of the foil mask in sky-art.css.
+  for (const part of [0, 0.45, 1]) {
+    await holdPanel(page, part);
+    const at = await page.evaluate(() => {
+      const rect = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      const figure = rect('[data-art="figure"]');
+      const title = document.createRange();
+      title.selectNodeContents(document.querySelector('[data-slot="today-head"] h1')!);
+      return {
+        left: figure.left + figure.width * 0.0909,
+        right: figure.left + figure.width * 0.8523,
+        titleRight: title.getBoundingClientRect().right,
+        gearLeft: rect('[data-slot="today-head"] [data-slot="round"]').left,
+      };
+    });
+    expect(at.left).toBeGreaterThan(at.titleRight);
+    expect(at.right).toBeLessThan(at.gearLeft);
+  }
+  await holdPanel(page, 0);
+  await letGo(page);
+  await waitPanel(page, false);
+  const starClip = await page
+    .locator('[data-art="stars"] > i')
+    .first()
+    .evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return {
+        x: Math.max(0, Math.round(r.left)),
+        y: Math.max(0, Math.round(r.top)),
+        width: Math.max(16, Math.round(r.width)),
+        height: Math.max(16, Math.round(r.height)),
+      };
+    });
   const freezeFoil = await page.addStyleTag({
     content: '[data-art="foil"] > i::after { animation: none !important; }',
   });
