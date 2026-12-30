@@ -28,7 +28,7 @@
   - Every word must be found, in any order, in the name or in the text; case and accents do not matter. Search begins with two letters. Undated and completed tasks and archived habits are found too, cancelled and deleted ones are not.
   - Results stand by section, current entries before completed ones. A task, a day note and an idea open their sheet over the results; a habit and a project open their page, a project note opens `History` of its project. `Back` returns to the same results. Look: [Search](design-reference.md#search).
 - **Project:** three tabs (`Project`, `History`, `Links`), with a `Notes only` filter inside `History`. A "lifetime" mode is deferred.
-- **Large screens** (iPad, desktop browser): a layout of their own, see [Large screens](#24-large-screens-planned). Until it is built, a centered phone-width column floats over the full-viewport sky.
+- **Large screens** (iPad, desktop browser): a layout of their own in Frosted Light, see [Large screens](#24-large-screens). In Celestial Atlas a centered phone-width column floats over the full-viewport sky.
 
 ### 2.1 Inbox
 
@@ -50,7 +50,7 @@ Offers the eight classic wheel-of-life spheres as tap-to-pick chips with nothing
 
 Look, labels and the screen after skipping: [First run](design-reference.md#first-run).
 
-### 2.4 Large screens (planned)
+### 2.4 Large screens
 
 The same application and the same data on an iPad and in a desktop browser. The phone layout does not change. Sizes, colors and materials: [Large screens](design-reference.md#large-screens). Task: [#525](../../../issues/525).
 
@@ -91,8 +91,6 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 - Rows, habits, notes, the project head and the bottom bar keep the type and proportions of the phone.
 - Sheets keep the width of the phone and open in the middle of the window.
 - Reduce Motion replaces the content of the surface without a transition.
-
-**Order of work:** the shell with its list and water first, then Today, the project, and Calendar with the page of a habit. The large layout is released when all of them are built.
 
 **Open:** Celestial Atlas; own compositions for `History`, Now and Later, Timeline, Spheres and Menu, which until then show the content of the phone on the surface.
 

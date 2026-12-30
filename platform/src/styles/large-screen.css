@@ -626,6 +626,13 @@
   :root:not([data-skin="atlas"]) [data-slot="ls-list"] {
     background: var(--frost-fallback-panel);
   }
+  @media (min-width: 46.5em) and (min-height: 37.5em) {
+    :root:not([data-skin="atlas"])
+      :is([data-sec-page], [data-slot="cal-col"])
+      > [data-slot="sec-panel"][data-slot] {
+      background: var(--frost-fallback-panel);
+    }
+  }
 }
 @media (prefers-reduced-transparency: reduce) and (min-width: 46.5em) and (min-height: 37.5em) {
   :root:not([data-skin="atlas"]) {

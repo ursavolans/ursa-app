@@ -91,7 +91,7 @@ Live progress and priorities are tracked in the [Roadmap](https://github.com/use
   - **Today & Planning:** Weekly Review flow, subjective task rating, optional project retrospective.
   - **Spheres:** shares of time and actions, weekly rhythm.
   - **Menu modules:** the Share sheet and the vault for the Idea catcher, Events & Trips, Medicine, Pets, Breathing.
-  - **Integrations & Expansion:** Obsidian vault bridge, cross-links between items, per-user time zones, daytime appearances, and a large-screen layout for iPad and desktop.
+  - **Integrations & Expansion:** Obsidian vault bridge, cross-links between items, per-user time zones, daytime appearances, and the large-screen layout in Celestial Atlas (Frosted Light: [design-spec.md §2.4](design-spec.md#24-large-screens)).
 - **Ideas, not scheduled.** They were only thought about: there is no issue and no promise. An idea leaves this list when the owner decides to plan it (it gets an issue) or to drop it.
   - Project lifetime mode.
   - Harada goal-setting method.

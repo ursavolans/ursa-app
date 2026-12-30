@@ -17,7 +17,7 @@ Ursa Life runs in `platform/` as a full-stack web application deployed on a sing
 - **Tailwind + shadcn/ui:** strict token-only design system ([design-system.md](design-system.md)), enforced by automated CI tests (`no-raw-values.test.ts`, `tokens.test.ts`, `blur-order.test.ts`).
 - **Local vs. production:** local development runs natively on macOS without Docker (Bun + DBngin PostgreSQL, [guides/local-setup.md](guides/local-setup.md)); Docker is used for production deployment ([guides/deploy.md](guides/deploy.md)).
 - **Shared PostgreSQL server for future apps/modules:** dedicated `ursa` schema with a schema-limited role; upcoming Menu modules follow the **Core + Light Modules** pattern, adding only domain-specific tables that join cleanly to core records (`tasks`, `habits`, `projects`, `spheres`, calendar days) instead of duplicating task or habit engines.
-- **Viewports:** a phone-width column (`440 px`) over the full-viewport sky; from 744 × 600 px in Frosted Light the large layout ([design-spec.md](design-spec.md#24-large-screens-planned)). It is the same routes inside a frame of the shell: the server renders the phone, and the list and the water are a lazy part that a phone never downloads.
+- **Viewports:** a phone-width column (`440 px`) over the full-viewport sky; from 744 × 600 px in Frosted Light the large layout ([design-spec.md](design-spec.md#24-large-screens)). It is the same routes inside a frame of the shell: the server renders the phone, and the list and the water are a lazy part that a phone never downloads.
 
 ## 2. Key Architectural Decisions
 
