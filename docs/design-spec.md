@@ -195,7 +195,7 @@ The application on the Home Screen keeps itself current; the owner does nothing 
 - **Header:** the title and a row of years: this year with its neighbours, stretched to every year that has projects.
 - **New project and Project settings:** a new project needs only a name; the year is this one or the next, the status `In progress` or `Frozen`, and `+ Add stages` and `Deadline & links` start closed. The settings of an existing project hold cover, icon, name, vision, spheres, year, status, deadline and `Delete project`; stages and links are edited in their own places only. The Obsidian note field is shown only for projects that already have such a link. Look, texts and sizes: [New project](design-reference.md#new-project), [Project settings](design-reference.md#project-settings).
 - **Projects summary:** the handle ("Projects summary" / "Back to projects") pulls the list down and opens the summary right on the sky and the water, without tiles, answering four calm questions without guilt:
-  1. **Where time goes** (`7 d / 30 d`): project time against routine time, both totals and the share on goals;
+  1. **Where time goes** (`7 d / 30 d`): project time against routine time, both totals and the share on projects;
   2. **Nearest deadline** with stage dots, days left and the date (falls back to the **Latest milestone** achieved when no upcoming deadline exists); opens the project;
   3. **Awaiting attention:** active projects missing a Next step or quiet for >14 days, with the reasons; a tap filters the list;
   4. **Selected year** in one line: time, projects by status and a bead per project. For another year the first three give way to one sentence about it.

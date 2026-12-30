@@ -14,7 +14,7 @@ On 30 December 2026 the owner asked for goals "that are not projects yet, and ev
 
 ## Out of scope
 
-Wraps of a month and a year, `→ Goal` from the Idea catcher, goals on the sphere screen, goals in Search and over MCP, the wording `on goals` in the projects summary.
+Wraps of a month and a year, `→ Goal` from the Idea catcher, goals on the sphere screen, goals in Search and over MCP.
 
 ## Impact
 

@@ -1,4 +1,4 @@
-// Share of time that went toward goals: one figure, two instruments. Celestial Atlas has an engraved
+// Share of time that went to projects: one figure, two instruments. Celestial Atlas has an engraved
 // sextant of 180°, Frosted Light a halo of ice light with a spark at the end of the arc. CSS shows the one
 // of the theme (styles/projects-dash.css); the share comes from goalsShare in lib/projects-dash.
 import { goalsShare } from "~/lib/projects-dash";
@@ -11,7 +11,7 @@ export function GoalsGauge({ goals, routine }: { goals: number; routine: number 
     <div
       data-slot="goals-gauge"
       role="img"
-      aria-label={share == null ? "No time in this window" : `${share}% of time on goals`}
+      aria-label={share == null ? "No time in this window" : `${share}% of time on projects`}
     >
       <Sextant share={share} />
       <Halo share={share} />
@@ -73,7 +73,7 @@ function Sextant({ share }: { share: number | null }) {
             {share}%
           </text>
           <text data-g="caption" x={cx} y={cy - 8} fontSize="10.5">
-            on goals
+            on projects
           </text>
         </>
       )}
@@ -155,7 +155,7 @@ function Halo({ share }: { share: number | null }) {
             {share}%
           </text>
           <text data-g="caption" x={c} y={c + 18} fontSize="10.5">
-            on goals
+            on projects
           </text>
         </>
       )}

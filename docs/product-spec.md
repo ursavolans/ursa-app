@@ -39,7 +39,7 @@
 - **Preserving experience across projects:** projects preserve three views of work — **intent** (what and why, references), **process** (intermediate photos, decisions, obstacles, solutions, and where to resume), and **outcome** (what was made or learned, including paused or unfinished work).
 - **Voluntary observation:** state logging and reflection are always optional. Gaps, quiet spheres, or uneven constellations carry no judgment or automatic interpretation; any AI-assisted reflection stays on demand, cites dates and entries, and leaves decisions with the person.
 - **AI-assisted data entry via MCP:** agents can read context, add or reschedule tasks, mark habits, and (as modules land) help populate trips, subscriptions, or shopping lists.
-- **Honest visualization of completed work:** where time goes, when work happened, sphere rhythm, and whether effort moves toward goals or stays in routine.
+- **Honest visualization of completed work:** where time goes, when work happened, sphere rhythm, and whether effort goes to projects or stays in routine.
 
 ## 3. Core Architecture and Scenarios
 
@@ -56,7 +56,7 @@
 2. **Projects** — goal execution across years:
    - Projects organized by year, spanning one or more spheres, with covers, vision, deadlines, **Next step**, tasks, habits, **Milestones** (independent of tasks), links (`obsidian://` and web), and a **History** by day of notes with photos, reached stages and finished work, with one note pinned to the project.
    - **Goals of a year:** what the person wants, above the projects that lead there. A goal has a name, a "why", a year and spheres, but no deadline, next step or percentage; it leads to any number of projects, stays when one is made from it, and only the person decides that it is reached, goes on into the next year or is let go. Something without a year waits in the Idea catcher.
-   - Pull-down dashboard contrasting time spent **toward goals vs routine**, upcoming deadlines, projects awaiting a Next step, and annual summaries.
+   - Pull-down dashboard contrasting time spent **on projects vs routine**, upcoming deadlines, projects awaiting a Next step, and annual summaries.
 3. **Spheres** — life balance and long-term perspective:
    - Flexible set of life spheres (starting from the 8 classic wheel-of-life spheres) with vision, activity history, and projects by year.
    - Pull-down balance view, the Ursa constellation (**Stars**), with three separate, non-judgmental layers: 0–10 personal feeling with period notes, time/activity shares (planned), and weekly rhythm (planned).
@@ -97,7 +97,7 @@ Live progress and priorities are tracked in the [Roadmap](https://github.com/use
 - **Ideas, not scheduled.** They were only thought about: there is no issue and no promise. An idea leaves this list when the owner decides to plan it (it gets an issue) or to drop it.
   - Project lifetime mode.
   - Harada goal-setting method.
-  - Deeper analysis of time toward goals vs routine.
+  - Deeper analysis of time on projects vs routine.
   - Links between health records and habits.
 
 ## 5. Data and Portability
