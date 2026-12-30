@@ -57,3 +57,12 @@ test("Frosted Light has one source: no haze and no shadow has a direction of its
   expect(frosted.match(/(?<![\w.-])-?(?!0px)[\d.]+px -?[\d.]+px [\d.]+px rgba/g) ?? []).toEqual([]);
   expect(frosted.match(/linear-gradient\(\s*(?!9\ddeg|100deg|180deg)[\d.]+deg/g) ?? []).toEqual([]);
 });
+
+test("opaque Celestial Atlas is excluded from prefers-reduced-transparency fallbacks (#789)", () => {
+  for (const file of ["main-screens.css", "theme-d.css"]) {
+    const css = readFileSync(join(here, file), "utf8");
+    const block = css.slice(css.indexOf("@media (prefers-reduced-transparency: reduce)"));
+    expect(block).toContain(':root:not([data-skin="atlas"])');
+    expect(block).not.toMatch(/\[data-skin="atlas"\]\s+\[data-main\]/);
+  }
+});

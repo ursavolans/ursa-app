@@ -219,7 +219,7 @@ html[data-timing] [data-slot="sec-scroll"] {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 [data-slot="note-row"] time {
@@ -261,6 +261,13 @@ html[data-timing] [data-slot="sec-scroll"] {
 [data-slot="search-field"]:focus {
   border-color: var(--field-on);
 }
+[data-skin="atlas"] [data-slot="search-field"] {
+  border-color: var(--search-edge);
+  box-shadow: var(--search-sh);
+}
+[data-skin="atlas"] [data-slot="search-field"]:focus {
+  border-color: var(--field-on);
+}
 [data-slot="search-clear"] {
   position: absolute;
   inset: 0 0 0 auto;
@@ -296,7 +303,7 @@ html[data-timing] [data-slot="sec-scroll"] {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 [data-slot="search-hit"] > * {
@@ -310,6 +317,14 @@ html[data-timing] [data-slot="sec-scroll"] {
   font-size: var(--fs-input);
   font-weight: 400;
   line-height: var(--note-line);
+}
+[data-slot="search-hit"] mark {
+  padding: 0 1px;
+  border-radius: var(--mark-r);
+  background: var(--mark-bg);
+  box-shadow: var(--mark-lip);
+  color: var(--mark-ink);
+  font-weight: inherit;
 }
 [data-slot="search-hit"] :is(span, small) {
   font-size: var(--fs-ui);

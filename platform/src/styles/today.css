@@ -1,25 +1,85 @@
-/* Sheet of the photo of the day and shared bits of Today. The list itself: rows.css and
+/* The photo of the day and shared bits of Today. The list itself: rows.css and
    timeline.css; other sheets: sheets.css. */
 @layer components {
-  /* Sheet of the photo of the day (#467): the whole photo in its own proportions */
-  [data-slot="dayphoto-frame"] {
-    display: flex;
-    justify-content: center;
-    margin: var(--sp-4) 0 var(--sp-6);
+  /* The photo of the day in the middle of the screen (#776): whole, in its own proportions, over the
+     calendar and the sheets. It grows out of the small photo: --dp-* come from day-photo-view.tsx */
+  [data-slot="dayphoto-scrim"],
+  [data-slot="dayphoto-view"] {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
   }
-  [data-slot="dayphoto-sheet"] img {
-    display: block;
+  [data-slot="dayphoto-scrim"] {
+    background: var(--photo-scrim);
+    transition: opacity 0.32s ease;
+  }
+  [data-slot="dayphoto-view"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-7);
+    padding: calc(env(safe-area-inset-top) + var(--sp-7)) var(--sp-7)
+      calc(env(safe-area-inset-bottom) + var(--sp-7));
+    outline: none;
+  }
+  [data-slot="dayphoto-view"] > img {
     max-width: 100%;
-    max-height: var(--day-photo-sheet-h);
-    border-radius: var(--r-ctl);
-    box-shadow:
-      0 0 0 1px var(--sum-photo-line),
-      var(--sum-photo-sh);
+    max-height: calc(100% - var(--btn-l) - var(--sp-7));
+    clip-path: inset(0 round var(--r-ctl));
+    pointer-events: none;
+    transition:
+      transform 0.42s var(--spring),
+      clip-path 0.42s var(--spring),
+      opacity 0.32s ease;
+    will-change: transform, clip-path;
+  }
+  [data-slot="dayphoto-view"]:is([data-phase="wait"], [data-phase="leave"]) > img {
+    transform: translate3d(var(--dp-x, 0), var(--dp-y, 0), 0) scale(var(--dp-scale, 0.94));
+    clip-path: inset(var(--dp-cut-y, 0px) var(--dp-cut-x, 0px) round var(--dp-r, var(--r-ctl)));
+  }
+  [data-slot="dayphoto-view"][data-phase="wait"] > img {
+    transition: none;
+  }
+  [data-slot="dayphoto-view"][data-phase="leave"] > img {
+    transition-duration: 0.32s;
+  }
+  /* A removed photo has nowhere to go back to: it fades where it is */
+  [data-slot="dayphoto-view"][data-gone][data-phase="leave"] > img {
+    transform: scale(0.94);
+    clip-path: inset(0 round var(--r-ctl));
+    opacity: 0;
+  }
+  [data-slot="dayphoto-scrim"]:is([data-phase="wait"], [data-phase="leave"]),
+  [data-slot="dayphoto-view"]:is([data-phase="wait"], [data-phase="leave"])
+    > [data-slot="dayphoto-actions"] {
+    opacity: 0;
+  }
+  /* Everything beside the buttons closes: a real button, so that a tap never slips onto them */
+  [data-slot="dayphoto-close"] {
+    position: absolute;
+    inset: 0;
+    outline: none;
   }
   [data-slot="dayphoto-actions"] {
+    position: relative;
     display: grid;
+    flex: none;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--sp-4);
+    width: min(100%, var(--day-photo-actions-w));
+    transition: opacity 0.24s ease;
+  }
+  /* The buttons come when the photo has nearly arrived */
+  [data-slot="dayphoto-view"][data-phase="open"] > [data-slot="dayphoto-actions"] {
+    transition-delay: 0.16s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="dayphoto-scrim"],
+    [data-slot="dayphoto-view"] > img,
+    [data-slot="dayphoto-actions"] {
+      transition: none;
+    }
   }
   [data-slot="dayphoto-text"] {
     margin: var(--sp-2) 0 var(--sp-7);
@@ -36,17 +96,17 @@
 }
 
 /* The two buttons under the photo. Outside the layer: they override the utilities of the button */
-[data-slot="dayphoto-sheet"] [data-slot="button"] {
+:is([data-slot="dayphoto-sheet"], [data-slot="dayphoto-view"]) [data-slot="button"] {
   position: relative;
   gap: var(--sp-4);
   padding: 0 var(--sp-3);
   font-size: var(--fs-body);
   white-space: nowrap;
 }
-[data-slot="dayphoto-sheet"] [data-slot="button"][data-danger] {
+:is([data-slot="dayphoto-sheet"], [data-slot="dayphoto-view"]) [data-slot="button"][data-danger] {
   color: var(--danger);
 }
-[data-slot="dayphoto-sheet"] [data-upload] input {
+:is([data-slot="dayphoto-sheet"], [data-slot="dayphoto-view"]) [data-upload] input {
   position: absolute;
   inset: 0;
   width: 100%;

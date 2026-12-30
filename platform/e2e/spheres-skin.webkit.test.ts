@@ -1,6 +1,5 @@
-// Spheres visual layer of the Wave 1 themes (#543, #754, #758): the Stars constellation as a
-// pearl map in Frosted Light (tested with touch enabled so iOS Safari hit-retargeting is covered)
-// and an engraved chart in Celestial Atlas, plus the sphere list icons.
+// Spheres visual layer of the Wave 1 themes (#543, #754, #758): Compact Stars in both themes
+// (tested with touch enabled so iOS Safari hit-retargeting is covered), plus the sphere list icons.
 // WebKit, iPhone 390 width.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Page } from "playwright";
@@ -28,24 +27,6 @@ afterAll(async () => {
     await session?.close();
   }
 });
-
-/** How many elements of a constellation layer are displayed; the layers of the other theme are not. */
-async function shownCount(slot: string) {
-  return page.evaluate(
-    (s) =>
-      [...document.querySelectorAll(`[data-slot="stars"] [data-slot="${s}"]`)].filter((el) => {
-        const theme = el.closest("[data-theme-name]");
-        return !theme || getComputedStyle(theme).display !== "none";
-      }).length,
-    slot,
-  );
-}
-
-async function openStars() {
-  await tapHandle(page, copy.spheres.dash.showStars);
-  await waitPanel(page, true);
-  await page.locator('[data-slot="stars"][data-settled]').waitFor();
-}
 
 /** Sample rendered pixels inside a live clip while the wave is active and compare against hidden. */
 async function measureWavePixels(
@@ -304,7 +285,10 @@ test("Dates, notes and zero rating belong to the selected sphere", async () => {
   expect(await range.textContent()).toBe(beforeRange);
   expect(await page.locator(".pearl-detail h2").textContent()).toBe(beforeTitle);
   await range.click();
-  await page.getByText(copy.spheres.dash.viewDates, { exact: true }).click();
+  await page.getByRole("button", { name: copy.spheres.dash.previousMonth }).waitFor();
+  const viewDates = page.getByText(copy.spheres.dash.viewDates, { exact: true });
+  await viewDates.waitFor();
+  await viewDates.click({ scroll: "none" });
   expect(await page.locator(".pearl-dates [aria-label]").count()).toBeGreaterThan(27);
   await page.keyboard.press("Escape");
   await range.click();
@@ -368,23 +352,49 @@ test("Frosted list icons have no box", async () => {
   expect(shadow).toBe("none");
 });
 
-test("Celestial Atlas draws the engraved chart and seals in the list", async () => {
+test("Celestial Atlas draws Compact Stars and seals in the list", async () => {
   await pickTheme(page, copy.settings.themeAtlas);
   await page.goto(E2E_URL + "/spheres");
   await page.waitForLoadState("networkidle");
-  const radius = await page
+  const seal = await page
     .locator('[data-sphere-card] [data-slot="sphere-icon"]')
     .first()
-    .evaluate((el) => getComputedStyle(el).borderBottomLeftRadius);
-  const other = await page
-    .locator('[data-sphere-card] [data-slot="sphere-icon"]')
-    .first()
-    .evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
-  expect(radius).not.toBe(other);
-  await openStars();
-  expect(await shownCount("star-ticks")).toBe(2);
-  expect(await shownCount("star-ring")).toBe(3);
-  expect(await shownCount("star-outline")).toBe(1);
-  for (const slot of ["star-curve", "star-veil", "star-cool"])
-    expect(await shownCount(slot)).toBe(0);
+    .evaluate((el) => {
+      const s = getComputedStyle(el);
+      return {
+        bl: s.borderBottomLeftRadius,
+        tl: s.borderTopLeftRadius,
+        bg: s.backgroundColor,
+        sh: s.boxShadow,
+      };
+    });
+  // Atlas 2027 (#789): uniform 10 px flat tinted matte sphere seals
+  expect(seal.tl).toBe("10px");
+  expect(seal.bl).toBe("10px");
+  expect(seal.bg).not.toBe("rgba(0, 0, 0, 0)");
+  expect(seal.sh).toBe("none");
+  await tapHandle(page, copy.spheres.dash.showStars);
+  await waitPanel(page, true);
+  await page.locator('[data-slot="compact-stars"]').waitFor();
+  expect((await page.locator('[data-slot="summary-grip"]').boundingBox())!.y).toBeCloseTo(330, 0);
+  expect(await page.locator('[data-slot="stars"]').count()).toBe(0);
+  expect(await page.locator(".pearl-point").count()).toBeGreaterThan(0);
+  // Sphere screen: active tab carries subtle brass rim, activity day circles stay flat
+  await tapHandle(page, copy.spheres.dash.hideStars);
+  await waitPanel(page, false);
+  await page.locator('[data-sphere-card] [data-slot="sphere-open"]').first().click();
+  await page.locator('[data-sec-page="sphere"]').waitFor();
+  const tabSh = await page
+    .locator('[data-slot="sph-tabs"] [data-slot="seg-thumb"]')
+    .evaluate((el) => getComputedStyle(el).boxShadow);
+  expect(tabSh).toContain("inset");
+  await page
+    .locator('[data-slot="sph-tabs"]')
+    .getByRole("button", { name: copy.spheres.screen.tabs.activity, exact: true })
+    .click();
+  await page.locator('[data-slot="act-days"]').waitFor();
+  const actOn = page.locator('[data-slot="act-days"] > [data-state="on"] i').first();
+  if ((await actOn.count()) > 0) {
+    expect(await actOn.evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none");
+  }
 });

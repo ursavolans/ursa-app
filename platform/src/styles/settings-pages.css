@@ -49,6 +49,13 @@
   background: none;
   box-shadow: none;
 }
+[data-skin="atlas"] [data-slot="set-box"]:not([data-danger]) {
+  border-color: var(--set-brass-edge);
+  box-shadow: var(--set-brass-sh);
+}
+[data-skin="atlas"] [data-slot="set-box"][data-danger] {
+  border-color: var(--notice-peach);
+}
 
 [data-slot="set-box"] > p {
   margin: 0;
@@ -86,7 +93,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 
@@ -194,7 +201,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 
@@ -291,7 +298,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 [data-slot="friend-revoke-btn"] {
@@ -470,6 +477,11 @@
 [data-slot="save-error"] svg {
   flex: none;
   color: var(--danger);
+}
+[data-skin="atlas"] [data-slot="save-error"] {
+  border-color: transparent;
+  border-left: var(--err-stripe) solid var(--warn);
+  background: var(--err-stripe-bg);
 }
 
 [data-slot="load-error"] {

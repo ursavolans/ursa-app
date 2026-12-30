@@ -3,7 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { Calendar, useCalendarSlide } from "~/components/today/calendar";
 import { DayLogSheet, TaskSheet } from "~/components/today/entry-sheet";
 import { DayLogs, type DayLogTarget } from "~/components/today/day-logs";
-import { DayPhotoSheet } from "~/components/today/day-photo-sheet";
+import { DayPhoto } from "~/components/today/day-photo";
 import { DayStrip } from "~/components/today/day-strip";
 import { DaySummary } from "~/components/today/day-summary";
 import { GroupModes, useDayFilter } from "~/components/today/group-modes";
@@ -19,14 +19,21 @@ import { ListGate } from "~/components/cloud-notice";
 import { SkyAir, SkyArt } from "~/components/shell/sky-art";
 import { GlassPlants } from "~/components/shell/sky-life";
 import { useKeptEntry } from "~/components/shell/use-kept";
+import { SettingsSheet } from "~/components/settings/settings-sheet";
 import { TodayHeader } from "~/components/today/today-header";
 import { useGroupMode } from "~/components/today/use-group-mode";
 import { showRow, useListPlace } from "~/components/today/use-list-place";
 import type { TaskDropResult } from "~/components/today/use-task-drag";
+import { timeRangeQuery } from "~/data/sphere-activity";
 import { useAutoshift } from "~/data/use-autoshift";
-import { useCollection } from "~/data/use-data";
-import { useTodayActions, useTodayBoard } from "~/data/use-today-board";
-import { type Day, today } from "~/lib/dates";
+import { collectionQuery, useCollection, waitOnServer } from "~/data/use-data";
+import {
+  dayTimeQuery,
+  taskSpheresQuery,
+  useTodayActions,
+  useTodayBoard,
+} from "~/data/use-today-board";
+import { addDays, type Day, today, weekStart } from "~/lib/dates";
 import { effectiveDayFilter } from "~/lib/day-filter";
 import {
   forgetWantedDay,
@@ -43,6 +50,26 @@ import { type BoardHabit, type BoardTask, habitRecord } from "~/lib/today-board"
 // stays in place, the list scrolls inside the panel.
 export const Route = createFileRoute("/_app/")({
   staticData: { view: "today" },
+  loader: ({ context }) => {
+    const day = today();
+    const weekFrom = weekStart(day);
+    return waitOnServer(
+      Promise.all([
+        context.queryClient.prefetchQuery(collectionQuery("tasks")),
+        context.queryClient.prefetchQuery(collectionQuery("habits")),
+        context.queryClient.prefetchQuery(collectionQuery("habitMarks")),
+        context.queryClient.prefetchQuery(collectionQuery("projects")),
+        context.queryClient.prefetchQuery(collectionQuery("spheres")),
+        context.queryClient.prefetchQuery(collectionQuery("dayLogs")),
+        context.queryClient.prefetchQuery(collectionQuery("diary")),
+        context.queryClient.prefetchQuery(collectionQuery("milestones")),
+        context.queryClient.prefetchQuery(collectionQuery("subscriptions")),
+        context.queryClient.prefetchQuery(taskSpheresQuery),
+        context.queryClient.prefetchQuery(dayTimeQuery(day)),
+        context.queryClient.prefetchQuery(timeRangeQuery(weekFrom, addDays(weekFrom, 6))),
+      ]),
+    );
+  },
   component: Today,
 });
 
@@ -62,10 +89,11 @@ function Today() {
   const [motionNonce, setMotionNonce] = useState(0);
   const [sheet, setSheet] = useState<TaskSheetTarget>(null);
   const [noteSheet, setNoteSheet] = useState<DayLogTarget>(null);
-  const [photoSheetDay, setPhotoSheetDay] = useState<Day | null>(null);
+  const [photoDay, setPhotoDay] = useState<Day | null>(null);
   const [habitMark, setHabitMark] = useState<HabitDayTarget>(null);
   const [subSheetId, setSubSheetId] = useState<string | null>(null);
   const [inboxOpen, setInboxOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const { mode, setMode } = useGroupMode();
   const [filter, setFilter] = useDayFilter();
   const activeFilter = effectiveDayFilter(filter, mode);
@@ -166,6 +194,7 @@ function Today() {
                 today={now}
                 calendarOpen={calendar.phase === "enter" || calendar.phase === "open"}
                 onOpenCalendar={calendar.open}
+                onOpenSettings={() => setSettingsOpen(true)}
               />
               <DayStrip selected={selected} motionNonce={motionNonce} onSelect={selectDay} />
             </>
@@ -186,7 +215,7 @@ function Today() {
               habitMarks={board.habitMarksById}
               projects={board.projects}
               spheres={board.spheres}
-              onOpenPhoto={() => setPhotoSheetDay(selected)}
+              onOpenPhoto={() => setPhotoDay(selected)}
             />
           }
           bar={
@@ -252,10 +281,11 @@ function Today() {
             </ListGate>
           </div>
         </Pulldown>
+        <SettingsSheet open={settingsOpen} onOpenChange={setSettingsOpen} />
         <InboxSheet open={inboxOpen} onOpenChange={setInboxOpen} onOpenTask={openInboxEdit} />
         <TaskSheet target={sheet} onOpenChange={(o) => !o && setSheet(null)} onTop={inboxOpen} />
         <DayLogSheet target={noteSheet} onOpenChange={(o) => !o && setNoteSheet(null)} />
-        <DayPhotoSheet day={photoSheetDay} onOpenChange={(o) => !o && setPhotoSheetDay(null)} />
+        <DayPhoto day={photoDay} onClose={() => setPhotoDay(null)} />
         <HabitDaySheet
           target={habitMark}
           marks={board.habitMarksById}
@@ -275,7 +305,7 @@ function Today() {
           projects={board.projects}
           onPick={pickCalendarDay}
           onToday={() => selectDay(now, { pop: true })}
-          onNewPhoto={setPhotoSheetDay}
+          onPhoto={setPhotoDay}
         />
       </section>
     </>

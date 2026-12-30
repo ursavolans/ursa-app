@@ -16,6 +16,9 @@ describe("on-device variants", () => {
     expect(parseVariant("taskNotes", null)).toBe("icon");
     expect(parseVariant("taskNotes", "tab")).toBe("icon");
     expect(parseVariant("taskNotes", "show")).toBe("show");
+    expect(parseVariant("summaryGlass", null)).toBe("fade");
+    expect(parseVariant("summaryGlass", "other")).toBe("fade");
+    expect(parseVariant("summaryGlass", "behind")).toBe("behind");
   });
 
   test("read and write; default value clears storage entry", () => {
@@ -26,6 +29,13 @@ describe("on-device variants", () => {
     writeVariant("taskNotes", "icon", s);
     expect(s.m.has(VARIANTS.taskNotes.key)).toBe(false);
     expect(readVariant("taskNotes", s)).toBe("icon");
+
+    writeVariant("summaryGlass", "behind", s);
+    expect(s.m.get(VARIANTS.summaryGlass.key)).toBe("behind");
+    expect(readVariant("summaryGlass", s)).toBe("behind");
+    writeVariant("summaryGlass", "fade", s);
+    expect(s.m.has(VARIANTS.summaryGlass.key)).toBe(false);
+    expect(readVariant("summaryGlass", s)).toBe("fade");
   });
 
   test("unavailable storage falls back to default", () => {

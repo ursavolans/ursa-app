@@ -323,7 +323,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--pd-rule);
 }
 :root [data-slot="projects-dash"] [data-slot="pd-row"][data-k="awaiting"] h3 {
@@ -392,28 +392,24 @@
   border-radius: var(--r-pill);
   background: var(--pd-routine);
 }
-[data-skin="atlas"] [data-slot="pd-totals"] [data-k="goals"] span::before,
-[data-skin="atlas"] [data-slot="pd-beads"] i[data-status="done"] {
-  width: var(--sp-4);
-  height: var(--sp-4);
-  border-radius: 0;
+[data-skin="atlas"] [data-slot="pd-totals"] [data-k="goals"] span::before {
   background: var(--goal);
-  clip-path: var(--star-shape);
+}
+[data-skin="atlas"] [data-slot="pd-beads"] i[data-status="done"] {
+  background: var(--pd-bead-done);
 }
 [data-skin="atlas"] [data-slot="pd-dots"] i[data-on] {
   width: var(--pd-dot-on);
   height: var(--pd-dot-on);
-  border-radius: 0;
-  clip-path: var(--star-shape);
 }
 [data-skin="atlas"] [data-slot="pd-signals"] {
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--frost-divider);
 }
 [data-skin="atlas"] [data-slot="pd-row"] {
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--sp-5);
   padding: var(--row-pad-s) 0;
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--frost-divider);
 }
 [data-skin="atlas"] [data-slot="pd-row"] > :not([data-slot="pd-due"]) {
   grid-column: 1;
@@ -548,10 +544,22 @@
   stop-color: var(--gauge-arc-3);
 }
 /* Sextant */
-[data-gauge="sextant"] :is([data-g="outer"], [data-g="inner"], [data-g="base"], [data-g^="ticks"]) {
+[data-g="edge-1"] {
+  stop-color: var(--gauge-edge-1);
+}
+[data-g="edge-2"] {
+  stop-color: var(--gauge-edge-2);
+}
+[data-g="edge-3"] {
+  stop-color: var(--gauge-edge-3);
+}
+[data-gauge="sextant"] :is([data-g="inner"], [data-g="base"], [data-g="ticks"]) {
   stroke: var(--gauge-line);
   stroke-width: 0.8;
   stroke-opacity: 0.22;
+}
+[data-gauge="sextant"] [data-g="outer"] {
+  stroke-width: var(--gauge-outer-w);
 }
 [data-gauge="sextant"] [data-g="base"] {
   stroke-opacity: 0.28;
@@ -561,8 +569,8 @@
   stroke-opacity: 0.24;
 }
 [data-gauge="sextant"] [data-g="ticks-long"] {
+  stroke: var(--gauge-major);
   stroke-width: 1;
-  stroke-opacity: 0.62;
 }
 [data-gauge="sextant"] :is([data-g="rest"], [data-g="track"]) {
   stroke: var(--gauge-rest);
@@ -582,11 +590,15 @@
 [data-gauge="sextant"] [data-g="knob"] {
   fill: var(--gauge-knob);
   stroke: var(--gauge-knob-line);
-  stroke-width: 1;
+  stroke-width: 0.7;
 }
 [data-gauge="sextant"] [data-g="axis"] {
-  fill: var(--gauge-line);
-  fill-opacity: 0.6;
+  fill: var(--gauge-knob);
+}
+[data-gauge="sextant"] text {
+  paint-order: stroke;
+  stroke: var(--gauge-text-halo);
+  stroke-width: 2;
 }
 
 @media (prefers-reduced-transparency: reduce) {

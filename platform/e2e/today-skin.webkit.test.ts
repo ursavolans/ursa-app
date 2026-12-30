@@ -367,7 +367,8 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     "glass-edge",
   ])
     expect(await page.locator(`[data-slot="${slot}"]`).isVisible()).toBe(false);
-  // Engraved lines lie on the grain of the paper, the grain lies on the paper (#678)
+  // Engraved lines lie on fine grain, fine grain lies on top-lit paper (#678, #702)
+  const fabs: Array<{ bg: string; sh: string; ring: string }> = [];
   for (const [path, name] of [
     ["/", "today"],
     ["/projects", "projects"],
@@ -378,12 +379,163 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     const layers = await page
       .locator('[data-main] [data-slot="panel"]')
       .evaluate((el) => getComputedStyle(el).backgroundImage);
-    const order = [`atlas-lines-${name}.svg`, "/art/grain.png", "linear-gradient"].map((layer) =>
-      layers.indexOf(layer),
+    const order = [`atlas-lines-${name}.svg`, "/art/grain-fine.png", "linear-gradient"].map(
+      (layer) => layers.indexOf(layer),
     );
     expect(order[0]).toBeGreaterThanOrEqual(0);
     expect(order).toEqual([...order].sort((a, b) => a - b));
+
+    // Flat matte brass "+" and unified 64 px dock on every main tab, with flat 2 px brass bar (#789)
+    const chrome = await page.evaluate(() => {
+      const fab = document.querySelector('[data-slot="quick-launch"]')!;
+      const fs = getComputedStyle(fab);
+      const ring = getComputedStyle(fab, "::before");
+      const dock = getComputedStyle(document.querySelector('[data-slot="navdock"]')!);
+      const panel = getComputedStyle(document.querySelector('[data-main] [data-slot="panel"]')!);
+      const activeBar = getComputedStyle(
+        document.querySelector('[data-slot="nav"] a[aria-current="page"] span')!,
+        "::after",
+      );
+      const inactiveBar = getComputedStyle(
+        document.querySelector('[data-slot="nav"] a:not([aria-current="page"]) span')!,
+        "::after",
+      );
+      return {
+        fab: { bg: fs.backgroundColor, sh: fs.boxShadow, ring: ring.display },
+        dockH: dock.height,
+        panelR: panel.borderTopLeftRadius,
+        barH: activeBar.height,
+        barBg: activeBar.backgroundColor,
+        barOn: activeBar.opacity,
+        barOff: inactiveBar.opacity,
+      };
+    });
+    expect(chrome.fab.bg).toBe("rgb(232, 198, 141)");
+    expect(chrome.fab.sh).not.toBe("none");
+    expect(chrome.fab.ring).toBe("none");
+    expect(chrome.dockH).toBe("64px");
+    expect(chrome.panelR).toBe("16px");
+    expect(chrome.barH).toBe("2px");
+    expect(chrome.barBg).toBe("rgb(232, 198, 141)");
+    expect(chrome.barOn).toBe("1");
+    expect(chrome.barOff).toBe("0");
+    fabs.push(chrome.fab);
   }
+  expect(fabs[0]).toEqual(fabs[1]);
+  expect(fabs[1]).toEqual(fabs[2]);
+
+  // Bear star halos render warm light over the Bear stars (positive vs negative control)
+  await page.goto(E2E_URL + "/");
+  await page.waitForLoadState("networkidle");
+  expect(await page.locator('[data-art="stars"] > i').count()).toBe(10);
+
+  // Atlas 2027 (#789): flat solid warm brass selected day, thin brass ring on unselected today,
+  // flat open task rings, flat precision dial without drop-shadow or decorative ✦
+  const todayVisuals = await page.evaluate(() => {
+    const selDay = getComputedStyle(document.querySelector('[data-slot="sky"] .day.sel b')!);
+    const taskOpen = document.querySelector('[data-slot="twrap"]:not(.done) [data-slot="ring"] i');
+    const habitBox = document.querySelector('[data-slot="habit-box"] i');
+    const rim = document.querySelector('[data-slot="dial"] [data-ring="rim"]')!;
+    const dialCase = document.querySelector('[data-slot="dial"] [data-ring="case"]')!;
+    const star = document.querySelector('[data-slot="dial"] [data-ring="star"]');
+    const arc = document.querySelector('[data-slot="dial"] [data-ring="arc"]');
+    return {
+      selBg: selDay.backgroundColor,
+      selImg: selDay.backgroundImage,
+      selSh: selDay.boxShadow,
+      selWeight: selDay.fontWeight,
+      taskSh: taskOpen ? getComputedStyle(taskOpen).boxShadow : null,
+      habitSh: habitBox ? getComputedStyle(habitBox).boxShadow : null,
+      rimWidth: getComputedStyle(rim).strokeWidth,
+      caseFilter: getComputedStyle(dialCase).filter,
+      hasStar: !!star,
+      arcStroke: arc ? arc.getAttribute("stroke") : null,
+    };
+  });
+  expect(todayVisuals.selBg).toBe("rgb(232, 198, 141)");
+  expect(todayVisuals.selImg).toBe("none");
+  expect(todayVisuals.selSh).toBe("none");
+  expect(todayVisuals.selWeight).toBe("600");
+  if (todayVisuals.taskSh) expect(todayVisuals.taskSh).toBe("none");
+  if (todayVisuals.habitSh) expect(todayVisuals.habitSh).toBe("none");
+  expect(todayVisuals.rimWidth).toBe("1px");
+  expect(todayVisuals.caseFilter).toBe("none");
+  expect(todayVisuals.hasStar).toBe(false);
+  if (todayVisuals.arcStroke) expect(todayVisuals.arcStroke).not.toContain("url(");
+  // Picking another day shows the thin gold ring on unselected today
+  const otherDay = page.locator('[data-slot="sky"] .day:not(.today)').first();
+  await otherDay.click();
+  const unselectedToday = await page
+    .locator('[data-slot="sky"] .day.today:not(.sel) b')
+    .evaluate((el) => ({ sh: getComputedStyle(el).boxShadow, w: getComputedStyle(el).fontWeight }));
+  expect(unselectedToday.sh).toContain("inset");
+  expect(unselectedToday.w).toBe("600");
+  await page.locator('[data-slot="sky"] .day.today').click();
+
+  const meanRed = async (clip: { x: number; y: number; width: number; height: number }) => {
+    const px = await redChannel(page, clip);
+    return px.reduce((sum, v) => sum + v, 0) / px.length;
+  };
+  const starClip = { x: 140, y: 76, width: 36, height: 36 };
+  const freezeFoil = await page.addStyleTag({
+    content: '[data-art="foil"] > i::after { animation: none !important; }',
+  });
+  const withHalo = await meanRed(starClip);
+  const hideHalo = await page.addStyleTag({ content: '[data-art="stars"] { display: none; }' });
+  const withoutHalo = await meanRed(starClip);
+  await hideHalo.evaluate((el) => el.parentNode?.removeChild(el));
+  await freezeFoil.evaluate((el) => el.parentNode?.removeChild(el));
+  expect(withHalo).toBeGreaterThan(withoutHalo + 3);
+
+  // Atlas 2027 (#789): active grouping label uses --ink while icon uses --accent,
+  // and completed tasks use a hollow patinated-sage ring instead of an embossed brass dot
+  const modesLook = await page.evaluate(() => {
+    const btn = document.querySelector('[data-slot="modes"] button[aria-pressed="true"]')!;
+    const doneRing = document.querySelector('[data-slot="twrap"].done [data-slot="ring"] i');
+    return {
+      text: getComputedStyle(btn).color,
+      icon: getComputedStyle(btn.querySelector("svg")!).color,
+      doneBg: doneRing ? getComputedStyle(doneRing).backgroundColor : null,
+      doneBorder: doneRing ? getComputedStyle(doneRing).borderTopColor : null,
+    };
+  });
+  expect(modesLook.text).toBe("rgb(245, 237, 224)");
+  expect(modesLook.icon).toBe("rgb(232, 198, 141)");
+  if (modesLook.doneBg) {
+    expect(modesLook.doneBg).toBe("rgba(142, 199, 184, 0.15)");
+    expect(modesLook.doneBorder).toBe("rgba(142, 199, 184, 0.68)");
+  }
+
+  // Swift wing shimmer on Projects renders light inside the Swift mask (positive vs negative control)
+  await page.goto(E2E_URL + "/projects");
+  await page.waitForLoadState("networkidle");
+  const swiftClip = { x: 215, y: 20, width: 150, height: 95 };
+  const freezeShimmer = await page.addStyleTag({
+    content:
+      '[data-art="swift-glint"] > i { animation: none !important; transform: translateX(27%) !important; }',
+  });
+  const withShimmer = await meanRed(swiftClip);
+  const hideShimmer = await page.addStyleTag({
+    content: '[data-art="swift-glint"] { display: none; }',
+  });
+  const withoutShimmer = await meanRed(swiftClip);
+  await hideShimmer.evaluate((el) => el.parentNode?.removeChild(el));
+  await freezeShimmer.evaluate((el) => el.parentNode?.removeChild(el));
+  expect(withShimmer).toBeGreaterThan(withoutShimmer + 2);
+
+  // Menu tiles in Atlas carry fine grain and shallow top-lit deboss
+  await page.goto(E2E_URL + "/menu");
+  await page.waitForLoadState("networkidle");
+  const menuTile = await page
+    .locator('[data-slot="menu-grid"] > *')
+    .first()
+    .evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { bg: s.backgroundImage, sh: s.boxShadow };
+    });
+  expect(menuTile.bg).toContain("/art/grain-fine.png");
+  expect(menuTile.sh).toContain("inset");
+
   await pickTheme(page, copy.settings.themeFrosted);
   await page.goto(E2E_URL + "/");
   await page.waitForLoadState("networkidle");

@@ -1,4 +1,4 @@
-/* Theme D "Night Glass" — sole active visual design of Ursa App.
+/* Theme D "Night Glass" — sole active visual design of Ursa Life.
    Specification: docs/design-system.md & docs/design-spec.md.
    Values use semantic tokens only (tokens.css) so a paired daytime Light Glass theme can be
    added later by swapping only tokens and the sky image. No @layer is declared intentionally:
@@ -278,6 +278,10 @@ html[data-timing] :is([data-slot="panel"], [data-panel]):not([data-main] *) {
   mask-composite: exclude;
   pointer-events: none;
 }
+/* Celestial Atlas 2027: flat warm brass disc without engraved inner ring */
+[data-skin="atlas"] [data-slot="quick-launch"]::before {
+  display: none;
+}
 /* Living Glass one-shot rim glint on tap (leaves center + icon untouched) */
 [data-slot="quick-glint"] {
   position: absolute;
@@ -321,20 +325,21 @@ html[data-timing] :is([data-slot="panel"], [data-panel]):not([data-main] *) {
   font-weight: var(--title-weight);
 }
 
-/* ── Fallbacks: solid dark-slate when blur or transparency is unavailable ── */
+/* ── Fallbacks: solid dark-slate when blur or transparency is unavailable (Frosted Light only) ── */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :is([data-slot="panel"], [data-panel]) {
+  :root:not([data-skin="atlas"]) :is([data-slot="panel"], [data-panel]) {
     background: var(--frost-fallback-panel);
   }
-  :is(
-    [data-slot="timer-pill"],
-    [data-slot="sheet"],
-    [data-slot="menu"],
-    [data-slot="auth-card"],
-    [data-slot="toast"],
-    .glass-pop
-  ),
-  [data-slot="sky"] [data-slot="round"] {
+  :root:not([data-skin="atlas"])
+    :is(
+      [data-slot="timer-pill"],
+      [data-slot="sheet"],
+      [data-slot="menu"],
+      [data-slot="auth-card"],
+      [data-slot="toast"],
+      .glass-pop
+    ),
+  :root:not([data-skin="atlas"]) [data-slot="sky"] [data-slot="round"] {
     background: var(--frost-fallback-chrome);
   }
 }
@@ -342,23 +347,24 @@ html[data-timing] :is([data-slot="panel"], [data-panel]):not([data-main] *) {
 @media (prefers-reduced-transparency: reduce) {
   [data-slot="window-light"],
   [data-slot="cloud-shadow"],
-  :is([data-slot="panel"], [data-panel])::after {
+  :root:not([data-skin="atlas"]) :is([data-slot="panel"], [data-panel])::after {
     display: none;
   }
-  :is([data-slot="panel"], [data-panel]) {
+  :root:not([data-skin="atlas"]) :is([data-slot="panel"], [data-panel]) {
     background: var(--frost-fallback-panel);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  :is(
-    [data-slot="timer-pill"],
-    [data-slot="sheet"],
-    [data-slot="menu"],
-    [data-slot="auth-card"],
-    [data-slot="toast"],
-    .glass-pop
-  ),
-  [data-slot="sky"] [data-slot="round"] {
+  :root:not([data-skin="atlas"])
+    :is(
+      [data-slot="timer-pill"],
+      [data-slot="sheet"],
+      [data-slot="menu"],
+      [data-slot="auth-card"],
+      [data-slot="toast"],
+      .glass-pop
+    ),
+  :root:not([data-skin="atlas"]) [data-slot="sky"] [data-slot="round"] {
     background: var(--frost-fallback-chrome);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

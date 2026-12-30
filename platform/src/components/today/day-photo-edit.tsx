@@ -1,0 +1,78 @@
+// Changes of the photo of the day (#467): choosing a picture on the phone and removing the one there is.
+// Shared by the sheet of a day without a photo and by the photo in the middle of the screen.
+import { useState } from "react";
+import { Icon } from "~/components/icons/icon";
+import { Button } from "~/components/ui/button";
+import { toast } from "~/components/ui/toast";
+import { useSaveDayPhoto } from "~/data/use-day-photos";
+import { shrinkCover } from "~/lib/cover";
+import type { Day } from "~/lib/dates";
+import { MAX_DAY_PHOTO_DATA } from "~/lib/day-photos";
+
+export function useDayPhotoEdit(day: Day) {
+  const { savePhoto } = useSaveDayPhoto();
+  const [saving, setSaving] = useState(false);
+
+  /** true once the picture is saved */
+  const choose = async (file: File): Promise<boolean> => {
+    if (saving) return false;
+    setSaving(true);
+    try {
+      const data = await shrinkCover(file);
+      if (data.length > MAX_DAY_PHOTO_DATA) throw new Error("large-photo");
+      const ok = await savePhoto(day, data);
+      if (ok) toast("Photo saved");
+      return ok;
+    } catch (error) {
+      console.error("day-photo:", error instanceof Error ? error.message : "read");
+      toast("Could not compress photo");
+      return false;
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  /** "Undo" saves the same picture again */
+  const remove = async (photoSrc: string) => {
+    if (saving) return;
+    setSaving(true);
+    if (await savePhoto(day, null)) {
+      toast("Photo removed", {
+        action: { label: "Undo", run: () => void savePhoto(day, photoSrc) },
+      });
+    }
+    setSaving(false);
+  };
+
+  return { saving, choose, remove };
+}
+
+export function DayPhotoPicker({
+  label,
+  saving,
+  onFile,
+}: {
+  label: string;
+  saving: boolean;
+  onFile: (file: File) => void;
+}) {
+  return (
+    <Button asChild variant="ghost">
+      <label data-upload="" aria-disabled={saving || undefined}>
+        <Icon name="camera" size={18} />
+        <span>{saving ? "Saving…" : label}</span>
+        <input
+          type="file"
+          accept="image/*"
+          disabled={saving}
+          aria-label="Upload photo of the day"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            if (file) onFile(file);
+          }}
+        />
+      </label>
+    </Button>
+  );
+}

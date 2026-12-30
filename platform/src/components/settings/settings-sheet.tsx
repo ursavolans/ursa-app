@@ -1,4 +1,4 @@
-// Settings sheet over Menu (#661): Personalisation, Data & access and Sign out, with the pages
+// Settings sheet over Today or Menu (#661, owner 30 Dec): Personalisation, Data & access and Sign out, with the pages
 // "Menu items" and "Task notes" inside the same sheet. A choice works at once, nothing is saved.
 // Target: docs/design-reference.md, "Settings", "Menu items", "Task notes"; styles in settings.css.
 import { useQuery } from "@tanstack/react-query";
@@ -127,6 +127,7 @@ function MainPage({ onPage }: { onPage: (page: Page) => void }) {
   const reduced = useSyncExternalStore(subscribeReduced, readReduced, () => false);
   const { hidden } = useHiddenMenu();
   const [noteMode] = useVariant("taskNotes");
+  const [summaryGlass, setSummaryGlass] = useVariant("summaryGlass");
 
   const stored = rows?.find((r) => r.id === "main")?.theme;
   const skin: Skin =
@@ -168,6 +169,16 @@ function MainPage({ onPage }: { onPage: (page: Page) => void }) {
             checked={moving && !reduced}
             disabled={reduced}
             onChange={applyMovingLight}
+          />
+        </div>
+        <div data-slot="set-row" data-tall="">
+          <span>
+            Summary behind glass<small>Shows through the frosted panel</small>
+          </span>
+          <Switch
+            aria-label="Summary behind glass"
+            checked={summaryGlass === "behind"}
+            onChange={(on) => setSummaryGlass(on ? "behind" : "fade")}
           />
         </div>
         <Row

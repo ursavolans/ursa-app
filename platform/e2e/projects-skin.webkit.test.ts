@@ -89,4 +89,26 @@ test("Celestial Atlas shows the swift and the Sextant instead", async () => {
   expect(await row.locator("h3").evaluate((el) => getComputedStyle(el).textTransform)).toBe(
     "uppercase",
   );
+  // Atlas 2027 (#789): flat precision sextant without bevels or drop-shadow
+  const sextant = await page.evaluate(() => {
+    const svg = document.querySelector('[data-gauge="sextant"]')!;
+    const outer = svg.querySelector('[data-g="outer"]')!;
+    const knob = svg.querySelector('[data-g="knob"]');
+    const axis = svg.querySelector('[data-g="axis"]');
+    return {
+      filter: getComputedStyle(svg).filter,
+      outerWidth: getComputedStyle(outer).strokeWidth,
+      knobR: knob?.getAttribute("r") ?? null,
+      axisR: axis?.getAttribute("r") ?? null,
+      hasBevels:
+        !!svg.querySelector('[data-g="arc-hi"]') || !!svg.querySelector('[data-g="arc-lo"]'),
+    };
+  });
+  expect(sextant.filter).toBe("none");
+  expect(sextant.outerWidth).toBe("1px");
+  if (sextant.knobR) {
+    expect(sextant.knobR).toBe("3.5");
+    expect(sextant.axisR).toBe("2.5");
+  }
+  expect(sextant.hasBevels).toBe(false);
 });

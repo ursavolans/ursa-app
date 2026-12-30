@@ -11,6 +11,20 @@ import { type SceneName, SkyAurora, SkyFront, SkyLife } from "~/components/shell
 
 type Front = RefObject<HTMLCanvasElement | null>;
 
+/** Star halo positions in [data-art="figure"] percentage coordinates (Celestial Atlas Today). */
+const BEAR_STARS: readonly (readonly [number, number, boolean])[] = [
+  [21.28, 43.5, false],
+  [32.73, 36.94, true],
+  [42.37, 34.87, true],
+  [51.35, 36.49, false],
+  [41.4, 47.81, false],
+  [56.09, 47.98, false],
+  [59.91, 40.46, true],
+  [67.55, 38.56, false],
+  [74.87, 54.2, true],
+  [21.28, 47.64, true],
+];
+
 /** Light from the window high on the right and a slow cloud: only on Today (theme-d.css, #532) */
 function WindowLight() {
   return (
@@ -60,11 +74,26 @@ export function SkyArt({ screen, front }: { screen: SceneName; front?: Front }) 
                   <i />
                 </span>
               </div>
+              <div data-art="stars">
+                {BEAR_STARS.map(([x, y, minor], i) => (
+                  <i
+                    key={i}
+                    data-minor={minor ? "" : undefined}
+                    style={{ left: `${x}%`, top: `${y}%` }}
+                  />
+                ))}
+              </div>
               <i data-art="coast" />
               <i data-art="paper" />
             </>
           ) : null}
-          {screen === "projects" ? <i data-art="swift" /> : null}
+          {screen === "projects" ? (
+            <div data-art="swift">
+              <span data-art="swift-glint">
+                <i />
+              </span>
+            </div>
+          ) : null}
         </div>
         <i data-art="treeline" />
         <SkyLife screen={screen} front={front ?? own} />

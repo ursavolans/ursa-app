@@ -5,17 +5,17 @@
 > - **Layout and appearance of every screen:** [design-reference.md](design-reference.md), the approved design and the target of all design work. **Where this document disagrees with it, the reference wins.**
 > - Product scope, principles, and module map: [product-spec.md](product-spec.md).
 > - Tokens, surface rules, shared components, and icons: [design-system.md](design-system.md).
-> - Retired concepts (legacy Themes A–C, Night Glass, standalone Diary, prototype notes): [archive/retired-specs.md](archive/retired-specs.md).
+> - Retired concepts (legacy Themes A–C, Night Glass, Classic Celestial Atlas 2026, standalone Diary, prototype notes): [archive/retired-specs.md](archive/retired-specs.md).
 
 ## 1. Feel and principles
 
 - **Feel on opening:** airy, calm, minimalist, harmonious.
 - **Visual direction (Wave 1, 2026-12-21):** two paired active themes switched in Settings:
   - **Frosted Light** ("Quiet Air", default) — light northern mist glass with Window Light, Pearl Edge, and slow moving light that can be switched off per device.
-  - **Celestial Atlas** — opaque ink-navy chart paper, brass gold rules, serif display titles, lining numerals, and zero `backdrop-blur`.
+  - **Celestial Atlas** — opaque matte ink-navy editorial chart paper, quiet slate hairlines, warm brass accents, patinated sage completion accents, variable `Literata` display serif titles and tabular numerals, and zero `backdrop-blur`.
   - Stored legacy theme values (A–D) resolve to **Frosted Light**. Daytime appearances are planned for a later wave.
 - **Unwanted:** visual noise, nested card-in-card borders ("Russian-doll" framing), sub-tasks (they hide part of the work), a complex priority system, and stressful gamified percentages or red guilt indicators.
-- **Surfaces:** **Frosted Light** uses layered northern mist glass over subtle sky artwork; **Celestial Atlas** uses opaque engraved chart paper over navy sky artwork. All typography, spacing, surfaces, and blur budgets come strictly from [design-system.md](design-system.md).
+- **Surfaces:** **Frosted Light** uses layered northern mist glass over subtle sky artwork; **Celestial Atlas** uses opaque matte ink-navy chart paper over navy sky artwork. All typography, spacing, surfaces, and blur budgets come strictly from [design-system.md](design-system.md).
 
 ## 2. Screen map
 
@@ -23,7 +23,7 @@
 - **Core + Light Modules architecture:**
   - The three primary tabs form one coherent horizon family: **Today** (daily execution and pulse) → **Projects** (goals and trajectory) → **Spheres** (life balance and perspective).
   - **Menu** houses live utilities (**Habits**, **Inbox**, **Idea catcher**, **Notes**, **Shopping**, **Subscriptions**) plus planned specialized life modules (`Events & Trips`, `Medicine`, `Pets`, `Breathing`). Modules store their own domain data in Menu without duplicating the task/habit engine, surfacing gently on Today only when relevant on that day.
-- **Top bar of Today:** the day title with the date line, then the day strip; the grouping row sits under the panel handle (§3.1). Settings opens from the gear in the Menu header.
+- **Top bar of Today:** the day title with the date line, the Settings gear, then the day strip; the grouping row sits under the panel handle (§3.1). Settings opens from the gear in the Today header and from the gear in the Menu header (owner, 30 Dec).
 - **Global Search:** a quiet search button in the header of Menu opens one field over tasks, habits, projects, ideas, project notes and day notes; the other parts of Menu join it when they are built.
   - Every word must be found, in any order, in the name or in the text; case and accents do not matter. Search begins with two letters. Undated and completed tasks and archived habits are found too, cancelled and deleted ones are not.
   - Results stand by section, current entries before completed ones. A task, a day note and an idea open their sheet over the results; a habit and a project open their page, a project note opens `History` of its project. `Back` returns to the same results. Look: [Search](design-reference.md#search).
@@ -52,22 +52,42 @@ Look, labels and the screen after skipping: [First run](design-reference.md#firs
 
 ### 2.4 Large screens (planned)
 
-The same application and the same data on an iPad and in a desktop browser. The phone layout does not change. Decided by the owner on 24 December 2026 ("Стоят на месте"): the columns stay in place.
+The same application and the same data on an iPad and in a desktop browser. The phone layout does not change. Sizes, colors and materials: [Large screens](design-reference.md#large-screens). Task: [#525](../../../issues/525).
 
-- **Landscape:** two columns. The left one is a constant list: Today, then the projects. The right one is the only working surface and shows what is chosen in the list: the day or a project. **Columns never change their width or place**; only the content of the right one changes.
+Decided by the owner on 24 December ("Стоят на месте") and 30 December 2026 ("да, мне нравится", "Пока одна тема - фросте", "Ок, все подтверждаю", "Ручку убираем, остальное утверждаю").
+
+**Layout**
+
+- **Landscape:** two columns, about 30 / 70. The left one is a constant list: Today, then the projects. The right one is the only working surface and shows what is chosen in the list: the day or a project. Every other screen of the application opens on the same surface.
 - **Portrait:** one wide working surface, and under it a constant shelf of cards: Today first, then the projects.
+- **Columns never change their width or place**; only the content of the surface changes.
+- Tasks and projects come first and take about 80 % of the screen; spheres and the imprint of the day take the remaining 20 %.
+- The imprint of the day and the time by sphere lie on the water below the columns, without a panel. Every sphere has its name and minutes in text, so color is never the only sign. The list of spheres follows the [summary of the phone](#35-pull-down-dashboards-and-sheets).
+- A narrow window returns to the phone-width column of 440 px. The large layout needs a window of 744 × 600 px, two columns need 1024 px in landscape.
 
-Details shown in the mockup, to be confirmed in its section of the design reference before building:
+**Today**
 
-- Tasks and projects come first and take about 80 % of the screen; spheres and the imprint of the day (photo, time, mood, energy, note) take the remaining 20 % `(proposed)`.
-- Landscape columns are about 30 / 70 `(proposed)`.
-- Today in the list shows how many tasks are left and which one is next `(proposed)`.
-- On the wide surface one menu beside the panel title replaces the row of mode icons; all five modes of [§3.1](#31-parts-of-the-day-and-view-modes) stay available `(proposed)`.
-- A task of a project has `→ Today` and a choice of another day; both answer with an `Undo` toast. `Next step` stands above the tasks; stages, notes and links stand beside them `(proposed)`.
-- The imprint of the day and the time by sphere lie on the water below the columns, without a panel. Every sphere has its name and minutes in text, so color is never the only sign `(proposed)`.
-- Reduce Motion replaces the content of the working surface without a transition `(proposed)`.
+- Today in the list or on the shelf shows how many tasks are left and which one is next.
+- One menu beside the panel title replaces the row of mode icons; all five modes of [§3.1](#31-parts-of-the-day-and-view-modes) stay available.
+- The current part of the day is marked softly.
+- The day strip stays on Today.
+- The panel has no summary handle, because the summary is already in view.
 
-Open: habits, `History`, Now and Later, Timeline, Spheres and Menu on a large screen, Celestial Atlas, and the width at which the layout begins.
+**Project**
+
+- The surface keeps the phone order of the `Project` tab: vision, pinned note, `Next step`, tasks, habits. Stages stay on the path above the tabs. Vision and the pinned note stand side by side.
+- A task has `→ Today` and a choice of another day; both answer with an `Undo` toast. `→ Today` is absent when the task is already on today.
+
+**Same application**
+
+- The functions of the phone stay reachable: the day strip, `+`, `From Inbox ›`, the habits of the day, and the bottom bar.
+- Rows, habits, notes, the project head and the bottom bar keep the type and proportions of the phone.
+- Sheets keep the width of the phone and open in the middle of the window.
+- Reduce Motion replaces the content of the surface without a transition.
+
+**Order of work:** the shell with its list and water first, then Today, then the project. The large layout is not released before Calendar and the page of a habit are drawn and built.
+
+**Open:** Celestial Atlas; Calendar and the page of a habit, whose frames do not fit the surface by themselves; own compositions for `History`, Now and Later, Timeline, Spheres and Menu, which until then show the content of the phone on the surface.
 
 ### 2.5 New versions
 
@@ -83,7 +103,7 @@ The application on the Home Screen keeps itself current; the owner does nothing 
 ### 3.1 Parts of the day and view modes
 
 - Default grouping: **Morning / Day / Evening / Any time** under plain headings. New tasks come from the common `+` of the bottom bar.
-- **Header:** a large light day title (Georgia in Celestial Atlas), the date line `Sat, 19 Dec ⌄` under it, which opens the month calendar. On another day the title reads Yesterday, Tomorrow or the weekday, and a tap on `Today` in the bottom bar returns to today.
+- **Header:** a large light day title (Literata in Celestial Atlas), the date line `Sat, 19 Dec ⌄` under it, which opens the month calendar. On another day the title reads Yesterday, Tomorrow or the weekday, and a tap on `Today` in the bottom bar returns to today.
 - **Grouping row:** directly under the panel handle, five icons switch the mode in one tap; the current one shows its label. A compact filter icon on the right opens `All / Tasks / Habits / Notes` (hidden in Timeline, which always shows the complete day story). The handle is captioned `Day summary`, and `Back to timeline` or `Back to the day` while the summary is open.
 - **Five modes:**
   1. **Parts of the day** (default every morning)
@@ -134,14 +154,14 @@ The application on the Home Screen keeps itself current; the owner does nothing 
 
 - **Day strip:** compact day circles under single-letter uppercase weekdays (`M T W T F S S`) with circle-ring selection and soft tap pulse.
 - **Photo of the day & dots:** a circle of the strip shows the photo of the day under a dark veil, without a badge, and a dot when the day has plans: an open task, or on a past day also a done one. A repeating task gives no dot. In the strip today has no dot. Mood is not drawn on the circles ("too many dots").
-- **Calendar:** opens from the date line in the header; the main screen slides right and the calendar slides in. Monday-first months run one under another. A day is a portrait card filled by the photo of the day, without a veil; a day without a photo is a quiet card (owner, 29 Dec 2026). There is no plan dot (owner, 28 Dec 2026). Its own `Today` selects today and leaves the calendar open, and `Close` returns without changing the day. Look and states: [Calendar](design-reference.md#calendar).
-- **Preview of a day:** under the months stays a preview of one day, at first the selected one: the photo, the date, mood and energy, the first note and the facts (a past day: tasks done and habits kept; today and later: the plan). A tap on a day shows it in the preview, a second tap or `Open day` closes the calendar and shows that day on Today. Two arrows walk over the days with a photo, also into other months, and start over past the last one. A tap on the photo opens it large; without a photo the slot `+ Photo` of the same size opens the sheet of the photo (owner, 29 Dec 2026).
+- **Calendar:** opens from the date line in the header; the main screen slides right and the calendar slides in. Monday-first months run one under another, years back and ahead, and every new year begins under its number. A day is a square card of one size in every month, filled by the photo of the day, without a veil; a day without a photo is a quiet card (owner, 29 Dec 2026). There is no plan dot (owner, 28 Dec 2026). Its own `Today` selects today and leaves the calendar open, and `Close` returns without changing the day. Look and states: [Calendar](design-reference.md#calendar).
+- **Preview of a day:** under the months stays a preview of one day, at first the selected one: the photo, the date, mood and energy, the first note and the facts (a past day: tasks done and habits kept; today and later: the plan). A tap on a day shows it in the preview, a second tap or `Open day` closes the calendar and shows that day on Today. Two arrows walk over the days with a photo, also into other months, and start over past the last one. A tap on the photo opens the photo of the day; without a photo the slot `+ Photo` of the same size asks for one (owner, 29 Dec 2026).
 - **Week overview (`Week | Month`):** a segmented switch at the top of the calendar adds a scrollable list of **7 compact day cards** (Mon–Sun, with previous/next week controls), so the user can balance a week across several days at once. A card shows the first tasks of the day and its quiet load: the number of tasks as a line of light next to the fullest day of the week. A repeating task counts on each of its days, habits do not count. A tap on a card opens that day on Today. Events and trips join the cards with their module *(planned)*. Look: [Calendar](design-reference.md#calendar).
 
 ### 3.4 Day notes, photo of the day, and day state
 
 - **Day notes:** time and text only. A note for today is saved with `+`; `+ Note` in the `Day notes` block at the end of the Today list adds one to the shown day. A tap on a note opens the editor with an editable time, `Cancel`, `Save`, and `Delete note` with Undo. All notes are in **Menu → Notes**, newest first and in full. Look: [Notes](design-reference.md#notes), [Note editor](design-reference.md#note-editor).
-- **Photo of the day:** strictly separate from notes. One photo per day, added, replaced and removed through its slot in the Today summary; the empty slot in the preview of the calendar also adds it. It fills that day's circle in the strip and its card in the calendar. Look: [Photo of the day](design-reference.md#photo-of-the-day).
+- **Photo of the day:** strictly separate from notes. One photo per day, added, replaced and removed through its slot in the Today summary or in the preview of the calendar. A photo opens softly in the middle of the screen, not in a sheet (owner, 29 Dec 2026). It fills that day's circle in the strip and its card in the calendar. Look: [Photo of the day](design-reference.md#photo-of-the-day).
 - **Day state (mood & energy, #537, #589):** calm mood word (`Calm`, `Good`, `Focused`, `Tired`, `Low`, `Restless`) and `1–10` energy sit right beside the photo of the day in the Today pull-down. Tapping the area opens the lightweight **Day state** sheet; tapping the active choice clears it. Empty state shows a clear two-line prompt (`No mood yet` / `Energy —`).
 
 ### 3.5 Pull-down dashboards and sheets
@@ -211,9 +231,9 @@ Rules: computed from task/habit `sphereIds`; every habit counts toward the balan
 - Initially select the sphere with the most active days. Break ties in list order, including a period with no activity. Keep activity, optional feelings and notes independent. A rating changes warmth only. Zero has its own ring. An unanswered rating has no warm mark. Notes and ratings belong to the sphere and period, with no carryover.
 - Follow the [shared panel rules](#35-pull-down-dashboards-and-sheets) for opening, closing, scrolling and restoring the list. The [design reference](design-reference.md#spheres) defines the open position for each theme.
 
-#### Compact Stars in Frosted Light
+#### Compact Stars
 
-The summary has two views within **one open panel position**. Opening it reveals the constellation beside the selected sphere's details and keeps the first part of the list visible. The expanded view uses that same space for the map and its labels. Neither view changes the panel height when the data changes.
+The summary has two views within **one open panel position**. Opening it reveals the constellation beside the selected sphere's details and keeps the first part of the list visible. The expanded view uses that same space for the map and its labels. Neither view changes the panel height when the data changes. Both themes use this structure (owner, 30 Dec).
 
 | Starting point and action | Result |
 | --- | --- |
@@ -233,10 +253,6 @@ Only direct star and constellation taps start [tap ripples](design-reference.md#
 - `Note` opens the period note sheet. `Save` keeps the edit; `Cancel` leaves the previous note intact. When a note is saved for the period, the detail-column button label changes from `Note` to `Notes` and reopens that period note (separate from `Menu → Notes`).
 - `Feeling` or the saved value opens the optional 0–10 scale. Tapping a number saves and closes it. Tapping the saved number again clears it. Return to the same details after closing any of these sheets. Keep the common [failed-save behavior](design-reference.md#loading-offline-and-failed-save).
 - Expose the full name, active days and selected state of each star. Provide an explicit expand/collapse button with its current state. Only visible controls participate in focus order. When targets overlap, use the nearest star centre. The decorative rings never intercept a tap.
-
-#### Stars in Celestial Atlas
-
-The activity hairline stays under the period. Opening Stars leaves the handle above the bottom bar. Tap a star or its name to select it. Show the selected name, active days, marks and period note below the map. The feeling question opens the inline scale. A repeated rating clears it.
 
 ## 6. Other screens and modules
 
@@ -277,7 +293,7 @@ The activity hairline stays under the period. Opening Stars leaves the handle ab
 ### 6.4 Weekly Review, Settings, and Task Rating
 
 - **Weekly Review (planned):** a lightweight 3-step guided sheet tying the three horizons together — (1) triage Inbox and carried-over tasks, (2) review active projects missing a Next step, (3) glance at the upcoming week load and sphere balance/feelings.
-- **Settings sheet:** opens from the round gear in the Menu header. **Personalisation:** theme, moving light, visibility of **Menu items** (hiding keeps the data), **Task notes**. **Data & access:** [Data and backups](design-reference.md#data-and-backups) with upload preview and erasing (scoped to the signed-in user), plus owner-only [Agents](design-reference.md#agents) and [Friends](design-reference.md#friends), all as screens of their own. Invited friends see `Signed in as <email>` above `Sign out` and do not see `Agents` or `Friends`. Rows, texts and states: [Settings](design-reference.md#settings).
+- **Settings sheet:** opens from the round gear in the Today header and from the round gear in the Menu header (owner, 30 Dec). **Personalisation:** theme, moving light, visibility of **Menu items** (hiding keeps the data), **Task notes**. **Data & access:** [Data and backups](design-reference.md#data-and-backups) with upload preview and erasing (scoped to the signed-in user), plus owner-only [Agents](design-reference.md#agents) and [Friends](design-reference.md#friends), all as screens of their own. Invited friends see `Signed in as <email>` above `Sign out` and do not see `Agents` or `Friends`. Rows, texts and states: [Settings](design-reference.md#settings).
 - **Sign-in, friend invites, and agent access:** see [Sign in and out](design-reference.md#sign-in-and-out) (owner password plus quiet `Sign in with email` for invited friends, and `/invite/<token>` onboarding) and [Access of an agent](design-reference.md#access-of-an-agent).
 - **Task rating (planned):** optional subjective rating shown quietly beside spent time on completed tasks only (exact scale and placement to be validated with the owner).
 
@@ -288,7 +304,7 @@ The activity hairline stays under the period. Opening Stars leaves the handle ab
 
 ## 8. Visual language
 
-- **Type scale:** Manrope body/UI scale (`44 / 24 / 18 / 16 / 16 input / 14 / 13 / 12 / 11 px`; see [design-system.md](design-system.md)). **Celestial Atlas** swaps display titles to serif (`Georgia`) and numerals to lining figures (`Baskerville`) via tokens. **Weights:** bold headings (`700`, `-0.015em` tracking), medium row titles (`500`), light display totals (`300`).
+- **Type scale:** Manrope body/UI scale (`44 / 24 / 18 / 16 / 16 input / 14 / 13 / 12 / 11 px`; see [design-system.md](design-system.md)). **Celestial Atlas** swaps display titles and large numerals to variable `Literata` (optical sizing, tabular lining figures) via tokens. **Weights:** bold headings (`700`, `-0.015em` tracking), medium row titles (`500`), light display totals (`300`).
 - **Themes:** two paired Wave 1 themes (**Frosted Light**, default, and **Celestial Atlas**), switched in Settings; stored legacy values (A–D) resolve to Frosted Light.
 - **Screen consistency:** all active screens — Today, Projects, Spheres, Menu, Habits, Notes, detail views, and Sign-in — share one cohesive sky-and-panel framing appropriate to the active theme (mist glass over sky artwork in Frosted Light; opaque engraved chart paper over navy artwork in Celestial Atlas). On wide desktop viewports (`> 440 px`), the panel floats cleanly with rounded corners on all sides; on Today, Projects and Spheres it ends at the bottom bar, as on the phone.
 - **Sphere & habit colors:** color lives in icons, dots, progress segments, and accents rather than heavy card backgrounds. Palette values live in `platform/src/styles/tokens.css`.

@@ -62,7 +62,6 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 24 Dec | A new task from a project opens the task sheet with the project and its spheres chosen and without a date |
 | 24 Dec | With several timers a small arrow stands beside the time on the panel; a tap on the title opens their list |
 | 24 Dec | The look of the calendar, notes, the note editor and the sheet of the photo of the day in both themes |
-| 24 Dec | In its sheet the photo of the day takes up to 45 % of the screen height |
 | 24 Dec | The `Day notes` block with `+ Note` always closes the list on Today, also without notes |
 | 24 Dec | The note editor has `Cancel` on the left, as the task sheet |
 | 24 Dec | The look of all habits and of the habit form in both themes |
@@ -114,6 +113,18 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 28 Dec | Spheres, Frosted Light (owner, translated) — “The entire compact Frosted Light summary with its dimensions, expansion, data and waves. Leave the list and the sphere page as they are.” “Let’s keep only the waves connected to the constellation — the stars and the constellation — and make them all softer.” “And centre them correctly.” See [Compact Stars](#compact-stars). |
 | 28 Dec | Quick entry, both themes — “Option 2, the idea and Inbox are fine” (owner, translated, after mockups on the running interface). `+` has four places in one row, only the main one a light pill and the others without a frame; `From Inbox ›` stands at the end of the day instead of the icon in the header; `+ Idea` stands beside the first heading of the Idea catcher. It replaces the three buttons of `+` |
 | 29 Dec | Calendar, both themes — “1 the cards, and 4 the preview at the bottom” and “Quiet cards and the slot plus photo” (owner, translated, after an interactive study). Photo cards in the month and a preview of a day; see [Calendar](#calendar). |
+| 29 Dec | Calendar, both themes — square days, no lower rows in months without photos, earlier and later months, a clear boundary between years, and a larger preview of a day (owner, translated, after using the build); see [Calendar](#calendar). |
+| 29 Dec | Photo of the day — “not as a sheet, but opening softly in the middle of the screen” (owner, translated); see [Photo of the day](#photo-of-the-day). |
+| 29 Dec | Celestial Atlas, materials and shell — owner's material decisions for struck brass (`+` with engraved inner ring and primary button), top-lit paper with fine grain, ink controls with brass switch knob, thin-framed Menu tiles, polished brass sheet rim, 2 px brass dock underline, smooth chips, engraved 2 px dividers, ink secondary buttons, wide warm Bear foil glint, golden Bear star halos, and slow golden wing shimmer on the Swift; no sideways shadows. See [Colors](#colors), [Materials](#materials), [Motion](#motion) and [Menu](#menu). |
+| 29 Dec | Celestial Atlas, main screens, instruments and spheres — owner's material decisions for diffuse golden star glow on Spheres constellation; sculpted task checkboxes (debossed open ring, embossed brass done dot) while keeping habit checkboxes and week dots flat; coined brass selected day and thin gold unselected-today ring in the Today day strip; thin-framed project cards, flat summary progress dots and coined brass stage marks; matte inline timer pill, light brass rim on the floating timer panel and plain timer icons; brass-rimmed deep-face dial with matte sphere arcs and crisp sphere stars in the day summary; brass-rimmed Projects sextant with beveled gold arc and brass rivet pointer/axis; thin Timeline line, light nodes and golden-halo `Now` star; brass-bezel sphere seals, flat activity hairline and framed period switcher; and italic vision with left gold bar, brass-rimmed active tabs and debossed active day circles on the sphere screen (and vision/tabs on the project screen). See [Today](#today), [Projects](#projects), [Spheres](#spheres), [Sphere screen](#sphere-screen), [Project screen](#project-screen) and [Floating timer](#floating-timer). |
+| 29 Dec | Celestial Atlas, habits, secondary screens and sheets — owner's material decisions for a flat year heatmap, deep debossed month day circles and a crisp bright rim on a partial level fill; gold stars before date and month headings and a plain ink `Remember this?` card; a brass-framed search field, gold stars before search sections and filled match highlighting in both themes; an engraved line on shopping category headings, a muted Bought list and a text-only Wishlist promote; a brass-rimmed monthly subscription summary, an outlined Trial badge and a golden upcoming renewal; a thin-bordered Quick add field, a hint with a left gold bar and golden secondary destinations; a plain ink Inbox card, a golden `+ Today` and a plain text Today label; brass-rimmed settings groups, a golden outline on the selected theme and light chevrons; a peach border on the offline notice and danger zones, a peach left stripe on a save error and an ink undo toast; a thin-bordered sphere action menu; a color-selection ring in the sphere or habit color; matte habit weekday toggles, an ink numeric goal and a debossed stepper; ink repeat interval fields, gold-bordered selected repeat weekdays, plain upcoming dates, golden series date text, ink scope cards and simple chevrons. See [Habit page](#habit-page), [Notes](#notes), [Idea catcher](#idea-catcher), [Search](#search), [Shopping](#shopping), [Subscriptions](#subscriptions), [Quick add](#quick-add), [Inbox](#inbox), [Settings](#settings) and [Bottom sheet and controls](#bottom-sheet-and-controls). |
+| 30 Dec | Spheres, both themes — the constellation and the sphere screen follow the Frosted Light structure: Compact Stars with the list in view, and the same sphere page. Celestial Atlas keeps its own materials (owner). See [Compact Stars](#compact-stars) and [Sphere screen](#sphere-screen). |
+| 30 Dec | Celestial Atlas 2027 — owner approved modernizing the visual language to editorial ink-paper while keeping all screen structures and Compact Stars unchanged (classic 2026 brass edition archived in `docs/archive/retired-specs.md`): variable `Literata` for display titles and large numerals (replacing Georgia and Baskerville), deeper matte ink-navy surface ladder (`#0b1624` sky, `#132234 → #0f1c2c` panel, `#18293d` flat matte cards, `#0d1927` recessed inputs, `#1a2c40 → #122031` sheets, `#0c1725` unified `64 px` dock, unified `r 16` panel), quiet `1 px` translucent slate hairlines and matte neutral grab handle, restrained top brass rim on panels and sheets, flat warm brass (`#e8c68d`) reserved for primary actions/navigation/selected day/goals arc (no metallic bevels, coined buttons, or engraved inner rings), patinated sage (`#8ec7b8`) for completed task rings and active switches, warm terracotta (`#e69b7a`) for attention/danger, flat precision Dial and Sextant without drop-shadows or decorative `✦` glyphs, quieter Today coast (`0.42`) and marks (`0.22`), uniform `10 px` tinted sphere seals, active grouping label in `--ink` with `--accent` icon, and opaque Atlas preserved under Reduce Transparency. See [Shared shell](#shared-shell), [Colors](#colors), [Materials](#materials), [Today](#today), [Projects](#projects), [Spheres](#spheres), and secondary screens. |
+| 30 Dec | Large screens — “да, мне нравится” (owner, translated: yes, I like it). Today in the list or on the shelf shows how many tasks are left and which one is next. In an open project, `Next step` stands above the tasks. The imprint of the day and the time by sphere lie on the water, without a panel; every sphere has its name and minutes in text. See [Large screens](design-spec.md#24-large-screens-planned). |
+| 30 Dec | Large screens — “Пока одна тема - фросте” (owner, translated: for now one theme, Frosted). The first large-screen mockup is Frosted Light only. Celestial Atlas stays open. See [Large screens](#large-screens). |
+| 30 Dec | Large screens — “Ок, все подтверждаю” (owner, translated: OK, I confirm everything). About 80/20 and 30/70; one menu of the five modes; `→ Today` and another day with `Undo`; the phone order of the project; the time by sphere as in the summary of the phone; a soft mark of the current part of the day; a narrow window returns to 440 px; the day strip stays on Today; type and proportions of Frosted Light stay those of the phone. |
+| 30 Dec | Large screens, Frosted Light — “Ручку убираем, остальное утверждаю” (owner, translated: we remove the handle, I approve the rest). The section is approved from the mockup; the panel of Today has no summary handle there. Calendar, the page of a habit and Celestial Atlas are not drawn yet. See [Large screens](#large-screens). |
+| 30 Dec | Today — “И мне нужна шестеренка настроек на экране тудей” (owner, translated: and I need a Settings gear on the Today screen). The same Settings sheet opens from a gear in the Today header. The Menu gear stays. See [Today](#today) and [Settings](#settings). |
 
 ## How to read the tables
 
@@ -130,7 +141,7 @@ The panel (the sheet with the list) starts at a **different height on each scree
 | --- | --- | --- | --- | --- |
 | Today | F 190 · A 224 | day circles | F 19 · A 15 | F 386 on an empty day, 419 with one sphere, 447 with two, 475 with three or more · A 352, 388, 419, 450 |
 | Projects | 120 | row of years | F 36 · A 26 | F 343 · A 431 |
-| Spheres | 98 | F title and period · A activity hairline | F open sky · A 8 | F 330, see [Compact Stars](#compact-stars) · A 738, bottom bar top minus the 42 px handle zone |
+| Spheres | 98 | F title and period · A activity hairline | F open sky · A 8 | 330, see [Compact Stars](#compact-stars) |
 | Menu | no panel: tiles lie on the sky (owner, 24 Dec) | — | — | — |
 
 - The panel top is a fixed number per screen and theme. In Frosted Light the summary remains visible outside both rounded corners throughout the pull. The shading on Today, Projects and Spheres follows the arc through the full radius, even at full extension. No horizontal seam crosses the exposed corners.
@@ -142,15 +153,15 @@ The panel (the sheet with the list) starts at a **different height on each scree
 | Element | Geometry |
 | --- | --- |
 | Side margin of content | 20 |
-| Screen title, Today | y F 16 · A 17; F 38/1.05 w300 ls −0.7 · A Georgia 41 w400 ls −1 |
-| Screen title, Projects | y 14; F 36 w300 ls −0.6 · A Georgia 37 w400 ls −0.8 |
-| Screen title, Spheres | y 14; F 35 w300 · A Georgia 36 w400 |
-| Panel | full width, bottom at the bottom bar; radius on top only: F 26 · A 16 (Today 17) |
+| Screen title, Today | y F 16 · A 17; F 38/1.05 w300 ls −0.7 · A Literata 41 w400 ls −0.02em |
+| Screen title, Projects | y 14; F 36 w300 ls −0.6 · A Literata 37 w400 ls −0.02em |
+| Screen title, Spheres | y 14; F 35 w300 · A Literata 36 w400 ls −0.02em |
+| Panel | full width, bottom at the bottom bar; radius on top only: F 26 · A 16 |
 | Handle zone | Today 38, Projects 36, Spheres F 48, A 42 tall. The whole zone answers a tap and a pull |
-| Handle | centred pill. Today F 42 × 3.5, A 44 × 4; Projects 42 × 3.5; 8 below the panel top. Spheres 44 × 3.5, 11 below |
+| Handle | centred pill. Today F 42 × 3.5, A 40 × 3.5; Projects 42 × 3.5 (A 40 × 3.5); 8 below the panel top. Spheres 44 × 3.5 (A 40 × 3.5), 11 below |
 | Handle caption | 12/16 (Spheres 12.5), centred, 16–18 below the panel top |
-| Bottom bar | 64 tall (Today in Atlas 68), 1 px hairline on top, side padding 20; labels 14, active w500 with an underline |
-| "+" button | 42 × 42, x 328, y 791; icon 19, stroke 2.1; on Today in Atlas the sign is a 26 px glyph |
+| Bottom bar | 64 tall, 1 px hairline on top, side padding 20; labels 14, active w500 with an underline (A: 2 px flat brass bar) |
+| "+" button | 42 × 42, x 328, y 791; icon 19, stroke 2.1; identical on every tab in both themes |
 | Fade above the bar | 32; Today in Atlas 28 |
 
 ## How each theme dresses the screens
@@ -159,15 +170,15 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Panel and sheet | mist glass, r 26, light rim | opaque chart paper, r 16, 1 px brass rim |
-| Card, settings block, Menu tile | r 18, no frame | r 10, 1 px engraved frame |
+| Panel and sheet | mist glass, r 26, light rim | opaque matte ink-navy paper, r 16, subtle 1 px top brass rim |
+| Card, settings block, Menu tile | r 18, no frame | r 10, quiet 1 px slate hairline, flat matte with soft top light |
 | Button, field, segmented control | r 14, thumb r 12 | r 10, thumb r 8 |
 | Chip, switch | pill | pill |
-| Icon tile | 38–40 px: r 15 | 38–40 px: r 7; a sphere keeps its relief seal |
-| Screen and sheet titles | Manrope w300 | Georgia w400 |
-| Item titles (project, sphere, setting group) | Manrope w500 | Georgia w400 |
-| Large numbers | Manrope, lining figures | Baskerville, lining figures |
-| Divider between rows | 1 px, fades at both ends | 1 px, full width |
+| Icon tile | 38–40 px: r 15 | 38–40 px: r 7; a sphere uses a uniform r 10 tinted matte seal |
+| Screen and sheet titles | Manrope w300 | Literata w400 (optical sizing) |
+| Item titles (project, sphere, setting group) | Manrope w500 | Literata w400 |
+| Large numbers | Manrope, lining figures | Literata, tabular lining figures |
+| Divider between rows | 1 px, fades at both ends | 1 px quiet slate hairline (`rgba(218,229,240,.10)`), full width |
 | List edge while scrolling | the text itself fades (mask), no dark strip | painted fade in the paper color |
 
 ## Motion
@@ -197,7 +208,7 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 | Edge fades of a list | 140 ms |
 | Shelf chevron, activity hairline | 160 ms; 260 ms |
 | Cloud Shadow (Frosted Light) | one pass 34 s, linear; fades in over the first 16 % and out over the last 16 % |
-| Light on the foil (Celestial Atlas) | one pass 29 s, the light moves during the first third, then rests |
+| Light on the foil (Celestial Atlas) | Bear: one pass 29 s, wide warm glint moves during the first third, then rests. Swift: one pass 24 s, slow golden wing shimmer during the first third, then rests (owner, 29 Dec) |
 
 - Only `transform` and `opacity` move; on Today in Frosted Light the summary is also revealed with `clip-path`. The panel keeps its height and slides behind the bottom bar.
 - **Reduce Motion:** ambient movement, glints and transitions stop; the panel still follows the finger and settles at once.
@@ -207,30 +218,30 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 
 | Role | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Base behind everything | `#324b6d`; Projects and Spheres `#344c6e` | `#101b2b`; Today `#121d2e` |
-| Main text | `#f7fbff` | `#faf0e0` |
-| Secondary text | `#dceaf7` | `#b0becb`; Projects `#aebcc9` |
-| Captions | on the glass of a panel `#d3e2f1` (owner, 26 Dec), in sheets `#bcd0e4` | `#8b9cae` |
-| Accent | `#e2f2ff` | `#f2cd8c` |
-| Progress toward goals | `#9ceee2` | `#f2cd8c` |
-| Done | `#b8ecc8` | `#f2cd8c` |
-| Needs attention | `#ffd0ab` | `#f0a984` |
-| Personal feeling | `#ffd4ab` | `#f2cd8c` |
-| Active tab | `#f4f9ff` with a cool glow | `#f2cd8c`, no glow; Today `#ffe7bd` |
-| Bottom bar | `#2d4567` | `#101d2d`; Today `#111e2e` |
-| "+" fill, icon | the same lit glass on every tab (owner, 26 Dec): `rgba(255,252,246,.98)` at the light, `rgba(226,240,252,.90)` at 52 %, `rgba(190,214,238,.88)` at the edge; icon `#223854` | `#f2cd8c`, icon `#162235`; Today `#e8c99a` |
-| Primary button | milky white to `rgba(224,240,252,.88)`, text `#223854` | `#f2cd8c`, text `#162235` |
-| Card on the panel | `rgba(238,248,255,.11)`, light line on top | `rgba(26,44,61,.92)` to `rgba(18,33,48,.94)`, frame `#e6cb9938` |
-| Dark card: tiles and cards on the sky, cards with small text on the light part of the panel (owner, 24 Dec) | haze `rgba(244,251,255,.16)` from the side of the source, `rgba(232,246,255,.05)` at 60 %, over `rgba(46,68,98,.72)`; light line on top. Tiles of [Menu](#menu) are clear glass | as the card on the panel |
-| Button of a dangerous action (owner, 24 Dec) | text `#ffd0ab`, fill 12 % and frame 34 % of it | text `#f0a984`, fill 10 % and frame 33 % of it |
-| Field | `rgba(28,44,68,.42)` | `#122030`, frame `#e6cb9948` |
-| Segmented track, thumb | `rgba(238,248,255,.10)`, `rgba(242,250,255,.22)`; on the open sky (All habits, calendar) `rgba(40,60,90,.70)`, `rgba(242,250,255,.18)` (owner, 26 Dec) | `#142232d4`, `#263b50` |
-| Switch off, on | `rgba(232,246,255,.18)`, `#9ceee2` | `#24384c`, `#f2cd8c` |
-| Knob of the switch off, on | `#ffffff`, `#1d354c` | `#faf0e0`, `#162235` |
-| Bottom sheet | from the top `rgba(52,79,111,.84)`, `rgba(40,61,90,.91)` at 37 %, `rgba(34,54,82,.95)`. At the source on the top edge, ellipse 42 % × 5 `rgba(255,249,230,.38)` gone at 90 % over ellipse 76 % × 145 `rgba(244,248,255,.13)` gone at 81 % (owner, 26 Dec). Without a blur behind it (cards of sign-in and agent access) `rgba(56,80,114,.94)` to `rgba(42,62,92,.97)` | `#1e3042` to `#132130`, frame `#f0d6a266` |
-| Divider | `rgba(232,246,255,.18)`, fades at both ends | `#ecd7b430`, full width |
-| Stepper body, buttons, value | `rgba(238,248,255,.10)`, `rgba(242,250,255,.22)`, `#9ceee2` | `#142232d4` with frame `#e6cc9d42`, `#263b50`, `#f2cd8c` |
-| Toast | `rgba(46,68,98,.94)`, frame `rgba(240,249,255,.28)` | `#22364a`, frame `#f0d6a255` |
+| Base behind everything | `#324b6d`; Projects and Spheres `#344c6e` | `#0b1624` |
+| Main text | `#f7fbff` | `#f5ede0` |
+| Secondary text | `#dceaf7` | `#b6c4d2` |
+| Captions | on the glass of a panel `#d3e2f1` (owner, 26 Dec), in sheets `#bcd0e4` | `#8395a8` |
+| Accent | `#e2f2ff` | `#e8c68d` |
+| Progress toward goals | `#9ceee2` | `#e8c68d` |
+| Done | `#b8ecc8` | `#8ec7b8` (patinated sage, owner 30 Dec) |
+| Needs attention | `#ffd0ab` | `#e69b7a` |
+| Personal feeling | `#ffd4ab` | `#e8c68d` |
+| Active tab | `#f4f9ff` with a cool glow | `#e8c68d`, no glow |
+| Bottom bar | `#2d4567` | `#0c1725` |
+| "+" fill, icon | the same lit glass on every tab (owner, 26 Dec): `rgba(255,252,246,.98)` at the light, `rgba(226,240,252,.90)` at 52 %, `rgba(190,214,238,.88)` at the edge; icon `#223854` | flat matte warm brass `#e8c68d` on every tab; icon `#111e2f` (owner, 30 Dec) |
+| Primary button | milky white to `rgba(224,240,252,.88)`, text `#223854` | flat warm brass `#e8c68d`, text `#111e2f` (owner, 30 Dec) |
+| Card on the panel | `rgba(238,248,255,.11)`, light line on top | flat matte `#18293d`, frame `rgba(218,229,240,.10)`, top highlight `rgba(248,240,226,.05)` (owner, 30 Dec) |
+| Dark card: tiles and cards on the sky, cards with small text on the light part of the panel (owner, 24 Dec) | haze `rgba(244,251,255,.16)` from the side of the source, `rgba(232,246,255,.05)` at 60 %, over `rgba(46,68,98,.72)`; light line on top. Tiles of [Menu](#menu) are clear glass | as the card on the panel; tiles of [Menu](#menu) carry fine grain over `rgba(24,41,61,.94)` to `rgba(20,35,53,.96)` |
+| Button of a dangerous action (owner, 24 Dec) | text `#ffd0ab`, fill 12 % and frame 34 % of it | text `#e69b7a`, fill 10 % and frame 30 % of it |
+| Field | `rgba(28,44,68,.42)` | recessed `#0d1927`, frame `rgba(218,229,240,.14)` |
+| Segmented track, thumb | `rgba(238,248,255,.10)`, `rgba(242,250,255,.22)`; on the open sky (All habits, calendar) `rgba(40,60,90,.70)`, `rgba(242,250,255,.18)` (owner, 26 Dec) | `#0d1927`, `#21354c` with `#f5ede0` text |
+| Switch off, on | `rgba(232,246,255,.18)`, `#9ceee2` | `#1e3147`, `#8ec7b8` (patinated sage, owner 30 Dec) |
+| Knob of the switch off, on | `#ffffff`, `#1d354c` | `#b6c4d2`, `#101d2e` (owner, 30 Dec) |
+| Bottom sheet | from the top `rgba(52,79,111,.84)`, `rgba(40,61,90,.91)` at 37 %, `rgba(34,54,82,.95)`. At the source on the top edge, ellipse 42 % × 5 `rgba(255,249,230,.38)` gone at 90 % over ellipse 76 % × 145 `rgba(244,248,255,.13)` gone at 81 % (owner, 26 Dec). Without a blur behind it (cards of sign-in and agent access) `rgba(56,80,114,.94)` to `rgba(42,62,92,.97)` | matte ink paper `#1a2c40` to `#122031`; subtle top brass rim `rgba(236,214,176,.24)` fading to slate (owner, 30 Dec) |
+| Divider | `rgba(232,246,255,.18)`, fades at both ends | 1 px quiet slate hairline `rgba(218,229,240,.10)`, full width (owner, 30 Dec) |
+| Stepper body, buttons, value | `rgba(238,248,255,.10)`, `rgba(242,250,255,.22)`, `#9ceee2` | `#0d1927` with frame `rgba(218,229,240,.12)`, `#21354c`, `#e8c68d` |
+| Toast | `rgba(46,68,98,.94)`, frame `rgba(240,249,255,.28)` | `#1b2d42`, frame `rgba(218,229,240,.16)` |
 
 ## Materials
 
@@ -282,7 +293,7 @@ A still texture of equal numbers of black and white specks. It never moves with 
 | Theme | Today | Other screens |
 | --- | --- | --- |
 | Frosted Light | above the bottom bar, including the text, at 28 % strength (owner, 27 Dec); speck .67 px, source opacity 0–5.1 %, 2.5 % on average | on the panel, bottom sheet and bottom bar; speck .67 px (owner, 25 Dec; drawn 1), opacity 0–3.5 %, 1.8 % on average; tile 120 × 120 |
-| Celestial Atlas | on the sky, summary, panel and bottom bar; speck 1 px, opacity up to 6.3 %, 1.8 % on average; tile 260 × 260 | on the panel, bottom sheet and bottom bar; as in Frosted Light |
+| Celestial Atlas | on the panel, summary, bottom sheet, Menu tiles and bottom bar: strengthened fine grain (`grain-fine.png`), tile 120 × 120 (owner, 29 Dec) | same |
 
 Frosted Light list panels on Projects and Spheres and bottom sheets on every screen use the 120 × 120 texture at 24 % strength (owner, 26 Dec).
 
@@ -311,21 +322,21 @@ Frosted Light list panels on Projects and Spheres and bottom sheets on every scr
 | 9 | List edges | the text itself fades. Today: 6–32 px at the top, 22 px at the bottom. Projects and Spheres: 0–14 px at the top only. Project screen: 0–14 and 18 px. A painted 32 px strip lies above the bottom bar; on `Timeline` it is 76 tall while the pill `↓ Now` stands on it |
 | 10 | Bottom bar | opaque, top line `rgba(255,255,255,.15)`, Today `.16` |
 
-### Celestial Atlas: engraved chart paper
+### Celestial Atlas: editorial ink-navy paper
 
 | # | Layer | Drawn as |
 | --- | --- | --- |
-| 1 | Night paper | diagonal gradient. Today `#101b2c`, `#1c3244`, `#14263c`, `#101a2d`; other screens `#0e1929`, `#192d40` (45 % on Projects, 42 % on Spheres, 50 % on secondary screens), `#101b2b` |
-| 2 | Engraving | Bear on Today, about 189 × 107 at x 130–319, y 35–142; Swift on Projects at x 195–372, y 20–120; star chart on Spheres; gold strokes from `#b88950` to `#f7ddb0`; faint astrolabe arcs; gold dust. Secondary screens have none |
-| 3 | Panel paper | opaque diagonal gradient `#213344` to `#142231`; Today `#26394a` to `#162535`. The grain lies on it |
+| 1 | Night paper | deep ink-navy `#0b1624` with subtle vertical gradient (`#0b1624`, `#0f1d2e`, `#0a1421`; secondary `#0b1624`, `#122132`, `#0b1624`) |
+| 2 | Engraving | Bear on Today, about 189 × 107 at x 130–319, y 35–142, over quieter coast (`opacity .42`) and faint chart marks (`opacity .22`, fading on pull), with a wide warm foil glint and soft golden screen-blended halos around its 10 stars; Swift on Projects at x 195–372, y 20–120, with top light `#fff4c9b0` and a slow golden wing shimmer; star chart on Spheres. Secondary screens have none (owner, 29 and 30 Dec) |
+| 3 | Panel paper | opaque matte vertical gradient `#132234` to `#0f1c2c` across all panels; sheets `#1a2c40` to `#122031` (owner, 30 Dec). Fine grain (`grain-fine.png`) lies on it |
 | 3 | Paper under the day strip | lies over the engraving of the sky and over its grain |
-| 3 | Paper of the day summary | continues behind the rounded corners of the panel |
-| 4 | Lines on the paper | faint engraved lines over the grain. Today: circles of an astrolabe with radii from 99 to 321 around 447 / 278 of the panel, 14 %. Projects: a circle 196 and a dashed one 286 around 328 / 110, and a line across. Spheres: 188 and a dashed 276 around 320 / 120, and a line. Both `#e8cd9a` at 7 %. Day summary: circles around the dial, 42 %. Secondary screens have none |
-| 4 | Brass edge | 1 px on top, `#f0d6a294`; Today `#eedbb297` |
-| 5 | Panel shadow | `0 −2 4 #010e1c99`, `0 −8 18 #020c1840`; Today `0 −2 3 #010f1d88`, `0 −7 16 #020c1833` |
-| 6 | Bottom bar | opaque ink, top line `rgba(255,255,255,.15)`, Today `.14` |
+| 3 | Paper of the day summary | `#162639` → `#111f30` → `#0d1927`; continues behind the rounded corners of the panel |
+| 4 | Lines on the paper | faint engraved lines over the grain. Today: circles of an astrolabe around 447 / 278 of the panel. Projects and Spheres: faint arcs. Day summary: circles around the dial. Secondary screens have none |
+| 4 | Brass edge | 1 px restrained warm rim on top, `rgba(236,214,176,.22)` |
+| 5 | Panel shadow | `0 −8 24 rgba(3,9,18,.36)` |
+| 6 | Bottom bar | opaque ink `#0c1725`, top line `rgba(218,229,240,.10)` |
 
-No blur and no transparency in the Atlas panel.
+No blur and no transparency in the Atlas panel; opaque Atlas preserves its surfaces under Reduce Transparency.
 
 ### Edges and shadows of parts
 
@@ -333,30 +344,30 @@ Fills are in [Colors](#colors). A top line is the first 1 px of the part itself,
 
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Handle of the panel | `rgba(205,228,248,.44)`, `rgba(248,253,255,.96)` in the middle | brass `#a37846`, `#ffefc2`, `#c9985c`; Today: raised by `0 1 2 #07101bc4`, top line `#ffffff55` |
+| Handle of the panel | `rgba(205,228,248,.44)`, `rgba(248,253,255,.96)` in the middle | matte neutral slate `rgba(182,196,210,.44)`, no shadow (owner, 30 Dec) |
 | Spark on the panel edge | 1 px, 44 % of the width, `rgba(235,248,255,.65)` in the middle; runs to the right while the panel is pulled | same, `#fff0c778` |
-| "+" | shadows `−1.9 2 4 rgba(12,24,46,.34)` and `−8.1 8 13.8 rgba(8,18,36,.48)`, rim 1.4 px lit from the source | secondary screens `0 3 12 rgba(5,12,22,.45)`; Today, Projects and Spheres none |
-| Primary button | `−1.7 2 4 rgba(12,24,46,.32)` and `−6.2 7 13.8 rgba(8,18,36,.40)`, top line white; brightest at x 68 %, y 20 % | `0 3 10 rgba(5,12,22,.42)` |
-| Secondary button | top line `rgba(246,252,255,.18)` | same, with a frame |
-| Card | top line `rgba(246,252,255,.26)`, Projects .28 | pressed in: inner `0 2 5 rgba(5,12,22,.45)`; on Projects also a light upper frame `#f0d49e62` |
-| Field | top line `rgba(246,252,255,.16)` | same, with a frame |
-| Large field that takes the caret by itself: Quick add, note editor | frame 1 px `rgba(246,252,255,.30)` instead of the line of the accent color (owner, 25 Dec) | frame `rgba(230,203,153,.50)` (owner, 25 Dec) |
-| Segmented thumb | top line `rgba(255,255,255,.24)`, shadow `0 2 6 rgba(6,16,30,.22)` | same |
-| Chosen chip | ring 1 px of the progress color | same |
-| Switch | track pressed in `0 1 3 rgba(6,14,26,.34)`; knob `0 2 5 rgba(6,14,26,.35)` | same |
-| Selected day of the strip | frame `rgba(255,255,255,.88)`, `−1.7 2 6 rgba(12,26,48,.34)`, inner warm light `1.3 1 4 rgba(255,250,240,.46)` | brass coin with a dark ring 3 px `#162134` inside a frame `#ffdf9f` |
-| Photo of the day | outline 1 px `rgba(244,251,255,.42)`; `−1.7 2 4 rgba(10,22,42,.34)` and `−5.5 7 10.8 rgba(10,22,42,.42)` | set into the paper: outline `#dcb98755`, `0 −1 2 #050e19`, light below `#ffffff22` |
-| Project cover | `−3.3 6 18 rgba(10,22,42,.36)`; the lower 70 % darkens to `rgba(12,24,42,.82)` | same |
-| `↓ Now` | `rgba(48,72,104,.94)`, frame `rgba(240,249,255,.36)`, `0 4 14 rgba(12,24,44,.32)` | `#283d51`, frame `#ffdfb062`, `0 2 10 #030e1e88` |
-| Star of "Now" | glow 7 px `rgba(255,214,166,.88)` | glow 5 px `#fabe66ad` |
-| Bottom sheet | outside `0 −3 14 rgba(37,50,82,.19)` and `0 −16 42 rgba(45,70,104,.34)`. Inside top line `rgba(245,248,255,.38)`, light bevel `0 6 7 −6 rgba(202,235,255,.36)`, dark line `0 10 9 −8 rgba(37,50,82,.24)` (owner, 26 Dec), screen behind `rgba(6,14,28,.54)` | `0 −14 44 rgba(4,12,24,.48)`; screen behind the same |
-| Toast | `0 12 30 rgba(4,12,24,.45)`, top line `rgba(246,252,255,.22)` | same |
-| Active tab | glow 12 px `rgba(176,220,252,.55)` | none |
+| "+" | shadows `−1.9 2 4 rgba(12,24,46,.34)` and `−8.1 8 13.8 rgba(8,18,36,.48)`, rim 1.4 px lit from the source | flat matte warm brass `#e8c68d`, shadow `0 2 10 rgba(3,9,18,.36)`, no inner ring (owner, 30 Dec) |
+| Primary button | `−1.7 2 4 rgba(12,24,46,.32)` and `−6.2 7 13.8 rgba(8,18,36,.40)`, top line white; brightest at x 68 %, y 20 % | flat matte warm brass `#e8c68d`, shadow `0 2 10 rgba(3,9,18,.32)`, no border (owner, 30 Dec) |
+| Secondary button | top line `rgba(246,252,255,.18)` | flat ink fill `#18293d` with quiet frame `rgba(218,229,240,.14)` (owner, 30 Dec) |
+| Card | top line `rgba(246,252,255,.26)`, Projects .28 | flat matte `#18293d`, quiet frame `rgba(218,229,240,.10)`, subtle top highlight `inset 0 1 0 rgba(248,240,226,.05)` (owner, 30 Dec) |
+| Field | top line `rgba(246,252,255,.16)` | recessed `#0d1927`, quiet frame `rgba(218,229,240,.14)`, no inset shadow (owner, 30 Dec) |
+| Large field that takes the caret by itself: Quick add, note editor | frame 1 px `rgba(246,252,255,.30)` instead of the line of the accent color (owner, 25 Dec) | frame `rgba(232,198,141,.55)` on focus (owner, 30 Dec) |
+| Segmented thumb | top line `rgba(255,255,255,.24)`, shadow `0 2 6 rgba(6,16,30,.22)` | recessed track `#0d1927`, flat matte thumb `#21354c` with soft top highlight `inset 0 1 0 rgba(248,240,226,.07)` (owner, 30 Dec) |
+| Chosen chip | ring 1 px of the progress color | smooth surface without relief, fill `#21354c`, ring 1 px of the progress color, text `#f5ede0` (owner, 30 Dec) |
+| Switch | track pressed in `0 1 3 rgba(6,14,26,.34)`; knob `0 2 5 rgba(6,14,26,.35)` | flat matte tracks `#1e3147` (off) and `#8ec7b8` patinated sage (on); knob `#b6c4d2` (off) and `#101d2e` (on) (owner, 30 Dec) |
+| Selected day of the strip | frame `rgba(255,255,255,.88)`, `−1.7 2 6 rgba(12,26,48,.34)`, inner warm light `1.3 1 4 rgba(255,250,240,.46)` | clean solid warm brass `#e8c68d`, number w600 `#101d2e`, no coin ring or bevel; unselected today has a thin 1.5 px `#e8c68d` ring (owner, 30 Dec) |
+| Photo of the day | outline 1 px `rgba(244,251,255,.42)`; `−1.7 2 4 rgba(10,22,42,.34)` and `−5.5 7 10.8 rgba(10,22,42,.42)` | flat outline `rgba(218,229,240,.16)`, no shadow (owner, 30 Dec) |
+| Project cover | `−3.3 6 18 rgba(10,22,42,.36)`; the lower 70 % darkens to `rgba(12,24,42,.82)` | straight downward `0 6 18 rgba(5,12,22,.45)` (owner, 26 Dec); same lower darkening |
+| `↓ Now` | `rgba(48,72,104,.94)`, frame `rgba(240,249,255,.36)`, `0 4 14 rgba(12,24,44,.32)` | `#1b2d42`, frame `rgba(236,214,176,.28)`, `0 4 14 rgba(3,9,18,.48)` |
+| Star of "Now" | glow 7 px `rgba(255,214,166,.88)` | warm soft golden halo (`#fff1bd`, `#ffbd55`) |
+| Bottom sheet | outside `0 −3 14 rgba(37,50,82,.19)` and `0 −16 42 rgba(45,70,104,.34)`. Inside top line `rgba(245,248,255,.38)`, light bevel `0 6 7 −6 rgba(202,235,255,.36)`, dark line `0 10 9 −8 rgba(37,50,82,.24)` (owner, 26 Dec), screen behind `rgba(6,14,28,.54)` | subtle top brass rim `rgba(236,214,176,.24)` fading to slate, outside `0 −14 44 rgba(3,9,18,.52)`; matte neutral handle `rgba(182,196,210,.44)`; screen behind the same (owner, 30 Dec) |
+| Toast | `0 12 30 rgba(4,12,24,.45)`, top line `rgba(246,252,255,.22)` | ink fill `#1b2d42`, quiet frame `rgba(218,229,240,.16)` (owner, 30 Dec) |
+| Active tab | glow 12 px `rgba(176,220,252,.55)` | 2 px flat warm brass bar `#e8c68d` (r 2), no shadow and no text glow (owner, 30 Dec) |
 | Text over the picture | Today header `0 2 10 rgba(20,36,60,.36)`, the years of Projects also `0 1 3 rgba(20,36,60,.50)` (owner, 26 Dec), list `0 1 4 rgba(18,34,56,.34)`; titles of Projects and Spheres `0 2 12 rgba(24,40,66,.26)` | titles of Projects and Spheres `0 1 8 rgba(8,18,34,.45)` |
 
-**Reduce Transparency:** light, Cloud Shadow, blur, sheen, pearl edge and bent edge go; the tiles of Menu are plain dark cards; the Frosted panel is solid `#385174`, cards on Projects `#425e84`, "+" `#eaf4fc`. **Reduce Motion:** light, glass and grain stay, Cloud Shadow stops.
+**Reduce Transparency:** light, Cloud Shadow, blur, sheen, pearl edge and bent edge go; the tiles of Menu are plain dark cards; the Frosted panel is solid `#385174`, cards on Projects `#425e84`, "+" `#eaf4fc`. Opaque Celestial Atlas keeps its normal surfaces (owner, 30 Dec). **Reduce Motion:** light, glass and grain stay, Cloud Shadow stops.
 
-Instruments of the summaries are described with their screens: bar of light and dial on [Today](#today), halo and sextant on [Projects](#projects), [Compact Stars](#compact-stars) and star chart on [Spheres](#spheres).
+Instruments of the summaries are described with their screens: bar of light and dial on [Today](#today), halo and sextant on [Projects](#projects), [Compact Stars](#compact-stars) on [Spheres](#spheres).
 
 ## Other phone sizes
 
@@ -373,6 +384,97 @@ Instruments of the summaries are described with their screens: bar of light and 
 - The photo of the day has its own sizes, see [Today](#today).
 - On a low screen the panel starts higher. Today, below 712 px: F 166, A 188, bottom bar 54. Below 640 px: Projects 92, Spheres 76, bottom bar 52.
 
+## Large screens
+
+An iPad and a desktop browser, Frosted Light only; Celestial Atlas has no drawing yet. Behavior and the open questions: [design-spec.md §2.4](design-spec.md#24-large-screens-planned).
+
+Approved by the owner on 30 December 2026. Not drawn yet: Calendar and the page of a habit, whose frames do not fit the surface by themselves.
+
+Everything this section does not name keeps its size, type, color and material from the phone: rows, habits, buttons, the project head, tabs, sheets, menus, the toast.
+
+### Window and layout
+
+| Window | Layout |
+| --- | --- |
+| narrower than 744, or lower than 600 (a phone on its side) | the phone column of 440 (owner, 30 Dec) |
+| from 744, portrait, or narrower than 1024 | one surface, the shelf under it |
+| from 1024, landscape | the list on the left, the surface on the right |
+| lower than 712 | the same layout with lower parts, see the last column below |
+
+An iPad window of any size follows the same rows: half of a landscape iPad (590) is the phone column.
+
+### Geometry
+
+Four parts of the shell stand still on every route; only the content of the surface changes (owner, 24 Dec).
+
+| Part | Landscape | Portrait | Window lower than 712 |
+| --- | --- | --- | --- |
+| Side margin | 20 | 20 | 20 |
+| Gap between parts | 12 | 12 | 12 |
+| List and surface begin | 100 | 100 | 88 |
+| List | 30 % of the width without margins and gap (owner, 30 Dec: about 30 / 70) | shelf, 72 tall | as landscape |
+| Surface | the rest | full width without margins | as landscape |
+| Water | 20 % of the height, 148 to 184 (owner, 30 Dec: about 20 %) | the same | 112 |
+| Bottom bar | 64, full width | 64 | 54 on every route |
+
+Checked frames, left–right × top–bottom:
+
+| Window | List | Surface | Water | Bottom bar |
+| --- | --- | --- | --- | --- |
+| 1180 × 820 | 20–358 × 100–592 | 370–1160 × 100–592 | 592–756 | 756–820 |
+| 820 × 1180 | 20–800 × 860–932 | 20–800 × 100–848 | 932–1116 | 1116–1180 |
+| 1440 × 900 | 20–436 × 100–656 | 448–1420 × 100–656 | 656–836 | 836–900 |
+| 1133 × 660 | 20–344 × 88–494 | 356–1113 × 88–494 | 494–606 | 606–660 |
+
+The safe areas of the device are added at the top and at the bottom.
+
+### Header
+
+- **Today:** title at y 14, date with its chevron at y 60, both 24 from the left edge, over the list. The day strip is 440 wide at the right edge, y 20 (12 in a low window), with a soft dark veil behind it.
+- **Projects, Spheres, Menu:** the title in the same place, the controls at the right margin.
+- **Project and other screens with Back:** Back and the actions stand 8 above the surface, at its edges. On All habits Back, the title, the grouping and `+` share that line.
+
+### List and shelf
+
+- Rows look like the rows of Projects: icon 40, title, one quiet line. Padding 10 / 12, radius 18. The chosen row is a card; the others have no fill.
+- **Today** comes first: `4 left · Water seedlings`, the number of open tasks of today and the next one (owner, 30 Dec). With none left: `All done`.
+- **Projects** follow in the order of the Projects screen: in focus, then in progress. Line: `Next · Water seedlings`, or `Choose the next step`. Finished and frozen projects are not in the list; when one is open, no row is chosen.
+- A long name ends with an ellipsis. The list scrolls inside itself and dissolves over the last 32.
+- **Shelf:** the same rows as cards 212 wide, scrolled sideways, dissolving at the right.
+
+### Surface
+
+- **Panel:** the glass of the phone with all four corners rounded. It ends at the water, not under the bottom bar.
+- **Veil at the right edge:** from 55 % of the width `rgba(27,48,74,0)` to `.42`, so that times and dates stay readable over the sun.
+- **Today:** one button with the icon and the name of the mode and a chevron 12; it opens the shared menu with the five modes and a check at the current one (owner, 30 Dec). Filter stays at the right.
+- **Current part of the day:** its heading takes the full ink and a dot of 4, the dot of the day strip (owner, 30 Dec: softly).
+- **Handle of the summary:** Today has none, because the summary already lies on the water (owner, 30 Dec). Projects and Spheres keep theirs.
+- **Project:** vision on the left and the pinned note on the right in two equal columns with a gap of 20, so that `Next step` is in view without scrolling. Without a pinned note the vision takes the full width. The rest keeps the order of the phone (owner, 30 Dec).
+- **Task of a project:** at its right end a calendar 16 with the day (`Today`, `Sat, 2 Jan`, `No date`), then `→ Today` in the accent color, 16 apart, both 44 tall. `→ Today` is absent on a task of today (owner, 30 Dec). The day opens the month picker.
+- **Toast:** `Added to Today` or `Moved to Sat, 2 Jan`, with `Undo`.
+- **Menu:** its tiles stand on the same surface; padding 20.
+
+### Water
+
+- No panel (owner, 30 Dec). Three columns: photo with mood, energy and facts; the total with its bar of light; the spheres. Shares 1.2 / .8 / 1.4, gap 32.
+- Contents, labels and taps are those of the [summary of Today](#today). All spheres of a full day scroll inside the column; the water does not grow.
+- **Veil:** from `rgba(38,60,90,.3)` at the left to `rgba(34,54,82,.72)` at the right, dissolving over the upper third.
+- It shows today on every route, and the shown day on Today.
+
+### Landscape
+
+- One lake for every route. The picture of Today keeps the scale of the phone, stands at the right edge, and its sky continues to the left. Artwork width: 390 / 1280 of the window, at least 640.
+- Waterline at 58 % of the height. The trees of the shore keep their size and repeat to the left. Aurora, plants and lights stay with the right part.
+
+### Bottom bar
+
+Full width; the four sections and `+` stand in the middle within 440.
+
+### Motion
+
+- Choosing a row replaces the content of the surface; the list, the water and the landscape do not move.
+- **Reduce Motion:** the content changes without a transition.
+
 ## Complete screens
 
 Screens measured element by element. A section is complete when it answers all of these for both themes: geometry, type, labels, colors, materials (light, grain, edges, shadows), every state including the empty one, taps, motion, Reduce Motion, narrow and wide phones. A new screen gets its section here before it is built.
@@ -381,13 +483,14 @@ Screens measured element by element. A section is complete when it answers all o
 
 One day: what is planned, what is done, and a summary behind the list. The header, the day strip, Timeline and the summary come from the theme mockups. The other four groupings come from the layouts; the theme mockups do not draw them, so their look was drawn anew and accepted (owner, 24 Dec).
 
-**Structure, top to bottom:** title, date · day strip · panel with the handle, the grouping row and the list · bottom bar. When the panel is pulled down, the day summary appears between the strip and the panel.
+**Structure, top to bottom:** title, date, Settings gear · day strip · panel with the handle, the grouping row and the list · bottom bar. When the panel is pulled down, the day summary appears between the strip and the panel.
 
 **Header and day strip**
 
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
 | Date line | y 64, 13.5/18, chevron after it | y 69, 13/18 |
+| Settings button | circle 44 × 44, x 332, y 11; gear 21; the same button as in [Menu](#menu) (owner, 30 Dec) | same place and look as Menu |
 | Day strip, closed | y 122, x 16, width 359; weekday 12/16 | y 160 |
 | Day strip, summary open | does not move | rises to y 122 |
 | Week | Monday to Sunday, always one whole week; the selected day does not move to the centre (owner, 24 Dec) | same |
@@ -421,7 +524,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Node, small node | 7 × 7 `#eef6fc`, 4 × 4 `#95afc4` | `#e5e8e7`, `#96aebb` |
 | `Now` | star 19 `#fff5e4`; text 15/20 w500 `#ffebd2`; line `rgba(255,232,202,.52)`, fades to the right | star 18 `#ffe9b5`; `#ffe4ac`; line `#ffdfa987` |
 | Time | 13/20 at x 55, `#dbe8f5` | same, `#dbe3e9` |
-| Note | 18.5/25 w400 ls −0.15, `#ffffff` | Georgia 19/25.5, `#f7f0e5` |
+| Note | 18.5/25 w400 ls −0.15, `#ffffff` | Literata 19/25.5, `#f5ede0` |
 | Task | 40 tall; checkbox 19 at x 55, text 16/21 at x 84 | same |
 | Task with a time | the time at x 55 as in `Time`, then the checkbox, 10 after it, and the text, 10 after the checkbox; a small node on the thread (owner, 25 Dec) | same |
 | Completed line | 34 tall, 15/20, `#cde0f0`; time `#cfe0ef`; `✓` 13 `#bdd4e8` | `#b0bec9`, `#b8c5cf`, `#a6bbc9` |
@@ -476,7 +579,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 
 | State | Look |
 | --- | --- |
-| Done | checkbox filled with the progress color, inner ring 4 px (F `#324c6e`, A `#23374b`); only the title is struck through; text F `#c4d8ea`, A `#b5c3cf`; no timer button, spent time stays |
+| Done | checkbox filled with the progress color, inner ring 4 px (F `#324c6e`; in A hollow tinted patinated sage ring `rgba(142,199,184,.15)` fill, `rgba(142,199,184,.68)` border, `#9ed6c7` checkmark, and flat open ring `rgba(182,196,210,.48)`; owner, 30 Dec); only the title is struck through; text F `#c4d8ea`, A `#8395a8`; no timer button, spent time stays |
 | Moved from another day | no mark and no count |
 | Long title | two lines, the row grows |
 | Habit goal reached | count: stepper body in the habit color at 17 %, value in the habit color, icon filled. Time: value in the habit color |
@@ -489,18 +592,18 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Lies on | the landscape; shade on the left `rgba(28,46,72,.54)`, `.38` at 48 %, `.14` at 68 %, gone at 82 %. Continue the shade outside the upper corners without a step at the height of the handle, including at zero tracked time | paper `#21384b`, `#172b3c` at 57 %, `#112332`; top line `#e1be795e` |
-| Caption `Day summary` | x 22, y 200, 10.5 w500 ls 1.8 caps, `#e0f0ff` | y 199, 11 ls 2 caps, `#e3cda9` |
+| Lies on | the landscape; shade on the left `rgba(28,46,72,.54)`, `.38` at 48 %, `.14` at 68 %, gone at 82 %. Continue the shade outside the upper corners without a step at the height of the handle, including at zero tracked time | paper `#162639`, `#111f30` at 58 %, `#0d1927`; top line `rgba(236,214,176,.22)` |
+| Caption `Day summary` | x 22, y 200, 10.5 w500 ls 1.8 caps, `#e0f0ff` | y 199, 11 ls 2 caps, `#b6c4d2` |
 | Photo of the day | x 22, y 222, r 14, 12 to the text; 88 × 88 (owner, 24 and 25 Dec); drawn 64 | y 235, r 10; 88 × 88 (owner, 24 and 25 Dec); drawn 66 |
-| Mood | x 122, 22/24 ls −0.2 | Georgia 22 |
-| Energy `7 / 10` | 13.5/18 `#dceaf7` | 14/19 `#d4dce0` |
+| Mood | x 122, 22/24 ls −0.2 | Literata 22 |
+| Energy `7 / 10` | 13.5/18 `#dceaf7` | 14/19 `#b6c4d2` |
 | Facts `4 tasks · 2 habits` (owner, 23 Dec) | third line, 3 below the energy, 13/18, caption color (owner, 24 Dec) | same |
 | Waterline | y 329, between the photo and the total | — |
 | Total | y 332, 24 w300 ls −0.4; `tracked` 13 `#cce0f2` beside it | in the dial |
 | Time by sphere | bar of light, y 366, 230 × 4 | dial 134 × 134, x 239, y 201 |
-| Sphere rows | from y 378, 28 tall, x 22–252; dot 7, 8 to the name 14 `#eef5fc`, value 13.5 `#dce8f4` | from y 342, 31 tall, full width; star 11, 8 to the name 15, value 15 `#eef2f5` |
-| Rule between rows | `rgba(232,246,255,.24)`, `.06` at 82 %, then gone | `#ecd7b432` |
-| `N more spheres ⌄` | 13.5 `#d4e3f2`, dots 5.5, gap 3; sum 13 `#c6d8e8` | 14 `#dfd0b4`, stars 7, gap 3; sum `#cfd8e0` |
+| Sphere rows | from y 378, 28 tall, x 22–252; dot 7, 8 to the name 14 `#eef5fc`, value 13.5 `#dce8f4` | from y 342, 31 tall, full width; dot 7, 8 to the name 15, value 15 `#f5ede0` (owner, 30 Dec) |
+| Rule between rows | `rgba(232,246,255,.24)`, `.06` at 82 %, then gone | 1 px quiet slate hairline `rgba(218,229,240,.10)` |
+| `N more spheres ⌄` | 13.5 `#d4e3f2`, dots 5.5, gap 3; sum 13 `#c6d8e8` | 14 `#b6c4d2`, dots 5.5, gap 3; sum `#b6c4d2` |
 | Stage reached that day | one more row: `Sleeves finished` and the project on the right (owner, 24 Dec) | same |
 
 - Up to three spheres are listed. From four: the two largest and `N more spheres`; a tap unfolds all of them and shows `Show fewer ⌃`.
@@ -511,34 +614,34 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Photo slot | dashed 1 px `rgba(232,246,255,.58)`, fill `rgba(42,64,94,.46)`; `+` 18 w300 and `Photo` 12 `#eaf4fd` | `#e6c99875`, `#10203066`; `+` 17 `#f0d8ab`, `Photo` 12 `#e0cea9` |
-| `No mood yet` | 18.5 `#dceaf7` | Georgia 19 `#ccd8e2` |
-| `Energy —` | `#bdd2e6` | `#a8bac8` |
-| `0 min tracked` | `#dceaf7`; the bar is one line `rgba(206,225,244,.22)` | `#dce4ec`; the dial is one ring `#c1b58a2c`, 3.5 wide, star `#cbb99488` |
+| Photo slot | dashed 1 px `rgba(232,246,255,.58)`, fill `rgba(42,64,94,.46)`; `+` 18 w300 and `Photo` 12 `#eaf4fd` | dashed `rgba(218,229,240,.24)`, `rgba(13,25,39,.65)`; `+` 17 `#e8c68d`, `Photo` 12 `#b6c4d2` |
+| `No mood yet` | 18.5 `#dceaf7` | Literata 19 `#b6c4d2` |
+| `Energy —` | `#bdd2e6` | `#8395a8` |
+| `0 min tracked` | `#dceaf7`; the bar is one line `rgba(206,225,244,.22)` | `#b6c4d2`; the dial is one ring `rgba(218,229,240,.14)`, 3.5 wide |
 | Facts, spheres, stage | absent | absent |
 
 **Colors.** Everything not listed follows [Colors](#colors).
 
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Title | `#ffffff` | `#faecd6` |
-| Date, its chevron | `#e4f0fb`, `#d0e8fc` | `#f7f0e5`, `#ebd1a6` |
-| Days | `#edf4fb` | `#f3f0e9` |
-| Selected day | ring of light | fill `#e4c290`, number `#172237` |
-| Plan dot | `#e4f4ff` | `#ffdfab` |
-| Handle caption | `#e3eef8` | `#ebdec3` |
-| Grouping icons, current | `#e2ebf6`, `#e6f4ff` | main text, `#ffedc9` |
-| Rule under the row | [Divider](#colors) | `#ffffff24` |
-| Checkbox | `#e4f1fa`, done `#9ceee2` | `#dfeaf1`, done `#ffdb99` |
+| Title | `#ffffff` | `#f5ede0` |
+| Date, its chevron | `#e4f0fb`, `#d0e8fc` | `#f5ede0`, `#b6c4d2` |
+| Days | `#edf4fb` | `#e8eef4` |
+| Selected day | ring of light | flat solid warm brass `#e8c68d`, number w600 `#101d2e`; unselected today 1.5 px ring `#e8c68d` (owner, 30 Dec) |
+| Plan dot | `#e4f4ff` | `rgba(232,198,141,.78)` |
+| Handle caption | `#e3eef8` | `#b6c4d2` |
+| Grouping icons, current | `#e2ebf6`, `#e6f4ff` | `#8395a8`; current label `#f5ede0` with `#e8c68d` icon (owner, 30 Dec) |
+| Rule under the row | [Divider](#colors) | [Divider](#colors) |
+| Checkbox | `#e4f1fa`, done `#9ceee2` | flat open ring `rgba(182,196,210,.48)`, done hollow sage ring `rgba(142,199,184,.15)` / `rgba(142,199,184,.68)` with `#9ed6c7` check (owner, 30 Dec) |
 
 **Instruments**
 
 | Instrument | Drawn as |
 | --- | --- |
 | Bar of light (F) | one piece per sphere, as long as its share of the total, gap 3, r 4, in the color of the sphere with a glow 6 of the same color |
-| Dial (A), field 180 drawn at 134 | disc r 85 `#15293b` with a `#071827` line, shadow `0 1 0.4 #010f1f`; rim r 86, 1 lower, `#afc7c34a`; brass ring r 82 `#c7ad7a70`; 90 ticks at r 75, 1 wide and 5 long, `#9ba8ac99`; inner ring r 56 `#c1b58a44` |
-| Dial, arcs | r 65, 4.5 wide, flat ends, from the top clockwise, the color of the sphere from light to dark; gap 2.8°, from four spheres 3.6°; shortest arc 2.5°. A point r 2.4 `#ffdb9e` marks the start |
-| Dial, centre | `✦` 18, total Baskerville 20.5 (18 from ten characters), `tracked` 15, all `#fae2b4` |
+| Dial (A), field 180 drawn at 134 | flat precision instrument without drop-shadow: matte face disc r 85 `#111f30`, crisp 1 px warm brass rim r 82 `rgba(232,198,141,.34)`, 90 fine ticks at r 75 `rgba(182,196,210,.32)`, inner ring r 56 `rgba(218,229,240,.14)` (owner, 30 Dec) |
+| Dial, arcs | r 65, 4.5 wide, flat ends, from the top clockwise, matte flat color of each sphere; gap 2.8°, from four spheres 3.6°; shortest arc 2.5°. A point r 2.4 `#e8c68d` marks the start |
+| Dial, centre | total Literata 21 (18 from ten characters), `tracked` 14, `#f5ede0` / `#8395a8`; no decorative `✦` glyph (owner, 30 Dec) |
 
 The summary has no frame, no card and no blur of its own. Light, grain, glass, paper and shadows are in [Materials](#materials).
 
@@ -550,7 +653,7 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 | Date | the month [calendar](#calendar) |
 | `From Inbox ›` | the [Inbox](#inbox) sheet |
 | Day of the strip | that day; a swipe moves by a whole week |
-| Photo or `+ Photo` | the sheet of the [photo of the day](#photo-of-the-day); a photo is replaced and removed only here |
+| Photo or `+ Photo` | the [photo of the day](#photo-of-the-day) in the middle of the screen, or the sheet that asks for one |
 | Mood and energy | the sheet of the day state |
 | Grouping icon | switches at once, the list keeps its place in each grouping |
 | Checkbox | done, the row stays where it is |
@@ -590,7 +693,7 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Years | words at y 60, 24 tall, 15, gap 16; `rgba(244,250,255,.94)` (owner, 26 Dec); selected w500 `#ffffff` with a line 1.5 px | control at y 62, 170 × 32, r 10, fill `#142232d4`, frame `#e6cc9d42`; cells 24 tall, 13, padding 5 × 10, r 7, gap 2; selected fill `#263b50` |
+| Years | words at y 60, 24 tall, 15, gap 16; `rgba(244,250,255,.94)` (owner, 26 Dec); selected w500 `#ffffff` with a line 1.5 px | control at y 62, 170 × 32, r 10, fill `rgba(15,28,44,.86)`, frame `rgba(218,229,240,.14)`; cells 24 tall, 13, padding 5 × 10, r 7, gap 2; selected fill `#21354c` |
 
 **List**
 
@@ -600,7 +703,7 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | In focus | gallery at y 190; cards 328 × 174, gap 10, one card per swipe; the next one looks in from the right edge |
 | Cover of a focus card | 119 tall; body 55 (owner, 24 Dec) |
 | In progress | heading 16 below the gallery, cards 25 below the top of the heading; two columns, gap 10, card 170.5 × 160, cover 105 |
-| Card | r F 18 · A 10; body padding 8 / 10 / 9; title 15/19, F w500 ls −0.15 · A Georgia w400; caption 12/16, 3 below. Both are one line with an ellipsis |
+| Card | r F 18 · A 10; body padding 8 / 10 / 9; title 15/19, F w500 ls −0.15 · A Literata w400; caption 12/16, 3 below. Both are one line with an ellipsis |
 | Star | 22 × 22, 8 from the corner of the cover, `✦` 11, accent color on `rgba(16,30,52,.54)`; focus cards only |
 | Cover without a photo | a [plate](#plate-of-a-project-without-a-photo) |
 | `+ New project` | row 44 tall, 6 below the cards, 14, accent color; not on a past year. See [Boards of the years](#boards-of-the-years) |
@@ -642,14 +745,14 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | Heading `Where time goes` | absent | y 134, 10.5/15 w500 ls 1.8 caps |
 | `7 d`, `30 d` | words at y 130, 11.5, gap 12; selected w500 `#ffffff` with a line 1.5 px, other `rgba(222,238,252,.78)` | control 88 × 30, x 281, y 126, r 10; cells 24 tall, 12, r 8 |
 | Gauge | halo 102 × 102, x 255, y 156 | sextant 158 × 88, x 212, y 160 |
-| Toward goals | `6 h 40 min goals` 11/14, y 263; time w500 in the progress color | `6 h 40 min` Baskerville 23, y 161, accent; `Toward goals` 12 below it |
-| Routine | `4 h 15 min routine` 11/14, y 278; time w500 `#ffffff` | Baskerville 19, y 209, main text; `Routine` 12 |
-| Nearest deadline | y 142: label 11, name 15.5/19 w500 `#ffffff`, stage dots 5.5 gap 4, `12 d left · 31 Dec` 12 | row 67 tall, y 257: label 10/13 w500 ls 1.4 caps, name Georgia 16/19.5, dots; right `12 d left` 13 w500, `31 Dec` 11.5 |
+| Toward goals | `6 h 40 min goals` 11/14, y 263; time w500 in the progress color | `6 h 40 min` Literata 23, y 161, accent; `Toward goals` 12 below it |
+| Routine | `4 h 15 min routine` 11/14, y 278; time w500 `#ffffff` | Literata 19, y 209, main text; `Routine` 12 |
+| Nearest deadline | y 142: label 11, name 15.5/19 w500 `#ffffff`, stage dots 5.5 gap 4, `12 d left · 31 Dec` 12 | row 67 tall, y 257: label 10/13 w500 ls 1.4 caps, name Literata 16/19.5, dots; right `12 d left` 13 w500, `31 Dec` 11.5 |
 | Awaiting attention | y 211, 68 tall: label `Awaiting attention ›` 11, `2 projects` 15.5 w500, reasons `1 no next step · 1 quiet >14 d` 12 | row 67 tall, y 324, same texts in the type of the ledger, `›` 18 at the right |
-| Its state `on` | warm glow `rgba(255,208,171,.24)`, 280 × 88, centred at x 35 %, gone at 80 % | row 8 wider on the left, `rgba(240,169,132,.14)` fading to the right, line 2 px of the attention color on the left |
+| Its state `on` | warm glow `rgba(255,208,171,.24)`, 280 × 88, centred at x 35 %, gone at 80 % | row 8 wider on the left, `rgba(230,155,122,.14)` fading to the right, line 2 px of the attention color on the left |
 | Year line | y 310, 12/16: `2026 · 142 h · 4 active · 1 frozen · 2 done`, the year w500 `#ffffff` | y 398, same |
-| Beads | one per project, 6, gap 4: active `#9ceee2` glow 6, frozen `#9eb4cb`, done `#b8ecc8` | active `#f2cd8c`, frozen `#7e93a8`, done a star 8 `#f2cd8c` |
-| Stage dots | reached `#9ceee2` glow 6, ahead `rgba(220,236,252,.28)` | reached `#f2cd8c`, ahead the same as F |
+| Beads | one per project, 6, gap 4: active `#9ceee2` glow 6, frozen `#9eb4cb`, done `#b8ecc8` | active `#e8c68d`, frozen `#7e93a8`, done `#8ec7b8` (flat circles, owner 30 Dec) |
+| Stage dots | reached `#9ceee2` glow 6, ahead `rgba(220,236,252,.28)` | reached `#e8c68d`, ahead the same as F |
 
 **Summary of another year and empty parts**
 
@@ -669,10 +772,10 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | Halo, share of goals | from the top clockwise, 5.2 wide, round ends, `#e0fffb`, `#9ceee2` at 52 %, `#78d4da`, with a glow of blur 3.4; at its end a white spark of four rays, 6.5, with a point 2.6 |
 | Halo, routine | the rest of the circle, 2.1 wide, `rgba(234,246,255,.52)`, 3.5 free on both sides |
 | Halo, centre | `61%` 24 w300 ls −0.5, `on goals` 10.5 `#cfe4f7` |
-| Sextant (A), field 164 × 90 drawn at 158 × 88 | half circle around (82, 80): outer line r 70 `#e6cb99` at 22 %, inner r 53 at 20 %, scale r 62 at 28 %; 25 ticks, every sixth longer and brighter (62 %, 1 px; others 24 %, 0.65 px); shadow `0 1 0.5 #020c18` |
-| Sextant, share of goals | arc r 62 from the left, 4.5 wide, `#c69859`, `#ffe7b6` at 48 %, `#d5a664`; the rest is routine, 4.2 wide, `#7d95ab` at 58 % |
-| Sextant, pointer | dashed line 2 / 2 `#ffefc8` at 55 %, knob r 3.1 `#fff2d2` with a line `#162436`, axis r 2.2 |
-| Sextant, centre | `61%` Baskerville 21, `on goals` 10.5 `#9fb2c4` |
+| Sextant (A), field 164 × 90 drawn at 158 × 88 | flat precision half circle around (82, 80) without drop-shadow: 1 px outer rim r 70 `rgba(232,198,141,.38)`; inner r 53 at 22 %, base at 28 %; 25 ticks, every sixth longer in `#e8c68d` (1 px; others 24 %, 0.65 px) (owner, 30 Dec) |
+| Sextant, share of goals | flat warm brass arc r 62 from the left, 4.5 wide, `#e8c68d` (no metallic gradient or bevel highlights); the rest is routine, 4.2 wide, `rgba(182,196,210,.28)` (owner, 30 Dec) |
+| Sextant, pointer | dashed line 2 / 2 `rgba(232,198,141,.50)`, flat brass knob r 3.5 (`#e8c68d`, stroke 0.7 `#0f1c2c`), flat brass axis r 2.5 (owner, 30 Dec) |
+| Sextant, centre | `61%` Literata 21 `#f5ede0`, `on goals` 10.5 `#8395a8`, backed by 2 px `#0f1c2c` paint-order stroke (owner, 30 Dec) |
 
 **Taps and gestures**
 
@@ -698,7 +801,7 @@ Takes the place of the photo everywhere: on a card and at the head of the projec
 | Element | Geometry |
 | --- | --- |
 | Size, radius, frame | those of the photo it replaces |
-| Icon | the icon of the project, stroke 1.45, F `#ffffff` · A `#f2cd8c`, shadow `0 1 5 rgba(14,28,50,.5)`; on a card 24 at 10 / 10, at the head 30 at 14 / 14 |
+| Icon | the icon of the project, stroke 1.45, F `#ffffff` · A `#e8c68d`, shadow `0 1 5 rgba(14,28,50,.5)`; on a card 24 at 10 / 10, at the head 30 at 14 / 14 |
 | Darkening | at the head only: from 34 % of the height down to `rgba(16,30,52,.58)` |
 | Crop | drawn on a field 351 × 132; a card shows the right part of it |
 | Choice | one of the four of the theme, taken from the identity of the project: looks random, never changes, the same on every device |
@@ -721,19 +824,19 @@ Takes the place of the photo everywhere: on a card and at the head of the projec
 
 ### Spheres
 
-The Stars summary shows active days and an optional feeling for each sphere. The title and period stay above the list. The handle reveals [Compact Stars](#compact-stars) on the water in Frosted Light and a [full-screen star chart](#celestial-atlas-stars) in Celestial Atlas. Both use the shared [panel motion](#motion) and the [same activity and period rules](design-spec.md#stars-and-the-selected-period).
+The Stars summary shows active days and an optional feeling for each sphere. The title and period stay above the list. The handle reveals [Compact Stars](#compact-stars) in both themes. Both use the shared [panel motion](#motion) and the [same activity and period rules](design-spec.md#stars-and-the-selected-period).
 
 **Header and list**
 
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Period | right edge at x 370, y 20; range 13.5/18; arrows 24 × 24, sign 17, no frame | in a frame 138 × 28, y 18, r 10, fill `#142232d4`, line `#e6cc9d42`; arrows 20 × 20 |
+| Period | right edge at x 370, y 20; range 13.5/18; arrows 24 × 24, sign 17, no frame | in a frame 138 × 28, y 18, r 10, fill `rgba(15,28,44,.86)`, line `rgba(218,229,240,.14)`; arrows 20 × 20 |
 | Arrow that cannot be used | 34 % | same |
-| Activity hairline | Omit the strip, including in an empty period (owner, 27 Dec) | y 87, 3 tall, gap 2, no glow. Each sphere has a segment proportional to its active days. Track `rgba(220,236,252,.14)`, one line `rgba(220,236,252,.18)` without activity |
+| Activity hairline | Omit the strip, including in an empty period (owner, 27 Dec) | y 87, 3 tall, gap 2, no glow. Each sphere has a segment proportional to its active days. Track `rgba(218,229,240,.12)`, one line `rgba(218,229,240,.16)` without activity |
 | Line above the list | Rows directly below the handle (proposed) | y 148, 12, caption color. Sphere count on the left, `Personal context` on the right |
 | Row | 70 tall, padding 14 vertical. First row at y 146 closed or 378 open (proposed) | 70 tall, padding 14 vertical, first at y 174 |
-| Icon | circle 38: `rgba(238,248,255,.18)`, `.03` at 68 %, then gone; glyph 20, stroke 1.75, color of the sphere, glow 6 `rgba(200,236,255,.35)`. Frosted disc 40 with the selected-star pictogram is proposed for owner review | seal 40 × 40, r 10 10 10 3, `#162637`, frame `#e6cb9944`, pressed in `0 2 4 rgba(5,12,22,.45)`. Glyph 20, stroke 1.75, color of the sphere |
-| Name | x 72, 16.5/20 w400 ls −0.17 | x 74, Georgia 17/21 |
+| Icon | circle 38: `rgba(238,248,255,.18)`, `.03` at 68 %, then gone; glyph 20, stroke 1.75, color of the sphere, glow 6 `rgba(200,236,255,.35)`. Frosted disc 40 with the selected-star pictogram is proposed for owner review | flat matte tinted seal 40 × 40, uniform r 10 (`color-mix(in srgb, <color> 14%, #18293d)`), transparent border, no inset shadow. Glyph 20, stroke 1.75, softened `color-mix(in srgb, <color> 64%, var(--ink))` (owner, 30 Dec) |
+| Name | x 72, 16.5/20 w400 ls −0.17 | x 74, Literata 17/21 |
 | Context | 13/17.5, 3 below, one line with an ellipsis, secondary text | same |
 | `···` | 34 × 38, 18, x 336, caption color | same |
 | Rule between rows | from x 68 to the right edge, fades at both ends | full width |
@@ -743,7 +846,7 @@ The Stars summary shows active days and an optional feeling for each sphere. The
 
 | Place | Text |
 | --- | --- |
-| Handle | F `Light & balance`, A `✦ Stars & reflection`; open: `Back to spheres` |
+| Handle | F `Light & balance`, A `Stars & reflection` (no `✦`, owner 30 Dec); open: `Back to spheres` |
 | Period | `14–20 Dec` for a week; `December` for a month (owner, 24 Dec) |
 | Context of a row | the words of the owner, otherwise up to two active projects. With neither, centre the name vertically |
 | Month of another year | with its year, e.g. `December 2025` (owner, 24 Dec) |
@@ -751,7 +854,7 @@ The Stars summary shows active days and an optional feeling for each sphere. The
 
 #### Compact Stars
 
-**Frosted Light.** A compact summary leaves room for the list. A tap can give the entire summary area to the constellation. The panel has two stops, closed and open. The map has a distinct pearl edge, fine four-point stars, one persistent pictogram and tap ripples. The [interaction table](design-spec.md#compact-stars-in-frosted-light) defines what each tap does.
+A compact summary leaves room for the list. A tap can give the entire summary area to the constellation. The panel has two stops, closed and open. Frosted Light draws the map on the water, with a pearl edge, fine four-point stars, one persistent pictogram and tap ripples. Celestial Atlas uses the same structure, distances and taps, drawn on chart paper with brass lines, crisp stars and the diffuse golden feeling glow (owner, 30 Dec). The [interaction table](design-spec.md#compact-stars) defines what each tap does.
 
 **Review frame.** Coordinates use the [standard origin](#how-to-read-the-tables). In a 390 × 844 device frame with a 50 top status inset and a 28 bottom home-indicator inset (92 dock total), panel tops of 98 and 330 land at screen y 148 and 380, leaving 324 between the list start (y 378) and the dock (y 702). Status and home-indicator insets belong to the device.
 
@@ -804,76 +907,6 @@ One tap has one source. Replace the previous wave immediately. Both crests sit a
 
 At 390 px, use synthetic data. With one active day in seven, a star sits at r 27.43. With six it sits at r 49.57. With seven it sits exactly on the inner ring. Check both views at these distances and with all spheres quiet. At full activity the top and bottom icons must clear the labels. Compare the panel at both stops and halfway, with short and long lists. A quick second tap must leave one icon and two resting circles after the wave settles.
 
-#### Celestial Atlas Stars
-
-The open summary fills the space down to the handle above the bottom bar. The activity hairline stays visible.
-
-| Place | Text |
-| --- | --- |
-| Line above the list | `6 active spheres`, `Personal context` |
-| Legend | `Distance · active days`, `Warm glow · your feeling` |
-| Active days | `5 active days`, `1 active day`, `No days logged` |
-| Period without a note | `+ Add a note`; without active days `No records yet this week.`, `No records yet this month.` (owner, 24 Dec) |
-| Feeling, not rated | `How did it feel? ⌄` and `Optional · never carried forward`; unfolded `Optional · this week only` |
-| Feeling, rated | `Felt 9/10 ⌃` and `Tap 9 again to clear` |
-
-| Element | Celestial Atlas |
-| --- | --- |
-| Lies on | chart paper, padding 4 / 20 / 10 |
-| Map | x 20, y 102, 350 wide; as tall as the space left, at most 316 |
-| Legend | 11.5/15.5, left caption color, right the color of feeling. Share free space equally above and below. Position at y 445 with the scale, y 472 without |
-| Selected sphere | in a frame 1 px `#e6cb9938`, r 12, padding 14 / 15 / 13, fill `rgba(24,41,58,.92)` to `rgba(16,30,44,.94)`; y 495, y 550 |
-| Name, active days | Georgia 21/24 |
-| Days of the week | letter 11, bar 40 × 2.5 |
-| Note of the period | Georgia italic 14.5/20 |
-| Feeling | rule above; question 13/17.5 w500 in the color of feeling, hint 11.5 caption color on the right |
-| Scale | eleven stops 27 × 27, digit 12.5; chosen: filled with the color of feeling, digit w600 `#152438`, glow 14; chosen 0: ring 1.5 with a glow 8, no fill |
-| Ends of the scale | 10.5, caption color |
-
-**The map.** Field 350 × 292, centre (175, 146). Follow the [shared directions and active-day scale](design-spec.md#stars-and-the-selected-period). With six spheres the directions are 60° apart. From no active days to all eligible days the radius runs from 24 to 98. Names stand on r 124 in Georgia 12.5, secondary text. The selected name is w500, `#f2cd8c`.
-
-| Part | Drawing |
-| --- | --- |
-| Shape through the stars | straight lines 1.05 `rgba(242,205,140,.42)`, fill `.06` |
-| Around it | rings r 34, 66 (dashed 2 / 4) and 98, `#e6cb99` at 13, 13 and 24 %; 36 ticks on the outer ring; one ray per sphere at 14 % |
-| Star | crisp star of four rays, 6.8 `#dbe9f8`; selected 8.2; rated `#ffe4b0` |
-| Feeling | r 16 to 32, strength 42 to 95 %: `#f5cf8b` at 76 %, `#e8b86a` at 26 % at 52 %, gone |
-| Rated 0 | ring r 10.5, 1.5 px `#f2cd8c` on `#101b2b` |
-| Not rated | no glow |
-| Selected | ring r 15.5, 1.1 px `#faf0e0` at 85 % |
-
-**States**
-
-| State | Look |
-| --- | --- |
-| Quiet week | every star on r 24, the hairline is one line, the detail reads `No days logged` and `No records yet this week.` |
-| Sphere without a rating | the question is folded into one row; the map keeps the free space |
-| Sphere rated 0 | a ring, clearly different from a sphere that is not rated |
-| Month | letters give way to dates in the days of the selected sphere (the same marks in rows of seven; owner, 24 Dec) |
-| Current period | `›` cannot be used |
-| No spheres at all | [First run](#first-run) |
-
-**Taps and gestures**
-
-| Action | Result |
-| --- | --- |
-| Handle: pull or tap | the summary opens and closes |
-| `‹`, `›` | the previous or next period; a tap on the range switches week and month |
-| Row | the [sphere screen](#sphere-screen) |
-| `···` | the [menu of the sphere](#menu-of-a-sphere) |
-| `+ New sphere` | the [sphere form](#sphere-form) |
-| Star or its name | selects the sphere |
-| Question | unfolds the scale |
-| Number | saves at once; the same number again clears the rating |
-
-**Motion.** The panel follows [Motion](#motion).
-
-| Movement | Value |
-| --- | --- |
-| Hairline | 260 ms |
-| Stars | glide to a new place when the period changes, 320 ms, the easing of the panel (owner, 24 Dec) |
-| Reduce Motion | the panel, hairline and stars change at once |
-
 ### Menu of a sphere
 
 A floating card at the bottom, opened by `···` of a row in the list. The screen behind it is darkened. It is not the [small menu](#bottom-sheet-and-controls).
@@ -881,10 +914,10 @@ A floating card at the bottom, opened by `···` of a row in the list. The scre
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
 | Card | 366 × 246, x 12, 14 above the screen edge, over the bottom bar; r 20; padding 12 / 14 / 10 | same |
-| Fill, frame | opaque `#324a6d`, 1 px `rgba(240,249,255,.30)` | opaque `#18293b`, 1 px `#f0d6a255` |
+| Fill, frame | opaque `#324a6d`, 1 px `rgba(240,249,255,.30)` | opaque `#18293d`, 1 px `rgba(218,229,240,.16)` (owner, 30 Dec) |
 | Shadow | `0 18 42 rgba(0,0,0,.48)` | same |
 | Backdrop | `rgba(6,14,26,.54)` | same |
-| Head | 41 tall: name of the sphere 16/21.6 w500, `✕` 28 × 28 at x 331; rule 1 px `rgba(230,242,255,.14)`, 4 below it to the first row | name Georgia 16 w400 |
+| Head | 41 tall: name of the sphere 16/21.6 w500, `✕` 28 × 28 at x 331; rule 1 px `rgba(230,242,255,.14)`, 4 below it to the first row | name Literata 16 w400 |
 | Row | 42 tall, gap 2, text 15, padding 6, no icons | same |
 | `Remove sphere` | attention color of the theme (owner, 24 Dec; drawn as `#f4a498` in both) | same |
 
@@ -916,11 +949,11 @@ One sphere: what belongs to it, how it should feel, its projects, habits and act
 | --- | --- |
 | Header | as on the [project screen](#project-screen): 62 tall, `‹ Spheres` 14 at x 14, `···` in a 44 × 44 area at x 332; no star |
 | Panel padding | 18 / 20 / 40 |
-| Icon | 46 × 46, glyph 24; F the circle with a halo, A the seal of the list with r 11.5 and 3 at the lower left corner |
-| Name | x 80, y 80; 27/30, F Manrope w300 ls −0.4 · A Georgia w400; two lines, then an ellipsis (owner, 24 Dec) |
+| Icon | 46 × 46, glyph 24; F the circle with a halo, A the flat tinted matte seal with uniform r 11 |
+| Name | x 80, y 80; 27/30, F Manrope w300 ls −0.4 · A Literata w400; two lines, then an ellipsis (owner, 24 and 30 Dec) |
 | Context | 13/17.5, 4 below the name, secondary text; the same words as in the list. Without it the name stands in the middle of the icon |
-| Vision | 14 below; F Manrope 16/23, A Georgia italic 17/23; main text, two lines, then an ellipsis |
-| Tabs | 16 below, full width; the control of the project screen: `Projects`, `Habits`, `Activity` |
+| Vision | 14 below; F Manrope 16/23, A Literata italic 17/23 with 2 px left brass bar `#e8c68d` and 12 px left padding (owner, 30 Dec); main text, two lines, then an ellipsis |
+| Tabs | 16 below, full width; the control of the project screen: `Projects`, `Habits`, `Activity` (A: active tab `#21354c` with `#f5ede0` ink and subtle 1 px `rgba(232,198,141,.32)` rim; owner, 30 Dec) |
 
 **Projects**
 
@@ -985,7 +1018,7 @@ A day is active when a task of the sphere was completed, a habit of the sphere w
 | --- | --- |
 | Line of the period | 44 tall, 8 below the tabs; on the left `Week`, `Month`, `Year` in the form of the years; on the right two arrows 44 × 44 at x 294 and x 338, chevron 20 |
 | Name of the period | 13/17.5 w600, accent color, 2 below |
-| Number | 2 below it, 36 tall: F Manrope 32 w300, A Baskerville 33; then `of 6 days` 15 in secondary text |
+| Number | 2 below it, 36 tall: F Manrope 32 w300, A Literata 33; then `of 6 days` 15 in secondary text |
 | Week | 14 below: initials 11/15, circles 38 in seven equal columns, 8 between them; number of the day 13 |
 | Month | the calendar of the [habit page](#habit-page): initials, circles 30, week pitch 46, number 12 |
 | Year | twelve small months, four in a row, 77 wide, gap 14 across and 16 down; name 12/16 on the left, number of active days on the right; 5 below it seven columns of circles 8.9 with a gap 2.5, Monday first |
@@ -995,10 +1028,10 @@ A day is active when a task of the sphere was completed, a habit of the sphere w
 
 | State | Week and month | Year |
 | --- | --- | --- |
-| Active | full circle in the color of the sphere, number w600 F `#223854` · A `#162235` | full circle |
-| Not active | neutral circle of the habit page, F `rgba(232,246,255,.18)` · A `#24384c` | same |
-| Today | ring 2 px, 2 outside: F `#f7fbff` · A `#f2cd8c` | ring 1 px, 1 outside |
-| Future | 1 px line, F `rgba(232,246,255,.30)` · A `#e6cb9948`, number in caption color | line .75 px |
+| Active | full circle in the color of the sphere, number w600 F `#223854` · A `#111e2f`, flat (owner, 30 Dec) | full circle |
+| Not active | neutral circle of the habit page, F `rgba(232,246,255,.18)` · A `#1b2d42`, flat | same |
+| Today | ring 2 px, 2 outside: F `#f7fbff` · A `#e8c68d` | ring 1 px, 1 outside |
+| Future | 1 px line, F `rgba(232,246,255,.30)` · A `rgba(218,229,240,.22)`, number in caption color | line .75 px |
 
 **Labels**
 
@@ -1059,7 +1092,7 @@ The Spheres screen while there are no spheres: choosing the first ones. Nothing 
 
 | Element | Geometry |
 | --- | --- |
-| Heading | y 124, 25/30, F w300 · A Georgia |
+| Heading | y 124, 25/30, F w300 · A Literata |
 | Explanation | 14/20, secondary text, 6 below |
 | Area | chip 42 tall, 18 below, r F 14 · A 10, padding 12 / 14; icon 17 in the color of the sphere, gap 8, text 15; 8 between chips, they wrap |
 | Chosen area | fill of a chosen segment, ring 1 px of the progress color, text `#ffffff` |
@@ -1101,14 +1134,14 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 | Panel padding | 16 / 20 / 40 |
 | Cover | the photo, 351 × 132 at y 78, r F 18 · A 10, the lower 70 % darkened; inset 14, title 24/26 on the left, `12 d left · 31 Dec` 12 on the right, attention color (owner, 24 Dec) |
 | Without a photo | a [plate](#plate-of-a-project-without-a-photo) of the same size with the icon, same title and date (owner, 24 Dec) |
-| Title | F Manrope w300 · A Georgia w400; white; one line, then an ellipsis (owner, 24 Dec) |
+| Title | F Manrope w300 · A Literata w400; white; one line, then an ellipsis (owner, 24 and 30 Dec) |
 
 **Path of the stages**
 
 | Element | Geometry |
 | --- | --- |
 | Place | 14 below the head; equal columns over the full width |
-| Mark | circle 22; reached: filled with the progress color, dark tick 12; current: ring 1 px of the progress color with a point 9; ahead: line 1 px `rgba(220,236,252,.28)` |
+| Mark | circle 22; reached: F filled with progress color and glow 8, A flat warm brass `#e8c68d` (owner, 30 Dec), dark tick 12; current: ring 1 px of the progress color with a flat point 9; ahead: line 1 px `rgba(220,236,252,.28)` |
 | Line between marks | 1 px, 4 free on both sides; after a reached stage the progress color at 60 % |
 | Names | 12/16, 5 below the mark; the current one w500 in main text, others in secondary text |
 | More than five stages, or names that do not fit | marks only; under them the name of the current or the tapped stage and its place, `Sleeves · 3 of 8` |
@@ -1118,7 +1151,7 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Control | 12 below the path, 38 tall, padding 3, r 14, thumb r 12; text 13, chosen w500 `#ffffff` | 40 tall, r 10, thumb r 8 |
+| Control | 12 below the path, 38 tall, padding 3, r 14, thumb r 12; text 13, chosen w500 `#ffffff` | 40 tall, r 10, thumb r 8, chosen `#21354c` with `#f5ede0` text and subtle 1 px `rgba(232,198,141,.32)` rim (owner, 30 Dec) |
 | Labels | `Project`, `History`, `Links 2`; without links `Links` | same |
 | Action beside it | 12 to the right, 14, accent color, 44 tall touch area: `+ Note`, on `Links` `+ Link` | same |
 
@@ -1128,7 +1161,7 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 | --- | --- |
 | Section label | 11/16 w500 ls 1.6 caps, accent color; 16 above, 6 below |
 | Card | r F 18 · A 10; padding 12 × 14; list cards 0 × 14 |
-| Vision | plain text 15/21.5, no card |
+| Vision | plain text 15/21.5, no card; A: Literata italic with 2 px left brass bar `#e8c68d` and 12 px left padding (owner, 30 Dec) |
 | Pinned note | 14/20; photo below it 110 tall, 10 between; `Edit` on the left and `Open in history ›` on the right, 13, accent color, 10 above |
 | Next step, task | 44 tall, checkbox 21 with a line 1.4, gap 11, text 15; 1 px rule between tasks |
 | Habit | the same row with the check of the habit on the left and its seven days on the right |
@@ -1454,7 +1487,7 @@ Common parts of every screen. Fills are in [Colors](#colors), edges and shadows 
 | Radius | 26 | 16 |
 | Drag zone | 26 tall, handle 42 × 4, 11 from the top | same |
 | Body padding | 2 / 20 / 24 | same |
-| Title | 22 w300 | Georgia 22 |
+| Title | 22 w300 | Literata 22 |
 | Close button | 32 × 32 | same |
 
 Closes with the close button, a tap on the backdrop, a pull down or a flick. Unsaved text is kept until the sheet is opened again (owner, 24 Dec).
@@ -1465,7 +1498,7 @@ Closes with the close button, a tap on the backdrop, a pull down or a flick. Uns
 | --- | --- | --- |
 | Field | label 12, 6 below it the input: 44 tall, r 14, padding 10 × 13, text 16 | input r 10 |
 | Between fields | 14 | same |
-| Segmented control | 38 tall, padding 3, r 14, thumb r 12; text 13, padding 7 × 6, chosen w500 `#ffffff` | 40 tall, r 10, thumb r 8 |
+| Segmented control | 38 tall, padding 3, r 14, thumb r 12; text 13, padding 7 × 6, chosen w500 `#ffffff` | 40 tall, r 10, thumb r 8, chosen w500 `#ffe1a7` |
 | Chip | 31.5 tall pill, padding 7 × 12, text 13, dot 7, gap 6; between chips 8 | 33.5 tall |
 | Stepper | 40 tall pill, padding 4 × 6, gap 10; buttons 30 × 30, sign 17; value 14 w500, at least 34 wide | same, 1 px frame |
 | Primary, secondary button | 44 tall, r 14, 14.5 w500; two in a row share the width, gap 10 | r 10 |
@@ -1576,7 +1609,7 @@ Opened by a tap on the title of a task anywhere, by `Edit` in Inbox, and by `+ A
 | --- | --- |
 | Presets | rows 49 tall, 16: `No repeat`, `Every day`, `Every Saturday`, `Every month · day 19`, `Every year · 19 Dec`, `Custom ›`; they follow the date of the task. The chosen one is in the accent color with a check |
 | Custom, interval | `‹ Presets` 44 tall; `Every`, number field 75 × 44, unit field: `days`, `weeks`, `months`, `years` |
-| `Repeat on` | weeks only: seven buttons 47 × 40, gap 4, `Mo` to `Su`; at least one stays chosen. Months: `Day of month` with a number field |
+| `Repeat on` | weeks only: seven buttons 47 × 40, gap 4, `Mo` to `Su`; at least one stays chosen. Months: `Day of month` with a number field. A interval fields stay recessed ink; a chosen weekday is `#21354c` with a quiet brass frame `rgba(232,198,141,.55)` and text `#e8c68d`; upcoming dates stay plain text (owner, 30 Dec) |
 | `Ends` | segmented `Never`, `On date`, `After`; below it `Until` with a date field, or `After`, number field, `occurrences` |
 | `Upcoming dates` | at the bottom, above a rule: the next three dates in the accent color, 15. Otherwise one line: `One-time task`, `Check the interval and end date.`, `No dates before the end.`; with the last two `Apply` cannot be used |
 
@@ -1588,7 +1621,7 @@ Opened by a tap on the title of a task anywhere, by `Edit` in Inbox, and by `+ A
 | --- | --- |
 | Title | `Save changes` or `Move to Inbox`, as a sheet title |
 | What changes | 15/21: `Plan a family walk`; a moved day in the accent color `Sat 19 Dec → Sun 20 Dec`; for Inbox `Plan a family walk · Sat 19 Dec` |
-| Two choices | cards at least 80 tall, gap 9, padding 16: title 16.5, line 14 below it, chevron on the right |
+| Two choices | cards at least 80 tall, gap 9, padding 16: title 16.5, line 14 below it, chevron on the right; A ink cards with a thin frame and a simple chevron; a moved series date is golden text (owner, 29 Dec) |
 | `Only this time` | `Next walk · Sat 26 Dec`: this day becomes a task of its own, the series goes on |
 | `This and future` | `Next walk · Sun 27 Dec`; for Inbox `End the series. Keep one undated task.` |
 | `Back to task` | 44 tall, centred, accent color: returns to the sheet with the changes |
@@ -1601,13 +1634,13 @@ Opened by a tap on the title of a task anywhere, by `Edit` in Inbox, and by `+ A
 
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Title of the sheet | Manrope w300 | Georgia w400 |
+| Title of the sheet | Manrope w300 | Literata w400 |
 | Task title and note | Manrope, main and secondary text | same |
 | `All 7 ›`, repeat rule, `Apply` | accent | accent |
 | `Save` | primary button | primary button |
 | `Start`, `Stop`, two time fields | secondary button, field | same |
-| Running time | `#9ceee2` | `#f2cd8c` |
-| Chosen day of the calendar | milky white as a primary button, number `#223854` w600 | `#f2cd8c`, number `#162235` w600 |
+| Running time | `#9ceee2` | `#e8c68d` |
+| Chosen day of the calendar | milky white as a primary button, number `#223854` w600 | `#e8c68d`, number `#101d2e` w600 |
 | Rules between groups | fade at both ends | full width |
 
 **Motion**
@@ -1653,7 +1686,7 @@ A sheet over the current screen, opened with `From Inbox ›` at the end of the 
 - Empty: `No open tasks` 16 and below it `What you save with + lands here.` 13, in the middle of the list (second line: owner, 24 Dec).
 - The message in the footer stays until the next action (owner, 24 Dec).
 
-**Look.** Sheet, card and buttons as in [Materials](#materials): the open row is a card of the panel. Titles of tasks are main text, chevrons caption color, headings, `Today`, `Undo` and `View Today →` accent.
+**Look.** Sheet, card and buttons as in [Materials](#materials): the open row is a card of the panel. Titles of tasks are main text, chevrons caption color, headings, `Today`, `Undo` and `View Today →` accent. In Celestial Atlas the open row is flat matte `#18293d` with a quiet slate frame `rgba(218,229,240,.10)`; `+ Today` is warm brass (`#e8c68d` on `rgba(232,198,141,.12)`, frame `rgba(232,198,141,.36)`); `Today` stays plain text (owner, 30 Dec).
 
 **Motion.** A row opens and closes in 180 ms; a finished task leaves in 180 ms and the list closes up (owner, 24 Dec). With Reduce Motion both happen at once.
 
@@ -1689,7 +1722,7 @@ Opened with `+` of the bottom bar on every screen; closes back to the same scree
 - Closing without saving keeps the text until the next opening.
 - A tap on `+` inside a project does the same. A task for the project is added with its own `+ Add task`.
 
-**Look.** The main place has the fill of the primary button, the others are main text without a fill. The field is the common field; the switch as in [Controls](#bottom-sheet-and-controls).
+**Look.** The main place has the fill of the primary button, the others are main text without a fill. The field is the common field; the switch as in [Controls](#bottom-sheet-and-controls). In Celestial Atlas the field keeps a quiet frame `rgba(218,229,240,.14)`; the hint has a 2 px left brass bar `rgba(232,198,141,.55)`; the secondary places are warm brass `#e8c68d` (owner, 30 Dec).
 
 ### Floating timer
 
@@ -1719,9 +1752,9 @@ A panel over the list with the running timer, on every screen with the bottom ba
 
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Fill | `rgba(46,68,98,.97)` (owner, 24 Dec) | `#22364a` (owner, 24 Dec) |
-| Frame, shadow, top line | as a toast (owner, 24 Dec) | as a toast (owner, 24 Dec) |
-| Time, check | `#9ceee2` | `#f2cd8c` |
+| Fill | `rgba(46,68,98,.97)` (owner, 24 Dec) | flat matte `#1b2d42` inside a 1 px subtle brass frame `rgba(236,214,176,.24)` (owner, 30 Dec) |
+| Frame, shadow, top line | as a toast (owner, 24 Dec) | `0 8 22 rgba(3,9,18,.48)`; plain icon buttons without discs (owner, 30 Dec) |
+| Time, check | `#9ceee2` | `#e8c68d` |
 | Pause, stop, title | main text | main text |
 
 **Motion.** Appears and leaves as a toast: 260 ms and 200 ms (owner, 24 Dec). The time changes once a second without movement.
@@ -1740,8 +1773,9 @@ The whole-screen month calendar, opened from the date on Today. The theme mockup
 | Weekday initials | y 100 (proposed), 12/17.5, Monday first, above the columns |
 | Panel | top 128 (proposed; 82 before the switch: owner, 24 Dec), down to the edge of the screen; months start 20 below its top |
 | Month | name 19/21 at x 20, 8 to the first week, 22 after the last one |
-| Columns | seven equal, from x 8 to x 382, gap 4; gap of the weeks 5 |
-| Day | card 50 × 62, the whole of it is the touch area; radius F 10, A 6. In a month without any photo 50 × 42 |
+| New year | over January the number of the year, 32 in the display font and the main text color, at x 20, with a line 1 px from 12 after it to the edge of the panel; 36 above it and 40 to the name of the month (proposed) |
+| Columns | seven equal, from x 8 to x 382; gap 4 between the columns and between the weeks |
+| Day | square card 50 × 50 in every month, the whole of it is the touch area; radius F 10, A 6 (owner, 29 Dec 2026) |
 | Number | 11.5/14 w500 at 5 × 4 from the corner; on a plate 17 × 16, radius 5, 3 from the corner, 10 w600 |
 
 **States of a day**
@@ -1751,21 +1785,23 @@ The whole-screen month calendar, opened from the date on Today. The theme mockup
 | Usual | quiet card: F `rgba(238,248,255,.048)` with an edge .75 `rgba(246,252,255,.068)`, A `rgba(18,32,48,.54)` with an edge .75 `rgba(230,203,153,.13)`; number in the third text color, A in the number font |
 | Has a photo | the photo fills the card without a veil, with a thin rim: F .75 `rgba(255,255,255,.24)`, A 1 `rgba(230,203,153,.28)`; number white on a plate `rgba(11,20,34,.64)` |
 | Today | ring outside the card in the progress color, F 1.8, A 1.7; plate in the same color, number dark w700 |
-| Day of the preview | the card at 1.03 with a frame outside it: F 2 px `rgba(255,255,255,.94)`, A `#ffdf9f` 1.5 px after a dark ring 2 px; plate F `rgba(246,251,255,.94)`, A `#f2cd8c`, number dark w700 |
+| Day of the preview | the card at 1.03 with a frame outside it: F 2 px `rgba(255,255,255,.94)`, A `#e8c68d` 1.5 px after a dark ring 2 px; plate F `rgba(246,251,255,.94)`, A `#e8c68d`, number dark w700 |
 
 - Today that is also in the preview looks as the day of the preview.
 - The name of the current month is in the main text color (F w500), the other names in the accent color (F w300).
 
-**Preview of a day** (owner, 29 Dec 2026). A foot of the panel, a little darker, under a hairline that fades at its ends (F) or an even one (A). On it a card of the theme, 12 from the sides, 10 from the top, 14 from the bottom or the safe area when it is larger; radius F 16, A 10; padding 10.
+**Preview of a day** (owner, 29 Dec 2026). The foot of the panel from edge to edge, without a card of its own, a little darker, under a hairline that fades at its ends (F) or an even one (A). Padding 16, at the bottom 20 or the safe area when it is larger. The sizes are those of the larger preview the owner drew on a screenshot; the exact numbers are (proposed).
 
 | Element | Geometry and text |
 | --- | --- |
-| Photo | 118 × 118, radius F 12, A 7. Without a photo the dashed slot `+ Photo` of the same size and in the colors of the slot in the day summary, so the preview never changes its height |
-| Date | `20 Dec · Sun`, 16.5 in the display font |
-| State | `Calm · 8 / 10`, 12, second text color; `No mood yet` |
-| Note | the first note of the day, 12, main text, up to two lines; none without a note |
-| Facts | 11, third text color: a past day `3 tasks · 4 habits`, today `1 of 3 done · 2 habits`, later days `3 tasks` or `Nothing planned` |
-| Buttons | at the foot, in the same place for every day: `Open day ›` 12.5 w600 in the accent color on the left, two round arrows 26 on the right, 44 high to the finger |
+| Photo | 160 × 160, on narrow phones 40 % of the width, radius F 12, A 7; 16 to the text. Without a photo the dashed slot `+ Photo` of the same size and in the colors of the slot in the day summary, so the preview never changes its height |
+| Date | `20 Dec · Sun`, 19 in the display font |
+| State | `Calm · 8 / 10`, 14, second text color; `No mood yet` |
+| Note | the first note of the day, 14, main text, up to three lines, on phones up to 375 px wide two; none without a note |
+| Facts | 12, third text color: a past day `3 tasks · 4 habits`, today `1 of 3 done · 2 habits`, later days `3 tasks` or `Nothing planned` |
+| Buttons | at the foot, in the same place for every day: `Open day ›` 14 w600 in the accent color on the left, two round arrows 32 on the right, 44 high to the finger |
+
+On phones up to 345 px wide the texts of 14 are 12.
 
 **Taps and behavior**
 
@@ -1774,14 +1810,14 @@ The whole-screen month calendar, opened from the date on Today. The theme mockup
 | Day | the preview shows it; the calendar stays |
 | The day of the preview again, `Open day` | the calendar closes, Today shows that day |
 | Arrows | the previous and the next day with a photo; past the last one they start over. The months scroll when the card of that day is out of view |
-| Photo in the preview | opens large over the screen |
+| Photo in the preview | the [photo of the day](#photo-of-the-day) in the middle of the screen |
 | `+ Photo` | the sheet [Photo of the day](#photo-of-the-day) for that day |
 | `Today` | selects today and scrolls to it; the calendar stays open |
 | `Close` | closes, the day does not change |
 
 - Opens with the month of the selected day at the top.
 - Opens in the view used last, in `Month` after a reload (proposed).
-- The months run from the first month with a record to 12 months ahead of today (owner, 24 Dec).
+- The months run both ways from today, past the first record and past the next year (owner, 29 Dec 2026): whole years, two before and two after the present one, more when a record is older (proposed).
 
 **Week** (all values proposed; the content is that of `docs/design-spec.md` 3.3). In the place of the initials stands the week with two arrows, under it seven cards one under another.
 
@@ -1803,7 +1839,7 @@ The whole-screen month calendar, opened from the date on Today. The theme mockup
 
 **Motion.** Today moves to the right and the calendar comes in from the left, 320 ms, `cubic-bezier(.22, 1, .36, 1)`; closing runs back (owner, 24 Dec). A pressed day shrinks to .95 in 140 ms, the photo of the preview to .96. With Reduce Motion the screens change at once.
 
-**Phones.** Text, the height of the cards and the preview keep their size, the cards get narrower: 40 at 320, 46 at 360, 52 at 402. On a screen too short for the whole month the calendar opens lower, with the week of the day in view.
+**Phones.** Text and the preview keep their size, the cards stay square: 40 at 320, 46 at 360, 52 at 402. On a screen too short for the whole month the calendar opens lower, with the week of the day in view.
 
 ### Notes
 
@@ -1829,7 +1865,7 @@ All day notes in one list, opened from Menu. Reading and editing only: a new not
 | No notes at all | `No notes yet` 16 and below it `Save one with +, or on Today.` 13 in the middle of the panel (owner, 24 Dec) |
 
 - A note is shown in full with its line breaks. A tap opens the [note editor](#note-editor); after it the list stays at the same place.
-- Names of days are in the accent color, dates and times in secondary text, notes in main text. Background, panel and fades are those of the [calendar](#calendar) (owner, 24 Dec).
+- Names of days are in the accent color, dates and times in secondary text, notes in main text. Background, panel and fades are those of the [calendar](#calendar) (owner, 24 Dec). Headings stay clean without decorative `✦` glyphs (owner, 30 Dec).
 - On narrow phones only the text column gets narrower.
 
 ### Idea catcher
@@ -1874,7 +1910,7 @@ Everything that is not a task yet: an idea is written down in a second and waits
 - Toasts: `Idea updated`, `Idea deleted` with `Undo`, then `Restored` (proposed). A pull down keeps the changes as a draft, as in the task sheet.
 - The sheet opens without the keyboard.
 
-**Look.** Names of months are in the accent color, years and days in secondary text, ideas in main text. Background, panel and fades are those of the [notes](#notes), the sheet that of the note editor.
+**Look.** Names of months are in the accent color, years and days in secondary text, ideas in main text. Background, panel and fades are those of the [notes](#notes), the sheet that of the note editor. In Celestial Atlas month headings and `Remember this?` stay clean without decorative `✦` glyphs; `Remember this?` sits on a flat matte `#18293d` card with a quiet slate frame (owner, 30 Dec).
 
 **Motion.** `Grown` opens and closes in 180 ms; with Reduce Motion at once.
 
@@ -1886,7 +1922,7 @@ Fast checklist for buying now and slow wants for later (owner, 2 Dec, 16 Dec, 29
 
 - **`Buy now`:** inline quick-add field with `+` button; compact action bar (`Paste list`, `+ Item with details`); unchecked items grouped by free-form store section (`General` when mixed with named sections, no heading when all ungrouped), each row with the circular checkbox of [Today](#today); checked items move under dimmed `Bought · N` at the bottom with `Clear bought` and `Undo` (owner, 29 Dec).
 - **`Paste list` sheet:** Markdown textarea where `#`/`##`/`###`, `**Heading**`, and `Heading:` lines become store sections and bullet, numbered, or checkbox lines become `Buy now` items in one step, with a live item and section count preview.
-- **`Wishlist`:** horizontal category filter chips (`All`, `Home`, `Stationery`, `Clothes`, `Craft`, `Books`, `Courses`, `Joy`), `+ Wish`, items grouped by category showing optional small thumbnail (tapping opens the photo full-screen), link host, and note, clickable link icon, and one-tap `→ Buy now` with `Undo`.
+- **`Wishlist`:** horizontal category filter chips (`All`, `Home`, `Stationery`, `Clothes`, `Craft`, `Books`, `Courses`, `Joy`), `+ Wish`, items grouped by category showing optional small thumbnail (tapping opens the photo full-screen), link host, and note, clickable link icon, and one-tap `→ Buy now` with `Undo`. In Celestial Atlas a category heading carries a quiet 1 px slate hairline `rgba(218,229,240,.12)`; `Bought` is a muted list in `#8395a8`; `→ Buy now` is a text button without a fill (owner, 30 Dec).
 - **Item sheet:** `Cancel`, title (`New item` / `New wish` / `Edit item`), `Save`; fields for name, list switch (`Buy now | Wishlist`), free-form section with chips of existing sections (for `Buy now`) or category chips (for `Wishlist`), optional small photo (`Choose photo`, `Replace`, `Remove`), link (with `Open <host> ↗`), and note; edit mode includes `→ Buy now` (on `Wishlist`) and `Delete item` with `Undo`.
 
 ### Subscriptions
@@ -1895,7 +1931,7 @@ Compact recurring service and trial monitor (owner, 29 Dec 2026). Opened from Me
 
 **Structure, top to bottom (proposed):** Back, title `Subscriptions`, and Search in one line · panel: top `Monthly average` summary card showing normalized active spend separately per currency without exchange rates (e.g. `€20 · $20`) and counts (`N active · M trial · K paused`) · `Upcoming` heading with `+ Subscription` beside it · rows sorted by nearest renewal date · folded `Paused · N` section at the bottom · bottom bar with `Menu` active.
 
-- **Row:** service name with distinct `Trial` pill badge for active trials; countdown (`Renews today`, `Ends in 2 days`, or date), exact date when relative, and payment method / note snippet underneath; price and cycle (`/ mo`, `/ yr`, `/ wk`) aligned right in tabular numerals.
+- **Row:** service name with distinct `Trial` pill badge for active trials; countdown (`Renews today`, `Ends in 2 days`, or date), exact date when relative, and payment method / note snippet underneath; price and cycle (`/ mo`, `/ yr`, `/ wk`) aligned right in tabular numerals. In Celestial Atlas the monthly summary sits on a flat matte `#18293d` card with a subtle top brass highlight; `Trial` is an outline `rgba(232,198,141,.42)` with text `#e8c68d`; an upcoming renewal is `#e8c68d` with a subtle underline (owner, 30 Dec).
 - **Edit sheet:** `Cancel`, `New subscription` / `Edit subscription`, `Save`; fields for service name, price, currency (with quick chips `EUR`, `USD`, `GBP`, `RUB`), billing cycle (`Monthly | Yearly | Weekly`), next renewal date, status (`Active | Trial | Paused`), Today reminder lead days (default `3`, quick chips `Off`, `1d`, `3d`, `7d`, `14d` plus numeric input `0–30`), optional payment method, manage link (with `Open <host> ↗`), and note. Edit mode includes `Mark renewed` (advances renewal by one cycle and promotes `Trial` to `Active`, with `Undo`) and `Delete subscription` with `Undo`.
 - **On Today:** when any active or trial subscription with `remindDays > 0` falls within its reminder window (or is overdue on today), a quiet `Renewals` block appears above the day's tasks (`All` filter, non-Timeline); tapping a row opens the subscription sheet over Today.
 
@@ -1908,10 +1944,10 @@ One field over tasks, habits, projects, ideas, shopping items, subscriptions and
 | Element | Geometry |
 | --- | --- |
 | Back | as in [Notes](#notes) |
-| Field | from x 70 to x 370, 44 tall, text 16, frame of a field that takes the caret by itself; `✕` 16 in 44 × 44 at its right edge while there is text |
+| Field | from x 70 to x 370, 44 tall, text 16, frame of a field that takes the caret by itself; `✕` 16 in 44 × 44 at its right edge while there is text; A quiet recessed field with brass focus ring (owner, 30 Dec) |
 | Panel | top 68; the results start 22 below it |
 | Section | name 19/24 in the accent color, 24 between sections |
-| Result | name 16/23; under it the part of the text with the match and the caption, 13/20 in secondary text; at most two lines each; 12 above and below, rule 1 px between results |
+| Result | name 16/23; under it the part of the text with the match and the caption, 13/20 in secondary text; at most two lines each; 12 above and below, rule 1 px between results. The match is a `<mark>`: F fill of the progress color, A fill `#e6bb6840`, text `#fff1d2`, r 3, lip `inset 0 −1 #efc78399` (owner, 29 Dec) |
 | `Show all 12` | 14, accent color, 44 tall; after five results, six are shown in full |
 
 | Place | Text |
@@ -1922,7 +1958,7 @@ One field over tasks, habits, projects, ideas, shopping items, subscriptions and
 | No results | `Nothing found` 16 and below it `Try another word or fewer words.` 13 |
 
 - The keyboard opens with the screen. A new opening from Menu is empty; `Back` from a result returns to the same place.
-- Background, panel and fades are those of the [notes](#notes).
+- Background, panel and fades are those of the [notes](#notes). In Celestial Atlas section headings stay clean without decorative `✦` glyphs (owner, 30 Dec).
 
 ### Note editor
 
@@ -1954,19 +1990,31 @@ A sheet for one note of a day: time and text, nothing else. Opened by a tap on a
 
 ### Photo of the day
 
-A sheet with the one photo of the selected day, opened from the photo or `+ Photo` in the day summary and from `+ Photo` in the preview of the [Calendar](#calendar). This sheet is the only place where the photo is added, replaced or removed.
+The one photo of a day, opened from the day summary and from the preview of the [Calendar](#calendar). A day with a photo shows it in the middle of the screen (owner, 29 Dec 2026), a day without one opens a sheet that asks for it. Only here the photo is added, replaced or removed.
+
+**The photo in the middle of the screen**
+
+| Element | Geometry |
+| --- | --- |
+| Ground | the screen under it darkened by `--photo-scrim`, as under every large photo |
+| Photo | whole, in its own proportions, 16 from the edges and the safe areas at most; r F 14 · A 10 |
+| `Replace photo`, `Remove` | two secondary buttons under the photo, 16 below it, together at most 350 wide, 44 tall, gap 8, text 14; the first with a camera icon 18, the second in the attention color |
+
+- **Motion** (timing proposed). The photo grows out of the small one that was tapped into its place in 420 ms, `cubic-bezier(.22, 1, .36, 1)`, and opens from the square to its own proportions; the ground darkens in 320 ms and the buttons come last. Closing runs back into the small photo in 320 ms, also from halfway. A removed photo fades where it is. With Reduce Motion it is there at once.
+- A tap anywhere except the buttons closes it.
+- `Replace photo` opens the photo picker of the phone; the new photo takes the place of the old one, toast `Photo saved`.
+- `Remove` closes the photo; toast `Photo removed` with `Undo`, which brings the same photo back.
+- On phones up to 345 px wide the texts of the two buttons stay in one line. The photo has no caption and nothing is read from it.
+
+**The sheet of a day without a photo**
 
 | Element | Geometry |
 | --- | --- |
 | Title, close button | 22 in a row 44 tall; 32 × 32 (owner, 24 Dec) |
-| Photo | whole, in its own proportions, in the middle; at most 350 wide and 45 % of the screen tall (owner, 24 Dec; drawn at most 24 %); 10 below the title row, 12 above the buttons; r F 14 · A 10 |
-| `Replace photo`, `Remove` | two secondary buttons, 171 × 44, gap 8, text 14; the first with a camera icon 18, the second in the attention color |
-| Without a photo | text 14/20, then one button `Choose photo` with the camera icon, 350 × 44, 14 below |
+| Text and button | text 14/20, then one button `Choose photo` with the camera icon, 350 × 44, 14 below |
 
-- Text without a photo: `One photo for Sat, 19 Dec. It is shown in the day circle and the day summary.` (owner, 24 Dec; shortened from the layout). The photo has no caption and nothing is read from it.
-- `Choose photo` and `Replace photo` open the photo picker of the phone. After the choice the sheet shows the new photo and a toast says `Photo saved`.
-- `Remove` closes the sheet; toast `Photo removed` with `Undo`, which brings the same photo back.
-- The outline of the photo is that of the photo in the summary, see [Edges and shadows of parts](#edges-and-shadows-of-parts). On phones up to 345 px wide the texts of the two buttons stay in one line.
+- Text: `One photo for Sat, 19 Dec. It is shown in the day circle and the day summary.` (owner, 24 Dec; shortened from the layout).
+- `Choose photo` opens the photo picker of the phone. After the choice the sheet closes, the photo stands in the place of `+ Photo`, and a toast says `Photo saved`.
 
 ### All habits
 
@@ -2016,7 +2064,7 @@ The list of every habit, opened from Menu: to find one, to set the order for Tod
 
 **Empty state.** In the middle of the panel, 96 below its top and without the switch: icon tile 72, r F 22 · A 14, glyph 34 · `No habits yet` 22/28, 18 below · `Small things you want to come back to. They appear in Today with a week of dots.` 15/20 · primary button `New habit` 44 tall, 20 below · three chips 40 tall: `Morning walk`, `Water`, `Read 20 min`. A chip opens the form already filled in with the name, the icon and the tracking.
 
-**Look** (owner, 24 Dec). Background, panel and fades are those of the [calendar](#calendar). The tile is filled with the habit color: F 24 % on the glass, A 16 % on `#1c2e40`, pressed in, with an engraved frame. The habit color is lightened as on the habit page. Names are Manrope w400 in both themes.
+**Look** (owner, 24 and 30 Dec). Background, panel and fades are those of the [calendar](#calendar). The tile is filled with the habit color: F 24 % on the glass, A 14 % on `#18293d`, flat matte, with a quiet slate frame. The habit color is lightened as on the habit page. Names are Manrope w400 in both themes.
 
 **Motion.** A row rises in 120 ms, the others make room in 180 ms (owner, 24 Dec); the archive opens in 180 ms (owner, 24 Dec). With Reduce Motion rows change places at once.
 
@@ -2039,7 +2087,8 @@ A sheet for a new habit and for an existing one, opened by `+` and by `Edit habi
 | `Track`, `Part of day` | segmented controls 350 × 40, three and four equal parts |
 | Goal | 10 below `Track`, 44 tall: `At least / At most` 139 wide, number 74 wide in the middle of its field, then the unit field or `min a day` 15; gap 8 |
 | Explanation | 13/17.5, caption color, 8 below its control |
-| Days | seven circles 42, spread over the width; letters 14, chosen w600 |
+| Days | seven circles 42, spread over the width; letters 14, chosen w600; A chosen day matte `#e8c68d` with ink `#101d2e` (owner, 30 Dec) |
+| Goal number | ink field of the theme; A keeps the ink fill, without a gold focus frame (owner, 29 Dec) |
 | Spheres | chips 34 tall, gap 8; `All 7 ›` on the right of the label, as in the task sheet (owner, 24 Dec) |
 | `Project` | row 48 tall under a rule, 14 below the chips; text 15, value on the right |
 | `In Today` | card of the theme, padding 2 × 12, with the row of the habit as on Today |
@@ -2050,7 +2099,7 @@ A sheet for a new habit and for an existing one, opened by `+` and by `Edit habi
 | --- | --- |
 | Icons | twelve, six in a row, 44 tall, gap 4, glyph 24; the chosen one in the habit color on the same color at 22 % |
 | `All icons ›` | row 40 tall, 14, accent color; opens the full set by groups in place (owner, 24 Dec) |
-| Colors | the ten colors of the palette in one row: circle 24, touch area 33 × 44; the chosen one with a ring 2, 2.5 outside (owner, 24 Dec; the layout has six) |
+| Colors | the ten colors of the palette in one row: circle 24, touch area 33 × 44; the chosen one with a ring 2, 2.5 outside (owner, 24 Dec; the layout has six); A ring in the sphere or habit color (owner, 29 Dec) |
 
 **Labels**
 
@@ -2090,7 +2139,7 @@ Opened from a habit in `All habits`, on Today, or on a sphere. Shows how the hab
 | --- | --- |
 | Back, `···` | 44 × 44 circles, y 6, at x 14 and x 332; chevron 20, three dots 20 wide |
 | Icon | tile 46 × 46, x 20, y 79, glyph 24, stroke 1.9; radius F 15 · A 7 (owner, 24 Dec) |
-| Name | x 78, y 76; 27/30, F Manrope w300 ls −0.4 · A Georgia w400 ls −0.5; two lines at most, then an ellipsis (owner, 24 Dec) |
+| Name | x 78, y 76; 27/30, F Manrope w300 ls −0.4 · A Literata w400 ls −0.02em; two lines at most, then an ellipsis (owner, 24 and 30 Dec) |
 | Caption | x 78, y 111, 13/17.5; dot 7, then text 6 after it |
 | Panel | top 142, 14 below the caption; grows with a second line of the name or the caption (owner, 24 Dec). Content starts 24 below its top |
 | Year, "N of M days" | y 166, 13/17.5; year w600 on the left, count w400 on the right |
@@ -2140,16 +2189,16 @@ On other widths the year cells and the day columns stretch; circles, text and ga
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
 | Header background | sky and window light of the project screen | night paper of the project screen, no engraving |
-| Habit color on this page | the stored color with 30 % white (owner, 24 Dec) | the stored color with 22 % `#faf0e0` (owner, 24 Dec) |
-| Year, month name | `#e2f2ff` | `#f2cd8c` |
-| Counts, caption, week line, arrows | `#dceaf7` | `#b0becb` |
-| Weekday and month initials | `#d3e2f1` | `#8b9cae` |
-| Neutral circle and cell | `rgba(232,246,255,.18)`, light line on top (owner, 24 Dec) | `#24384c`, pressed in (owner, 24 Dec) |
-| Future circle | 1 px `rgba(232,246,255,.30)` (owner, 24 Dec) | 1 px `#e6cb9948` (owner, 24 Dec) |
-| Ring of today | `#f7fbff` | `#f2cd8c` (owner, 24 Dec) |
-| Number on a full circle | `#223854` (owner, 24 Dec) | `#162235` (owner, 24 Dec) |
-| Round buttons | `rgba(238,248,255,.12)`, no frame | `#1c2e40`, frame `#e6cb9938` |
-| Icon tile | habit color at 24 % (owner, 24 Dec) | habit color at 16 % over `#1c2e40`, frame `#e6cb9938`, pressed in (owner, 24 Dec) |
+| Habit color on this page | the stored color with 30 % white (owner, 24 Dec) | the stored color with 36 % `#f5ede0` (owner, 30 Dec) |
+| Year, month name | `#e2f2ff` | `#e8c68d` |
+| Counts, caption, week line, arrows | `#dceaf7` | `#b6c4d2` |
+| Weekday and month initials | `#d3e2f1` | `#8395a8` |
+| Neutral circle and cell | `rgba(232,246,255,.18)`, light line on top (owner, 24 Dec) | `#1b2d42`, flat matte (owner, 30 Dec) |
+| Future circle | 1 px `rgba(232,246,255,.30)` (owner, 24 Dec) | 1 px `rgba(218,229,240,.22)` (owner, 30 Dec) |
+| Ring of today | `#f7fbff` | `#e8c68d` (owner, 30 Dec) |
+| Number on a full circle | `#223854` (owner, 24 Dec) | `#111e2f` (owner, 30 Dec) |
+| Round buttons | `rgba(238,248,255,.12)`, no frame | `rgba(18,34,52,.84)`, frame `rgba(218,229,240,.14)` |
+| Icon tile | habit color at 24 % (owner, 24 Dec) | habit color at 14 % over `#18293d`, frame `rgba(218,229,240,.10)`, flat matte (owner, 30 Dec) |
 | Arrow that cannot be used | 28 % | 28 % |
 
 The softened color keeps the number readable: at least 4.9 : 1 on each of the ten habit colors. The stored colors alone go down to 3.1 : 1.
@@ -2160,9 +2209,10 @@ The softened color keeps the number readable: at least 4.9 : 1 on each of the te
 | --- | --- | --- |
 | Behind the header | sky, warm pool and beam; no landscape, no Cloud Shadow | night paper; no engraving, no grain |
 | Panel | glass body, grain, sheen, pearl edge, two shadows to the left | paper, grain, brass edge, shadow |
-| Day circles | flat, top line `rgba(246,252,255,.22)` | pressed in: inner `0 1 2 rgba(5,12,22,.38)` |
-| Year cells, level inside a day | flat, no edge | same |
-| Icon tile | flat, no frame | pressed in: inner `0 2 5 rgba(5,12,22,.45)`, frame |
+| Day circles | flat, top line `rgba(246,252,255,.22)` | flat matte `#1b2d42`, no deboss (owner, 30 Dec) |
+| Year cells | flat, no edge | same, flat (owner, 29 Dec) |
+| Level inside a day | fill from below at 50 % of the habit color | the same fill with a crisp 1.5 px rim of the habit color (owner, 29 Dec) |
+| Icon tile | flat, no frame | flat matte `#18293d`, quiet frame `rgba(218,229,240,.10)` (owner, 30 Dec) |
 
 **Taps**
 
@@ -2179,9 +2229,9 @@ The softened color keeps the number readable: at least 4.9 : 1 on each of the te
 | Element | Geometry |
 | --- | --- |
 | Sheet | F 241, A 242 tall for a count or a time; 158.5 for yes/no (owner, 24 Dec); handle, title 22/26 at 29 below its top, caption 13/17.5 |
-| Stepper (count, time) | two circles 48 × 48 with signs 20, 18 to the value; value and goal `4 / 6`, F Manrope 30 w300, A Baskerville 30; block centred, 14 below the caption |
+| Stepper (count, time) | two circles 48 × 48 with signs 20, 18 to the value; value and goal `4 / 6`, F Manrope 30 w300, A Literata 30; block centred, 14 below the caption; A flat recessed pill `#0d1927` (owner, 30 Dec) |
 | Unit | 12, 2 below the stepper: `glasses`; for a limit `at most 2 cups` (owner, 24 Dec) |
-| `Done`, `Not done` (yes/no) | two buttons in a row, 171 × 44, gap 8, text 15; w600 when chosen. `Done` takes the habit color; `Not done` takes the neutral fill of a chosen segment: F `rgba(242,250,255,.22)`, A `#263b50` with frame `#e6cc9d42` (owner, 24 Dec) |
+| `Done`, `Not done` (yes/no) | two buttons in a row, 171 × 44, gap 8, text 15; w600 when chosen. `Done` takes the habit color; `Not done` takes the neutral fill of a chosen segment: F `rgba(242,250,255,.22)`, A `#21354c` with frame `rgba(218,229,240,.14)` (owner, 30 Dec) |
 | `Done` that closes the sheet (count, time only) | primary button, full width, 44 tall, 16 below |
 
 - Every tap is saved at once and the page behind changes with it.
@@ -2206,15 +2256,15 @@ The fourth tab: a door to the parts that have no tab of their own. Everything th
 
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Title | y 14, 36/38 w300 (owner, 24 Dec) | Georgia 37 (owner, 24 Dec) |
-| Settings button | circle 44 × 44, x 332, y 11; gear 21 (owner, 24 Dec); fill `rgba(238,248,255,.12)`, no frame | same place; `#1c2e40`, frame `#e6cb9938` |
+| Title | y 14, 36/38 w300 (owner, 24 Dec) | Literata 37 (owner, 30 Dec) |
+| Settings button | circle 44 × 44, x 332, y 11; gear 21 (owner, 24 Dec); fill `rgba(238,248,255,.12)`, no frame | same place; `rgba(18,34,52,.84)`, frame `rgba(218,229,240,.14)` |
 | Search button (proposed) | circle 44 × 44, 8 to the left of the Settings button, look of that button; icon 21 | same |
 | Tiles | first row y 88, second y 194; 170 × 96, gap 10, r 18 | r 10 |
-| In a tile, centred | icon 26, stroke 1.6, progress color; 9 below it the name 16/20 w500 | name Georgia 16/20 |
+| In a tile, centred | icon 26, stroke 1.6, progress color; 9 below it the name 16/20 w500 | name Literata 16/20 |
 | `Coming soon · 6` | 50 tall, 24 below the tiles, a rule above and below; 16, secondary text; no chevron, not a button | same |
-| Heading of a group | 17/22 w500, indented 4; 22 above, 10 below | Georgia 18/22, accent color |
+| Heading of a group | 17/22 w500, indented 4; 22 above, 10 below | Literata 18/22, accent color |
 | Block of a group | padding 16, r 16; names 14/17 in secondary text, two in a row, 16 between the lines | r 8 |
-| Fill of a block (owner, 24 Dec) | `rgba(46,68,98,.40)` | `rgba(19,32,47,.80)`, frame `#e6cb9922` |
+| Fill of a block (owner, 24 Dec) | `rgba(46,68,98,.40)` | `rgba(15,28,44,.84)`, frame `rgba(218,229,240,.10)` |
 
 **Order and labels**
 
@@ -2233,13 +2283,13 @@ The fourth tab: a door to the parts that have no tab of their own. Everything th
 | Items hidden in [Menu items](#menu-items) | the tiles close up, an odd last tile keeps its width; the number after `Coming soon` counts only what is shown; an empty group and an empty `Coming soon` disappear |
 | Everything hidden | one card 350 wide, r F 18 · A 10, 24 below the title: `All items are hidden` 16/21, `Open Settings to show them again.` 14/20, secondary button `Open Settings` 44 tall (owner, 24 Dec) |
 
-**Look** (owner, 24 Dec). Frosted Light: tiles are clear glass (owner, 27 Dec). The living landscape is seen through them, sharp enough to recognise the flower behind `Notes`; the rim and the light inside make the tile, not a dark body. Behind a tile: blur 2, saturation 1.3, brightness .8. Body in the direction of the [light](#light): `rgba(255,250,240,.06)`, `rgba(24,48,80,.10)` at 40 %, `rgba(24,48,80,.16)`. Rim 1.25 px all round, same direction: `rgba(255,252,244,.92)`, `rgba(236,247,255,.30)` at 38 %, `.21` at 66 %, `.55` at the far end. Inside: glow `0 0 16 rgba(236,247,255,.16)`, light under the top edge `0 10 14 −10 rgba(255,252,244,.40)`. Shadow `0 10 22 −8 rgba(37,50,82,.38)`. The lake of [Spheres](#spheres) moved up so that the horizon is at y 80, between the title and the tiles, with its slow movement; its two stems start at x 352 and 346, so that a flower stands behind the last tile. Celestial Atlas: night paper with the astrolabe arcs and gold dust of Spheres, without a figure. Tiles are the dark card of [Colors](#colors).
+**Look** (owner, 24 Dec). Frosted Light: tiles are clear glass (owner, 27 Dec). The living landscape is seen through them, sharp enough to recognise the flower behind `Notes`; the rim and the light inside make the tile, not a dark body. Behind a tile: blur 2, saturation 1.3, brightness .8. Body in the direction of the [light](#light): `rgba(255,250,240,.06)`, `rgba(24,48,80,.10)` at 40 %, `rgba(24,48,80,.16)`. Rim 1.25 px all round, same direction: `rgba(255,252,244,.92)`, `rgba(236,247,255,.30)` at 38 %, `.21` at 66 %, `.55` at the far end. Inside: glow `0 0 16 rgba(236,247,255,.16)`, light under the top edge `0 10 14 −10 rgba(255,252,244,.40)`. Shadow `0 10 22 −8 rgba(37,50,82,.38)`. The lake of [Spheres](#spheres) moved up so that the horizon is at y 80, between the title and the tiles, with its slow movement; its two stems start at x 352 and 346, so that a flower stands behind the last tile. Celestial Atlas: night paper with the astrolabe arcs and gold dust of Spheres, without a figure. Tiles carry fine grain over `rgba(24,41,61,.94)` to `rgba(20,35,53,.96)`, quiet slate frame `rgba(218,229,240,.10)`, and soft top highlight `inset 0 1 0 rgba(248,240,226,.05)` (owner, 30 Dec).
 
 **Motion.** A pressed tile shrinks to .96 in 140 ms. With Reduce Motion only its fill changes (owner, 24 Dec). **Phones.** Tiles and columns stretch; up to 345 px wide the title is 32 and the names in tiles 15.
 
 ### Settings
 
-A sheet over Menu, opened with the gear. A choice works at once, there is nothing to save.
+A sheet over Today or Menu, opened with the gear. A choice works at once, there is nothing to save.
 
 **Structure, top to bottom:** handle · title and `Done` · `Personalisation`: theme, moving light, menu items, task notes · `Data & access`: data, agents · `Sign out`.
 
@@ -2247,10 +2297,10 @@ A sheet over Menu, opened with the gear. A choice works at once, there is nothin
 | --- | --- |
 | Sheet | from y 104 to the bottom edge, 740 tall in all its pages; only the content scrolls |
 | Header | 52 tall: title in the middle as in the [task sheet](#task-sheet), `Done` 15 w600 in the accent color on the right, rule below; in a page also `‹ Back` 15 on the left |
-| Heading of a group | F 17/22 w500 · A Georgia 18/22 in the accent color; 24 above (18 under the header), 10 below; indented 4 |
-| Block | card 350 wide, r F 18 · A 10, side padding 14 |
-| Row | 54 tall, text 16/20; value 13 in secondary text and a chevron 15 at the right; a rule between rows |
-| `Theme` | 98 tall: the name, 10 below it a common segmented control 40 tall over the full width (owner, 24 Dec) |
+| Heading of a group | F 17/22 w500 · A Literata 18/22 in the accent color; 24 above (18 under the header), 10 below; indented 4 |
+| Block | card 350 wide, r F 18 · A 10, side padding 14; A flat matte `#18293d`, quiet frame `rgba(218,229,240,.10)`, soft top highlight `inset 0 1 0 rgba(248,240,226,.05)` (owner, 30 Dec) |
+| Row | 54 tall, text 16/20; value 13 in secondary text and a chevron 15 at the right; a rule between rows; A chevron `#8395a8` (owner, 30 Dec) |
+| `Theme` | 98 tall: the name, 10 below it a common segmented control 40 tall over the full width (owner, 24 Dec); A selected theme: `#21354c` with subtle brass rim `rgba(232,198,141,.38)`, text `#f5ede0` (owner, 30 Dec) |
 | `Moving light` | 60 tall: name 16/20, caption 13/16, switch at the right (owner, 24 Dec) |
 | `Sign out` | text 15 in the accent color in the middle, 44 tall, 22 below the last block (owner, 24 Dec) |
 
@@ -2317,8 +2367,8 @@ Which AI agents may work with the records, opened from Settings.
 | --- | --- |
 | Back, title, panel | as in [Notes](#notes): circle x 14, y 6; title x 70, 32/38; panel top 68 (owner, 24 Dec) |
 | Heading of a group | as in [Settings](#settings), 22 below the panel top and 24 below a card; number of agents 12 at the right |
-| Card | dark card 350 wide, r F 18 · A 10, padding 15 |
-| Row of an agent | 66 tall; name 15/19, F w500 · A Georgia; beside it the access pill 21 tall, 11 w500; 4 below `Last used today, 18:15` 12.5/16; chevron at the right |
+| Card | dark card 350 wide, r F 18 · A 10, padding 15; A brass rim as in [Settings](#settings) (owner, 29 Dec) |
+| Row of an agent | 66 tall; name 15/19, F w500 · A Literata; beside it the access pill 21 tall, 11 w500; 4 below `Last used today, 18:15` 12.5/16; chevron at the right |
 | Pill | `Read & write` in the progress color with a frame of it; `Read only` in secondary text |
 | Text of the guide | 13/19, secondary |
 | Address | field 50 tall, r of a field, monospace 13, one line with an ellipsis; `Copy` 32 tall, 13 |
@@ -2328,8 +2378,8 @@ Which AI agents may work with the records, opened from Settings.
 
 | Place | Text |
 | --- | --- |
-| Guide | `Connect Claude, Codex or ChatGPT to Ursa over MCP. Agents can never erase data or see photos.` |
-| Steps | `Paste this address in your agent’s MCP settings.` · `Sign in to Ursa when the browser opens.` · `Choose Read only or Read & write.` |
+| Guide | `Connect Claude, Codex or ChatGPT to Ursa Life over MCP. Agents can never erase data or see photos.` |
+| Steps | `Paste this address in your agent’s MCP settings.` · `Sign in to Ursa Life when the browser opens.` · `Choose Read only or Read & write.` |
 | After `Copy` | the button reads `Copied` for 2 s (owner, 24 Dec) |
 | No agents | `No agents connected yet. Copy the MCP address to link one.` 14/20 |
 | Server not set up | the card holds only `Agent sign-in is not configured on the server yet.` |
@@ -2362,12 +2412,12 @@ Opened from Settings: a copy of all records in a file, and erasing.
 | Element | Geometry |
 | --- | --- |
 | Back, title, panel, headings | as in [Agents](#agents); heading of `Danger zone` in the attention color |
-| Card | dark card 350 wide, r F 18 · A 10, padding 15 |
+| Card | dark card 350 wide, r F 18 · A 10, padding 15; A brass rim as in [Settings](#settings) (owner, 29 Dec) |
 | First line | 12.5/18: `Cloud synced` w500 in the progress color with a dot 7, at the right `Last backup: 14 Dec, 20:10`; on narrow phones the second part goes to the next line |
-| Number | `412` F 26/30 w300 · A Baskerville 28/30, `records` 15 beside it; 8 below the first line |
+| Number | `412` F 26/30 w300 · A Literata 28/30, `records` 15 beside it; 8 below the first line |
 | Text | 13/19, secondary |
 | Buttons | 44 tall over the width of the card, gap 8, 14 below the text; the first is the primary button |
-| `Danger zone` | no fill, frame 1 px of the attention color; text 13/19, one dangerous button |
+| `Danger zone` | no fill, frame 1 px of the attention color; text 13/19, one dangerous button; A terracotta frame `rgba(230,155,122,.44)` (owner, 30 Dec) |
 
 | Place | Text |
 | --- | --- |
@@ -2386,10 +2436,10 @@ Opened from Settings: a copy of all records in a file, and erasing.
 | --- | --- |
 | Title | `Upload from file?` 22 with the close button |
 | Text | 14/20: `ursa-life-2026-12-18.json · 426 records inspected. Nothing already in Ursa Life will be erased.` |
-| Three tiles | 111 × 64, gap 8, r F 12 · A 8, field color; number F 24 w300 · A Baskerville 25, caption 12: `+14` `New` in the progress color, `3` `Updated`, `409` `Unchanged` |
+| Three tiles | 111 × 64, gap 8, r F 12 · A 8, field color; number F 24 w300 · A Literata 25, caption 12: `+14` `New` in the progress color, `3` `Updated`, `409` `Unchanged` |
 | Buttons | primary `Upload 17 changes`, secondary `Cancel`; 44 tall, gap 8 |
 
-- Nothing new in the file: `Everything in this file is already in Ursa.` and one button `Done` (owner, 24 Dec).
+- Nothing new in the file: `Everything in this file is already in Ursa Life.` and one button `Done` (owner, 24 Dec).
 - A wrong file: `This is not a file from Ursa.` and `Choose another file` (owner, 24 Dec).
 
 **Erase.** One sheet with a typed word.
@@ -2411,8 +2461,8 @@ The door of the application: one password, no names and no registration. There w
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
 | Picture | stars of the Bear over the lake, horizon at y 338; the constellation 216 × 129 at y 58 | the Bear with its stars, 216 × 129 at y 58, foil gold; paper as in [Menu](#menu) |
-| `Ursa Life` | y 194, 38/42 w300, in the middle | Georgia 38/42 |
-| Card | x 20, y 372, 350 wide, padding 20, r 26, fill of a bottom sheet | r 16, brass frame |
+| `Ursa Life` | y 194, 38/42 w300, in the middle | Literata 38/42 |
+| Card | x 20, y 372, 350 wide, padding 20, r 26, fill of a bottom sheet | r 16, subtle brass rim |
 | Field | 44 tall, text 16, placeholder `Password` | same |
 | `Sign in` | primary button 44 tall, 12 below the field | same |
 
@@ -2438,7 +2488,7 @@ Shown in the browser when an agent asks to connect, after signing in. There was 
 
 | Element | Geometry |
 | --- | --- |
-| Title | 25/31, F w300 · A Georgia: `Claude wants to connect to Ursa`; the name is the one the agent gives |
+| Title | 25/31, F w300 · A Literata: `Claude wants to connect to Ursa Life`; the name is the one the agent gives |
 | Text | 14/20: `After you answer, you will return to claude.ai.` |
 | Two choices | cards 350 wide, 88 tall, gap 10, padding 14, r F 18 · A 10; ring 21 at the left, name 16/22, text 13/18. The chosen one has a frame 1 px and a filled ring in the progress color |
 | Note | 14/20, 14 below the choices |
@@ -2459,10 +2509,10 @@ Common states of every screen. There was no mockup for them; they were drawn ane
 
 | State | When | Look |
 | --- | --- | --- |
-| Loading | the list is not there after 300 ms (owner, 24 Dec) | grey rows in the places of the real ones: heading 74 × 9, ring 19, lines 13 and 9 tall, r 7, row 58; five rows in two groups. Color F `rgba(238,248,255,.16)` · A `#2f475d`; they breathe between full and 55 % in 1.8 s |
-| No connection, records are shown | the last request failed | a notice as the first row of the list: dark card, r F 18 · A 10, F 62 · A 64 tall, icon of a crossed cloud 20 in the attention color, `No connection` 14/18, `Changes will not be saved` 12.5/17, `Try again` 14 w500 in the accent color, 40 tall; 16 below it |
+| Loading | the list is not there after 300 ms (owner, 24 Dec) | grey rows in the places of the real ones: heading 74 × 9, ring 19, lines 13 and 9 tall, r 7, row 58; five rows in two groups. Color F `rgba(238,248,255,.16)` · A `#21354c`; they breathe between full and 55 % in 1.8 s |
+| No connection, records are shown | the last request failed | a notice as the first row of the list: dark card, r F 18 · A 10, F 62 · A 64 tall, icon of a crossed cloud 20 in the attention color, `No connection` 14/18, `Changes will not be saved` 12.5/17, `Try again` 14 w500 in the accent color, 40 tall; 16 below it; A terracotta frame `rgba(230,155,122,.44)` (owner, 30 Dec) |
 | No connection, nothing to show | the first request failed | in the middle of the panel: the same icon 30, `Could not load the day` 16/21, `Check the connection. Your records are safe.` 14/20, secondary button `Try again` 44 tall |
-| Not saved, in a sheet | `Save` failed | the sheet stays open with everything typed. Under the header a strip 40 tall, r F 12 · A 8, colors of a dangerous button: warning sign 18 and `Not saved. Tap Save to try again.` 13.5/18 |
+| Not saved, in a sheet | `Save` failed | the sheet stays open with everything typed. Under the header a strip 40 tall, r F 12 · A 8, colors of a dangerous button: warning sign 18 and `Not saved. Tap Save to try again.` 13.5/18; A terracotta left stripe 3 px `#e69b7a` on `rgba(230,155,122,.08)` (owner, 30 Dec) |
 | Not saved, on a screen | a mark, a move or a switch failed | the change goes back and a toast says `Not saved: Buy two shelf brackets` with `Try again` |
 | Changed on another device | the record on the server is newer | the newer one is shown and a toast says `Changed on another device. The newer version is shown.` (owner, 24 Dec) |
 | Signed out by the server | the session is over | [Sign in](#sign-in-and-out); after it the same screen opens |

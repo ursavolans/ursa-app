@@ -18,6 +18,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useVariant } from "~/components/settings/use-variant";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** Reduce Motion takes every CSS animation away (app.css), those on a scroll timeline as well */
@@ -73,6 +74,8 @@ export function Pulldown({
   /** Marks the panel as moving, until it stands */
   const start = useRef<() => void>(undefined);
   const [open, setOpen] = useState(false);
+  const [summaryGlass] = useVariant("summaryGlass");
+  const behind = summaryGlass === "behind";
   const has = summary != null;
 
   /** While the summary is open the list does not scroll: a finger on it moves the panel. It changes only
@@ -143,7 +146,7 @@ export function Pulldown({
     follow();
   }, [follow, whole]);
 
-  useLayoutEffect(fit, [fit, has]);
+  useLayoutEffect(fit, [fit, has, behind]);
 
   /** The panel goes to an end, or already stands there */
   const turn = useCallback(
@@ -223,7 +226,7 @@ export function Pulldown({
       ro.disconnect();
       mo.disconnect();
     };
-  }, [fit, follow, has, hold, turn]);
+  }, [fit, follow, has, behind, hold, turn]);
 
   const go = (to: 0 | 1) => {
     const track = trackRef.current;
@@ -236,9 +239,25 @@ export function Pulldown({
     track.scrollTo({ top, behavior: reduced() ? "instant" : "smooth" });
   };
 
+  const summaryNode = has ? (
+    <div
+      ref={boxRef}
+      id={summaryId}
+      data-slot="summary-box"
+      data-pull=""
+      data-open={open ? "" : undefined}
+      aria-hidden={!open}
+      inert={!open}
+    >
+      <div ref={innerRef} data-slot="summary-inner">
+        {summary}
+      </div>
+    </div>
+  ) : null;
+
   return (
     <>
-      <div ref={trackRef} data-slot="pull-track">
+      <div ref={trackRef} data-slot="pull-track" data-summary-glass={behind ? "behind" : undefined}>
         <div data-slot="pull-space" />
         <div data-slot="pull-clip" data-screen={screen}>
           <div ref={stillRef} data-slot="pull-still">
@@ -247,23 +266,14 @@ export function Pulldown({
               {air}
             </div>
             <i data-slot="pull-veil" data-pull="" aria-hidden="true" />
-            {has ? (
-              <div
-                ref={boxRef}
-                id={summaryId}
-                data-slot="summary-box"
-                data-pull=""
-                data-open={open ? "" : undefined}
-                aria-hidden={!open}
-                inert={!open}
-              >
-                <div ref={innerRef} data-slot="summary-inner">
-                  {summary}
-                </div>
-              </div>
-            ) : null}
+            {behind ? null : summaryNode}
           </div>
         </div>
+        {behind && summaryNode ? (
+          <div data-slot="pull-summary" data-screen={screen}>
+            <div data-slot="pull-still">{summaryNode}</div>
+          </div>
+        ) : null}
         <div ref={panelRef} data-slot="panel">
           {glass ? (
             <div ref={glassRef} data-slot="panel-glass" aria-hidden="true">

@@ -74,6 +74,11 @@
   text-decoration: none;
   transition: scale 0.14s var(--press);
 }
+/* Celestial Atlas: flat matte chart tile with fine grain and a quiet slate frame */
+[data-skin="atlas"] [data-slot="menu-grid"] > * {
+  --tile-bg: var(--mn-tile-atlas);
+  --tile-sh: var(--card-sh);
+}
 /* Frosted Light: clear glass over the living landscape, so a flower behind a tile is seen through it */
 :root:not([data-skin="atlas"]) [data-slot="menu-grid"] > * {
   --tile-bg: var(--mn-tile-body);
@@ -119,8 +124,8 @@
   height: var(--mn-soon-h);
   margin: var(--sp-9) 0 0;
   background:
-    var(--frost-divider-grad) top / 100% 1px no-repeat,
-    var(--frost-divider-grad) bottom / 100% 1px no-repeat;
+    var(--frost-divider-grad) top / 100% var(--divider-h) no-repeat,
+    var(--frost-divider-grad) bottom / 100% var(--divider-h) no-repeat;
   font-size: var(--mn-soon-fs);
   color: var(--ink2);
 }

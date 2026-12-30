@@ -10,7 +10,10 @@ import { GlassEdge } from "~/components/shell/glass-edge";
 import { Pulldown } from "~/components/shell/pulldown";
 import { SkyAir, SkyArt } from "~/components/shell/sky-art";
 import { useKeptState } from "~/components/shell/use-kept";
+import { timeRangeQuery } from "~/data/sphere-activity";
 import { collectionQuery, useCollection, waitOnServer } from "~/data/use-data";
+import { projectTimeQuery } from "~/data/use-project-time";
+import { addDays, today } from "~/lib/dates";
 import {
   canContinue,
   currentYear,
@@ -23,16 +26,20 @@ import {
 // Projects: years, the summary behind the panel, the list of a year, settings and year sheets.
 export const Route = createFileRoute("/_app/projects/")({
   staticData: { view: "projects" },
-  loader: ({ context }) =>
-    waitOnServer(
+  loader: ({ context }) => {
+    const nowDay = today();
+    return waitOnServer(
       Promise.all([
         context.queryClient.prefetchQuery(collectionQuery("projects")),
         context.queryClient.prefetchQuery(collectionQuery("spheres")),
         context.queryClient.prefetchQuery(collectionQuery("tasks")),
         context.queryClient.prefetchQuery(collectionQuery("milestones")),
         context.queryClient.prefetchQuery(collectionQuery("projectNotes")),
+        context.queryClient.prefetchQuery(projectTimeQuery()),
+        context.queryClient.prefetchQuery(timeRangeQuery(addDays(nowDay, -29), nowDay)),
       ]),
-    ),
+    );
+  },
   component: Projects,
 });
 

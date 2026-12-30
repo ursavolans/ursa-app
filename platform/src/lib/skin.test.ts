@@ -36,8 +36,8 @@ describe("skin", () => {
 
   test("theme colors match each skin sky fallback", () => {
     expect(THEME_COLOR).toBe("#324B6D");
-    expect(THEME_COLORS).toEqual({ frosted: "#324B6D", atlas: "#101B2B" });
+    expect(THEME_COLORS).toEqual({ frosted: "#324B6D", atlas: "#0B1624" });
     expect(themeColorOf("frosted")).toBe("#324B6D");
-    expect(themeColorOf("atlas")).toBe("#101B2B");
+    expect(themeColorOf("atlas")).toBe("#0B1624");
   });
 });

@@ -169,8 +169,8 @@
   border-radius: 50%;
 }
 [data-slot="pj-marks"] [data-state="reached"] i {
-  border-color: var(--goal);
-  background: var(--goal);
+  border-color: var(--pj-mark-edge);
+  background: var(--pj-mark-bg) border-box;
   box-shadow: var(--pj-mark-glow);
   color: var(--pj-tick);
 }
@@ -182,7 +182,8 @@
   width: var(--pj-point);
   height: var(--pj-point);
   border-radius: 50%;
-  background: var(--goal);
+  background: var(--pj-point-bg);
+  box-shadow: var(--pj-point-sh);
 }
 [data-slot="pj-marks"] span {
   display: block;
@@ -231,6 +232,8 @@
   height: var(--pj-inset);
 }
 [data-slot="pj-tabs"] {
+  --seg-sh: var(--tab-on-sh);
+  --seg-ink: var(--tab-on-ink);
   display: flex;
   align-items: center;
   gap: var(--sp-6);
@@ -304,6 +307,12 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+[data-skin="atlas"] [data-slot="pj-vision"] {
+  padding-left: var(--sp-6);
+  border-left: 2px solid var(--sphs-vision-bar);
+  font-family: var(--font-display);
+  font-style: var(--sphs-vision-style);
+}
 [data-slot="pj-novision"] {
   color: var(--ink3);
 }
@@ -376,7 +385,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 [data-sec-page="project"] [data-list] [data-slot="twrap"] {
@@ -481,7 +490,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 [data-slot="ph-day"] h2 {
@@ -627,7 +636,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--frost-divider-grad);
 }
 [data-slot="pl-row"] a {

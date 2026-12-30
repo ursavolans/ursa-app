@@ -77,7 +77,7 @@ export function UploadSheet({
         </div>
       ) : state?.kind === "unchanged" ? (
         <div data-slot="import-preview">
-          <p data-slot="agent-sub">Everything in this file is already in Ursa.</p>
+          <p data-slot="agent-sub">Everything in this file is already in Ursa Life.</p>
           <Button variant="ghost" onClick={onClose}>
             Done
           </Button>

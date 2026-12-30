@@ -155,15 +155,22 @@
   field-sizing: content;
 }
 [data-slot="sf-remove"] {
+  position: relative;
   display: block;
   width: 100%;
   height: var(--btn-l);
   margin-top: var(--sphs-head-gap);
-  border-top: 1px solid transparent;
-  border-image: var(--plist-rule) 1;
   text-align: center;
   font-size: var(--fs-body);
   color: var(--danger);
+}
+:is([data-slot="sf-remove"], [data-slot="fr-foot"])::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--divider-h);
+  background: var(--plist-rule);
+  pointer-events: none;
 }
 
 /* ── First run ──────────────────────────────────────────────────────────── */
@@ -266,6 +273,7 @@
   color: var(--ink2);
 }
 [data-slot="fr-foot"] {
+  position: relative;
   display: flex;
   flex: none;
   align-items: center;
@@ -273,8 +281,6 @@
   gap: var(--sp-6);
   height: var(--fr-foot-h);
   padding: 0 var(--sp-8);
-  border-top: 1px solid transparent;
-  border-image: var(--plist-rule) 1;
 }
 [data-slot="fr-skip"] {
   height: var(--btn-l);

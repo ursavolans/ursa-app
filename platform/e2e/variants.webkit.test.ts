@@ -3,6 +3,8 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Page } from "playwright";
 import { copy } from "./support/copy";
+import { redChannel } from "./support/pixels";
+import { pulledBy, tapHandle, waitPanel } from "./support/pulldown";
 import { type AppSession, openApp, E2E_URL, openSettings } from "./support/session";
 
 let session: AppSession;
@@ -16,7 +18,10 @@ beforeAll(async () => {
 }, 60_000);
 
 afterAll(async () => {
-  await page?.evaluate(() => localStorage.removeItem("lifeapp.v.taskNotes"));
+  await page?.evaluate(() => {
+    localStorage.removeItem("lifeapp.v.taskNotes");
+    localStorage.removeItem("lifeapp.v.summaryGlass");
+  });
   await session?.close();
 });
 
@@ -31,6 +36,8 @@ async function pickNotes(label: string) {
   expect(await group.getByRole("radio", { name: label }).getAttribute("aria-checked")).toBe("true");
   await page.getByRole("button", { name: copy.common.done, exact: true }).click();
   await page.goto(E2E_URL + "/");
+  // Today arrives populated from SSR: wait for hydration so taps are live (#785).
+  await page.waitForLoadState("networkidle");
   await page.locator('[data-slot="parts"]').waitFor();
 }
 
@@ -55,6 +62,7 @@ test("two lines: the note stands under the caption without a button; the choice 
   expect(await page.locator('[role="dialog"]').count()).toBe(0);
 
   await page.reload();
+  await page.waitForLoadState("networkidle");
   await page.locator('[data-slot="parts"]').waitFor();
   await page.waitForFunction(() => document.querySelector('[data-note-mode="show"]'));
 }, 30_000);
@@ -82,3 +90,81 @@ test("Note / Hide in the caption unfolds the note in the row (#510)", async () =
   await fold.waitFor({ state: "detached" });
   expect(errors).toEqual([]);
 }, 40_000);
+
+async function toggleSummaryBehindGlass(on: boolean) {
+  await openSettings(page);
+  const sw = page.getByRole("switch", { name: copy.settings.summaryBehindGlass });
+  const checked = (await sw.getAttribute("aria-checked")) === "true";
+  if (checked !== on) await sw.click();
+  expect(await sw.getAttribute("aria-checked")).toBe(String(on));
+  await page.getByRole("button", { name: copy.common.done, exact: true }).click();
+  await page.goto(E2E_URL + "/");
+  await page.waitForLoadState("networkidle");
+  await page.locator('[data-slot="parts"]').waitFor();
+}
+
+test("Summary behind glass: stays visible behind the closed frosted panel, shines through, and persists (#787)", async () => {
+  const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const measurePhotoThroughGlass = async () => {
+    const clip = await page.locator('[data-slot="sum-photo"]').evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return {
+        x: Math.round(r.x + 12),
+        y: Math.round(r.y + 12),
+        width: Math.max(16, Math.round(r.width - 24)),
+        height: Math.max(16, Math.round(r.height - 24)),
+      };
+    });
+    const base = mean(await redChannel(page, clip));
+    const style = await page.addStyleTag({
+      content:
+        '[data-slot="sum-photo"]{background:#ff2020!important;outline-color:#ff2020!important}',
+    });
+    await page.waitForTimeout(80);
+    const lit = mean(await redChannel(page, clip));
+    await style.evaluate((el) => el.parentNode?.removeChild(el));
+    return lit - base;
+  };
+
+  // Negative control: default fade-in mode clips and hides the summary behind the closed panel
+  await waitPanel(page, false);
+  expect(
+    await page.locator('[data-slot="pull-track"]').getAttribute("data-summary-glass"),
+  ).toBeNull();
+  const deltaDefault = await measurePhotoThroughGlass();
+  expect(Math.abs(deltaDefault)).toBeLessThan(3);
+
+  // Turn on "Summary behind glass": summary renders behind the closed panel at full opacity and shines through
+  await toggleSummaryBehindGlass(true);
+  await waitPanel(page, false);
+  expect(await pulledBy(page)).toBe(0);
+  const track = page.locator('[data-slot="pull-track"][data-summary-glass="behind"]');
+  await track.waitFor();
+  const box = page.locator('[data-slot="pull-summary"] [data-slot="summary-box"]');
+  const style = await box.evaluate((el) => ({
+    visibility: getComputedStyle(el).visibility,
+    opacity: Number(getComputedStyle(el).opacity),
+    ariaHidden: el.getAttribute("aria-hidden"),
+    inert: el.hasAttribute("inert"),
+  }));
+  expect(style).toEqual({ visibility: "visible", opacity: 1, ariaHidden: "true", inert: true });
+
+  const deltaBehind = await measurePhotoThroughGlass();
+  expect(deltaBehind).toBeGreaterThan(8);
+
+  // Opening and closing still snaps cleanly and reveals the interactive summary
+  await tapHandle(page, copy.summary.showButton);
+  await waitPanel(page, true);
+  expect(await box.getAttribute("aria-hidden")).toBe("false");
+  await tapHandle(page, copy.summary.hideButton);
+  await waitPanel(page, false);
+
+  // Choice persists across reload
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  await page.locator('[data-slot="pull-track"][data-summary-glass="behind"]').waitFor();
+
+  // Turn back off so subsequent tests see the default
+  await toggleSummaryBehindGlass(false);
+  expect(errors).toEqual([]);
+}, 60_000);

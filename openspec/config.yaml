@@ -4,7 +4,7 @@ skillsScope: project
 # Kept short: name the document that decides instead of pasting it here.
 # A rule that contains ": " must be quoted, otherwise OpenSpec drops the rules of that artifact.
 context: |
-  Ursa App: a personal life-management app for one owner. AGENTS.md holds the working rules.
+  Ursa Life: a personal life-management app for one owner. AGENTS.md holds the working rules.
   The documents in docs/ decide: product-spec.md (what and why), design-spec.md (behavior and flows),
   design-reference.md (approved look), design-system.md (tokens and components), tech-spec.md (architecture, data, MCP).
   Read only the sections the change touches, cite them and never contradict them.

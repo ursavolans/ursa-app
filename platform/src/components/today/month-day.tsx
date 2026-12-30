@@ -1,4 +1,4 @@
-// One day of the month in the Calendar (#770): a portrait card. The photo of the day fills it and the
+// One day of the month in the Calendar (#770): a square card. The photo of the day fills it and the
 // number stands on a plate in the corner; a day without a photo is a quiet card. Styled in calendar.css.
 // The day strip on Today has its own day (day-strip.tsx) and shares the labels.
 import { useDayPhotoSrc } from "~/data/use-day-photos";

@@ -14,6 +14,9 @@
     color: var(--btn-pri-ink);
     box-shadow: var(--btn-pri-sh);
   }
+  [data-skin="atlas"] [data-slot="button"][data-variant="primary"] {
+    border: 0;
+  }
   [data-slot="button"][data-variant="ghost"] {
     background: var(--btn-sec);
     border-color: var(--btn-sec-edge);
@@ -76,6 +79,9 @@
   }
 
   /* ── Segmented control: the thumb slides under the selected option ────── */
+  [data-slot="segmented"] {
+    box-shadow: var(--seg-track-sh);
+  }
   [data-slot="seg-thumb"] {
     position: absolute;
     top: var(--seg-pad);
@@ -186,7 +192,8 @@
   }
   [aria-checked="true"] > [data-slot="sw"],
   [data-slot="sw"][aria-checked="true"] {
-    background: var(--goal);
+    background: var(--sw-on);
+    box-shadow: var(--sw-on-sh);
   }
   [aria-checked="true"] > [data-slot="sw"]::after,
   [data-slot="sw"][aria-checked="true"]::after {
@@ -202,6 +209,27 @@
     box-shadow: var(--sheet-sh);
     -webkit-backdrop-filter: var(--sheet-blur);
     backdrop-filter: var(--sheet-blur);
+  }
+  [data-skin="atlas"] [data-slot="sheet"] {
+    border-top: 0 solid transparent;
+  }
+  /* Celestial Atlas: polished brass top rim fading softly down the sides */
+  [data-skin="atlas"] [data-slot="sheet"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--sheet-rim);
+    -webkit-mask: var(--frost-rim-mask);
+    -webkit-mask-composite: xor;
+    mask: var(--frost-rim-mask);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  [data-skin="atlas"] [data-slot="sheet-grab"] > i {
+    background: var(--sheet-grab);
   }
   [data-slot="sheet-title"] {
     font-family: var(--font-display);
@@ -219,7 +247,7 @@
     content: "";
     position: absolute;
     inset: auto var(--sp-8) 0;
-    height: 1px;
+    height: var(--divider-h);
     background: var(--frost-divider-grad);
   }
   /* The scrolled text itself fades under the header */
@@ -275,5 +303,13 @@
     background: var(--dark-card);
     background-origin: border-box;
     box-shadow: var(--card-sh);
+  }
+  [data-skin="atlas"] [data-slot="notice"] {
+    border-color: var(--notice-peach);
+    box-shadow: var(--notice-peach-sh);
+  }
+  [data-skin="atlas"] [data-slot="toast"] {
+    border-color: var(--toast-edge);
+    background: var(--frost-toast-fill);
   }
 }

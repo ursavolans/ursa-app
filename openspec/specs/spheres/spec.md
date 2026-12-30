@@ -7,7 +7,7 @@ Spheres lets the owner compare activity across life areas and record a reflectio
 ## Requirements
 
 ### Requirement: Compact summary
-Under docs/design-spec.md §5.1 Compact Stars in Frosted Light, the summary SHALL open beside the selected details within a single open panel position and leave the list usable.
+Under docs/design-spec.md §5.1 Compact Stars, the summary SHALL open beside the selected details within a single open panel position and leave the list usable in both themes.
 
 #### Scenario: Open and close
 - **WHEN** the owner taps or pulls the closed handle
@@ -18,7 +18,7 @@ Under docs/design-spec.md §5.1 Compact Stars in Frosted Light, the summary SHAL
 - **THEN** compact details and the expanded map with names and counts alternate without moving the panel or changing selection or period
 
 ### Requirement: Star selection
-Under docs/design-spec.md §5.1 Compact Stars in Frosted Light, the map SHALL initially select the most active sphere in list order and show one persistent icon at the selected point.
+Under docs/design-spec.md §5.1 Compact Stars, the map SHALL initially select the most active sphere in list order and show one persistent icon at the selected point.
 
 #### Scenario: Overlapping targets
 - **WHEN** a tap falls within several star targets in either view
@@ -40,7 +40,7 @@ Under docs/design-spec.md §5.1, the summary SHALL count each active day once pe
 - **THEN** the first sphere is selected, the outline is absent and the zero count, selector and reflection actions remain available
 
 ### Requirement: Period navigation
-Under docs/design-spec.md §5.1 Compact Stars in Frosted Light, changing period SHALL preserve view and selection while updating points, counts, dates, notes and feelings.
+Under docs/design-spec.md §5.1 Compact Stars, changing period SHALL preserve view and selection while updating points, counts, dates, notes and feelings.
 
 #### Scenario: Read dates
 - **WHEN** the owner drags over week marks or opens View dates for a month
@@ -51,7 +51,7 @@ Under docs/design-spec.md §5.1 Compact Stars in Frosted Light, changing period 
 - **THEN** the same sphere stays selected throughout and only the new period's data appears
 
 ### Requirement: Period reflections
-Under docs/design-spec.md §5.1 Compact Stars in Frosted Light, the owner SHALL edit a note and an optional feeling independently per sphere and period without altering activity.
+Under docs/design-spec.md §5.1 Compact Stars, the owner SHALL edit a note and an optional feeling independently per sphere and period without altering activity.
 
 #### Scenario: Save and cancel
 - **WHEN** the owner saves a note and later cancels an edit in Notes
@@ -77,7 +77,7 @@ Under docs/design-reference.md Compact Stars and the 28 December 2026 owner deci
 - **THEN** no ripple starts
 
 ### Requirement: Accessible operation
-Under docs/design-spec.md §5.1 and docs/design-reference.md Compact Stars, Frosted Light SHALL expose star names, activity and selection and provide an explicit map toggle with its current state.
+Under docs/design-spec.md §5.1 and docs/design-reference.md Compact Stars, both themes SHALL expose star names, activity and selection and provide an explicit map toggle with its current state.
 
 #### Scenario: Reduced motion and keyboard
 - **WHEN** the owner operates the summary by keyboard with reduced motion enabled

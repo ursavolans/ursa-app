@@ -53,6 +53,53 @@ export const searchWords = (query: string): string[] => {
 const SNIPPET_BEFORE = 30;
 const SNIPPET_LENGTH = 160;
 
+export type SearchMark = { text: string; hit: boolean };
+
+/** Pieces of a line, with every match of the query marked. Case and accents do not matter. */
+export function highlightParts(text: string, words: readonly string[]): SearchMark[] {
+  if (!text) return [];
+  if (!words.length) return [{ text, hit: false }];
+  let bare = "";
+  const at: number[] = [];
+  let i = 0;
+  for (const char of text) {
+    for (const c of plain(char)) {
+      bare += c;
+      at.push(i);
+    }
+    i += char.length;
+  }
+  const hits: { from: number; to: number }[] = [];
+  for (const word of words) {
+    let from = 0;
+    while (from <= bare.length - word.length) {
+      const n = bare.indexOf(word, from);
+      if (n < 0) break;
+      const start = at[n]!;
+      const endBare = n + word.length;
+      const end = endBare < at.length ? at[endBare]! : text.length;
+      hits.push({ from: start, to: end });
+      from = n + Math.max(word.length, 1);
+    }
+  }
+  hits.sort((a, b) => a.from - b.from || a.to - b.to);
+  const merged: { from: number; to: number }[] = [];
+  for (const hit of hits) {
+    const last = merged[merged.length - 1];
+    if (last && hit.from <= last.to) last.to = Math.max(last.to, hit.to);
+    else merged.push({ ...hit });
+  }
+  const parts: SearchMark[] = [];
+  let cursor = 0;
+  for (const hit of merged) {
+    if (hit.from > cursor) parts.push({ text: text.slice(cursor, hit.from), hit: false });
+    parts.push({ text: text.slice(hit.from, hit.to), hit: true });
+    cursor = hit.to;
+  }
+  if (cursor < text.length) parts.push({ text: text.slice(cursor), hit: false });
+  return parts.length ? parts : [{ text, hit: false }];
+}
+
 /** The text in one line, from a few words before the first match. */
 export function snippetOf(text: string, words: readonly string[]): string {
   const line = text.replace(/\s+/g, " ").trim();

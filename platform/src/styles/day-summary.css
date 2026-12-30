@@ -192,7 +192,7 @@ button[data-slot="sum-total"]::after {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--sum-hairline);
 }
 [data-slot="sum-rows"] span {
@@ -279,15 +279,32 @@ button[data-slot="sum-total"]::after {
   fill: none;
   filter: var(--dial-sh);
 }
+[data-ring="case"] {
+  filter: var(--dial-case-sh);
+}
+[data-dial-stop="metal-1"] {
+  stop-color: var(--dial-metal-1);
+}
+[data-dial-stop="metal-2"] {
+  stop-color: var(--dial-metal-2);
+}
+[data-dial-stop="metal-3"] {
+  stop-color: var(--dial-metal-3);
+}
+[data-dial-stop="depth-1"] {
+  stop-color: var(--dial-depth-1);
+}
+[data-dial-stop="depth-2"] {
+  stop-color: var(--dial-depth-2);
+}
 [data-ring="face"] {
-  fill: var(--dial-face);
   stroke: var(--dial-face-line);
 }
 [data-ring="lip"] {
   stroke: var(--dial-lip);
 }
 [data-ring="rim"] {
-  stroke: var(--dial-rim);
+  stroke-width: var(--dial-rim-w);
 }
 [data-ring="inner"] {
   stroke: var(--dial-inner);
@@ -304,15 +321,6 @@ button[data-slot="sum-total"]::after {
 [data-ring="arc"] {
   stroke-width: 4.5;
 }
-[data-tone="deep"] {
-  stop-color: color-mix(in srgb, var(--c) 74%, var(--dial-face));
-}
-[data-tone="light"] {
-  stop-color: color-mix(in srgb, var(--c) 52%, var(--white));
-}
-[data-tone="mid"] {
-  stop-color: color-mix(in srgb, var(--c) 92%, var(--dial-face));
-}
 [data-ring="start"] {
   fill: var(--dial-start);
 }
@@ -324,8 +332,8 @@ button[data-slot="sum-total"]::after {
   font-family: var(--font-num);
   font-variant-numeric: lining-nums tabular-nums;
 }
-[data-slot="dial"][data-empty] [data-ring="star"] {
-  fill: var(--dial-star-empty);
+[data-slot="dial"] [data-ring="word"] {
+  fill: var(--ink3);
 }
 [data-slot="dial"][data-empty] [data-ring="total"] {
   fill: var(--dial-total-empty);

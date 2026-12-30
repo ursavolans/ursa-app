@@ -70,7 +70,7 @@
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 1px;
+    height: var(--divider-h);
     background: var(--frost-divider-grad);
     pointer-events: none;
   }
@@ -174,7 +174,7 @@
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 1px;
+    height: var(--divider-h);
     background: var(--frost-divider-grad);
   }
   [data-slot="habit-archive"] > button {
@@ -306,6 +306,11 @@
     font-weight: 600;
     color: var(--habit-tick);
   }
+  [data-skin="atlas"] [data-slot="hf-days"] > button[aria-pressed="true"] {
+    background: var(--hf-day-on);
+    color: var(--hf-day-on-ink);
+    box-shadow: none;
+  }
   [data-slot="hf-project"] {
     position: relative;
     display: flex;
@@ -323,7 +328,7 @@
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 1px;
+    height: var(--divider-h);
     background: var(--frost-divider-grad);
   }
   [data-slot="hf-project"] > span {
@@ -424,6 +429,15 @@
     outline: 2px solid var(--ink);
     outline-offset: var(--hf-ring);
   }
+  [data-skin="atlas"] [data-slot="hf-colors"] > button[aria-pressed="true"] i {
+    outline-color: var(--hc);
+  }
+  [data-skin="atlas"] [data-slot="hf-goal"] > [data-slot="input"][data-number] {
+    border-color: var(--field-edge);
+    background: var(--field-bg);
+    color: var(--ink);
+    box-shadow: var(--field-sh);
+  }
 
   /* ── Sheet of a day ───────────────────────────────────────────────────── */
   [data-slot="hday"] > [data-slot="sheet-title"] {
@@ -463,6 +477,10 @@
   }
   [data-slot="hday-step"] > button:disabled {
     opacity: 0.34;
+  }
+  [data-skin="atlas"] [data-slot="hday-step"] {
+    border-radius: var(--r-pill);
+    background: var(--seg-track);
   }
   [data-slot="hday-step"] > label {
     display: flex;

@@ -221,7 +221,7 @@ function InvitePage() {
           <form method="post" action={actionUrl} data-slot="auth-card">
             <input type="hidden" name="intent" value="request_code" />
             <p data-slot="auth-sub">
-              {invite.label ? `Welcome, ${invite.label}` : "You’ve been invited to Ursa"}
+              {invite.label ? `Welcome, ${invite.label}` : "You’ve been invited to Ursa Life"}
             </p>
             <p data-slot="auth-info">
               Enter your email to receive a 6-digit code and open your private space.

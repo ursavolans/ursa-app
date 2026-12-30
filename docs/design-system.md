@@ -73,7 +73,7 @@ Exception: the digit inside the deadline ring has its own size so it fits cleanl
 Weights: `font-light` 300 (day title, day-total number) · `font-normal` 400 · `font-medium` 500 (chosen items, values) · `font-semibold` 600 · `font-bold` 700 (screen and part-of-day titles, with `--tracking-title` `-0.015em` to keep headings crisp).
 
 - **Default / Frosted Light:** Manrope (`--font`, bundled locally via `@fontsource-variable/manrope` with no external font requests) for body, display, and numerals.
-- **Celestial Atlas:** keeps the same size scale and `>= 16 px` input floor while overriding `--font-display` (serif display titles, Georgia) and `--font-num` (lining numerals, Baskerville) in `tokens.css`.
+- **Celestial Atlas:** keeps the same size scale and `>= 16 px` input floor while overriding `--font-display` and `--font-num` with locally bundled variable `Literata` (`@fontsource-variable/literata`, optical sizing enabled, tabular lining numerals) in `tokens.css`; UI and body text stay in Manrope.
 
 ## Corner radii
 
@@ -168,14 +168,14 @@ Specialized geometry tokens kept in `tokens.css` so no raw pixel numbers appear 
 | — | `--ib-*`, `--qa-*` | row 57, footer 61; field 76, light place 36 px | Inbox; Quick add |
 | — | `--tp-*`, `--timer-room` | panel 52, buttons 46, row of the list 64 px | floating timer; the room it takes above the bottom bar |
 | — | `--sec-*` | see `tokens.css` | sky, beam and panel of a secondary screen: Calendar and Notes (`src/styles/secondary.css`) |
-| — | `--cal-*` | day cards 62 and 42 high, preview of a day with a photo of 118 px | month calendar (`src/styles/calendar.css`) |
+| — | `--cal-*` | number of a year 32 px, preview of a day with a photo of 160 px | month calendar (`src/styles/calendar.css`) |
 | — | `--wk-*` | line of light 4 px, words of the load 84 px | week of the Calendar (`src/styles/calendar.css`) |
 | — | `--notes-*`, `--note-*` | time column 48, note field at least 119 px | Notes (`secondary.css`); note editor (`sheets.css`) |
 | — | `--sphere-chip-dot` | 10 px | sphere chip dot |
 | — | `--pj-*` | cover 132, row of a link 67 px | project screen (`src/styles/project-screen.css`) |
 | — | `--pf-*` | cover 72, in the settings 92 px | New project and Project settings (`src/styles/project-sheets.css`) |
 | — | `--stage-row-h`, `--status-row-h`, `--roll-*` | rows 64, 67, 65 px | Stages, Project status and `Continue into YYYY` (`project-sheets.css`) |
-| — | `--pearl-*`, `--water-*` | handle 48, hit 44, disc 32, toggle 36 px; see `tokens.css` | Compact Stars in Frosted Light (`src/styles/spheres-skin.css`, `compact-stars.tsx`) |
+| — | `--pearl-*`, `--water-*` | handle 48, hit 44, disc 32, toggle 36 px; see `tokens.css` | Compact Stars in both themes (`src/styles/spheres-skin.css`, `compact-stars.tsx`) |
 
 ## Active Themes — Wave 1
 
@@ -191,14 +191,14 @@ Both active themes consume the same semantic tokens in `platform/src/styles/toke
 
 ### Celestial Atlas (`atlas`)
 
-- **Character:** opaque ink-navy chart paper with brass gold rules, engraved seal accents, Georgia display serif titles, Baskerville lining numerals, slow foil light across the engraved Bear (controlled by Settings → Moving light), and **zero `backdrop-blur`**.
-- **Surface framing:** keeps the same `[data-slot="sky"]`, `[data-slot="panel"]`, dock, and sheet hierarchy as Frosted Light while swapping tokens and typography for crisp paper contrast.
+- **Character:** opaque matte ink-navy editorial chart paper (`#0b1624` sky, `#132234 → #0f1c2c` panel, `#18293d` flat matte cards, `#0d1927` recessed inputs) with fine grain (`grain-fine.png`), quiet translucent slate hairlines (`1 px`), a subtle top brass rim on panels and sheets, a matte neutral grab handle, flat warm brass (`#e8c68d`) reserved for primary actions (`+`, primary buttons, active dock tab, selected day, goals arc), patinated sage (`#8ec7b8`) for completed tasks (hollow tinted ring with check) and active switches, warm terracotta (`#e69b7a`) for attention and danger, locally bundled variable `Literata` display serif titles and tabular numerals, flat precision Day dial and Projects sextant, uniform-radius tinted sphere seals, wide warm foil light and golden star halos on the engraved Bear, slow golden wing shimmer on the engraved Swift (ambient lights controlled by Settings → Moving light), and **zero `backdrop-blur`**. All elevation is flat or lit straight from above (`--az: 0`); opaque Atlas keeps its own surfaces under `prefers-reduced-transparency: reduce`.
+- **Surface framing:** keeps the same `[data-slot="sky"]`, `[data-slot="panel"]`, unified `64 px` dock, `16 px` panel radius, and sheet hierarchy as Frosted Light while swapping tokens and typography for crisp editorial contrast.
 
 ### Sky artwork
 
 - `platform/src/components/shell/sky-art.tsx` (`src/styles/sky-art.css`) renders per-screen artwork from `platform/public/art/` behind the panel. Layers from back to front: `landscape` (still picture, softened water, aurora, independent reflection and diffuse light), `sky-art` (chart or shore, stars, stems), `sky-air` (window light and Cloud Shadow of Today, nearest stem, fireflies; cut at the edge of the panel), then the header and the panel. The panel of Today holds its own copies of the stems around the glass: `glass-far`, `glass-near`, `glass-body`, `glass-front`. Between the last two, and on Projects and Spheres alone, lies `glass-edge` (`shell/glass-edge.tsx`, maths in `src/lib/glass-edge.ts`): the still picture, including the reflection on Projects and Spheres, drawn again, bent, along the top edge of the panel. It replaces `backdrop-filter: url()`, which Safari does not support; it is drawn only when the panel appears, changes its size or moves:
   - Frosted Light: a still picture per screen (`frosted-landscape.webp`, `frosted-lake-projects.webp`, `frosted-lake-spheres.webp`) and shore masks (`frosted-treeline.svg`, `frosted-shore.svg`). The independent `reflection-projects.webp` and `reflection-spheres.webp` layers sample each sky above the waterline. Each has its own baked soft mask and extends from the waterline to the bottom of the viewport. The edge canvas samples the same layer at the same opacity. Aurora, plants and lights are never painted into a picture: they are canvases in `sky-life.tsx`, with the motion maths in `src/lib/sky-scene.ts` and colors in the `--life-*` tokens.
-  - Celestial Atlas: a night sky per screen with an engraved figure (`atlas-today-*.webp`, `atlas-projects-*.webp`, `atlas-spheres-sky.webp`), and faint lines on the paper of the panels (`atlas-lines-*.svg`).
+  - Celestial Atlas: a night sky per screen with an engraved figure (`atlas-today-*.webp`, `atlas-projects-*.webp`, `atlas-spheres-sky.webp`), golden screen-blended star halos (`[data-art="stars"]`) synchronized with the Bear figure, a masked top-light and GPU-composited wing shimmer (`[data-art="swift-glint"]`) on the Swift, and faint lines on the paper of the panels (`atlas-lines-*.svg`).
 - **Plates of projects without a photo:** `plate-frosted-1.svg` … `-4` and `plate-atlas-1.svg` … `-4`, chosen by `src/lib/project-plate.ts`.
 - All pieces of a screen are placed from its waterline (`--art-horizon`, `--art-projects-horizon`, `--art-spheres-horizon`) in `--art-unit`, 1/390 of the column.
 - **Motion budget of living layers:** aurora about 12 frames per second at a third of the resolution, lights about 20, plants redrawn only while they move; full frame rate only while the nearest stem settles.
@@ -208,8 +208,8 @@ Both active themes consume the same semantic tokens in `platform/src/styles/toke
 Exact values are defined once in `platform/src/styles/tokens.css` (and checked by `tokens.test.ts`):
 
 - **Text & strokes:** `--ink`, `--ink2`, `--ink3`, `--ink4`, `--line`, `--sel-ink`, `--sel-ink-muted`.
-- **Surfaces & elevation:** `--bg`, `--card`, `--edge`, `--note`, `--soft`, `--chip`, `--gray-soft`, `--field-*`, `--sel`, `--sel-strong`, `--seg-*`, `--chip-on-*`, `--card-*`, `--dark-card`, `--sheet-task-*`, plus shadow tokens (`--sh`, `--sh-lift`, `--pop-sh`, `--drag-sh`).
-- **Semantic accents & statuses:** `--accent` (links, headings, actions), `--goal` (progress, chosen chip, switch, running timer), `--warn`, `--danger`, `--danger-soft`, `--danger-edge`, `--late`, `--st-done*`, `--st-frozen*`, `--st-cancelled*`, `--st-closed*`.
+- **Surfaces & elevation:** `--bg`, `--card`, `--edge`, `--note`, `--soft`, `--chip`, `--gray-soft`, `--field-*`, `--sel`, `--sel-strong`, `--seg-*`, `--tab-on-*`, `--chip-on-*`, `--sw-*`, `--card-*`, `--dark-card`, `--mn-tile-atlas`, `--sheet-rim`, `--sheet-grab`, `--dock-bar*`, `--tp-edge`, `--tp-sh`, `--divider-h`, `--sheet-task-*`, plus shadow tokens (`--sh`, `--sh-lift`, `--pop-sh`, `--drag-sh`).
+- **Semantic accents & statuses:** `--accent` (links, headings, actions), `--goal` (progress, chosen chip, switch, running timer), `--warn`, `--danger`, `--danger-soft`, `--danger-edge`, `--late`, `--st-done*`, `--st-frozen*`, `--st-cancelled*`, `--st-closed*`, `--mark-*` (search match highlighting in both themes).
 - **Data colors (`--sphere-1` … `--sphere-10`):** synced with `platform/src/lib/spheres.ts`. A sphere, project, or habit's own color is **data** from the database, not styling, so it may be passed via `style={{ color: sphere.color }}` or a custom property such as `--c`.
 
 ### Component surface rules
@@ -217,7 +217,7 @@ Exact values are defined once in `platform/src/styles/tokens.css` (and checked b
 Rows, cards and tiles of every screen are drawn in [design-reference.md](design-reference.md). In code:
 
 - **Tasks, habits, notes, spheres:** borderless rows on the panel, never a framed card per row. Rows of tasks and habits have no dividers between them; notes and spheres do.
-- **Icons of spheres:** a soft circle of light in Frosted Light, an engraved seal in Celestial Atlas (`--sph-icon-*`). Colors of spheres are deep: a glyph on the glass or on a seal takes a lighter tint, `color-mix(in srgb, <color> 55%, var(--ink))`.
+- **Icons of spheres:** a soft circle of light in Frosted Light, a flat tinted matte seal (`10 px` radius) in Celestial Atlas (`--sph-icon-*`). Colors of spheres are deep: a glyph takes a lighter tint via `color-mix(in srgb, <color> var(--sph-glyph-mix), var(--ink))` (`55%` in Frosted Light, `64%` in Celestial Atlas).
 - **Menu tiles:** lie directly over the sky, without an outer panel.
 
 ## Components

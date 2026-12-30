@@ -61,6 +61,7 @@
 }
 [data-slot="pull-track"] > [data-slot="panel"] {
   position: relative;
+  z-index: 3;
   height: calc(100% - var(--safe) - var(--main-top));
   padding: 0 0 var(--give);
   border-bottom: var(--below) solid transparent;
@@ -75,9 +76,30 @@
 /* Goes with the panel and ends at its edge, outside both arcs: the glass shows only the landscape */
 [data-slot="pull-clip"] {
   position: absolute;
+  z-index: 1;
   inset: calc(-1 * var(--lead)) 0 auto;
   height: calc(var(--lead) + var(--safe) + var(--main-top) + var(--span, 0px) + var(--main-r));
   overflow: clip;
+}
+/* Optional behind-glass mode (#787): in Frosted Light the summary sits in its own unclipped sticky layer
+   behind the glass panel so it shines through the blur instead of fading in; in Celestial Atlas it stays
+   clipped to the panel edge like pull-clip. */
+[data-slot="pull-summary"] {
+  position: absolute;
+  z-index: 2;
+  inset: calc(-1 * var(--lead)) 0 auto;
+  height: calc(var(--lead) + 100% + var(--span, 0px));
+  overflow: clip;
+  pointer-events: none;
+}
+[data-skin="atlas"] [data-slot="pull-summary"] {
+  height: calc(var(--lead) + var(--safe) + var(--main-top) + var(--span, 0px) + var(--main-r));
+}
+[data-slot="pull-summary"] [data-slot="summary-box"] {
+  pointer-events: none;
+}
+[data-slot="pull-summary"] [data-slot="summary-box"][data-open] {
+  pointer-events: auto;
 }
 :root:not([data-skin="atlas"]) [data-slot="pull-clip"] {
   mask:
@@ -259,6 +281,19 @@
   [data-skin="atlas"] [data-main="today"] {
     --fade-over: 0.001;
   }
+}
+/* Behind-glass option (#787): keep the Frosted Light summary always visible behind the glass panel and
+   bring the open-air veil in early once the panel starts moving, without darkening the closed glass. */
+:root:not([data-skin="atlas"]) [data-slot="pull-track"][data-summary-glass="behind"] {
+  --fade-from: 0;
+  --fade-over: 0.14;
+}
+:root:not([data-skin="atlas"])
+  [data-slot="pull-track"][data-summary-glass="behind"]
+  [data-slot="summary-box"] {
+  visibility: visible;
+  opacity: 1;
+  animation: none;
 }
 /* The other end of each is the rule of the element itself: the panel is closed there */
 @keyframes pull-out {

@@ -100,9 +100,16 @@ const THEMES = {
     track: "rgba(238, 248, 255, 0.1)",
     trackEdge: NONE,
     thumbFill: "rgba(242, 250, 255, 0.22)",
-    knobOn: "rgb(29, 53, 76)",
+    segInk: "rgb(255, 255, 255)",
+    chipOnFill: "rgba(242, 250, 255, 0.22)",
+    chipOnInk: "rgb(255, 255, 255)",
+    primaryBg: NONE,
+    switchOn: "rgb(156, 238, 226)",
+    knobOnBg: "rgb(29, 53, 76)",
+    knobOnImage: /^none$/,
     switchOff: "rgba(232, 246, 255, 0.18)",
     sheetFill: /rgba\(52, 79, 111, 0\.84\)/,
+    sheetGrain: "grain.png",
     sheetBlur: "blur(36px) saturate(1.2)",
     sheetEdge: NONE,
     menuFill: "rgba(56, 80, 114, 0.97)",
@@ -121,32 +128,39 @@ const THEMES = {
     segH: 40,
     chipH: 33.5,
     noticeH: 64,
-    goal: "rgb(242, 205, 140)",
-    accent: "rgb(242, 205, 140)",
-    danger: "rgb(240, 169, 132)",
-    dangerFill: "rgba(240, 169, 132, 0.1)",
-    dangerEdge: "rgba(240, 169, 132, 0.33)",
-    primaryInk: "rgb(22, 34, 53)",
+    goal: "rgb(232, 198, 141)",
+    accent: "rgb(232, 198, 141)",
+    danger: "rgb(230, 155, 122)",
+    dangerFill: "rgba(230, 155, 122, 0.1)",
+    dangerEdge: "rgba(230, 155, 122, 0.3)",
+    primaryInk: "rgb(17, 30, 47)",
     primaryFill: /^none$/,
-    ghost: "rgb(28, 46, 64)",
-    ghostEdge: "rgba(230, 203, 153, 0.22)",
-    ghostInk: "rgb(255, 237, 201)",
-    field: "rgb(18, 32, 48)",
-    fieldEdge: "rgba(230, 203, 153, 0.28)",
-    track: "rgba(20, 34, 50, 0.83)",
-    trackEdge: "rgba(230, 204, 157, 0.26)",
-    thumbFill: "rgb(38, 59, 80)",
-    knobOn: "rgb(22, 34, 53)",
-    switchOff: "rgb(36, 56, 76)",
-    sheetFill: /rgb\(30, 48, 66\)/,
+    primaryBg: "rgb(232, 198, 141)",
+    ghost: "rgb(24, 41, 61)",
+    ghostEdge: "rgba(218, 229, 240, 0.14)",
+    ghostInk: "rgb(245, 237, 224)",
+    field: "rgb(13, 25, 39)",
+    fieldEdge: "rgba(218, 229, 240, 0.14)",
+    track: "rgb(13, 25, 39)",
+    trackEdge: "rgba(218, 229, 240, 0.12)",
+    thumbFill: "rgb(33, 53, 76)",
+    segInk: "rgb(245, 237, 224)",
+    chipOnFill: "rgb(33, 53, 76)",
+    chipOnInk: "rgb(245, 237, 224)",
+    switchOn: "rgb(142, 199, 184)",
+    knobOnBg: "rgb(16, 29, 46)",
+    knobOnImage: /^none$/,
+    switchOff: "rgb(30, 49, 71)",
+    sheetFill: /rgb\(26, 44, 64\)/,
+    sheetGrain: "grain-fine.png",
     sheetBlur: "none",
-    sheetEdge: "rgba(240, 214, 162, 0.4)",
-    menuFill: "rgb(30, 48, 66)",
-    menuEdge: "rgba(240, 214, 162, 0.4)",
-    toast: "rgb(34, 54, 74)",
-    toastEdge: "rgba(240, 214, 162, 0.33)",
+    sheetEdge: NONE,
+    menuFill: "rgb(24, 41, 61)",
+    menuEdge: "rgba(218, 229, 240, 0.16)",
+    toast: "rgb(27, 45, 66)",
+    toastEdge: "rgba(218, 229, 240, 0.16)",
     titleWeight: "400",
-    titleFont: /^Georgia/,
+    titleFont: /^"?Literata Variable/,
   },
 } as const;
 
@@ -172,6 +186,7 @@ for (const skin of ["frosted", "atlas"] as const) {
         color: t.primaryInk,
       });
       expect(primary.image).toMatch(t.primaryFill);
+      if (skin === "atlas") expect(primary.bg).toBe(t.primaryBg);
       expect(await look(button(copy.design.ghost))).toMatchObject({
         h: 44,
         radius: t.ctl,
@@ -225,14 +240,14 @@ for (const skin of ["frosted", "atlas"] as const) {
       ).toMatchObject({
         size: "13px",
         weight: "500",
-        color: "rgb(255, 255, 255)",
+        color: t.segInk,
       });
 
       expect(await look(button(copy.design.chipOn))).toMatchObject({
         h: t.chipH,
         size: "13px",
-        color: "rgb(255, 255, 255)",
-        bg: t.thumbFill,
+        color: t.chipOnInk,
+        bg: t.chipOnFill,
         border: t.goal,
       });
       expect(await look(button(copy.design.chipOff))).toMatchObject({
@@ -258,8 +273,10 @@ for (const skin of ["frosted", "atlas"] as const) {
 
       const sw = page.getByRole("switch", { name: copy.design.switch });
       const inside = sw.locator('[data-slot="sw"]');
-      expect(await look(inside)).toMatchObject({ w: 46, h: 26, bg: t.goal });
-      expect((await look(inside, "::after")).bg).toBe(t.knobOn);
+      expect(await look(inside)).toMatchObject({ w: 46, h: 26, bg: t.switchOn });
+      const knobOn = await look(inside, "::after");
+      expect(knobOn.bg).toBe(t.knobOnBg);
+      expect(knobOn.image).toMatch(t.knobOnImage);
       await sw.click();
       await settled(sw);
       expect((await look(inside)).bg).toBe(t.switchOff);
@@ -290,7 +307,12 @@ for (const skin of ["frosted", "atlas"] as const) {
         blur: t.sheetBlur,
       });
       expect(box.image).toMatch(t.sheetFill);
-      expect(box.image).toContain("grain.png");
+      expect(box.image).toContain(t.sheetGrain);
+      if (skin === "atlas") {
+        expect((await look(sheet(), "::before")).image).toMatch(
+          /linear-gradient\(.*rgba\(236, 214, 176, 0\.24\)/,
+        );
+      }
       expect(await look(sheet().locator('[data-slot="sheet-grab"]'))).toMatchObject({ h: 26 });
       expect(await look(sheet().locator('[data-slot="sheet-grab"] i'))).toMatchObject({
         w: 42,

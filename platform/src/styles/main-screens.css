@@ -114,6 +114,9 @@ html:has([data-main]) {
   text-shadow: var(--title-sh);
   pointer-events: none;
 }
+[data-skin="atlas"] [data-main] h1 {
+  letter-spacing: -0.02em;
+}
 [data-main="today"] h1 {
   top: var(--title-y-today);
   font-size: var(--fs-today);
@@ -454,6 +457,12 @@ html:has([data-main]) [data-slot="navdock"]::before {
   position: absolute;
   inset: calc(-1 * var(--sp-6));
 }
+/* The same gear as in the Menu header (owner, 30 Dec) */
+[data-main="today"] [data-slot="today-head"] [data-slot="round"] {
+  position: absolute;
+  top: var(--mn-gear-top);
+  right: var(--mn-gear-right);
+}
 
 /* ── Today: strip of whole weeks ────────────────────────────────────────── */
 [data-slot="days"] {
@@ -512,6 +521,14 @@ html:has([data-main]) [data-slot="navdock"]::before {
   font-weight: inherit;
   line-height: 1;
 }
+[data-slot="days"] .day.today:not(.sel) b {
+  box-shadow: var(--strip-today-sh);
+  font-weight: var(--strip-today-weight);
+  color: var(--strip-today-ink);
+}
+[data-slot="days"] .day.today.has-photo:not(.sel) b {
+  box-shadow: var(--strip-today-photo-sh);
+}
 [data-slot="days"] .day.sel b {
   border-color: var(--strip-sel-edge);
   background: var(--strip-sel-bg);
@@ -569,7 +586,7 @@ html:has([data-main]) [data-slot="navdock"]::before {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 1px;
+  height: var(--divider-h);
   background: var(--modes-hairline);
 }
 /* The filter stands in one row with the groupings */
@@ -596,6 +613,9 @@ html:has([data-main]) [data-slot="navdock"]::before {
 }
 [data-slot="modes"] button:is([aria-pressed="true"], [data-active]) {
   color: var(--modes-on);
+}
+[data-skin="atlas"] [data-slot="modes"] button:is([aria-pressed="true"], [data-active]) svg {
+  color: var(--accent);
 }
 [data-slot="modes"] button span {
   display: grid;
@@ -627,10 +647,9 @@ html:has([data-main]) [data-slot="navdock"]::before {
   color: var(--goal);
 }
 
-/* ── Fallbacks ──────────────────────────────────────────────────────────── */
+/* ── Fallbacks (Frosted Light only; opaque Atlas keeps its own matte paper) ── */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  [data-main] [data-slot="panel"],
-  [data-skin="atlas"] [data-main] [data-slot="panel"] {
+  :root:not([data-skin="atlas"]) [data-main] [data-slot="panel"] {
     background: var(--frost-fallback-panel);
   }
 }
@@ -638,8 +657,7 @@ html:has([data-main]) [data-slot="navdock"]::before {
   [data-slot="panel-glass"] {
     display: none;
   }
-  [data-main] [data-slot="panel"],
-  [data-skin="atlas"] [data-main] [data-slot="panel"] {
+  :root:not([data-skin="atlas"]) [data-main] [data-slot="panel"] {
     background: var(--frost-fallback-panel);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

@@ -70,6 +70,12 @@ export function useStripMotion<T extends string | number>({
       motionUntil.current = Date.now() + MOTION_MS;
     }
     const key = `${selected}|${motionNonce}`;
+    // Initial hydration and instant jumps center before first paint instead of waiting a frame (#785).
+    if (!animate && centeredFor.current !== key && selRef.current?.offsetWidth) {
+      paint(false);
+      centeredFor.current = key;
+      return;
+    }
     const id = requestAnimationFrame(() => {
       if (centeredFor.current === key) return;
       paint(animate);
