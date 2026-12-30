@@ -16,6 +16,7 @@ import {
   milestones,
   projectNotes,
   dayLogs,
+  goals,
   ideas,
   shoppingItems,
   subscriptions,
@@ -24,6 +25,7 @@ import {
 } from "~/db/schema";
 import { isDay } from "~/lib/dates";
 import { MOOD_WORDS } from "~/lib/day-state";
+import { GOAL_STATUSES } from "~/lib/goals";
 import { GROWN_KINDS } from "~/lib/ideas";
 import { REPEAT_MAX_COUNT, REPEAT_MAX_EVERY } from "~/lib/repeat";
 import { SHOPPING_LISTS, WISHLIST_CATEGORIES } from "~/lib/shopping";
@@ -195,6 +197,21 @@ const ideaRecord = createInsertSchema(ideas, {
   .omit(SERVER_FIELDS)
   .strict();
 
+// Goal (#804): links are checked by whoever reads them; a missing record is skipped.
+const goalRecord = createInsertSchema(goals, {
+  id: recordId,
+  title: z.string().trim().min(1).max(200),
+  why: text.optional(),
+  years: z.array(z.number().int().min(1).max(9999)).min(1).max(100),
+  status: z.enum(GOAL_STATUSES).optional(),
+  closedAt: z.coerce.date().nullable().optional(),
+  projectIds: z.array(recordId).max(200).optional(),
+  sphereIds: z.array(recordId).max(100).optional(),
+  order: z.number().finite().nullable().optional(),
+})
+  .omit(SERVER_FIELDS)
+  .strict();
+
 const shoppingItemRecord = createInsertSchema(shoppingItems, {
   id: recordId,
   list: z.enum(SHOPPING_LISTS).optional(),
@@ -332,6 +349,7 @@ export const collections = {
   milestones: { table: milestones, record: milestoneRecord },
   projectNotes: { table: projectNotes, record: projectNoteRecord },
   dayLogs: { table: dayLogs, record: dayLogRecord },
+  goals: { table: goals, record: goalRecord },
   ideas: { table: ideas, record: ideaRecord },
   shoppingItems: { table: shoppingItems, record: shoppingItemRecord },
   subscriptions: { table: subscriptions, record: subscriptionRecord },

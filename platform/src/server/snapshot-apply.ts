@@ -6,6 +6,7 @@ import type { PgColumn, PgTable } from "drizzle-orm/pg-core";
 import type { appDb } from "~/db/client";
 import * as t from "~/db/schema";
 import { isMoodWord, normalizeEnergy } from "~/lib/day-state";
+import { GOAL_STATUSES, type GoalStatus } from "~/lib/goals";
 import { GROWN_KINDS, type GrownKind } from "~/lib/ideas";
 import {
   SHOPPING_LISTS,
@@ -56,6 +57,7 @@ import {
   str,
   times,
   weekdaysOf,
+  yearsOf,
 } from "./snapshot-values";
 
 export type Db = ReturnType<typeof appDb>;
@@ -521,6 +523,28 @@ export async function applyPlan(
     const row = { id: record.id, day, time, text, ...times(record, now) };
     const { id: _id, ...set } = row;
     const ok = await keep((sp) => upsertOwned(sp, t.dayLogs, record.id, row, set));
+    if (!ok) continue;
+    done++;
+  }
+
+  for (const { record } of by("goals")) {
+    const title = (str(record.title) ?? "").trim().slice(0, 200);
+    const years = yearsOf(record.years);
+    if (!title || !years.length) continue;
+    const row = {
+      id: record.id,
+      title,
+      why: str(record.why) ?? "",
+      years,
+      status: oneOf<GoalStatus>(record.status, GOAL_STATUSES, "open"),
+      closedAt: stamp(record.closedAt),
+      projectIds: sphereIdsOf(record.projectIds),
+      sphereIds: sphereIdsOf(record.sphereIds),
+      order: num(record.order),
+      ...times(record, now),
+    };
+    const { id: _id, ...set } = row;
+    const ok = await keep((sp) => upsertOwned(sp, t.goals, record.id, row, set));
     if (!ok) continue;
     done++;
   }
