@@ -152,7 +152,7 @@ const THEMES = {
     knobOnImage: /^none$/,
     switchOff: "rgb(30, 49, 71)",
     sheetFill: /rgb\(26, 44, 64\)/,
-    sheetGrain: "grain-fine.png",
+    sheetGrain: null,
     sheetBlur: "none",
     sheetEdge: NONE,
     menuFill: "rgb(24, 41, 61)",
@@ -307,7 +307,8 @@ for (const skin of ["frosted", "atlas"] as const) {
         blur: t.sheetBlur,
       });
       expect(box.image).toMatch(t.sheetFill);
-      expect(box.image).toContain(t.sheetGrain);
+      if (t.sheetGrain) expect(box.image).toContain(t.sheetGrain);
+      else expect(box.image).not.toContain("grain");
       if (skin === "atlas") {
         expect((await look(sheet(), "::before")).image).toMatch(
           /linear-gradient\(.*rgba\(236, 214, 176, 0\.24\)/,
