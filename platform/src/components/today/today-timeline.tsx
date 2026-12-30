@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { type DayRowActions, EmptyDay } from "~/components/today/today-groups";
 import { Ring } from "~/components/today/task-row";
 import { showNow } from "~/components/today/use-list-place";
+import { useMinute } from "~/components/today/use-minute";
 import { WeekDots } from "~/components/today/week-dots";
 import { type Day, today } from "~/lib/dates";
 import type { DayLog } from "~/lib/day-logs";
@@ -20,24 +21,6 @@ import {
   isBoardHabit,
 } from "~/lib/today-board";
 import { cn } from "~/lib/utils";
-
-/** The time of day, moving on every minute while the day is today. */
-function useMinute(live: boolean): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!live) return;
-    const tick = () => setNow(Date.now());
-    const first = window.setTimeout(tick, 0);
-    const id = window.setInterval(tick, 60_000);
-    document.addEventListener("visibilitychange", tick);
-    return () => {
-      window.clearTimeout(first);
-      window.clearInterval(id);
-      document.removeEventListener("visibilitychange", tick);
-    };
-  }, [live]);
-  return now;
-}
 
 /** Where "Now" went when it is not in view: above the list or below it, under the bottom bar. */
 function useNowOut(nowRef: RefObject<HTMLElement | null>, live: boolean) {

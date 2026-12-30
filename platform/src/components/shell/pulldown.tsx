@@ -122,7 +122,8 @@ export function Pulldown({
     const dock = document.querySelector('[data-slot="navdock"]');
     if (dock) {
       const under = main.getBoundingClientRect().bottom - dock.getBoundingClientRect().top;
-      main.style.setProperty("--under-dock", `${Math.round(under)}px`);
+      // On a large screen the surface ends above the bar (#525)
+      main.style.setProperty("--under-dock", `${Math.max(0, Math.round(under))}px`);
     }
     // To the end of the summary, but the handle and its row stay above the bottom bar
     const room = list.offsetHeight;

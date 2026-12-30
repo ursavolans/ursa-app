@@ -7,6 +7,8 @@ import { HabitDaySheet, type HabitDayTarget } from "~/components/habits/habit-da
 import { HabitWeekRow } from "~/components/habits/habit-week-row";
 import { LinkedText, NotePhoto } from "~/components/projects/note-photo";
 import { ProjectVision } from "~/components/projects/project-vision";
+import { TaskDay } from "~/components/projects/task-day";
+import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { TaskRow } from "~/components/today/task-row";
 import { Button } from "~/components/ui/button";
 import type { ProjectRow } from "~/data/collections";
@@ -17,7 +19,7 @@ import { dayMonth } from "~/lib/format";
 import { habitOnDay, projectHabits, type HabitMarkRecord } from "~/lib/habits";
 import { notePhotoIds, type ProjectNote } from "~/lib/project-notes";
 import { isEndedStatus, PROJECT_STATUSES, statusOf } from "~/lib/projects";
-import { type BoardTask, toBoardHabit } from "~/lib/today-board";
+import { type BoardTask, cardDone, toBoardHabit } from "~/lib/today-board";
 
 export function ProjectTab({
   project,
@@ -32,6 +34,7 @@ export function ProjectTab({
   onPhoto,
   onTask,
   onToggleTask,
+  onTaskDay,
   onStages,
   onNewTask,
 }: {
@@ -47,9 +50,12 @@ export function ProjectTab({
   onPhoto: (src: string) => void;
   onTask: (task: BoardTask) => void;
   onToggleTask: (task: BoardTask) => void;
+  onTaskDay: (task: BoardTask, day: Day) => void;
   onStages: () => void;
   onNewTask: () => void;
 }) {
+  const large = useLargeScreen();
+  const now = today();
   const status = statusOf(project);
   const ended = isEndedStatus(status);
   const meta = PROJECT_STATUSES[status];
@@ -62,7 +68,18 @@ export function ProjectTab({
       task={{ ...task, note: "" }}
       minutes={0}
       caption={{ name: "", part: "", color: "" }}
-      end={null}
+      end={
+        large && !cardDone(task) ? (
+          <TaskDay
+            day={task.date as Day | null}
+            now={now}
+            // Today hides the tasks of a project that is not in progress
+            toToday={status === "active" && !task.repeat && task.date !== now}
+            onDay={(day) => onTaskDay(task, day)}
+            onSeries={task.repeat ? () => onTask(task) : undefined}
+          />
+        ) : null
+      }
       dragOpen={task.status === "open"}
       onToggleDone={() => onToggleTask(task)}
       onOpen={() => onTask(task)}
@@ -83,32 +100,35 @@ export function ProjectTab({
 
       <ProjectGoals projectId={project.id} />
 
-      {ended && !project.vision.trim() ? null : (
-        <>
-          <h2 data-slot="pj-label">Vision</h2>
-          <ProjectVision key={project.id} text={project.vision} onSave={onVision} />
-        </>
-      )}
+      {/* Side by side on a large screen */}
+      <div data-slot="pj-about">
+        {ended && !project.vision.trim() ? null : (
+          <div>
+            <h2 data-slot="pj-label">Vision</h2>
+            <ProjectVision key={project.id} text={project.vision} onSave={onVision} />
+          </div>
+        )}
 
-      {pinned ? (
-        <>
-          <h2 data-slot="pj-label">Pinned note</h2>
-          <div data-slot="pj-card" data-pinned="">
-            <p>
-              <LinkedText text={pinned.text} />
-            </p>
-            {photo ? <NotePhoto key={photo} photoId={photo} onView={onPhoto} /> : null}
-            <div data-slot="pj-acts">
-              <button type="button" onClick={() => onEditNote(pinned)}>
-                Edit
-              </button>
-              <button type="button" onClick={() => onOpenInHistory(pinned)}>
-                Open in history ›
-              </button>
+        {pinned ? (
+          <div>
+            <h2 data-slot="pj-label">Pinned note</h2>
+            <div data-slot="pj-card" data-pinned="">
+              <p>
+                <LinkedText text={pinned.text} />
+              </p>
+              {photo ? <NotePhoto key={photo} photoId={photo} onView={onPhoto} /> : null}
+              <div data-slot="pj-acts">
+                <button type="button" onClick={() => onEditNote(pinned)}>
+                  Edit
+                </button>
+                <button type="button" onClick={() => onOpenInHistory(pinned)}>
+                  Open in history ›
+                </button>
+              </div>
             </div>
           </div>
-        </>
-      ) : null}
+        ) : null}
+      </div>
 
       {ended ? null : (
         <>

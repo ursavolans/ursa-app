@@ -1,0 +1,650 @@
+/* Large screen (iPad and desktop browser, #525), Frosted Light only. Loaded last.
+   Target: docs/design-reference.md, "Large screens".
+   One shell for all routes: the list of Today and the projects, the route itself on the working surface, the
+   imprint of the day on the water, the bottom bar. Landscape puts the list in a column on the left; portrait
+   lays the same list as a shelf under the surface. Below 744 px, or lower than 600 px (a phone on its side),
+   nothing here applies and the phone column stays. The same condition for scripts: lib/large-screen.ts.
+   Numbers are tokens: the new ones begin with --ls-. No @layer: these rules win over the screens. */
+
+@media (min-width: 46.5em) and (min-height: 37.5em) {
+  :root:not([data-skin="atlas"]) {
+    /* ── Frame: the route fills the surface, the list and the water stand outside it ── */
+    [data-slot="app"] {
+      max-width: none;
+    }
+    [data-slot="app"]:has(:is([data-main], [data-sec-page])) {
+      height: calc(100dvh - var(--ls-under));
+      padding-inline: 0;
+    }
+    [data-main] {
+      --main-top: var(--ls-top);
+      --under-dock: 0px;
+      --deep: 0px;
+      --give: 0px;
+      --below: 0px;
+    }
+    [data-main] [data-slot="panel"],
+    [data-slot="ls-list"],
+    [data-sec-page] > [data-slot="sec-panel"] {
+      border-radius: var(--main-r);
+    }
+    /* The track of the panel is the surface itself: a panel that goes down over the summary ends at its round
+       corners, and the summary stays beside the list. The header is fixed, so the track does not cut it */
+    [data-slot="pull-track"] {
+      left: calc(var(--ls-side) + var(--ls-work-x));
+      right: var(--ls-side);
+      border-radius: 0 0 var(--main-r) var(--main-r);
+    }
+    [data-slot="pull-still"] > [data-slot="sky"] {
+      position: fixed;
+      top: env(safe-area-inset-top);
+    }
+    /* What stands behind the panel ends at its top edge */
+    [data-slot="pull-clip"] {
+      height: calc(var(--lead) + var(--safe) + var(--main-top) + var(--span, 0px));
+      mask: none;
+    }
+    /* The veil under the summary has no sides on the open water */
+    [data-slot="pull-veil"] {
+      mask-image: var(--veil-mask), var(--ls-sides);
+      mask-composite: intersect;
+    }
+    /* The light of the window goes out before it reaches the gaps between the panels */
+    [data-slot="sky-air"] {
+      height: var(--ls-y);
+    }
+    [data-slot="panel-end"] {
+      display: none;
+    }
+    [data-sec-page] > [data-slot="sec-panel"] {
+      inset: var(--ls-top) var(--ls-side) 0 calc(var(--ls-side) + var(--ls-work-x));
+      -webkit-backdrop-filter: var(--main-blur);
+      backdrop-filter: var(--main-blur);
+    }
+    [data-sec-page] > [data-slot="sec-head"] {
+      top: calc(var(--ls-top) - var(--btn-l) - var(--sp-4));
+      left: calc(var(--ls-side) + var(--ls-work-x));
+      right: var(--ls-side);
+    }
+    /* All habits: Back, title, grouping and + in one line over the surface */
+    [data-slot="habits-bar"] {
+      top: calc(var(--ls-top) - var(--btn-l) - var(--sp-4));
+      left: calc(var(--ls-side) + var(--ls-work-x) + var(--btn-l) + var(--sp-4));
+      right: calc(var(--ls-side) + var(--btn-l) + var(--sp-4));
+    }
+    [data-main] [data-slot="sky"] {
+      --mn-gear-right: var(--ls-side);
+    }
+    /* Menu gets the same surface. It is a sibling of the tiles, not their parent: inside glass their own
+       glass would have nothing to blur */
+    [data-main="menu"]::after,
+    [data-main="menu"] > [data-slot="menu-sections"] {
+      inset: var(--ls-top) var(--ls-side) 0 calc(var(--ls-side) + var(--ls-work-x));
+      border-radius: var(--main-r);
+    }
+    [data-main="menu"]::after {
+      z-index: 0;
+      height: auto;
+      background: var(--grain), var(--ls-panel-veil), var(--lists-panel);
+      box-shadow: var(--lists-panel-sh);
+      -webkit-backdrop-filter: var(--main-blur);
+      backdrop-filter: var(--main-blur);
+      opacity: 1;
+    }
+    [data-main="menu"] > [data-slot="menu-sections"] {
+      z-index: 1;
+      padding: var(--sp-8);
+    }
+    /* The veil under the time and dates at the right edge of the surface */
+    [data-main="today"] [data-slot="glass-body"]::before {
+      background: var(--ls-panel-veil), var(--today-panel);
+    }
+    [data-main]:not([data-main="today"]) [data-slot="panel"] {
+      background: var(--main-grain), var(--ls-panel-veil), var(--main-panel);
+    }
+    [data-sec-page] > [data-slot="sec-panel"] {
+      background: var(--grain), var(--ls-panel-veil), var(--sec-panel);
+    }
+
+    /* Another route: the panel stays, only what lies in it appears */
+    [data-slot="view"][data-enter],
+    [data-slot="app"]:has([data-sec-page])
+      > [data-slot="view"][data-enter]
+      :is([data-slot="sec-head"], [data-slot="sec-panel"]) {
+      animation: none;
+    }
+    [data-slot="view"][data-enter] :is([data-slot="panel-scroll"], [data-slot="sec-scroll"]) {
+      animation: ls-enter 0.25s ease;
+    }
+
+    /* ── Header of Today: title over the list, the week over the surface, then the gear ── */
+    [data-main] h1,
+    [data-slot="date-btn"] {
+      left: calc(var(--ls-side) + var(--sp-2));
+    }
+    [data-slot="days"] {
+      left: auto;
+      right: calc(var(--ls-side) + var(--btn-l) + var(--sp-6));
+      width: var(--ls-strip-w);
+      background: var(--ls-strip-veil);
+    }
+
+    /* ── List: Today, then the projects ── */
+    [data-slot="ls-list"] {
+      position: fixed;
+      z-index: 4;
+      display: flex;
+      background: var(--grain), var(--lists-panel);
+      box-shadow: var(--lists-panel-sh);
+      -webkit-backdrop-filter: var(--main-blur);
+      backdrop-filter: var(--main-blur);
+      overflow: hidden;
+    }
+    [data-slot="ls-scroll"] {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      overflow: auto;
+      scrollbar-width: none;
+    }
+    [data-slot="ls-scroll"]::-webkit-scrollbar {
+      display: none;
+    }
+    [data-slot="ls-list"] [data-slot="prow"] {
+      padding: var(--sp-5) var(--sp-6);
+      border-radius: var(--r-card);
+      text-decoration: none;
+    }
+    [data-slot="ls-list"] [data-slot="prow"][aria-current="page"] {
+      background: var(--card-fill);
+      box-shadow: var(--card-sh);
+    }
+    [data-slot="ls-list"] [data-slot="prow-wrap"]::before {
+      display: none;
+    }
+
+    /* ── Imprint of the day on the water, without a panel ── */
+    [data-slot="ls-water"] {
+      position: fixed;
+      z-index: 3;
+      inset: auto var(--ls-side) calc(var(--dock-h) + env(safe-area-inset-bottom));
+      display: block;
+      height: var(--ls-water-h);
+    }
+    [data-slot="ls-water"]::before {
+      content: "";
+      position: absolute;
+      inset: 0 calc(-1 * var(--ls-side));
+      background: var(--ls-water-veil);
+      -webkit-mask-image: linear-gradient(transparent, black 34%);
+      mask-image: linear-gradient(transparent, black 34%);
+    }
+    [data-slot="ls-water"] [data-slot="day-summary"] {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.4fr);
+      align-items: center;
+      gap: var(--sp-10);
+      height: 100%;
+      padding: var(--sp-9) var(--sp-2) var(--sp-4);
+    }
+    [data-slot="ls-water"] [data-slot="day-summary"] > h2 {
+      left: var(--sp-2);
+    }
+    [data-slot="ls-water"] [data-slot="sum-top"] {
+      position: static;
+      max-width: none;
+    }
+    /* The total with its bar and the rows become two columns of the same grid */
+    [data-slot="ls-water"] [data-slot="sum-main"] {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 2 / -1;
+      align-items: center;
+      width: auto;
+    }
+    [data-slot="ls-water"] :is([data-slot="sum-total"], [data-slot="sum-light"]) {
+      grid-column: 1;
+    }
+    [data-slot="ls-water"] [data-slot="sum-light"] {
+      align-self: start;
+    }
+    [data-slot="ls-water"] [data-slot="sum-rows"] {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      /* All spheres of a full day are more than the water holds: the rows scroll, the bar stays */
+      max-height: calc(var(--ls-water-h) - var(--sp-9) - var(--sp-4));
+      overflow: hidden auto;
+      scrollbar-width: none;
+    }
+
+    /* ── Today: one menu of modes; until the script runs, the phone row shows the chosen one ── */
+    [data-slot="modes"] [data-mode]:not([aria-pressed="true"]) {
+      display: none;
+    }
+    [data-slot="modes"] [data-slot="modes-menu"] {
+      color: var(--modes-on);
+    }
+    [data-slot="modes-menu"] > svg:last-child {
+      color: var(--date-chev);
+    }
+
+    /* ── Today: soft mark of the current part of the day ── */
+    [data-slot="part"][aria-current="time"] > [data-slot="part-name"] {
+      opacity: 1;
+      color: var(--ink);
+    }
+    [data-slot="part"][aria-current="time"] > [data-slot="part-name"]::after {
+      content: "";
+      width: var(--sp-2);
+      height: var(--sp-2);
+      border-radius: 50%;
+      background: var(--strip-dot-bg);
+      box-shadow: var(--strip-dot-sh);
+    }
+
+    /* ── Project: vision and the pinned note side by side, so that the next step stays in view ── */
+    [data-slot="pj-about"]:has(> :nth-child(2)) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--sp-8);
+    }
+
+    /* ── Project: the day of a task and → Today ── */
+    [data-slot="task-day"] {
+      display: flex;
+      flex: none;
+      gap: var(--sp-7);
+      font-size: var(--fs-ui);
+    }
+    [data-slot="task-day"] > button {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      min-height: var(--btn-l);
+      white-space: nowrap;
+      color: var(--ink2);
+    }
+    [data-slot="task-day"] > [data-main-act] {
+      color: var(--accent);
+    }
+
+    /* ── Calendar: in the place of Today on the surface, its header in the place of the day strip ── */
+    [data-slot="today-screen"][data-cal] {
+      visibility: hidden;
+      transform: none;
+      transition: none;
+      will-change: auto;
+    }
+    /* Only its own parts take touches: the list, the water and the bottom bar stay in use */
+    [data-slot="cal"] {
+      inset: 0;
+      overflow: visible;
+      transform: none;
+      transition: none;
+      will-change: auto;
+      pointer-events: none;
+    }
+    [data-slot="cal-col"] {
+      position: static;
+      max-width: none;
+    }
+    [data-slot="cal-col"] > * {
+      pointer-events: auto;
+    }
+    [data-slot="cal-col"] > [data-slot="cal-head"] {
+      top: calc(env(safe-area-inset-top) + var(--title-y-today));
+      right: calc(var(--ls-side) - var(--cal-word-px));
+      left: calc(var(--ls-side) + var(--sp-2));
+      pointer-events: none;
+    }
+    [data-slot="cal-head"] button {
+      pointer-events: auto;
+    }
+    [data-slot="cal-head"] h1 {
+      font-size: var(--fs-today);
+      letter-spacing: -0.017em;
+      line-height: 1.05;
+      text-shadow: var(--title-sh);
+    }
+    [data-slot="cal-view"] {
+      top: calc(env(safe-area-inset-top) + var(--title-y-today));
+      right: auto;
+      left: calc(var(--ls-side) + var(--ls-work-x));
+      width: var(--ls-view-w);
+    }
+    [data-slot="cal-col"] > [data-slot="sec-panel"],
+    [data-slot="cal-col"] > [data-slot="wk-nav"] + [data-slot="sec-panel"] {
+      inset: var(--ls-y) var(--ls-side) var(--ls-under) calc(var(--ls-side) + var(--ls-work-x));
+      border-radius: var(--main-r);
+      background: var(--grain), var(--ls-panel-veil), var(--sec-panel);
+      -webkit-backdrop-filter: var(--main-blur);
+      backdrop-filter: var(--main-blur);
+    }
+    /* The panel stays, only what lies in it appears */
+    :is(
+      [data-slot="cal-head"],
+      [data-slot="cal-months"],
+      [data-slot="wk-scroll"],
+      [data-slot="cal-wd"],
+      [data-slot="wk-nav"]
+    ) {
+      animation: ls-enter 0.25s ease;
+    }
+
+    /* Month: the months on the left, the preview of a day as a column on the right */
+    [data-slot="cal-wd"] {
+      z-index: 1;
+      top: calc(var(--ls-y) + var(--sp-7));
+      right: auto;
+      left: calc(var(--ls-side) + var(--ls-work-x));
+      width: var(--ls-months-w);
+      padding: 0 var(--sp-8);
+    }
+    [data-slot="cal-months"] {
+      flex-direction: row;
+    }
+    /* A scrolled month ends under the initials, and its fade does not reach a name at the top */
+    [data-slot="cal-months"] > [data-slot="cal-scroll"] {
+      flex: none;
+      width: var(--ls-months-w);
+      height: calc(100% - var(--sp-10));
+      margin-top: var(--sp-10);
+    }
+    [data-slot="cal-grid"] {
+      padding: 0 var(--sp-8);
+    }
+    [data-slot="cal-month"] {
+      padding-top: var(--sp-7);
+    }
+    [data-slot="cal-preview"] {
+      flex: 1;
+      flex-direction: column;
+      min-width: 0;
+      padding: var(--sp-8);
+      background: var(--ls-pv-bg);
+    }
+    [data-slot="cal-preview"]::before {
+      inset: 0 auto 0 0;
+      width: 1px;
+      height: auto;
+      background: var(--ls-pv-line);
+    }
+    /* A square as wide as the column, lower in a low window. The words keep their height, so the buttons
+       stay under the finger from day to day */
+    [data-slot="cal-pv-photo"] {
+      position: relative;
+      flex: 0 1 auto;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 1;
+    }
+    [data-slot="cal-pv-photo"] img {
+      position: absolute;
+      inset: 0;
+    }
+    [data-slot="cal-pv-info"] {
+      flex: 0 0 var(--ls-pv-info);
+    }
+
+    /* Week: Monday to Thursday, then Friday to Sunday, each card as wide as on the phone */
+    [data-slot="wk-nav"] {
+      z-index: 1;
+      top: calc(var(--ls-y) + var(--sp-3));
+      right: calc(var(--ls-side) + var(--sp-3));
+      left: calc(var(--ls-side) + var(--ls-work-x) + var(--sp-3));
+    }
+    [data-slot="wk-scroll"] {
+      display: grid;
+      grid-template-rows: repeat(4, auto);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: column;
+      align-content: start;
+      gap: var(--sp-4) var(--sp-6);
+      height: calc(100% - var(--btn-l) + var(--sp-4));
+      margin-top: calc(var(--btn-l) - var(--sp-4));
+      padding: var(--sp-7) var(--sp-8) var(--sp-4);
+    }
+
+    /* ── Page of a habit: its name in the line of Back, the year over the full width, the month under it ── */
+    [data-sec-page="habit"] {
+      --hp-day: var(--ls-hp-day);
+      --hp-text-top: var(--sp-1);
+      display: block;
+      padding-bottom: 0;
+    }
+    [data-sec-page="habit"] > [data-slot="sec-panel"] {
+      position: absolute;
+    }
+    [data-slot="habit-title"] {
+      position: absolute;
+      right: calc(var(--ls-side) + var(--btn-l) + var(--sp-7));
+      bottom: calc(100% - var(--ls-top) + var(--sp-3));
+      left: calc(var(--ls-side) + var(--ls-work-x) + var(--btn-l) + var(--sp-6));
+      padding: 0;
+    }
+    [data-slot="habit-title"] h1 {
+      -webkit-line-clamp: 1;
+    }
+    [data-slot="habit-title"] p > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    [data-sec-page="habit"] [data-slot="sec-scroll"] {
+      --sec-top: var(--sp-8);
+      --sec-bottom: var(--sp-6);
+      display: grid;
+      /* Notice without a connection, year, head of the month with its initials, month */
+      grid-template-rows: auto auto auto 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      column-gap: var(--sp-10);
+    }
+    [data-sec-page="habit"] [data-slot="sec-scroll"] > * {
+      grid-column: 1 / -1;
+    }
+    [data-sec-page="habit"] [data-slot="hyear"] {
+      grid-row: 2;
+    }
+    [data-sec-page="habit"] [data-slot="hmonth-head"] {
+      grid-area: 3 / 1 / span 2;
+      align-self: start;
+      margin: var(--sp-6) 0 0;
+    }
+    [data-sec-page="habit"] [data-slot="hweek"] {
+      grid-area: 4 / 1;
+      margin-top: var(--btn-l);
+    }
+    [data-sec-page="habit"] [data-slot="hmonth-week"] {
+      grid-area: 3 / 2;
+      margin-top: var(--hp-month-top);
+    }
+    [data-sec-page="habit"] [data-slot="hmonth"] {
+      grid-area: 4 / 2;
+      align-self: start;
+    }
+    [data-slot="hmonth"] > button > span {
+      font-size: var(--fs-ui);
+    }
+
+    /* ── Timer: over the list of the surface, as on the phone, and never over the water ── */
+    [data-slot="timer-pill"] {
+      right: var(--ls-side);
+      bottom: calc(var(--ls-under) + var(--sp-5));
+      left: calc(var(--ls-side) + var(--ls-work-x));
+    }
+
+    /* The way back to "Now" in Timeline: in the middle of the surface, above its end */
+    [data-slot="tl-now-pill"] {
+      bottom: calc(var(--ls-under) + var(--timer-room, 0px) + var(--tl-pill-up));
+      left: calc(50% + var(--ls-work-x) / 2);
+    }
+
+    /* ── Bottom bar over the full width, its sections as close as on the phone ── */
+    [data-slot="navdock"] {
+      width: 100%;
+      justify-content: center;
+    }
+    [data-slot="nav"] {
+      flex: 0 1 var(--app-width);
+    }
+
+    /* The flowers of a plate keep their heads in a wide cover */
+    :is([data-slot="pj-cover"], [data-slot="pfocus-media"])[data-plate] {
+      background-position: 100% 18%;
+    }
+
+    /* ── Landscape of Frosted Light across the whole window ── */
+    [data-slot="landscape"],
+    [data-slot="sky-art"] {
+      width: 100%;
+    }
+    [data-slot="landscape"] {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    [data-slot="sky-air"] {
+      width: 100%;
+      -webkit-mask-image: linear-gradient(black 30%, transparent);
+      mask-image: linear-gradient(black 30%, transparent);
+    }
+    /* One lake for every route: only the content of the surface changes */
+    [data-screen] {
+      --lake: var(--ls-lake);
+    }
+    [data-slot="landscape"] {
+      background-position: 100%
+        calc(env(safe-area-inset-top) + var(--water) - var(--lake-up) * var(--art-unit));
+      background-size: auto calc(1160 * var(--art-unit));
+    }
+    :is(
+      [data-slot="sky-aurora"],
+      [data-slot="sky-plants"],
+      [data-slot="sky-lights"],
+      [data-slot="sky-front"]
+    ) {
+      left: calc(100% - (390 - var(--bx)) * var(--art-unit));
+    }
+    :is([data-slot="glass-far"], [data-slot="glass-near"], [data-slot="glass-front"]) {
+      left: calc(100% + var(--ls-side) - (390 - var(--bx)) * var(--art-unit));
+    }
+    [data-slot="sky-aurora"] {
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 45%);
+      mask-image: linear-gradient(90deg, transparent, black 45%);
+    }
+    /* The far shore keeps the size of its trees and goes on to the left */
+    [data-slot="sky-art"] > [data-art="treeline"] {
+      -webkit-mask: var(--art-src) 100% 0 / var(--ls-art-w) 100% repeat-x;
+      mask: var(--art-src) 100% 0 / var(--ls-art-w) 100% repeat-x;
+    }
+    [data-slot="sec-sky"] {
+      display: none;
+    }
+  }
+}
+
+/* ── A low window (iPad mini in Safari): the photo is smaller there, so is the water ── */
+@media (min-width: 46.5em) and (min-height: 37.5em) and (max-height: 44.4375em) {
+  :root:not([data-skin="atlas"]) {
+    /* The application lowers the bottom bar on Today only; here it is the same on every route,
+       otherwise the columns would move */
+    [data-slot="ls-water"] [data-slot="day-summary"] {
+      padding-block: var(--sp-9) var(--sp-3);
+    }
+  }
+}
+
+/* ── Portrait: the list is a shelf of cards under the surface ── */
+@media (min-width: 46.5em) and (min-height: 37.5em) and (orientation: portrait),
+  (min-width: 46.5em) and (min-height: 37.5em) and (max-width: 63.9375em) {
+  :root:not([data-skin="atlas"]) {
+    [data-slot="ls-list"] {
+      inset: auto var(--ls-side) var(--ls-foot);
+      height: var(--ls-shelf-h);
+    }
+    [data-slot="ls-scroll"] {
+      gap: var(--sp-2);
+      padding: var(--sp-3);
+      scroll-snap-type: x proximity;
+      scroll-padding: var(--sp-3);
+      -webkit-mask-image: linear-gradient(90deg, black calc(100% - var(--sp-10)), transparent);
+      mask-image: linear-gradient(90deg, black calc(100% - var(--sp-10)), transparent);
+    }
+    [data-slot="ls-list"] [data-slot="prow-wrap"] {
+      flex: 0 0 var(--ls-shelf-card);
+      scroll-snap-align: start;
+    }
+    [data-slot="ls-list"] [data-slot="prow"] {
+      height: 100%;
+    }
+    /* The title of Calendar stands over the surface here, so its switch moves to the words at the right */
+    [data-slot="cal-view"] {
+      right: var(--ls-view-right);
+      left: auto;
+    }
+  }
+}
+
+/* ── Landscape: the list is a column, 30 to 70 ── */
+@media (min-width: 64em) and (min-height: 37.5em) and (orientation: landscape) {
+  :root:not([data-skin="atlas"]) {
+    [data-slot="ls-list"] {
+      inset: var(--ls-y) auto var(--ls-foot) var(--ls-side);
+      width: var(--ls-list-w);
+    }
+    [data-slot="ls-scroll"] {
+      flex-direction: column;
+      gap: var(--sp-1);
+      padding: var(--sp-4) var(--sp-4) var(--sp-9);
+      -webkit-mask-image: linear-gradient(black calc(100% - var(--sp-10)), transparent);
+      mask-image: linear-gradient(black calc(100% - var(--sp-10)), transparent);
+    }
+  }
+}
+
+/* ── Today has its summary on the water, so its panel has no handle. The script takes it away; until it
+   runs, the page of the server still has one ── */
+@media (min-width: 46.5em) and (min-height: 37.5em) {
+  :root:not([data-skin="atlas"]) {
+    [data-main="today"] [data-slot="panel"] > [data-slot="summary-grip"] {
+      display: none;
+    }
+    [data-main="today"] [data-slot="panel"] > [data-slot="modes"] {
+      margin-top: var(--sp-3);
+    }
+  }
+}
+
+@keyframes ls-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── Fallbacks: the panels of the shell are as opaque as those of the screens ── */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:not([data-skin="atlas"]) [data-slot="ls-list"] {
+    background: var(--frost-fallback-panel);
+  }
+  @media (min-width: 46.5em) and (min-height: 37.5em) {
+    :root:not([data-skin="atlas"])
+      :is([data-sec-page], [data-slot="cal-col"])
+      > [data-slot="sec-panel"][data-slot] {
+      background: var(--frost-fallback-panel);
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce) and (min-width: 46.5em) and (min-height: 37.5em) {
+  :root:not([data-skin="atlas"]) {
+    [data-slot="ls-list"],
+    [data-main]:not([data-main="today"]) [data-slot="panel"],
+    [data-main="menu"]::after,
+    [data-slot="cal-col"] > [data-slot="sec-panel"],
+    [data-slot="cal-col"] > [data-slot="wk-nav"] + [data-slot="sec-panel"],
+    [data-sec-page] > [data-slot="sec-panel"] {
+      background: var(--frost-fallback-panel);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}

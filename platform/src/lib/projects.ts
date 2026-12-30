@@ -89,6 +89,21 @@ export function projectInFocus(
   return projectFocusYears(p, cy).includes(year);
 }
 
+/** Projects in progress on `year`'s board, in list order: those in focus, then the rest. */
+export function activeProjects(
+  projects: ProjectRow[] | undefined,
+  year: number,
+  cy = currentYear(),
+): { inFocus: ProjectRow[]; rest: ProjectRow[] } {
+  const active = liveProjects(projects).filter(
+    (p) => statusOf(p) === "active" && projectInYear(p, year, cy),
+  );
+  return {
+    inFocus: active.filter((p) => projectInFocus(p, year, cy)),
+    rest: active.filter((p) => !projectInFocus(p, year, cy)),
+  };
+}
+
 /** Patch toggling Focus for `year` without altering other years; keeps `starred` in sync. */
 export function toggleProjectFocusPatch(
   p: { year?: number | null; starred?: boolean | null; focusYears?: readonly number[] | null },

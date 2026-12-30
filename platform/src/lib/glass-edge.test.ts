@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { bendAt, drawEdge, edgeMap, rimAt } from "./glass-edge";
+import { bendAt, drawEdge, edgeMap, pictureBox, rimAt } from "./glass-edge";
 
 test("the rim is a straight line between two round corners", () => {
   expect(rimAt(200, 4, 400, 26)).toEqual({ depth: 4, nx: 0, ny: 1 });
@@ -58,4 +58,11 @@ test("the list edge samples 18 px inside and ends at 6 px, including the corners
   expect(map.light[i]).toBe(Math.max(...map.light));
   expect(map.y[i]).toBeCloseTo(0.5 + bendAt(0.5, "list"));
   expect(map.light[i]!).toBeGreaterThan(map.light[map.at.indexOf(60)]!);
+});
+
+test("the picture of the lake: over the width of a phone, at the right edge of a large screen", () => {
+  const phone = pictureBox(390, 0.5, { size: "100%", x: "0%", y: "-40px" });
+  expect(phone).toEqual({ x: 0, y: -40, w: 390, h: 780 });
+  const large = pictureBox(1180, 1.25, { size: "auto 1000px", x: "100%", y: "-120px" });
+  expect(large).toEqual({ x: -70, y: -120, w: 1250, h: 1000 });
 });
