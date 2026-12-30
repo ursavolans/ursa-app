@@ -198,7 +198,7 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 | Backdrop of a sheet | as light as the sheet is far from its place, also under the finger |
 | Handle caption | crossfades while the panel moves. Old text leaves / new one arrives, in % of the travel: Today A 36–56 / 44–64, Today F 48–60 / 56–68, both with a 2 px shift; Projects and Spheres 0–48 / 32–80, 4 px |
 | Summary content | appears while the panel moves: Today A from 14 % of the travel, Today F between 6 and 68 % |
-| Bear, Swift | with the summary opening the bear shrinks by 21 % while staying right-anchored (`x 214–375, y 13–106`) and its labels 01–03 fade in the first 38 % of the travel; the swift fades to .30. With Reduce Motion the bear turns into a blind impression (owner, 30 Dec) |
+| Bear, Swift | with the summary opening the bear shrinks by 21 % while its right edge stays in place, left of the Settings gear (`x 182–324, y 20–102`) and its labels 01–03 fade in the first 38 % of the travel; the swift fades to .30. With Reduce Motion the bear turns into a blind impression (owner, 30 Dec) |
 | Segmented thumb | 260 ms, `cubic-bezier(.22, 1, .36, 1)`; label color 180 ms |
 | Switch knob | 260 ms with a light overshoot, `cubic-bezier(.22, 1.25, .36, 1)`; track 220 ms |
 | Checkbox | 200 ms with an overshoot, `cubic-bezier(.22, 1.4, .36, 1)`; fill 180 ms; the mark appears in 150 ms |
@@ -327,7 +327,7 @@ Frosted Light list panels on Projects and Spheres and bottom sheets on every scr
 | # | Layer | Drawn as |
 | --- | --- | --- |
 | 1 | Night paper | deep ink-navy `#0b1624` with subtle vertical gradient (`#0b1624`, `#0f1d2e`, `#0a1421`; secondary `#0b1624`, `#122132`, `#0b1624`) |
-| 2 | Engraving | Bear on Today, about 205 × 118 at x 173–378, y 18–136 (x 214–375, y 13–106 with Day summary open), over quieter coast (`opacity .42`) and faint chart marks (`opacity .22`, fading on pull), with a wide warm foil glint and soft golden screen-blended halos around its 10 stars; Swift on Projects at x 195–372, y 20–120, with top light `#fff4c9b0` and a slow golden wing shimmer; star chart on Spheres. Secondary screens have none (owner, 29 and 30 Dec) |
+| 2 | Engraving | Bear on Today, about 180 × 104 at x 144–324, y 26–130 (x 182–324, y 20–102 with Day summary open), between the title and the Settings gear and never under the gear, over quieter coast (`opacity .42`) and faint chart marks (`opacity .22`, fading on pull), with a wide warm foil glint and soft golden screen-blended halos around its 10 stars; Swift on Projects at x 195–372, y 20–120, with top light `#fff4c9b0` and a slow golden wing shimmer; star chart on Spheres. Secondary screens have none (owner, 29 and 30 Dec) |
 | 3 | Panel paper | opaque matte vertical gradient `#132234` to `#0f1c2c` across all panels; sheets `#1a2c40` to `#122031` (owner, 30 Dec). Fine grain (`grain-fine.png`) lies on it |
 | 3 | Paper under the day strip | lies over the engraving of the sky and over its grain |
 | 3 | Paper of the day summary | `#162639` → `#111f30` → `#0d1927`; continues behind the rounded corners of the panel |
