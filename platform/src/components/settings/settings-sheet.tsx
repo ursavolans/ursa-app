@@ -127,6 +127,7 @@ function MainPage({ onPage }: { onPage: (page: Page) => void }) {
   const reduced = useSyncExternalStore(subscribeReduced, readReduced, () => false);
   const { hidden } = useHiddenMenu();
   const [noteMode] = useVariant("taskNotes");
+  const [summaryGlass, setSummaryGlass] = useVariant("summaryGlass");
 
   const stored = rows?.find((r) => r.id === "main")?.theme;
   const skin: Skin =
@@ -168,6 +169,16 @@ function MainPage({ onPage }: { onPage: (page: Page) => void }) {
             checked={moving && !reduced}
             disabled={reduced}
             onChange={applyMovingLight}
+          />
+        </div>
+        <div data-slot="set-row" data-tall="">
+          <span>
+            Summary behind glass<small>Shows through the frosted panel</small>
+          </span>
+          <Switch
+            aria-label="Summary behind glass"
+            checked={summaryGlass === "behind"}
+            onChange={(on) => setSummaryGlass(on ? "behind" : "fade")}
           />
         </div>
         <Row
