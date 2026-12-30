@@ -114,6 +114,9 @@ html:has([data-main]) {
   text-shadow: var(--title-sh);
   pointer-events: none;
 }
+[data-skin="atlas"] [data-main] h1 {
+  letter-spacing: -0.02em;
+}
 [data-main="today"] h1 {
   top: var(--title-y-today);
   font-size: var(--fs-today);
@@ -605,6 +608,9 @@ html:has([data-main]) [data-slot="navdock"]::before {
 [data-slot="modes"] button:is([aria-pressed="true"], [data-active]) {
   color: var(--modes-on);
 }
+[data-skin="atlas"] [data-slot="modes"] button:is([aria-pressed="true"], [data-active]) svg {
+  color: var(--accent);
+}
 [data-slot="modes"] button span {
   display: grid;
   white-space: nowrap;
@@ -627,7 +633,6 @@ html:has([data-main]) [data-slot="navdock"]::before {
 }
 [data-slot="filter-opt"] + [data-slot="filter-opt"] {
   border-top: 1px solid var(--frost-divider);
-  box-shadow: var(--divider-lip);
 }
 [data-slot="filter-opt"][aria-checked="true"] {
   color: var(--ink);
@@ -636,10 +641,9 @@ html:has([data-main]) [data-slot="navdock"]::before {
   color: var(--goal);
 }
 
-/* ── Fallbacks ──────────────────────────────────────────────────────────── */
+/* ── Fallbacks (Frosted Light only; opaque Atlas keeps its own matte paper) ── */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  [data-main] [data-slot="panel"],
-  [data-skin="atlas"] [data-main] [data-slot="panel"] {
+  :root:not([data-skin="atlas"]) [data-main] [data-slot="panel"] {
     background: var(--frost-fallback-panel);
   }
 }
@@ -647,8 +651,7 @@ html:has([data-main]) [data-slot="navdock"]::before {
   [data-slot="panel-glass"] {
     display: none;
   }
-  [data-main] [data-slot="panel"],
-  [data-skin="atlas"] [data-main] [data-slot="panel"] {
+  :root:not([data-skin="atlas"]) [data-main] [data-slot="panel"] {
     background: var(--frost-fallback-panel);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

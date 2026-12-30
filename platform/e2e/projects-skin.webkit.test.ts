@@ -89,32 +89,26 @@ test("Celestial Atlas shows the swift and the Sextant instead", async () => {
   expect(await row.locator("h3").evaluate((el) => getComputedStyle(el).textTransform)).toBe(
     "uppercase",
   );
-  // Wave 2 (#778): brass-rimmed sextant scale, specular arc bevels, brass rivet pointer & axis
+  // Atlas 2027 (#789): flat precision sextant without bevels or drop-shadow
   const sextant = await page.evaluate(() => {
     const svg = document.querySelector('[data-gauge="sextant"]')!;
     const outer = svg.querySelector('[data-g="outer"]')!;
     const knob = svg.querySelector('[data-g="knob"]');
     const axis = svg.querySelector('[data-g="axis"]');
-    const arc = svg.querySelector('[data-g="arc"]');
     return {
-      outerStroke: outer.getAttribute("stroke"),
+      filter: getComputedStyle(svg).filter,
       outerWidth: getComputedStyle(outer).strokeWidth,
-      knobFill: knob?.getAttribute("fill") ?? null,
       knobR: knob?.getAttribute("r") ?? null,
-      axisFill: axis?.getAttribute("fill") ?? null,
       axisR: axis?.getAttribute("r") ?? null,
-      hasArc: !!arc,
       hasBevels:
-        !!svg.querySelector('[data-g="arc-hi"]') && !!svg.querySelector('[data-g="arc-lo"]'),
+        !!svg.querySelector('[data-g="arc-hi"]') || !!svg.querySelector('[data-g="arc-lo"]'),
     };
   });
-  expect(sextant.outerStroke).toBe("url(#gauge-edge)");
-  expect(sextant.outerWidth).toBe("1.55px");
-  if (sextant.knobFill) {
-    expect(sextant.knobFill).toBe("url(#gauge-edge)");
-    expect(sextant.knobR).toBe("4.2");
-    expect(sextant.axisFill).toBe("url(#gauge-edge)");
-    expect(sextant.axisR).toBe("3");
+  expect(sextant.filter).toBe("none");
+  expect(sextant.outerWidth).toBe("1px");
+  if (sextant.knobR) {
+    expect(sextant.knobR).toBe("3.5");
+    expect(sextant.axisR).toBe("2.5");
   }
-  if (sextant.hasArc) expect(sextant.hasBevels).toBe(true);
+  expect(sextant.hasBevels).toBe(false);
 });

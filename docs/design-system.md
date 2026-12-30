@@ -73,7 +73,7 @@ Exception: the digit inside the deadline ring has its own size so it fits cleanl
 Weights: `font-light` 300 (day title, day-total number) · `font-normal` 400 · `font-medium` 500 (chosen items, values) · `font-semibold` 600 · `font-bold` 700 (screen and part-of-day titles, with `--tracking-title` `-0.015em` to keep headings crisp).
 
 - **Default / Frosted Light:** Manrope (`--font`, bundled locally via `@fontsource-variable/manrope` with no external font requests) for body, display, and numerals.
-- **Celestial Atlas:** keeps the same size scale and `>= 16 px` input floor while overriding `--font-display` (serif display titles, Georgia) and `--font-num` (lining numerals, Baskerville) in `tokens.css`.
+- **Celestial Atlas:** keeps the same size scale and `>= 16 px` input floor while overriding `--font-display` and `--font-num` with locally bundled variable `Literata` (`@fontsource-variable/literata`, optical sizing enabled, tabular lining numerals) in `tokens.css`; UI and body text stay in Manrope.
 
 ## Corner radii
 
@@ -191,9 +191,8 @@ Both active themes consume the same semantic tokens in `platform/src/styles/toke
 
 ### Celestial Atlas (`atlas`)
 
-- **Character:** opaque top-lit ink-navy chart paper with strengthened fine grain (`grain-fine.png`), struck brass primary button and `+` disc (with engraved inner ring), 2 px brass active dock underline, polished brass top rim on bottom sheets, 2 px engraved dividers (`--divider-h`, `--frost-divider-grad`), ink controls with brass switch knob, sculpted task checkboxes (with flat habit marks), coined brass day-strip coin and project milestones, light-brass-rimmed floating timer, brass-rimmed day dial (matte arcs) and beveled Projects sextant with rivet pointer, brass-bezel sphere seals, Georgia display serif titles, Baskerville lining numerals, wide warm foil light and golden star halos on the engraved Bear, slow golden wing shimmer on the engraved Swift (ambient lights controlled by Settings → Moving light), and **zero `backdrop-blur`**. All relief is lit straight from above (`--az: 0`); no shadow falls sideways.
-- **Wave 3 materials (owner, 29 Dec):** deep debossed habit-month circles with a crisp rim on a partial fill; gold stars on Notes, Idea catcher and Search headings; a brass-framed search field and filled `<mark>` highlighting (`--mark-*`, both themes); engraved shopping category lines, a muted Bought list and a text-only Wishlist promote; a brass-rimmed subscription summary, an outlined Trial badge and a golden upcoming renewal; a thin-bordered Quick add field, a gold-bar hint and golden secondary places; a plain ink Inbox card and a golden `+ Today`; brass-rimmed settings groups and a golden outline on the selected theme; peach notice and danger frames, a peach save-error stripe and an ink undo toast; a color ring in the sphere or habit color; matte habit weekdays, an ink numeric goal and a debossed stepper; gold-bordered selected repeat weekdays.
-- **Surface framing:** keeps the same `[data-slot="sky"]`, `[data-slot="panel"]`, dock, and sheet hierarchy as Frosted Light while swapping tokens and typography for crisp paper contrast.
+- **Character:** opaque matte ink-navy editorial chart paper (`#0b1624` sky, `#132234 → #0f1c2c` panel, `#18293d` flat matte cards, `#0d1927` recessed inputs) with fine grain (`grain-fine.png`), quiet translucent slate hairlines (`1 px`), a subtle top brass rim on panels and sheets, a matte neutral grab handle, flat warm brass (`#e8c68d`) reserved for primary actions (`+`, primary buttons, active dock tab, selected day, goals arc), patinated sage (`#8ec7b8`) for completed tasks (hollow tinted ring with check) and active switches, warm terracotta (`#e69b7a`) for attention and danger, locally bundled variable `Literata` display serif titles and tabular numerals, flat precision Day dial and Projects sextant, uniform-radius tinted sphere seals, wide warm foil light and golden star halos on the engraved Bear, slow golden wing shimmer on the engraved Swift (ambient lights controlled by Settings → Moving light), and **zero `backdrop-blur`**. All elevation is flat or lit straight from above (`--az: 0`); opaque Atlas keeps its own surfaces under `prefers-reduced-transparency: reduce`.
+- **Surface framing:** keeps the same `[data-slot="sky"]`, `[data-slot="panel"]`, unified `64 px` dock, `16 px` panel radius, and sheet hierarchy as Frosted Light while swapping tokens and typography for crisp editorial contrast.
 
 ### Sky artwork
 
@@ -209,7 +208,7 @@ Both active themes consume the same semantic tokens in `platform/src/styles/toke
 Exact values are defined once in `platform/src/styles/tokens.css` (and checked by `tokens.test.ts`):
 
 - **Text & strokes:** `--ink`, `--ink2`, `--ink3`, `--ink4`, `--line`, `--sel-ink`, `--sel-ink-muted`.
-- **Surfaces & elevation:** `--bg`, `--card`, `--edge`, `--note`, `--soft`, `--chip`, `--gray-soft`, `--field-*`, `--sel`, `--sel-strong`, `--seg-*`, `--tab-on-*`, `--chip-on-*`, `--sw-*`, `--card-*`, `--dark-card`, `--mn-tile-atlas`, `--sheet-rim`, `--sheet-grab`, `--dock-bar*`, `--fab-ring-*`, `--tp-edge`, `--tp-sh`, `--divider-h`, `--divider-lip*`, `--sheet-task-*`, plus shadow tokens (`--sh`, `--sh-lift`, `--pop-sh`, `--drag-sh`).
+- **Surfaces & elevation:** `--bg`, `--card`, `--edge`, `--note`, `--soft`, `--chip`, `--gray-soft`, `--field-*`, `--sel`, `--sel-strong`, `--seg-*`, `--tab-on-*`, `--chip-on-*`, `--sw-*`, `--card-*`, `--dark-card`, `--mn-tile-atlas`, `--sheet-rim`, `--sheet-grab`, `--dock-bar*`, `--tp-edge`, `--tp-sh`, `--divider-h`, `--sheet-task-*`, plus shadow tokens (`--sh`, `--sh-lift`, `--pop-sh`, `--drag-sh`).
 - **Semantic accents & statuses:** `--accent` (links, headings, actions), `--goal` (progress, chosen chip, switch, running timer), `--warn`, `--danger`, `--danger-soft`, `--danger-edge`, `--late`, `--st-done*`, `--st-frozen*`, `--st-cancelled*`, `--st-closed*`, `--mark-*` (search match highlighting in both themes).
 - **Data colors (`--sphere-1` … `--sphere-10`):** synced with `platform/src/lib/spheres.ts`. A sphere, project, or habit's own color is **data** from the database, not styling, so it may be passed via `style={{ color: sphere.color }}` or a custom property such as `--c`.
 
@@ -218,7 +217,7 @@ Exact values are defined once in `platform/src/styles/tokens.css` (and checked b
 Rows, cards and tiles of every screen are drawn in [design-reference.md](design-reference.md). In code:
 
 - **Tasks, habits, notes, spheres:** borderless rows on the panel, never a framed card per row. Rows of tasks and habits have no dividers between them; notes and spheres do.
-- **Icons of spheres:** a soft circle of light in Frosted Light, an engraved seal in Celestial Atlas (`--sph-icon-*`). Colors of spheres are deep: a glyph on the glass or on a seal takes a lighter tint, `color-mix(in srgb, <color> 55%, var(--ink))`.
+- **Icons of spheres:** a soft circle of light in Frosted Light, a flat tinted matte seal (`10 px` radius) in Celestial Atlas (`--sph-icon-*`). Colors of spheres are deep: a glyph takes a lighter tint via `color-mix(in srgb, <color> var(--sph-glyph-mix), var(--ink))` (`55%` in Frosted Light, `64%` in Celestial Atlas).
 - **Menu tiles:** lie directly over the sky, without an outer panel.
 
 ## Components

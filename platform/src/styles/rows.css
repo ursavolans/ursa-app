@@ -159,16 +159,19 @@
     border-color: var(--task-done);
     border-top-color: var(--task-done-top);
     border-bottom-color: var(--task-done-bottom);
-    background: var(--task-done);
+    background: var(--task-done-bg);
     box-shadow: var(--task-done-sh);
   }
   [data-skin="atlas"] .done > [data-slot="ring"] i::before {
     content: "";
     position: absolute;
-    inset: var(--task-ring-in-w);
-    border-radius: 50%;
-    background: var(--task-dot-bg);
-    box-shadow: var(--task-dot-sh);
+    top: 50%;
+    left: 50%;
+    width: var(--task-check-w);
+    height: var(--task-check-h);
+    border-left: var(--task-check-stroke) solid var(--task-check-ink);
+    border-bottom: var(--task-check-stroke) solid var(--task-check-ink);
+    transform: translate(-50%, -62%) rotate(-45deg);
   }
 
   [data-slot="twrap"] [data-slot="tbody"] {
@@ -513,7 +516,6 @@
   }
   [data-slot="daylog"] + [data-slot="daylog"] {
     border-top: 1px solid var(--frost-divider);
-    box-shadow: var(--divider-lip);
   }
   [data-slot="daylog"] time {
     flex: none;

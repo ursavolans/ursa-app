@@ -479,7 +479,6 @@
     opacity: 0.34;
   }
   [data-skin="atlas"] [data-slot="hday-step"] {
-    box-shadow: var(--stepper-deep);
     border-radius: var(--r-pill);
     background: var(--seg-track);
   }

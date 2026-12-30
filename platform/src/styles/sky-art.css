@@ -52,6 +52,7 @@
 [data-art="coast"] {
   --art-src: url("/art/atlas-today-coast.webp");
   height: var(--chart-coast-h);
+  opacity: var(--chart-coast-op);
   transform: translate3d(0, calc(var(--chart-coast-y) + var(--pull, 0) * var(--chart-coast-dy)), 0);
 }
 /* The Bear, its labels, star halos and foil light shrink together while the summary opens */
@@ -90,11 +91,12 @@
 }
 [data-art="bear"] {
   --art-src: url("/art/atlas-today-bear.webp");
+  opacity: calc(1 - var(--pull, 0) * 0.28);
 }
 [data-art="marks"] {
   --art-src: url("/art/atlas-today-marks.webp");
   --k: clamp(0, var(--pull, 0) / 0.38, 1);
-  opacity: calc(1 - var(--k) * var(--k) * (3 - 2 * var(--k)));
+  opacity: calc(var(--chart-marks-op) * (1 - var(--k) * var(--k) * (3 - 2 * var(--k))));
 }
 [data-art="chart"] [data-art="foil"] {
   overflow: hidden;
@@ -202,6 +204,10 @@ html[data-cloud="off"] [data-art="swift-glint"] > i {
     animation: art-figure linear both;
     animation-timeline: --panel;
   }
+  [data-art="bear"] {
+    animation: art-bear linear both;
+    animation-timeline: --panel;
+  }
   [data-art="marks"] {
     animation: art-gone var(--smoothstep) both;
     animation-timeline: --panel;
@@ -233,6 +239,11 @@ html[data-cloud="off"] [data-art="swift-glint"] > i {
   from {
     transform: translate3d(34.546%, calc(var(--chart-figure-y) + var(--chart-figure-dy)), 0)
       scale(0.525, calc(var(--chart-figure-sy) - var(--chart-figure-dsy)));
+  }
+}
+@keyframes art-bear {
+  from {
+    opacity: 0.72;
   }
 }
 @keyframes art-gone {

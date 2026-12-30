@@ -24,6 +24,7 @@
     "@better-auth/core": "^1.7.30",
     "@better-auth/mcp": "^1.7.30",
     "@better-auth/oauth-provider": "^1.7.30",
+    "@fontsource-variable/literata": "^6.0.2",
     "@fontsource-variable/manrope": "^5.3.2",
     "@modelcontextprotocol/server": "^2.5.0",
     "@tailwindcss/vite": "^4.3.5",

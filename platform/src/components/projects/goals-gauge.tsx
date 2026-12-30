@@ -60,25 +60,15 @@ function Sextant({ share }: { share: number | null }) {
         <>
           {k < 1 ? <path data-g="rest" d={`M${at(r, k)}A${r} ${r} 0 0 1 ${at(r, 1)}`} /> : null}
           {k > 0 ? (
-            <>
-              <path
-                data-g="arc"
-                stroke="url(#gauge-brass)"
-                d={`M${at(r, 0)}A${r} ${r} 0 0 1 ${at(r, k)}`}
-              />
-              <path
-                data-g="arc-hi"
-                d={`M${at(r + 1.65, 0)}A${f1(r + 1.65)} ${f1(r + 1.65)} 0 0 1 ${at(r + 1.65, k)}`}
-              />
-              <path
-                data-g="arc-lo"
-                d={`M${at(r - 1.6, 0)}A${f1(r - 1.6)} ${f1(r - 1.6)} 0 0 1 ${at(r - 1.6, k)}`}
-              />
-            </>
+            <path
+              data-g="arc"
+              stroke="url(#gauge-brass)"
+              d={`M${at(r, 0)}A${r} ${r} 0 0 1 ${at(r, k)}`}
+            />
           ) : null}
           <path data-g="needle" d={`M${cx} ${cy}L${at(r + 7, k)}`} />
-          <circle data-g="knob" fill="url(#gauge-edge)" cx={kx} cy={ky} r="4.2" />
-          <circle data-g="axis" fill="url(#gauge-edge)" cx={cx} cy={cy} r="3" />
+          <circle data-g="knob" cx={kx} cy={ky} r="3.5" />
+          <circle data-g="axis" cx={cx} cy={cy} r="2.5" />
           <text data-g="share" x={cx} y={cy - 22} fontSize="21">
             {share}%
           </text>

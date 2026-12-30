@@ -120,3 +120,30 @@ Before moving to SQLite and then PostgreSQL, the cloud sandbox enforced a 256 KB
 9. Freeze the prototype before rewriting so parity does not chase a moving target.
 10. Decide one question at a time and approve the plan before executing.
 11. Carry forward hard-won mobile details: no `ad…` / `banner` identifiers (`#35`), input font size `>= 16 px`, and token-only styling.
+
+---
+
+## 6. Celestial Atlas — Classic Engraved Brass Edition (2026-12-21 – 2026-12-30)
+
+The original Wave 1 rollout of **Celestial Atlas** (`#532`, refined through Waves 1–3 in `#780`, `#782`, `#783` on 29–30 Dec 2026) styled the dark theme as an ornate engraved chart with metallic brass skeuomorphism. On 2026-12-30 (`#789`), the owner replaced that visual language with the modern **Celestial Atlas 2027** editorial ink-paper direction (variable `Literata`, flat matte ink-navy surfaces, quiet slate hairlines, patinated sage completion/toggle accents, and flat precision instruments) while preserving all screen layouts and Compact Stars.
+
+### Retired typography & palette
+
+| Role | Classic Atlas (2026) |
+| --- | --- |
+| Display headings, item titles | System `Georgia` (`w400`), `ls −1` on Today |
+| Large numerals | System `Baskerville` (lining figures) |
+| Base sky & bottom bar | `#101b2b` (Today `#121d2e`), dock `#101d2d` (`68 px` on Today, `64 px` elsewhere; panel `r 17` on Today, `r 16` elsewhere) |
+| Panel & sheet paper | Top-lit gradient `#2c4051` → `#203345` (33 %) → `#162535` (95 %), `1 px` bright brass rim `#f0d6a294` |
+| Card surface | `#1a2c3dea` → `#122130f0`, thin gold border `#e6cb9938`, pressed-in shadow `inset 0 2 4 #010d1b80, 0 1 #ffe4ab38` |
+| Inks | `#faf0e0` primary, `#b0becb` secondary, `#8b9cae` captions |
+| Single brass accent | `#f2cd8c` used simultaneously for accent, progress, done, and feeling (`#ffe7bd` active tab on Today) |
+| Attention / danger | `#f0a984` (`10 %` fill, `33 %` border) |
+
+### Retired struck-brass & debossed materials (Waves 1–3)
+
+- **Struck brass chrome:** 3-stop metallic gradient (`#ffe6b4` → `#f2cd8c` → `#dfb573`) with inner bevels (`0 1 #fff3d4`, `0 −2 #a57943`) on primary buttons and `+` (with a 4 px inset engraved inner ring), 2 px split-tone brass dock underline (`#ffebbf` / `#bd894a`), polished brass sheet rim (`#ffe1a6` → `#c39554` → `#f0d6a266`), and beveled metallic grab handle (`#ffebbf` → `#b88b54`).
+- **2 px engraved groove dividers:** `#09182ac9` dark top half over `#ffe4ad42` warm bottom lip across rows, forms, and settings.
+- **Sculpted controls & markers:** debossed open task rings (`#8399ad` / `#b4cadb` / `#eaf4fc`, `inset 0 2 3 #010d1bb3`), embossed brass done dots (`#fff6d7` / `#ffda91` / `#b77a34`), coined brass selected day (`#fff1c8` / `#f2cd8c` / `#c18a48` with a 3 px `#162134` inner ring), coined brass project stage marks, slate switch track (`#374f63`) with a brass gradient knob, and deep debossed habit-month / sphere-activity day circles (`inset 0 3 5 #050c1699, 0 1 #fff3d64d`).
+- **Brass-bezel sphere seals:** `40 × 40` asymmetric corner seal (`r 10 10 10 3`) with a 4-stop metallic brass border gradient (`#ffe5ab` → `#b69257` → `#735d41` → `#d1ac6c`) and dark inner recess.
+- **Beveled instruments & decorative stars:** drop-shadowed Dial with a 2 px 3-stop metallic rim and decorative `✦` above the total; drop-shadowed Sextant with a beveled brass arc (`arc-hi` / `arc-lo`) and brass rivet pointer/axis; decorative `✦` glyphs before Notes, Idea catcher, and Search headings, in the Spheres handle (`✦ Stars & reflection`), and as star-clipped bullets in the Day summary and Projects summary.

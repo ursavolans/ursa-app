@@ -385,11 +385,13 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     expect(order[0]).toBeGreaterThanOrEqual(0);
     expect(order).toEqual([...order].sort((a, b) => a - b));
 
-    // Struck brass "+" is identical on every main tab, and active tab has the 2 px brass bar (#702)
+    // Flat matte brass "+" and unified 64 px dock on every main tab, with flat 2 px brass bar (#789)
     const chrome = await page.evaluate(() => {
       const fab = document.querySelector('[data-slot="quick-launch"]')!;
       const fs = getComputedStyle(fab);
       const ring = getComputedStyle(fab, "::before");
+      const dock = getComputedStyle(document.querySelector('[data-slot="navdock"]')!);
+      const panel = getComputedStyle(document.querySelector('[data-main] [data-slot="panel"]')!);
       const activeBar = getComputedStyle(
         document.querySelector('[data-slot="nav"] a[aria-current="page"] span')!,
         "::after",
@@ -399,18 +401,22 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
         "::after",
       );
       return {
-        fab: { bg: fs.backgroundImage, sh: fs.boxShadow, ring: ring.borderTopColor },
+        fab: { bg: fs.backgroundColor, sh: fs.boxShadow, ring: ring.display },
+        dockH: dock.height,
+        panelR: panel.borderTopLeftRadius,
         barH: activeBar.height,
-        barBg: activeBar.backgroundImage,
+        barBg: activeBar.backgroundColor,
         barOn: activeBar.opacity,
         barOff: inactiveBar.opacity,
       };
     });
-    expect(chrome.fab.bg).toContain("linear-gradient");
+    expect(chrome.fab.bg).toBe("rgb(232, 198, 141)");
     expect(chrome.fab.sh).not.toBe("none");
-    expect(chrome.fab.ring).not.toBe("rgba(0, 0, 0, 0)");
+    expect(chrome.fab.ring).toBe("none");
+    expect(chrome.dockH).toBe("64px");
+    expect(chrome.panelR).toBe("16px");
     expect(chrome.barH).toBe("2px");
-    expect(chrome.barBg).toContain("linear-gradient");
+    expect(chrome.barBg).toBe("rgb(232, 198, 141)");
     expect(chrome.barOn).toBe("1");
     expect(chrome.barOff).toBe("0");
     fabs.push(chrome.fab);
@@ -423,40 +429,38 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
   await page.waitForLoadState("networkidle");
   expect(await page.locator('[data-art="stars"] > i').count()).toBe(10);
 
-  // Wave 2 (#778): coined brass selected day, thin gold ring on unselected today,
-  // sculpted task checkboxes vs flat habit checkboxes, brass-rimmed dial with matte arcs
+  // Atlas 2027 (#789): flat solid warm brass selected day, thin brass ring on unselected today,
+  // flat open task rings, flat precision dial without drop-shadow or decorative ✦
   const todayVisuals = await page.evaluate(() => {
     const selDay = getComputedStyle(document.querySelector('[data-slot="sky"] .day.sel b')!);
     const taskOpen = document.querySelector('[data-slot="twrap"]:not(.done) [data-slot="ring"] i');
     const habitBox = document.querySelector('[data-slot="habit-box"] i');
     const rim = document.querySelector('[data-slot="dial"] [data-ring="rim"]')!;
-    const face = document.querySelector('[data-slot="dial"] [data-ring="face"]')!;
+    const dialCase = document.querySelector('[data-slot="dial"] [data-ring="case"]')!;
+    const star = document.querySelector('[data-slot="dial"] [data-ring="star"]');
     const arc = document.querySelector('[data-slot="dial"] [data-ring="arc"]');
     return {
-      selBg: selDay.backgroundImage,
+      selBg: selDay.backgroundColor,
+      selImg: selDay.backgroundImage,
       selSh: selDay.boxShadow,
       selWeight: selDay.fontWeight,
       taskSh: taskOpen ? getComputedStyle(taskOpen).boxShadow : null,
-      taskTop: taskOpen ? getComputedStyle(taskOpen).borderTopColor : null,
-      taskBottom: taskOpen ? getComputedStyle(taskOpen).borderBottomColor : null,
       habitSh: habitBox ? getComputedStyle(habitBox).boxShadow : null,
-      rimStroke: rim.getAttribute("stroke"),
       rimWidth: getComputedStyle(rim).strokeWidth,
-      faceFill: face.getAttribute("fill"),
+      caseFilter: getComputedStyle(dialCase).filter,
+      hasStar: !!star,
       arcStroke: arc ? arc.getAttribute("stroke") : null,
     };
   });
-  expect(todayVisuals.selBg).toContain("linear-gradient");
-  expect(todayVisuals.selSh).toContain("inset");
+  expect(todayVisuals.selBg).toBe("rgb(232, 198, 141)");
+  expect(todayVisuals.selImg).toBe("none");
+  expect(todayVisuals.selSh).toBe("none");
   expect(todayVisuals.selWeight).toBe("600");
-  if (todayVisuals.taskSh) {
-    expect(todayVisuals.taskSh).toContain("inset");
-    expect(todayVisuals.taskTop).not.toBe(todayVisuals.taskBottom);
-  }
+  if (todayVisuals.taskSh) expect(todayVisuals.taskSh).toBe("none");
   if (todayVisuals.habitSh) expect(todayVisuals.habitSh).toBe("none");
-  expect(todayVisuals.rimStroke).toMatch(/^url\(#.*metal\)$/);
-  expect(todayVisuals.rimWidth).toBe("2px");
-  expect(todayVisuals.faceFill).toMatch(/^url\(#.*depth\)$/);
+  expect(todayVisuals.rimWidth).toBe("1px");
+  expect(todayVisuals.caseFilter).toBe("none");
+  expect(todayVisuals.hasStar).toBe(false);
   if (todayVisuals.arcStroke) expect(todayVisuals.arcStroke).not.toContain("url(");
   // Picking another day shows the thin gold ring on unselected today
   const otherDay = page.locator('[data-slot="sky"] .day:not(.today)').first();
@@ -473,11 +477,34 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     return px.reduce((sum, v) => sum + v, 0) / px.length;
   };
   const starClip = { x: 140, y: 76, width: 36, height: 36 };
+  const freezeFoil = await page.addStyleTag({
+    content: '[data-art="foil"] > i::after { animation: none !important; }',
+  });
   const withHalo = await meanRed(starClip);
   const hideHalo = await page.addStyleTag({ content: '[data-art="stars"] { display: none; }' });
   const withoutHalo = await meanRed(starClip);
   await hideHalo.evaluate((el) => el.parentNode?.removeChild(el));
+  await freezeFoil.evaluate((el) => el.parentNode?.removeChild(el));
   expect(withHalo).toBeGreaterThan(withoutHalo + 3);
+
+  // Atlas 2027 (#789): active grouping label uses --ink while icon uses --accent,
+  // and completed tasks use a hollow patinated-sage ring instead of an embossed brass dot
+  const modesLook = await page.evaluate(() => {
+    const btn = document.querySelector('[data-slot="modes"] button[aria-pressed="true"]')!;
+    const doneRing = document.querySelector('[data-slot="twrap"].done [data-slot="ring"] i');
+    return {
+      text: getComputedStyle(btn).color,
+      icon: getComputedStyle(btn.querySelector("svg")!).color,
+      doneBg: doneRing ? getComputedStyle(doneRing).backgroundColor : null,
+      doneBorder: doneRing ? getComputedStyle(doneRing).borderTopColor : null,
+    };
+  });
+  expect(modesLook.text).toBe("rgb(245, 237, 224)");
+  expect(modesLook.icon).toBe("rgb(232, 198, 141)");
+  if (modesLook.doneBg) {
+    expect(modesLook.doneBg).toBe("rgba(142, 199, 184, 0.15)");
+    expect(modesLook.doneBorder).toBe("rgba(142, 199, 184, 0.68)");
+  }
 
   // Swift wing shimmer on Projects renders light inside the Swift mask (positive vs negative control)
   await page.goto(E2E_URL + "/projects");

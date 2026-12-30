@@ -183,13 +183,10 @@ function Dial({ arcs, total }: { arcs: ReturnType<typeof dialArcs>; total: strin
         <path key={a.id} data-ring="arc" d={arcPath(a.from, a.to)} stroke={a.color} />
       ))}
       {arcs.length ? <circle data-ring="start" cx={C + 3} cy={C - R} r="2.4" /> : null}
-      <text data-ring="star" x={C} y="68" fontSize="18">
-        ✦
-      </text>
-      <text data-ring="total" x={C} y="96" fontSize={total.length >= 10 ? 18 : 20.5}>
+      <text data-ring="total" x={C} y="89" fontSize={total.length >= 10 ? 18 : 21}>
         {total}
       </text>
-      <text data-ring="word" x={C} y="116" fontSize="15">
+      <text data-ring="word" x={C} y="110" fontSize="14">
         tracked
       </text>
     </svg>

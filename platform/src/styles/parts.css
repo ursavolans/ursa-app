@@ -156,9 +156,6 @@
     border: 1px solid var(--seg-edge);
     background: var(--seg-track);
   }
-  [data-skin="atlas"] [data-slot="stepper"] {
-    box-shadow: var(--stepper-deep);
-  }
   [data-slot="stepper"] > button {
     background: var(--seg-on);
     color: var(--ink);
@@ -282,7 +279,6 @@
   }
   [data-slot="menu-item"][data-danger]:not(:first-child) {
     border-top: 1px solid var(--frost-divider);
-    box-shadow: var(--divider-lip);
   }
 
   /* ── Toast ────────────────────────────────────────────────────────────── */

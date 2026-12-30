@@ -135,7 +135,14 @@
   background: var(--sph-icon-bg);
   box-shadow: var(--sph-icon-sh);
   /* Colors of spheres are deep; on the glass and on the seal the glyph takes a lighter tint */
-  color: color-mix(in srgb, var(--c) 55%, var(--ink));
+  color: color-mix(in srgb, var(--c) var(--sph-glyph-mix), var(--ink));
+}
+[data-skin="atlas"] [data-slot="sphere-icon"] {
+  background: color-mix(
+    in srgb,
+    var(--c, var(--accent)) var(--sph-icon-tint),
+    var(--sph-icon-base)
+  );
 }
 [data-slot="sphere-icon"] svg {
   filter: var(--sph-icon-glow);

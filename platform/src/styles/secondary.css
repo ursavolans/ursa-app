@@ -199,16 +199,6 @@ html[data-timing] [data-slot="sec-scroll"] {
 [data-slot="notes-day"]:first-of-type h2 {
   margin-top: 0;
 }
-[data-skin="atlas"] [data-slot="notes-day"] h2::before,
-[data-skin="atlas"] [data-sec-page="ideas"] [data-slot="notes-day"] h2::before,
-[data-skin="atlas"] [data-slot="search-part"] h2::before {
-  content: var(--heading-star);
-  margin-right: var(--sp-4);
-  font-family: var(--font-display);
-  font-size: var(--fs-body);
-  font-weight: 400;
-  color: var(--accent);
-}
 [data-slot="notes-day"] h2 time {
   font-family: var(--font);
   font-size: var(--fs-body);
@@ -276,7 +266,7 @@ html[data-timing] [data-slot="sec-scroll"] {
   box-shadow: var(--search-sh);
 }
 [data-skin="atlas"] [data-slot="search-field"]:focus {
-  border-color: var(--search-edge);
+  border-color: var(--field-on);
 }
 [data-slot="search-clear"] {
   position: absolute;

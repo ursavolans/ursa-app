@@ -304,7 +304,7 @@ button[data-slot="sum-total"]::after {
   stroke: var(--dial-lip);
 }
 [data-ring="rim"] {
-  stroke-width: 2;
+  stroke-width: var(--dial-rim-w);
 }
 [data-ring="inner"] {
   stroke: var(--dial-inner);
@@ -332,8 +332,8 @@ button[data-slot="sum-total"]::after {
   font-family: var(--font-num);
   font-variant-numeric: lining-nums tabular-nums;
 }
-[data-slot="dial"][data-empty] [data-ring="star"] {
-  fill: var(--dial-star-empty);
+[data-slot="dial"] [data-ring="word"] {
+  fill: var(--ink3);
 }
 [data-slot="dial"][data-empty] [data-ring="total"] {
   fill: var(--dial-total-empty);

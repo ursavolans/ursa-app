@@ -21,7 +21,7 @@ export const resolveSkin = (v: unknown): Skin => (isSkin(v) ? v : DEFAULT_SKIN);
 // <meta> cannot evaluate CSS custom properties, so the hex values live here rather than tokens.css.
 export const THEME_COLORS: Record<Skin, string> = {
   frosted: "#324B6D",
-  atlas: "#101B2B",
+  atlas: "#0B1624",
 };
 export const THEME_COLOR = THEME_COLORS[DEFAULT_SKIN];
 
