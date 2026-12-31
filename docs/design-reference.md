@@ -131,6 +131,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 30 Dec | Large screens — “Да, всё подходит, рисуй календарь и страницу привычки”, then “да” to the drawings (owner, translated: yes, everything fits, draw the calendar and the page of a habit; yes). The day of a task in a small menu, a repeating, a frozen and a finished task; Calendar and the page of a habit on the surface. See [Large screens](#large-screens). |
 | 30 Dec | Today — “И мне нужна шестеренка настроек на экране тудей” (owner, translated: and I need a Settings gear on the Today screen). The same Settings sheet opens from a gear in the Today header. The Menu gear stays. See [Today](#today) and [Settings](#settings). |
 | 30 Dec | Summary panels, both themes — “Сделай еще чтобы дашборды были за шторками уже, а не появлялись при открытии из прозрачности” (owner, translated: make the dashboards already stand behind the curtains, and not appear from transparency when opening). The summary stays fully opaque behind the closed panel. See [Motion](#motion) and [Settings](#settings). |
+| 30 Dec | Task sheet, both themes — “Note теряется в этом дизайне… Вариант 1” (owner, translated: Note gets lost in this design… Variant 1). The task note sits in a compact recessed field with a leading note icon, growing from one line, with text in primary ink. See [Task sheet](#task-sheet). |
 | 31 Dec | Celestial Atlas — “Да, убираем шум совсем, остальное как предлагаешь” (owner, translated: yes, we remove the noise completely, the rest as you propose). No grain anywhere in this theme; the Bear of the sign-in screen is flat brass; the Swift stands at 72 %; the glow of the `Now` star stays. See [Grain](#grain). |
 
 ## How to read the tables
@@ -1598,7 +1599,7 @@ Opened by a tap on the title of a task anywhere, by `Edit` in Inbox, and by `+ A
 | Header | 52 tall under the 26 px handle zone; `Cancel` 15 at x 20, 44 tall; title 19 centred; `···` 44 × 44 at x 251; `Save` 71 × 40, right edge at x 370, r as a primary button, text 15 w600 |
 | Switch of the kind | the title of an existing task, habit, note or idea, with an icon of two arrows 16 (owner, 25 Dec), 8 after the text; 44 tall |
 | Task title | y 78, 21/26.5 w500, padding 17 above and 4 below; grows by lines |
-| Note | 16/22.7, padding 6 above and 14 below; grows by lines |
+| Note | compact recessed field (shared field fill, border, shadow and control radius), margin 8 above and 14 below, padding 10 × 13, gap 8; leading note icon 15 aligned to the first line in muted ink; text 16/22.7 in primary ink, grows by lines from one line; focus border in accent color (owner, 30 Dec) |
 | Time spent | row 54 tall: label 14, value 16 w500, chevron, then the timer button 40 tall with icon 15 and text 14 |
 | Time spent, open | two fields under the row, 170 × 44, gap 10; number 17, unit 14 on the right; 12 below them |
 | Timer running | value in the progress color, pause 44 × 44, `Stop` 81 × 40; line 13/17.5 below, the block is 81 tall |

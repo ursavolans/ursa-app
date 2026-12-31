@@ -88,6 +88,14 @@ test("Save waits for a title; text fields do not zoom the page", async () => {
     const size = await field(name).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     expect(size).toBeGreaterThanOrEqual(16);
   }
+  const noteBox = ed().locator('[data-slot="ts-note-box"]');
+  expect(await noteBox.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(
+    "rgba(0, 0, 0, 0)",
+  );
+  await noteBox.locator("svg").tap();
+  expect(await field(taskSheet.noteField).evaluate((el) => el === document.activeElement)).toBe(
+    true,
+  );
   await cancel();
 }, 45_000);
 

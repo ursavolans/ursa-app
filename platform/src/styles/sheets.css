@@ -11,11 +11,31 @@
     letter-spacing: -0.01em;
     color: var(--ink);
   }
+  [data-slot="ts-note-box"] {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-4);
+    margin: var(--sp-4) 0 var(--ts-note-bottom);
+    padding: var(--sp-5) var(--field-px);
+    border: 1px solid var(--field-edge);
+    border-radius: var(--r-ctl);
+    background: var(--field-bg) var(--field-clip);
+    box-shadow: var(--field-sh);
+    cursor: text;
+  }
+  [data-slot="ts-note-box"]:focus-within {
+    border-color: var(--accent);
+  }
+  [data-slot="ts-note-box"] > svg {
+    margin-top: var(--sp-2);
+    color: var(--ink3);
+  }
   .ts-note {
-    padding: var(--sp-3) 0 var(--ts-note-bottom);
+    flex: 1;
+    min-width: 0;
     font-size: var(--fs-input);
     line-height: 1.42;
-    color: var(--ink2);
+    color: var(--ink);
   }
   [data-slot="ts-more"] {
     display: grid;

@@ -3,6 +3,7 @@
 // Parts: task-sheet-time, -when (date, repeat, part of day), -chips (spheres, project), -menu,
 // -scope (one day or the series), repeat-picker; what is written: task-sheet-actions.ts.
 // Look: styles/sheets.css.
+import { Icon } from "~/components/icons/icon";
 import { SaveErrorStrip } from "~/components/ui/state";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
@@ -422,13 +423,16 @@ export function TaskSheetForm({
               save();
             }}
           />
-          <GrowText
-            className="ts-note"
-            placeholder="Add a note"
-            aria-label="Note"
-            value={form.note}
-            onChange={(e) => set({ note: e.target.value })}
-          />
+          <label data-slot="ts-note-box">
+            <Icon name="note" size={15} stroke={1.65} />
+            <GrowText
+              className="ts-note"
+              placeholder="Add a note"
+              aria-label="Note"
+              value={form.note}
+              onChange={(e) => set({ note: e.target.value })}
+            />
+          </label>
 
           {editing ? (
             <TimeSpent
