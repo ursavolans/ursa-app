@@ -20,9 +20,22 @@ import {
   spheresView,
   taskView,
 } from "~/lib/agent-view";
+import { WISHLIST_CATEGORIES } from "~/lib/shopping";
+import {
+  DEFAULT_REMIND_DAYS,
+  MAX_REMIND_DAYS,
+  SUBSCRIPTION_CYCLES,
+  SUBSCRIPTION_STATUSES,
+} from "~/lib/subscriptions";
 import { CLOCK_TIME } from "~/lib/task-time";
 import { PART_KEYS } from "~/lib/today-board";
 import { loadAgentData } from "~/server/agent-data";
+import {
+  addIdea,
+  addShoppingItems,
+  addSubscription,
+  addWishlistItems,
+} from "~/server/agent-entries";
 import {
   addTask,
   archiveTask,
@@ -42,6 +55,8 @@ const ACCESS: Record<AccessMode, string> = {
   read: "Read-only access: you cannot add, change, or delete anything. ",
   write:
     "You can add tasks, mark tasks and habits, and reschedule tasks. " +
+    "You can also add shopping items, wishes, subscriptions, and ideas; " +
+    "you cannot read, change, or remove those here, so add each entry once. " +
     "Unwanted tasks can go to the archive (archive_task) and come back (restore_task); " +
     "permanent deletion is not allowed. " +
     "Change something only when the person asked you to. ",
@@ -61,6 +76,12 @@ const time = z
   .string()
   .regex(CLOCK_TIME, "Time must be HH:MM")
   .describe("HH:MM, 24-hour, on the task's date; it sets the day part by itself");
+
+const title = z.string().trim().min(1).max(200);
+const note = z.string().max(10_000);
+const url = z.string().max(2048).describe("Web address");
+/** Items of one call to a shopping list. */
+const MAX_ITEMS = 100;
 
 const READ_ONLY = { readOnlyHint: true, openWorldHint: false } as const;
 const WRITES = { readOnlyHint: false, destructiveHint: false, openWorldHint: false } as const;
@@ -246,13 +267,133 @@ function registerWriteTools(server: McpServer, agent: string) {
   );
 }
 
+/** Entries outside tasks (#825): an agent only adds them. */
+function registerEntryTools(server: McpServer, agent: string) {
+  server.registerTool(
+    "add_shopping_items",
+    {
+      title: "Add to shopping list",
+      description:
+        `Add 1–${MAX_ITEMS} items to the end of the shopping list (Buy now), in the given order. ` +
+        "Things to buy some day go to add_wishlist_items. Either all items are added or none.",
+      inputSchema: z.object({
+        items: z
+          .array(
+            z.object({
+              title: title.describe("What to buy, with the quantity if it matters"),
+              section: z
+                .string()
+                .max(80)
+                .optional()
+                .describe("Store or aisle, such as Produce; items with one section stand together"),
+              url: url.optional(),
+              note: note.optional(),
+            }),
+          )
+          .min(1)
+          .max(MAX_ITEMS),
+      }),
+      annotations: WRITES,
+    },
+    ({ items }) =>
+      safely(agent, "add_shopping_items", async () => answer(await addShoppingItems(items))),
+  );
+
+  server.registerTool(
+    "add_wishlist_items",
+    {
+      title: "Add to wishlist",
+      description:
+        `Add 1–${MAX_ITEMS} things to the wishlist: wanted, but not to be bought now. ` +
+        "Either all items are added or none.",
+      inputSchema: z.object({
+        items: z
+          .array(
+            z.object({
+              title,
+              category: z.enum(WISHLIST_CATEGORIES).optional().describe("None means Other"),
+              url: url.optional(),
+              note: note.optional(),
+            }),
+          )
+          .min(1)
+          .max(MAX_ITEMS),
+      }),
+      annotations: WRITES,
+    },
+    ({ items }) =>
+      safely(agent, "add_wishlist_items", async () => answer(await addWishlistItems(items))),
+  );
+
+  server.registerTool(
+    "add_subscription",
+    {
+      title: "Add subscription",
+      description:
+        "Add a recurring service or a trial. Price, currency, cycle, and next renewal are required: " +
+        "ask the person when one of them is unknown, do not guess.",
+      inputSchema: z.object({
+        name: z.string().trim().min(1).max(120),
+        amount: z.number().min(0).max(1_000_000).describe("Price of one cycle"),
+        currency: z
+          .string()
+          .regex(/^[A-Za-z]{3}$/, "Currency must be a three-letter code")
+          .describe("Three-letter code, such as EUR"),
+        cycle: z.enum(SUBSCRIPTION_CYCLES),
+        next_renewal: day.describe("Date of the next payment, or the end of a trial"),
+        status: z.enum(SUBSCRIPTION_STATUSES).optional().describe("active when not passed"),
+        remind_days: z
+          .number()
+          .int()
+          .min(0)
+          .max(MAX_REMIND_DAYS)
+          .optional()
+          .describe(
+            `Days before the renewal to show it on Today; ${DEFAULT_REMIND_DAYS} when not passed, 0 for never`,
+          ),
+        payment_method: z.string().max(120).optional().describe("A label, never a card number"),
+        url: url.optional(),
+        note: note.optional(),
+      }),
+      annotations: WRITES,
+    },
+    ({ next_renewal, remind_days, payment_method, ...rest }) =>
+      safely(agent, "add_subscription", async () =>
+        answer(
+          await addSubscription({
+            ...rest,
+            nextRenewal: next_renewal,
+            remindDays: remind_days,
+            paymentMethod: payment_method,
+          }),
+        ),
+      ),
+  );
+
+  server.registerTool(
+    "add_idea",
+    {
+      title: "Add idea",
+      description:
+        "Save one idea to the Idea catcher, under today. An idea is not a task: " +
+        "it has no date and does not appear on Today or in Inbox.",
+      inputSchema: z.object({ text: z.string().trim().min(1).max(10_000) }),
+      annotations: WRITES,
+    },
+    ({ text }) => safely(agent, "add_idea", async () => answer(await addIdea(text))),
+  );
+}
+
 function buildServer(agent: string, mode: AccessMode) {
   const server = new McpServer(
     { name: "ursa", version: "1.0.0" },
     { instructions: instructions(mode) },
   );
   // Read-only connections do not see write tools at all.
-  if (mode === "write") registerWriteTools(server, agent);
+  if (mode === "write") {
+    registerWriteTools(server, agent);
+    registerEntryTools(server, agent);
+  }
 
   server.registerTool(
     "get_day",

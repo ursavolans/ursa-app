@@ -2459,7 +2459,7 @@ Which AI agents may work with the records, opened from Settings.
 
 | Access | Lines |
 | --- | --- |
-| `Read & write` | ✓ `View tasks, habits, projects and spheres` · ✓ `Add, complete, move and archive tasks; mark habits` · – `Cannot erase data permanently or view photos` |
+| `Read & write` | ✓ `View tasks, habits, projects and spheres` · ✓ `Add, complete, move and archive tasks; mark habits` · ✓ `Add shopping, subscriptions and ideas` (proposed, 31 Dec) · – `Cannot erase data permanently or view photos` |
 | `Read only` | ✓ `View tasks, habits, projects and spheres` · – `Cannot change anything or view photos` (owner, 24 Dec) |
 
 - Note: `To change access level, disconnect and connect again.`
@@ -2567,7 +2567,7 @@ Shown in the browser when an agent asks to connect, after signing in. There was 
 | Place | Text |
 | --- | --- |
 | `Read only`, chosen at first | `View tasks, habits, projects and spheres. No changes.` |
-| `Read & write` | `Also add, complete, move and archive tasks, and mark habits.` |
+| `Read & write` | `Also add and change tasks, mark habits, and add shopping, subscriptions and ideas.` (proposed, 31 Dec) |
 | Note | `Agents can never erase data or see photos. You can disconnect them at any time in Settings.` |
 | Request too old | `This request has expired`, `Start connecting again in the agent app.`, secondary button `Open Ursa` |
 
