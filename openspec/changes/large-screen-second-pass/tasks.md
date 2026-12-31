@@ -31,14 +31,14 @@ Every group ends with its tests, its documents and a look by the owner. Fixtures
 
 ## 5. Projects
 
-- [ ] 5.1 Rows with stages and the last active day, one position of the columns in both groups; verify in `e2e/large-screen.webkit.test.ts`
-- [ ] 5.2 `Goals`, shelves, other years, the filter, the summary and reordering still work; verify in `e2e/large-screen.webkit.test.ts`
+- [x] 5.1 Rows with stages and the last active day, one position of the columns in both groups; verify in a new `e2e/large-screen-projects.webkit.test.ts`
+- [x] 5.2 `Goals`, shelves, other years, the filter, the summary and reordering still work; verify in `e2e/large-screen-projects.webkit.test.ts`
 
 ## 6. Spheres
 
-- [ ] 6.1 Days of a week for a row from the same source as the stars; verify in `lib/sphere-wheel.test.ts` with a fixed Wednesday
-- [ ] 6.2 List beside `Light & balance` without a handle, month without days, first run and the quiet state; verify in a new `e2e/large-screen-spheres.webkit.test.ts`
-- [ ] 6.3 Choosing a star and the details beside a list that keeps its place; verify with touches in `e2e/large-screen-spheres.webkit.test.ts`
+- [x] 6.1 Days of a week for a row from the same source as the stars; verify in `lib/sphere-wheel.test.ts` with a fixed Wednesday
+- [x] 6.2 List beside `Light & balance` without a handle, month without days, first run and the quiet state; verify in a new `e2e/large-screen-spheres.webkit.test.ts`
+- [x] 6.3 Choosing a star and the details beside a list that keeps its place; verify with touches in `e2e/large-screen-spheres.webkit.test.ts`
 
 ## 7. Acceptance
 

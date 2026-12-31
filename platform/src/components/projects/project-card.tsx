@@ -96,6 +96,65 @@ export function ProjectCard({
   );
 }
 
+/**
+ * A project on a large screen (#844): its line, its stages and its last active day. Its picture stands in
+ * the list beside it. In focus the columns carry their names, in progress they are named above the rows.
+ */
+export function ProjectOverviewRow({
+  project,
+  line,
+  stages,
+  active,
+  onToggleStar,
+}: {
+  project: ProjectRow;
+  line: { text: string; late: boolean };
+  /** "1 / 4" */
+  stages: string;
+  /** "Today", "2 d ago" */
+  active: string;
+  /** Only a card in focus carries the star */
+  onToggleStar?: () => void;
+}) {
+  const open = useOpen(project);
+  const focus = onToggleStar !== undefined;
+  const { stages: stagesName, active: activeName } = OVERVIEW_COLUMNS;
+  return (
+    <div data-slot="pfocus-wrap" data-id={project.id}>
+      <button
+        type="button"
+        data-slot="pov"
+        data-focus={focus ? "" : undefined}
+        data-project-card
+        data-id={project.id}
+        aria-label={`${labelOf(project)}. ${line.text}. ${stagesName}: ${stages}. ${activeName}: ${active}`}
+        onClick={open}
+      >
+        {focus ? null : (
+          <PickIcon name={(project.icon as PickIconName) || "star"} size={19} stroke={1.5} />
+        )}
+        <span data-slot="pov-main">
+          <b data-slot="pfocus-title">{nameOf(project)}</b>
+          <span data-slot="pfocus-ctx" data-late={line.late ? "" : undefined}>
+            {line.text}
+          </span>
+        </span>
+        <span data-slot="pov-value">
+          {stages}
+          {focus ? <small>{stagesName}</small> : null}
+        </span>
+        <span data-slot="pov-value">
+          {active}
+          {focus ? <small>{activeName}</small> : null}
+        </span>
+      </button>
+      {onToggleStar ? <Star on onToggle={onToggleStar} /> : null}
+    </div>
+  );
+}
+
+export const OVERVIEW_COLUMNS = { stages: "Stages", active: "Last active" };
+
 export function ProjectListRow({
   project,
   color,

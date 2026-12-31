@@ -182,8 +182,8 @@ test("the water shows the day of Today, elsewhere today; Today has no handle", a
   await total.filter({ hasText: tracked }).waitFor();
 }, 60_000);
 
-test("an open summary of Spheres stays beside the list, the panel keeps to the surface", async () => {
-  await open("/spheres", LANDSCAPE);
+test("an open summary of Projects stays beside the list, the panel keeps to the surface", async () => {
+  await open("/projects", LANDSCAPE);
   await page.locator('[data-slot="summary-grip"]').tap();
   await page.locator('[data-slot="summary-box"][data-open]').waitFor();
   await page.waitForTimeout(500);

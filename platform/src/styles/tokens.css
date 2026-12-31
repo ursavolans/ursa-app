@@ -2738,6 +2738,22 @@
     --ls-part-now: rgba(201, 230, 255, 0.09);
     --ls-part-now-light: rgba(239, 250, 255, 0.15);
     --ls-done-h: 48px;
+    /* Projects: icon, name, stages, last active day */
+    --ls-pov-cols: 28px minmax(0, 1fr) 68px 90px;
+    --ls-pov-h: 58px;
+    --ls-pov-focus-h: 65px;
+    /* Spheres: the list beside the stars; seven days in a row, 14 apart */
+    --ls-sph-row-h: 47px;
+    --ls-sph-icon: 32px;
+    --ls-sph-gap: 7px;
+    --ls-sph-day: 7px;
+    --ls-sph-step: 14px;
+    --ls-sph-days: calc(var(--ls-sph-step) * 7);
+    --ls-sph-day-size: 10px;
+    --ls-sph-day-off: rgba(204, 227, 255, 0.21);
+    --ls-sph-day-next: rgba(204, 227, 255, 0.4);
+    --ls-sph-stars-w: 425px;
+    --ls-sph-label-y: 26px;
     /* Page of a project: the work beside what the project is for (433 and 289 of 750 at 1180) */
     --ls-pj-cols: minmax(0, 3fr) minmax(0, 2fr);
     --ls-pj-gap: 28px;

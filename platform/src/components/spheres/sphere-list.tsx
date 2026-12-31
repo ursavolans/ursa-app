@@ -1,5 +1,6 @@
 // List of spheres: icon, name, the words of the owner about it (or up to two active projects) and
-// "···" with the menu of the sphere. Look: styles/spheres-skin.css.
+// "···" with the menu of the sphere. On a large screen a row has the days of the shown week (#844).
+// Look: styles/spheres-skin.css, styles/large-screen.css.
 import { type CSSProperties, useState } from "react";
 import { Icon } from "~/components/icons/icon";
 import { useKeptScroll } from "~/components/shell/use-kept";
@@ -9,6 +10,8 @@ import { useSphereRemoval } from "~/components/spheres/use-sphere-removal";
 import { toast } from "~/components/ui/toast";
 import type { ProjectRow, Row } from "~/data/collections";
 import { OFFLINE_TEXT, useCloud, useRecords } from "~/data/use-data";
+import type { Day } from "~/lib/dates";
+import { activeDaysLabel, type WheelRow, weekMarks } from "~/lib/sphere-wheel";
 import { liveSpheres, movedOrder, sphereContextLine } from "~/lib/spheres";
 
 export function SphereList({
@@ -17,9 +20,15 @@ export function SphereList({
   onOpen,
   onEdit,
   onNew,
+  beside = false,
+  week,
 }: {
   spheres: Row<"spheres">[];
   projects: ProjectRow[];
+  /** On a large screen, beside the stars */
+  beside?: boolean;
+  /** The week whose days stand in the rows; absent on a phone and for a month */
+  week?: { from: Day; rows: readonly WheelRow[] };
   onOpen: (id: string) => void;
   onEdit: (id: string) => void;
   onNew: () => void;
@@ -44,10 +53,19 @@ export function SphereList({
         <span>
           {list.length} active {list.length === 1 ? "sphere" : "spheres"}
         </span>
-        <span>Personal context</span>
+        {week ? (
+          <span data-slot="sphere-days" aria-hidden="true">
+            {[..."MTWTFSS"].map((letter, i) => (
+              <i key={i}>{letter}</i>
+            ))}
+          </span>
+        ) : beside ? null : (
+          <span>Personal context</span>
+        )}
       </div>
       {list.map((sp) => {
         const context = sphereContextLine(sp, projects);
+        const days = week?.rows.find((r) => r.id === sp.id);
         return (
           <div
             key={sp.id}
@@ -61,6 +79,17 @@ export function SphereList({
                 <b>{sp.title || "Untitled"}</b>
                 {context ? <small data-slot="sphere-context">{context}</small> : null}
               </span>
+              {week && days ? (
+                <span
+                  data-slot="sphere-week"
+                  role="img"
+                  aria-label={activeDaysLabel(days.active.length)}
+                >
+                  {weekMarks(days, week.from).map((mark, i) => (
+                    <i key={i} data-mark={mark} />
+                  ))}
+                </span>
+              ) : null}
             </button>
             <button
               type="button"

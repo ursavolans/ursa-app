@@ -796,6 +796,8 @@ export const copy = {
     chooseStep: "Choose the next step ⌄",
     clearStep: "Clear next step",
     pinnedLine: "Pinned note ↗",
+    stages: "Stages",
+    lastActive: "Last active",
   },
   seed: {
     spheres: {

@@ -387,8 +387,14 @@ export function projectSignal(o: ActivityOf): ProjectSignal | null {
   if (statusOf(o.project) !== "active") return null;
   const first = dueSignal(o.project, o.nowDay ?? today()) ?? projectWaits(o);
   if (first) return first;
+  const text = lastActiveText(o);
+  return text === null ? null : { text, tone: "muted" };
+}
+
+/** Last day of activity: "Today", "2 d ago". */
+export function lastActiveText(o: ActivityOf): string | null {
   const quiet = quietDays(o);
-  return quiet == null ? null : { text: quiet ? `${quiet} d ago` : "Today", tone: "muted" };
+  return quiet === null ? null : quiet ? `${quiet} d ago` : "Today";
 }
 
 export type ProjectCaption = { lead: string; signal: ProjectSignal | null };

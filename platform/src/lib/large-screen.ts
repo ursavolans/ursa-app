@@ -3,7 +3,7 @@
 import type { ProjectRow } from "~/data/collections";
 import { clockTime, type Day, diffDays, today } from "./dates";
 import { projectDeadlineText } from "./projects";
-import { nextTask } from "./projects-dash";
+import { type DashTask, nextTask } from "./projects-dash";
 import { partOfTime } from "./task-time";
 import {
   type BoardProject,
@@ -48,7 +48,7 @@ const NEAR_DAYS = 7;
 /** Line of a project: a near or passed deadline, "Next · Water seedlings", or what is missing for it. */
 export function projectLine(
   project: Pick<ProjectRow, "id" | "nextTaskId" | "deadline" | "status">,
-  tasks: readonly BoardTask[],
+  tasks: readonly (DashTask & { title: string })[],
   day: Day,
 ): { text: string; late: boolean } {
   const deadline = projectDeadlineText(project, day);
