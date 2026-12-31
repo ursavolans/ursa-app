@@ -23,7 +23,7 @@
 - **Core + Light Modules architecture:**
   - The three primary tabs form one coherent horizon family: **Today** (daily execution and pulse) → **Projects** (goals and trajectory) → **Spheres** (life balance and perspective).
   - **Menu** houses live utilities (**Habits**, **Inbox**, **Idea catcher**, **Notes**, **Shopping**, **Subscriptions**) plus planned specialized life modules (`Events & Trips`, `Medicine`, `Pets`, `Breathing`). Modules store their own domain data in Menu without duplicating the task/habit engine, surfacing gently on Today only when relevant on that day.
-- **Top bar of Today:** the day title with the date line, the Settings gear, then the day strip; the grouping row sits under the panel handle (§3.1). Settings opens from the gear in the Today header and from the gear in the Menu header (owner, 30 Dec).
+- **Top bar of Today:** the day title with the date line, the Settings gear, then the day strip; the tabs sit under the panel handle (§3.1). Settings opens from the gear in the Today header and from the gear in the Menu header (owner, 30 Dec).
 - **Global Search:** a quiet search button in the header of Menu opens one field over tasks, habits, projects, ideas, project notes and day notes; the other parts of Menu join it when they are built.
   - Every word must be found, in any order, in the name or in the text; case and accents do not matter. Search begins with two letters. Undated and completed tasks and archived habits are found too, cancelled and deleted ones are not.
   - Results stand by section, current entries before completed ones. A task, a day note and an idea open their sheet over the results; a habit and a project open their page, a project note opens `History` of its project. `Back` returns to the same results. Look: [Search](design-reference.md#search).
@@ -68,7 +68,7 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 **Today**
 
 - Today in the list or on the shelf shows how many tasks are left and which one is next.
-- One menu beside the panel title replaces the row of mode icons; all five modes of [§3.1](#31-parts-of-the-day-and-view-modes) stay available.
+- The tabs and the menu of modes are those of the phone ([§3.1](#31-parts-of-the-day-and-view-modes)); the tabs stand together at the left (proposed).
 - The current part of the day is marked softly.
 - The day strip stays on Today.
 - The panel has no summary handle, because the summary is already in view.
@@ -109,7 +109,10 @@ The application on the Home Screen keeps itself current; the owner does nothing 
 
 - Default grouping: **Morning / Day / Evening / Any time** under plain headings. New tasks come from the common `+` of the bottom bar.
 - **Header:** a large light day title (Literata in Celestial Atlas), the date line `Sat, 19 Dec ⌄` under it, which opens the month calendar. On another day the title reads Yesterday, Tomorrow or the weekday, and a tap on `Today` in the bottom bar returns to today.
-- **Grouping row:** directly under the panel handle, five icons switch the mode in one tap; the current one shows its label. A compact filter icon on the right opens `All / Tasks / Habits / Notes` (hidden in Timeline, which always shows the complete day story). The handle is captioned `Day summary`, and `Back to timeline` or `Back to the day` while the summary is open.
+- **Tabs:** directly under the panel handle, `All / Tasks / Habits / Notes` choose in one tap what the list shows (owner, 31 Dec). They work in every mode; in Timeline `Now` stays in view, and `All` is the complete day story (proposed). The choice lasts until the application is closed.
+- **Menu of modes:** a button with the name of the current mode at the right edge of the first heading of the list opens a menu with the icon and the name of all five (owner, 31 Dec). In Timeline it stands at the end of the `Now` line, on another day on the first line, and on a day without rows at the same place above the text (proposed). It scrolls with the list; the block `Renewals` above the day is not grouped, so the button stands below it. `Notes` outside Timeline has nothing to group and no button (proposed).
+- **End of `Habits`:** a quiet line leads to `All habits ›` and offers `+ Habit` (proposed).
+- **Handle:** it is captioned `Day summary`, and `Back to timeline` or `Back to the day` while the summary is open.
 - **Five modes:**
   1. **Parts of the day** (default every morning)
   2. **By projects**
@@ -128,7 +131,7 @@ The application on the Home Screen keeps itself current; the owner does nothing 
 - **Multi-sphere tasks:** in by-sphere mode, shown once, under the primary sphere.
 - **"No sphere" / "No project"** groups remain visible at the bottom even when empty so dragging into a sphere assigns it. Dragging between spheres replaces the sphere; adding a second sphere is done in the sheet.
 - **Groups without rows:** a part of the day appears only while a row is dragged; other spheres and projects are not listed, a task is moved there in its sheet.
-- **Place of the list:** every grouping keeps its own place while the day is open; another day starts from the top.
+- **Place of the list:** every grouping keeps its own place under every tab while the day is open; another day starts from the top.
 - **Landscape (Frosted Light):** Today, Projects and Spheres open onto the same northern lake, each hung on its own waterline: twilight sky with four-point sparks, dawn, a shore, and water below it. Menu shows the same lake behind its tiles; other screens keep a calm gradient without artwork. The day summary, the projects summary and Stars open over the water. The scene stays still while the calendar slides in, and light text on it sits on smoky glass where the dawn is bright.
 - **The world breathes, quietly:** the landscape is built of separate layers, each with its own slow rhythm, so nothing pulls the eye away from a task:
   - **Picture** — sky, dawn, sparks and lake; never moves.

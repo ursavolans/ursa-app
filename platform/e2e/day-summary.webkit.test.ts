@@ -291,7 +291,7 @@ test("a summary longer than its room scrolls by itself, the handle stays above t
   const box = page.locator('[data-slot="summary-box"]');
   expect(await box.evaluate((el) => getComputedStyle(el).overflowY)).toBe("auto");
   expect(await box.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(100);
-  const row = (await page.locator('[data-slot="modes"]').boundingBox())!;
+  const row = (await page.locator('[data-slot="day-tabs"]').boundingBox())!;
   const bar = (await page.locator('[data-slot="navdock"]').boundingBox())!;
   expect(row.y + row.height).toBeLessThanOrEqual(bar.y + 1);
 }, 30_000);

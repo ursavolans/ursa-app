@@ -1,8 +1,9 @@
-// Place of the list on Today: every grouping keeps its own while the day is open, another day starts
-// from the top, and Timeline opens at "Now" (docs/design-reference.md, Today). "Back" finds them again.
+// Place of the list on Today: every grouping keeps its own under every filter while the day is open,
+// another day starts from the top, and Timeline opens at "Now" (docs/design-reference.md, Today). "Back" finds them again.
 import { type RefObject, useLayoutEffect, useRef } from "react";
 import { useKeptEntry } from "~/components/shell/use-kept";
 import type { Day } from "~/lib/dates";
+import type { DayFilter } from "~/lib/day-filter";
 import type { GroupMode } from "~/lib/group-mode";
 
 /** From the top of the list to "Now" when Timeline opens, and the room for "Now" with the row after it */
@@ -38,11 +39,11 @@ export function showRow(list: HTMLElement | null, id: string) {
   scroll.scrollTop += at.top + at.height / 2 - box.top - box.height / 2;
 }
 
-type Places = { day: Day; top: Map<GroupMode, number> };
+type Places = { day: Day; top: Map<`${GroupMode} ${DayFilter}`, number> };
 
 export function useListPlace(
   boxRef: RefObject<HTMLElement | null>,
-  { day, mode, ready }: { day: Day; mode: GroupMode; ready: boolean },
+  { day, mode, filter, ready }: { day: Day; mode: GroupMode; filter: DayFilter; ready: boolean },
 ) {
   const entry = useKeptEntry();
   const keepNow = useRef<() => void>(undefined);
@@ -54,15 +55,16 @@ export function useListPlace(
     if (places.current.day !== day) places.current = { day, top: new Map() };
     entry.set("list", places.current);
     const { top } = places.current;
-    const place = top.get(mode);
+    const key = `${mode} ${filter}` as const;
+    const place = top.get(key);
     scroll.scrollTop = place ?? 0;
     if (place === undefined && mode === "timeline") showNow(scroll);
-    const keep = () => void top.set(mode, scroll.scrollTop);
+    const keep = () => void top.set(key, scroll.scrollTop);
     keep();
     keepNow.current = keep;
     scroll.addEventListener("scroll", keep, { passive: true });
     return () => scroll.removeEventListener("scroll", keep);
-  }, [boxRef, day, entry, mode, ready]);
+  }, [boxRef, day, entry, mode, filter, ready]);
 
   // A tap right after a scroll leaves Today before the event of that scroll arrives
   useLayoutEffect(() => () => keepNow.current?.(), []);

@@ -2,6 +2,11 @@
    project. Geometry and look: docs/design-reference.md, "Today". Timeline has rows of its own. */
 @layer components {
   /* ── Parts ──────────────────────────────────────────────────────────── */
+  [data-slot="part-head"] {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-7);
+  }
   [data-slot="part-name"] {
     display: flex;
     align-items: center;
@@ -70,7 +75,34 @@
     line-height: 1.34;
     color: var(--ink3);
   }
+  /* The menu of groupings, on the line of a heading */
+  [data-slot="group-menu"] {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--sp-2);
+    height: var(--sp-7);
+    padding: 0;
+    font-size: var(--fs-ui);
+    font-weight: 400;
+    line-height: var(--sp-7);
+    white-space: nowrap;
+    color: var(--ink2);
+  }
+  /* 44 tall: up to the rule of the tabs, and as little as possible into the first row */
+  [data-slot="group-menu"]::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--sp-7)) calc(-1 * var(--sp-6)) calc(-1 * var(--sp-6));
+  }
+  [data-slot="day-empty"] > [data-slot="group-menu"] {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
   [data-slot="day-empty"] {
+    position: relative;
     padding: var(--day-empty-y) var(--sp-9) 0;
     text-align: center;
   }
@@ -472,7 +504,7 @@
   }
 
   /* ── The way into Inbox at the end of the day (#706) ────────────────── */
-  [data-slot="from-inbox"] {
+  :is([data-slot="from-inbox"], [data-slot="habits-end"], [data-slot="habits-end"] a) {
     display: flex;
     align-items: center;
     gap: var(--sp-4);
@@ -480,7 +512,21 @@
     margin-top: var(--sp-2);
     padding: 0;
     font-size: var(--fs-body);
+    text-decoration: none;
     color: var(--ink2);
+  }
+  /* The end of the filter "Habits": All habits and a new habit (#840) */
+  [data-slot="habits-end"] {
+    justify-content: space-between;
+  }
+  [data-slot="habits-end"] a {
+    margin: 0;
+  }
+  [data-slot="habits-end"] button {
+    height: 100%;
+    padding: 0;
+    font-size: var(--fs-body);
+    color: var(--accent);
   }
 
   /* ── Day notes ──────────────────────────────────────────────────────── */

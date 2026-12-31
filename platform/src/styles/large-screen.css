@@ -217,23 +217,18 @@
       scrollbar-width: none;
     }
 
-    /* ── Today: one menu of modes; until the script runs, the phone row shows the chosen one ── */
-    [data-slot="modes"] [data-mode]:not([aria-pressed="true"]) {
-      display: none;
-    }
-    [data-slot="modes"] [data-slot="modes-menu"] {
-      color: var(--modes-on);
-    }
-    [data-slot="modes-menu"] > svg:last-child {
-      color: var(--date-chev);
+    /* ── Today: the tabs stand together at the left of the wide panel ── */
+    [data-slot="day-tabs"] {
+      justify-content: flex-start;
+      gap: var(--sp-10);
     }
 
     /* ── Today: soft mark of the current part of the day ── */
-    [data-slot="part"][aria-current="time"] > [data-slot="part-name"] {
+    [data-slot="part"][aria-current="time"] [data-slot="part-name"] {
       opacity: 1;
       color: var(--ink);
     }
-    [data-slot="part"][aria-current="time"] > [data-slot="part-name"]::after {
+    [data-slot="part"][aria-current="time"] [data-slot="part-name"]::after {
       content: "";
       width: var(--sp-2);
       height: var(--sp-2);
@@ -609,7 +604,7 @@
     [data-main="today"] [data-slot="panel"] > [data-slot="summary-grip"] {
       display: none;
     }
-    [data-main="today"] [data-slot="panel"] > [data-slot="modes"] {
+    [data-main="today"] [data-slot="panel"] > [data-slot="day-tabs"] {
       margin-top: var(--sp-3);
     }
   }

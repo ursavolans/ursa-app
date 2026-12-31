@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
   DAY_FILTER_KEY,
-  effectiveDayFilter,
+  emptyDayText,
   parseDayFilter,
   readDayFilter,
   writeDayFilter,
@@ -40,10 +40,12 @@ describe("day-filter", () => {
     expect(readDayFilter(store)).toBe("all");
   });
 
-  test("effectiveDayFilter disables sub-filtering in Timeline mode (170 A)", () => {
-    expect(effectiveDayFilter("habits", "parts")).toBe("habits");
-    expect(effectiveDayFilter("notes", "projects")).toBe("notes");
-    expect(effectiveDayFilter("habits", "timeline")).toBe("all");
-    expect(effectiveDayFilter("notes", "timeline")).toBe("all");
+  test("a day without rows speaks about what is shown", () => {
+    const [day, now] = ["2026-12-30", "2026-12-31"] as const;
+    expect(emptyDayText("all", day, now).hint).toBeDefined();
+    expect(emptyDayText("tasks", day, now)).toEqual(emptyDayText("all", day, now));
+    expect(emptyDayText("habits", day, now)).toEqual({ text: "No habits scheduled for this day." });
+    expect(emptyDayText("notes", now, now)).toEqual({ text: "No notes for today yet." });
+    expect(emptyDayText("notes", day, now)).toEqual({ text: "No notes for this day." });
   });
 });

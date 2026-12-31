@@ -3,7 +3,18 @@
 @layer components {
   [data-slot="timeline"] {
     --rail: calc(var(--tl-rail) - var(--tl-text));
+    position: relative;
     padding-left: calc(var(--tl-text) - var(--sp-8));
+  }
+  /* The menu of groupings: at the end of the "Now" line, on another day on the first line */
+  [data-slot="timeline"] > [data-slot="group-menu"] {
+    position: absolute;
+    z-index: 1;
+    top: var(--sp-1);
+    right: 0;
+  }
+  [data-slot="tl-now"] > [data-slot="group-menu"] {
+    order: 1;
   }
   [data-slot="tl-thread"],
   [data-slot="tl-any"] {
@@ -180,7 +191,7 @@
   [data-slot="tl-now"] time {
     font-size: inherit;
   }
-  [data-slot="tl-now"] svg {
+  [data-slot="tl-now"] > svg {
     position: absolute;
     top: 50%;
     left: var(--rail);

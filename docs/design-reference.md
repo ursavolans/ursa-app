@@ -140,6 +140,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 31 Dec | Day summary, both themes — “Let’s make the dashed slots” for the mood and the energy that are not chosen yet, after a mockup on the running interface (owner, translated). See [Today](#today), Empty summary. |
 | 31 Dec | Day summary and photo of the day, both themes — “The mood and the energy have to be aligned with the upper edge of the photo”, and another way to choose a photo from the gallery instead of the frame in the middle of the screen, which the owner did not like in the end; then “Yes, roll it out” to the slot that takes the photo in place (owner, translated). See [Today](#today) and [Photo of the day](#photo-of-the-day). |
 | 31 Dec | Projects, both themes — “Отбивочка для целей” (owner, translated: a divider for the goals), with a line drawn above and below the row on a screenshot. The row `Goals` stands between two thin rules. See [Projects](#projects). |
+| 31 Dec | Today, both themes — “Мне нравится А, но в выпадающем списке не просто иконки, а названиями режимов”, then “давай а3” (owner, translated: I like A, but with the names of the modes in the drop-down list, not only icons; let's take A3; after mockups on the running interface). Four words under the handle take the place of the grouping icons and the filter; the groupings are a menu beside the first heading. See [Today](#today). |
 
 ## How to read the tables
 
@@ -201,7 +202,7 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 | Movement | Value |
 | --- | --- |
 | Summary panel | moves as a native list of the device: its scrolling, throw and bounce, without values of our own, in both themes. It has two places, closed and open, and always comes to rest at one of them; a tap on the handle takes it to the other |
-| Summary panel under the finger | the handle, the grouping row, a list that stands at its top and, while the summary is open, the whole list and the summary move the panel; it can be caught and reversed at any point; let go, it takes the place the throw leads to. A list that is scrolled away goes to its own top first |
+| Summary panel under the finger | the handle, the tabs, a list that stands at its top and, while the summary is open, the whole list and the summary move the panel; it can be caught and reversed at any point; let go, it takes the place the throw leads to. A list that is scrolled away goes to its own top first |
 | Summary panel past an end | gives way and bounces back as a native list. The header, the landscape, the light of the window, the stems and the summary stand still. Past the open place the shading of the summary goes on evenly down to the panel; past the closed place the panel goes over the header, and no gap opens above the bottom bar |
 | Summary longer than its room | scrolls by itself first; at its end the pull goes on to the panel |
 | Summary panel with Reduce Motion | a tap changes it at once; under the finger it moves as a native list |
@@ -461,7 +462,7 @@ The safe areas of the device are added at the top and at the bottom.
 
 - **Panel:** the glass of the phone with all four corners rounded. It ends at the water, not under the bottom bar.
 - **Veil at the right edge:** from 55 % of the width `rgba(27,48,74,0)` to `.42`, so that times and dates stay readable over the sun.
-- **Today:** one button with the icon and the name of the mode and a chevron 12; it opens the shared menu with the five modes and a check at the current one (owner, 30 Dec). Filter stays at the right.
+- **Today:** the tabs of the phone, 32 apart, stand together at the left; the menu of the five modes stands beside the first heading as on the phone (proposed).
 - **Current part of the day:** its heading takes the full ink and a dot of 4, the dot of the day strip (owner, 30 Dec: softly).
 - **Handle of the summary:** Today has none, because the summary already lies on the water (owner, 30 Dec). Projects and Spheres keep theirs.
 - **Project:** vision on the left and the pinned note on the right in two equal columns with a gap of 20, so that `Next step` is in view without scrolling. Without a pinned note the vision takes the full width. The rest keeps the order of the phone (owner, 30 Dec).
@@ -535,7 +536,7 @@ Screens measured element by element. A section is complete when it answers all o
 
 One day: what is planned, what is done, and a summary behind the list. The header, the day strip, Timeline and the summary come from the theme mockups. The other four groupings come from the layouts; the theme mockups do not draw them, so their look was drawn anew and accepted (owner, 24 Dec).
 
-**Structure, top to bottom:** title, date, Settings gear · day strip · panel with the handle, the grouping row and the list · bottom bar. When the panel is pulled down, the day summary appears between the strip and the panel.
+**Structure, top to bottom:** title, date, Settings gear · day strip · panel with the handle, the tabs and the list · bottom bar. When the panel is pulled down, the day summary appears between the strip and the panel.
 
 **Header and day strip**
 
@@ -550,16 +551,19 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Plan dot | 3.5, 6 below the circle, glow 6 | 3, 6 below the circle |
 | Day with a photo | the photo fills the circle under a dark veil | same |
 
-**Grouping row.** Starts 38 below the panel top, 40 tall. Six icons 20 × 20, stroke 1.55, spread evenly from x 20 to x 370; the icon of the current grouping carries its name, 13/17.5, gap 8. A 1 px rule closes the row: F fades at both ends, A runs the full width. The filter stands last and is hidden in Timeline.
+**Tabs.** The row starts 38 below the panel top, 40 tall. Four words 15, spread evenly from x 20 to the right margin (owner, 31 Dec). A 1 px rule closes the row: F fades at both ends, A runs the full width. The rule lights up under the chosen word: F 1 px, 7 wider than the word on each side and fading at both ends, `#e6f4ff` with a glow 6; A 2 px of flat brass `#e8c68d` as wide as the word (owner, 31 Dec).
+
+**Menu of groupings.** The name of the current grouping 13/16 and after it, 4 apart, a chevron 12, at the right margin on the line of the first heading; touch area 44 tall. It opens the shared menu: icon 20 and name of each grouping, a check at the current one (owner, 31 Dec). In `Now / Later` the first heading is the one inside the card. In Timeline the button stands at the end of the `Now` line, which fades before it (proposed).
 
 **Labels**
 
 | Place | Text |
 | --- | --- |
 | Handle | `Day summary`; summary open: `Back to timeline` in Timeline, `Back to the day` in the other groupings (owner, 24 Dec) |
-| Groupings | `Parts of day`, `Projects`, `Spheres`, `Now / Later`, `Timeline` |
+| Groupings, button | `Parts of day`, `Projects`, `Spheres`, `Now / Later`, `Timeline` |
+| Groupings, menu | `Parts of day`, `By projects`, `By spheres`, `Now and Later`, `Timeline` |
 | Parts of the day | `Morning`, `Day`, `Evening`, `Any time` |
-| Filter | sheet `Show` with `All`, `Tasks`, `Habits`, `Notes`; a filter other than `All` is written under the name of the grouping |
+| Tabs | `All`, `Tasks`, `Habits`, `Notes` |
 | Task row | `Note`, `Hide`; `+ Now`, `In Now` |
 | Empty `Now` | `Drag here from Later` |
 | Group without a project | `No project` |
@@ -567,6 +571,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Running timer | `18:04` |
 | Return to the present | `↓ Now · 11:40`, `↑ Now · 11:40` |
 | Empty day | `Nothing planned for this day.` and below it `Add a task with +, or pull one from Inbox.` (owner, 24 Dec) |
+| Empty day under `Habits`, `Notes` | `No habits scheduled for this day.`; `No notes for today yet.`, `No notes for this day.` (proposed) |
 
 **Timeline**
 
@@ -614,7 +619,9 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | --- | --- |
 | Line | 44 tall, 4 below the list; icon of Inbox 16 at x 20, stroke 1.55, gap 8, text 14; secondary text |
 
-- With an empty Inbox there is no line. The filters `Habits` and `Notes` hide it (proposed).
+- With an empty Inbox there is no line. The tabs `Habits` and `Notes` hide it (proposed).
+
+**`All habits ›`.** The tab `Habits` ends with a line of the same geometry: at the left the icon of a repeat and `All habits ›`, at the right `+ Habit` in the accent color, as `+ Note` (proposed).
 
 **Day notes.** The last block of the list in every grouping except Timeline, where notes stand in the stream.
 
@@ -625,7 +632,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | No notes | `No notes for today yet.` 14/20 in caption color; another day `No notes for this day.` (owner, 24 Dec) |
 
 - Newest first, each note in full with its line breaks. The block is always there, also on an empty day (owner, 24 Dec).
-- Filter `Notes` leaves only this block; `Tasks` and `Habits` hide it.
+- The tab `Notes` leaves only this block; `Tasks` and `Habits` hide it. In Timeline `Notes` leaves the notes on the thread (proposed).
 
 **States of a row** (from the layout; colors of a done row from the theme)
 
@@ -638,7 +645,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Dot of a day: done, part, nothing, ahead | habit color; left half of the dot; `rgba(220,236,252,.28)`; outline only |
 | Dragged | rises above the list; hold to pick up |
 | Part without rows | hidden; appears while a row is dragged (owner, 24 Dec) |
-| Empty day | text centred, 16/21 and 13/17.5, 110 below the grouping row; no picture (owner, 24 Dec) |
+| Empty day | text centred, 16/21 and 13/17.5, 110 below the tabs; no picture (owner, 24 Dec) |
 
 **Day summary**
 
@@ -683,7 +690,8 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Selected day | ring of light | flat solid warm brass `#e8c68d`, number w600 `#101d2e`; unselected today 1.5 px ring `#e8c68d` (owner, 30 Dec) |
 | Plan dot | `#e4f4ff` | `rgba(232,198,141,.78)` |
 | Handle caption | `#e3eef8` | `#b6c4d2` |
-| Grouping icons, current | `#e2ebf6`, `#e6f4ff` | `#8395a8`; current label `#f5ede0` with `#e8c68d` icon (owner, 30 Dec) |
+| Tabs, chosen | `#d3e2f1`, `#f7fbff` | `#8395a8`, `#f5ede0` |
+| Menu of groupings, its button | `#dceaf7` | `#b6c4d2` |
 | Rule under the row | [Divider](#colors) | [Divider](#colors) |
 | Checkbox | `#e4f1fa`, done `#9ceee2` | flat open ring `rgba(182,196,210,.48)`, done hollow sage ring `rgba(142,199,184,.15)` / `rgba(142,199,184,.68)` with `#9ed6c7` check (owner, 30 Dec) |
 
@@ -709,7 +717,8 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 | Photo | the [photo of the day](#photo-of-the-day) in the middle of the screen |
 | `+ Photo` | the photo picker of the phone (owner, 31 Dec) |
 | Mood and energy | the sheet of the day state |
-| Grouping icon | switches at once, the list keeps its place in each grouping |
+| Tab | switches at once |
+| Name of the grouping | the menu of groupings; the list keeps its place in each of them |
 | Checkbox | done, the row stays where it is |
 | Title | the task sheet or the habit page |
 | `Note` / `Hide` | unfolds the note in the row |

@@ -92,11 +92,9 @@ async function stripSettled() {
   await waitEdgesInside();
 }
 
-test("header: title, date line and one-tap groupings", async () => {
+test("header: title, date line and Settings", async () => {
   expect(await page.getByRole("heading", { level: 1 }).textContent()).toBe(copy.today.title);
   expect(await page.locator('[data-slot="date-btn"]').textContent()).toBe(dayDateLine(today()));
-  const modes = page.getByRole("group", { name: copy.today.groupingsLabel }).getByRole("button");
-  expect(await modes.count()).toBe(5);
   // Settings open from the gear in the Today header (owner, 30 Dec) and from Menu
   await page.getByRole("button", { name: copy.settings.openButton }).click();
   await page.locator('[data-slot="sheet"][data-state="open"]').waitFor();

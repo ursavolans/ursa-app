@@ -175,37 +175,8 @@ test("a task moved from another day shows only its sphere, no mark and no count 
   expect(await call.locator('[data-slot="meta"]').textContent()).toBe(copy.seed.spheres.family);
 }, 30_000);
 
-/** Chooses what the list shows: the last icon of the grouping row, the sheet "Show". */
-async function pickFilter(name: string) {
-  await page.locator('[data-slot="modes-filter"]').click();
-  await page.getByRole("radio", { name, exact: true }).click();
-  await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
-}
-
-test("filter: only tasks, only habits, only the day notes", async () => {
-  const tasks = page.locator('[data-slot="twrap"]:not([data-habit])');
-  const habits = page.locator('[data-slot="twrap"][data-habit]');
-  const notes = page.locator('[data-slot="daylogs"]');
-  expect(await notes.count()).toBe(1);
-
-  await pickFilter(copy.today.filters.habits);
-  await tasks.first().waitFor({ state: "detached" });
-  expect(await habits.count()).toBeGreaterThan(0);
-  expect(await notes.count()).toBe(0);
-
-  await pickFilter(copy.today.filters.notes);
-  await page.locator('[data-slot="parts"]').waitFor({ state: "detached" });
-  expect(await notes.count()).toBe(1);
-
-  await pickFilter(copy.today.filters.tasks);
-  await tasks.first().waitFor();
-  expect(await habits.count()).toBe(0);
-  expect(await notes.count()).toBe(0);
-}, 30_000);
-
 test("a day without rows says so (owner, 24 Dec)", async () => {
   // The seeded habits began 14 days ago
-  await pickFilter(copy.today.filters.all);
   await page.locator('[data-slot="date-btn"]').click();
   await page.locator('[data-slot="cal"][data-state="open"]').waitFor();
   await page

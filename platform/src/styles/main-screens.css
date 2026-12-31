@@ -570,82 +570,50 @@ html:has([data-main]) [data-slot="navdock"]::before {
   transform: translateX(-50%);
 }
 
-/* ── Today: grouping row ────────────────────────────────────────────────── */
-[data-slot="modes"] {
+/* ── Today: tabs ────────────────────────────────────────────────────────── */
+[data-slot="day-tabs"] {
   position: relative;
   display: flex;
   flex: none;
-  align-items: center;
   justify-content: space-between;
   height: var(--modes-h);
   margin: 0 var(--sp-8);
 }
-[data-main="today"] [data-slot="panel"] > [data-slot="modes"] {
+[data-main="today"] [data-slot="panel"] > [data-slot="day-tabs"] {
   margin: 0 var(--sp-8);
 }
-[data-slot="modes"]::after {
+[data-slot="day-tabs"]::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
   height: var(--divider-h);
   background: var(--modes-hairline);
 }
-/* The filter stands in one row with the groupings */
-[data-slot="modes-group"] {
-  display: contents;
-}
-[data-slot="modes"] button {
+[data-slot="day-tabs"] button {
   position: relative;
-  display: flex;
   flex: none;
-  align-items: center;
-  gap: var(--sp-4);
   height: 100%;
   padding: 0;
-  font-size: var(--fs-ui);
-  line-height: 1.34;
-  text-align: left;
-  color: var(--modes-ink);
-}
-[data-slot="modes"] button::before {
-  content: "";
-  position: absolute;
-  inset: 0 calc(-1 * var(--sp-6));
-}
-[data-slot="modes"] button:is([aria-pressed="true"], [data-active]) {
-  color: var(--modes-on);
-}
-[data-skin="atlas"] [data-slot="modes"] button:is([aria-pressed="true"], [data-active]) svg {
-  color: var(--accent);
-}
-[data-slot="modes"] button span {
-  display: grid;
-  white-space: nowrap;
-}
-[data-slot="modes"] button small {
-  font-size: var(--fs-tiny);
-  line-height: 1.2;
+  font-size: var(--fs-act);
   color: var(--ink3);
 }
-/* Sheet "Show" */
-[data-slot="filter-opt"] {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  height: var(--menu-row-h);
-  padding: 0;
-  font-size: var(--fs-act);
-  color: var(--ink2);
+[data-slot="day-tabs"] button::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--sp-7));
 }
-[data-slot="filter-opt"] + [data-slot="filter-opt"] {
-  border-top: 1px solid var(--frost-divider);
-}
-[data-slot="filter-opt"][aria-checked="true"] {
+[data-slot="day-tabs"] button[aria-pressed="true"] {
   color: var(--ink);
 }
-[data-slot="filter-opt"] svg {
-  color: var(--goal);
+/* The rule under the row lights up below the chosen word */
+[data-slot="day-tabs"] button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--tab-mark-x) 0;
+  height: var(--tab-mark-h);
+  background: var(--tab-mark);
+  box-shadow: var(--tab-mark-sh);
 }
 
 /* ── Fallbacks (Frosted Light only; opaque Atlas keeps its own matte paper) ── */

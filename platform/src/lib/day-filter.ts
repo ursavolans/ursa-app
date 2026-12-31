@@ -1,6 +1,5 @@
-// Today type filter (All / Tasks / Habits / Notes, study 58): persisted in sessionStorage.
-// Timeline is always the complete story of the day (170 A, 178), so effectiveDayFilter returns "all".
-import type { GroupMode } from "./group-mode";
+// What the list of Today shows (All / Tasks / Habits / Notes, #840): persisted in sessionStorage.
+import type { Day } from "./dates";
 
 export type DayFilter = "all" | "tasks" | "habits" | "notes";
 
@@ -48,7 +47,17 @@ export function writeDayFilter(filter: DayFilter, store: Store | null = browserS
   }
 }
 
-/** Timeline always shows the complete day story without partial sub-filtering (study 170 A). */
-export function effectiveDayFilter(filter: DayFilter, mode: GroupMode): DayFilter {
-  return mode === "timeline" ? "all" : filter;
+/** Text of a day without rows; the hint leads on where there is something to do. */
+export function emptyDayText(
+  filter: DayFilter,
+  day: Day,
+  now: Day,
+): { text: string; hint?: string } {
+  if (filter === "habits") return { text: "No habits scheduled for this day." };
+  if (filter === "notes")
+    return { text: day === now ? "No notes for today yet." : "No notes for this day." };
+  return {
+    text: "Nothing planned for this day.",
+    hint: "Add a task with +, or pull one from Inbox.",
+  };
 }

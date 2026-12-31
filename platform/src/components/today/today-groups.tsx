@@ -1,6 +1,6 @@
 // The list of a day in four groupings: parts of the day, projects, spheres, Now and Later
 // (docs/design-reference.md, Today). A part without rows appears only while a row is dragged.
-import { useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import { Icon } from "~/components/icons/icon";
 import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { HabitDayRow } from "~/components/today/habit-day-row";
@@ -8,7 +8,7 @@ import { TaskRow } from "~/components/today/task-row";
 import { useMinute } from "~/components/today/use-minute";
 import { useTaskDrag, type TaskDropResult } from "~/components/today/use-task-drag";
 import { type Day, today } from "~/lib/dates";
-import type { DayFilter } from "~/lib/day-filter";
+import { type DayFilter, emptyDayText } from "~/lib/day-filter";
 import type { GroupMode } from "~/lib/group-mode";
 import type { HabitMarkRecord } from "~/lib/habits";
 import { currentPart } from "~/lib/large-screen";
@@ -39,6 +39,7 @@ export type DayRowActions = {
 export function TodayGroups({
   day,
   mode,
+  menu,
   filter = "all",
   tasks,
   habits,
@@ -53,6 +54,8 @@ export function TodayGroups({
 }: DayRowActions & {
   day: Day;
   mode: GroupMode;
+  /** The menu of groupings, at the right edge of the first heading */
+  menu: ReactNode;
   filter?: DayFilter;
   tasks: BoardTask[];
   habits: BoardHabit[];
@@ -129,10 +132,14 @@ export function TodayGroups({
       />
     );
 
+  const groups = items.length ? prepareGroups(mode, items, day, spheres, projects) : [];
+  // "Now" stands also without rows
+  const first = groups.find((g) => g.items.length || g.key === "now");
+
   return (
     <div ref={boxRef} data-slot="parts" data-mode={mode}>
       {items.length ? (
-        prepareGroups(mode, items, day, spheres, projects).map((g) => (
+        groups.map((g) => (
           <section
             key={g.key}
             data-slot="part"
@@ -142,10 +149,13 @@ export function TodayGroups({
             aria-current={g.key === partNow ? "time" : undefined}
             aria-label={g.title}
           >
-            <h2 data-slot="part-name">
-              {g.dot ? <i style={{ background: g.dot }} aria-hidden="true" /> : null}
-              {g.title}
-            </h2>
+            <div data-slot="part-head">
+              <h2 data-slot="part-name">
+                {g.dot ? <i style={{ background: g.dot }} aria-hidden="true" /> : null}
+                {g.title}
+              </h2>
+              {g === first ? menu : null}
+            </div>
             {g.items.map(row)}
             {g.key === "now" && !g.items.length ? (
               <p data-slot="now-hint">Drag here from Later</p>
@@ -153,17 +163,19 @@ export function TodayGroups({
           </section>
         ))
       ) : (
-        <EmptyDay />
+        <EmptyDay day={day} filter={filter} menu={menu} />
       )}
     </div>
   );
 }
 
-export function EmptyDay() {
+export function EmptyDay({ day, filter, menu }: { day: Day; filter: DayFilter; menu: ReactNode }) {
+  const { text, hint } = emptyDayText(filter, day, today());
   return (
     <div data-slot="day-empty">
-      <p>Nothing planned for this day.</p>
-      <small>Add a task with +, or pull one from Inbox.</small>
+      {menu}
+      <p>{text}</p>
+      {hint ? <small>{hint}</small> : null}
     </div>
   );
 }

@@ -304,13 +304,27 @@ export async function showToday(page: Page): Promise<void> {
   await page.locator('[data-slot="days"] [data-slot="day"].today.sel').waitFor();
 }
 
-/** Switches the Today grouping with one tap in the row under the panel handle. */
+/** Chooses a grouping of Today in the menu beside the first heading. */
 export async function setMode(page: Page, name: string): Promise<void> {
-  const button = page
-    .getByRole("group", { name: copy.today.groupingsLabel })
+  const chosen = page.getByRole("button", { name: copy.today.groupingMenu(name), exact: true });
+  const item = page.getByRole("menuitemradio", { name, exact: true });
+  await page.locator('[data-slot="group-menu"]').waitFor();
+  // A tap before hydration is lost
+  for (let i = 0; i < 10 && !(await chosen.count()); i++) {
+    if (!(await item.isVisible())) await page.locator('[data-slot="group-menu"]').click();
+    await item.click({ timeout: 1000 }).catch(() => {});
+    await chosen.waitFor({ timeout: 1000 }).catch(() => {});
+  }
+  await item.waitFor({ state: "detached" });
+}
+
+/** Chooses what the list of Today shows, in the row under the panel handle. */
+export async function pickTab(page: Page, name: string): Promise<void> {
+  const tab = page
+    .getByRole("group", { name: copy.today.tabsLabel })
     .getByRole("button", { name, exact: true });
-  for (let i = 0; i < 10 && (await button.getAttribute("aria-pressed")) !== "true"; i++) {
-    await button.click();
+  for (let i = 0; i < 10 && (await tab.getAttribute("aria-pressed")) !== "true"; i++) {
+    await tab.click();
     await page.waitForTimeout(200);
   }
 }

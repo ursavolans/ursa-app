@@ -24,7 +24,7 @@ Purpose: nothing drifts from screen to screen, and a change of appearance ("make
 | `src/styles/theme-d.css` | Shared sky, panel, dock, and surface layout rules consumed by both Wave 1 themes |
 | `src/styles/parts.css` | Fills, frames, shadows and movement of the shared parts: buttons, card, field, segmented control, chip, stepper, switch, sheet, small menu, toast, notice. Sits in the `components` layer, so a class passed to a part wins |
 | `src/styles/app.css` | Tailwind `@theme` mappings and shared rules (`body`, fields, buttons) |
-| `src/styles/main-screens.css` | Frame of Today, Projects and Spheres: header over the picture, panel with the handle, list that scrolls inside it; header and grouping row of Today |
+| `src/styles/main-screens.css` | Frame of Today, Projects and Spheres: header over the picture, panel with the handle, list that scrolls inside it; header and tabs of Today |
 | `src/styles/pulldown.css` | How the panel of these screens moves: the native scroll area with its two places, what stands still behind it (header, light, veil, summary already opaque), what fades on the way |
 | `src/styles/day-summary.css`, `projects-list.css`, `projects-dash.css`, `spheres-skin.css` | Contents of the main screens: the day summary, the list and the summary of Projects, the list and the summary of Spheres |
 | `src/styles/rows.css`, `timeline.css` | Rows of tasks and habits with the parts of the day; the Timeline mode |
