@@ -126,16 +126,7 @@ test("Summary behind glass: stays visible behind the closed frosted panel, shine
     return lit - base;
   };
 
-  // Negative control: default fade-in mode clips and hides the summary behind the closed panel
-  await waitPanel(page, false);
-  expect(
-    await page.locator('[data-slot="pull-track"]').getAttribute("data-summary-glass"),
-  ).toBeNull();
-  const deltaDefault = await measurePhotoThroughGlass();
-  expect(Math.abs(deltaDefault)).toBeLessThan(3);
-
-  // Turn on "Summary behind glass": summary renders behind the closed panel at full opacity and shines through
-  await toggleSummaryBehindGlass(true);
+  // Default: the summary already stands behind the closed panel and shines through the glass
   await waitPanel(page, false);
   expect(await pulledBy(page)).toBe(0);
   const track = page.locator('[data-slot="pull-track"][data-summary-glass="behind"]');
@@ -156,6 +147,7 @@ test("Summary behind glass: stays visible behind the closed frosted panel, shine
   await tapHandle(page, copy.summary.showButton);
   await waitPanel(page, true);
   expect(await box.getAttribute("aria-hidden")).toBe("false");
+  expect(await box.evaluate((el) => Number(getComputedStyle(el).opacity))).toBe(1);
   await tapHandle(page, copy.summary.hideButton);
   await waitPanel(page, false);
 
@@ -164,7 +156,16 @@ test("Summary behind glass: stays visible behind the closed frosted panel, shine
   await page.waitForLoadState("networkidle");
   await page.locator('[data-slot="pull-track"][data-summary-glass="behind"]').waitFor();
 
-  // Turn back off so subsequent tests see the default
+  // Negative control: fade-in mode clips and hides the summary behind the closed panel
   await toggleSummaryBehindGlass(false);
+  await waitPanel(page, false);
+  expect(
+    await page.locator('[data-slot="pull-track"]').getAttribute("data-summary-glass"),
+  ).toBeNull();
+  const deltaFade = await measurePhotoThroughGlass();
+  expect(Math.abs(deltaFade)).toBeLessThan(3);
+
+  // Turn back on so subsequent tests see the default
+  await toggleSummaryBehindGlass(true);
   expect(errors).toEqual([]);
 }, 60_000);

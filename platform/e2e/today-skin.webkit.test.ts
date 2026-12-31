@@ -491,10 +491,14 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
         right: figure.left + figure.width * 0.8523,
         titleRight: title.getBoundingClientRect().right,
         gearLeft: rect('[data-slot="today-head"] [data-slot="round"]').left,
+        summary: rect('[data-slot="summary-box"]').top,
+        paper: rect('[data-slot="pull-veil"]').top,
       };
     });
     expect(at.left).toBeGreaterThan(at.titleRight);
     expect(at.right).toBeLessThan(at.gearLeft);
+    // The day summary rises together with its sheet of paper (#800)
+    expect(at.summary).toBeCloseTo(at.paper, 0);
   }
   await holdPanel(page, 0);
   await letGo(page);
