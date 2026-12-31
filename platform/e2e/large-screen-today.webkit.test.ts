@@ -33,8 +33,18 @@ const tab = (title: string) =>
     .getByRole("group", { name: copy.today.tabsLabel })
     .getByRole("button", { name: title, exact: true });
 const box = async (selector: string) => (await loc(selector).first().boundingBox())!;
-const partIn = async (key: string) =>
-  (await db`select day_part, now_day::text as now from ursa.tasks where id = ${`${T}-${key}`}`)[0]!;
+/** The write of a move comes after the row is already in its new place */
+async function untilSaved(key: string, field: "day_part" | "now", value: string) {
+  let last: unknown;
+  for (let i = 0; i < 50; i++) {
+    const [task] =
+      await db`select day_part, now_day::text as now from ursa.tasks where id = ${`${T}-${key}`}`;
+    last = task?.[field];
+    if (last === value) return;
+    await Bun.sleep(100);
+  }
+  expect(last).toBe(value);
+}
 
 async function open(size = { width: 1180, height: 820 }) {
   await app.page.setViewportSize(size);
@@ -137,8 +147,7 @@ test("a task is carried to another part of the day, and from Later to Now beside
   const evening = await box('[data-slot="part"][data-g="evening"]');
   await carry("noon", evening.x + 200, evening.y + evening.height - 12);
   await part("evening").getByText(name("noon"), { exact: true }).waitFor();
-  await app.page.waitForLoadState("networkidle");
-  expect((await partIn("noon")).day_part).toBe("evening");
+  await untilSaved("noon", "day_part", "evening");
 
   await setMode(app.page, groupModes.now);
   const now = await box('[data-slot="part"][data-g="now"]');
@@ -147,8 +156,7 @@ test("a task is carried to another part of the day, and from Later to Now beside
   expect(later.x).toBeGreaterThan(now.x + now.width);
   await carry("two", now.x + now.width / 2, now.y + now.height / 2);
   await part("now").getByText(name("two"), { exact: true }).waitFor();
-  await app.page.waitForLoadState("networkidle");
-  expect((await partIn("two")).now).toBe(today());
+  await untilSaved("two", "now", today());
 }, 60_000);
 
 test("Habits stand in two columns; the other modes show the list of the phone", async () => {
