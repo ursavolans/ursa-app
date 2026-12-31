@@ -141,27 +141,25 @@ test("on the way the glass and the stems do not change; let go, the panel takes 
 }, 30_000);
 
 test("a tap brings the panel to its end also when its scroll is stopped on the way (#740)", async () => {
-  // Something that comes into view or takes the focus stops a smooth scroll where it is
+  // Something that comes into view or takes the focus stops a smooth scroll where it is. The test stops it
+  // in the middle by itself: with dropped frames the panel can pass its way without one event there (#837).
+  // Without snapping the panel stays where it was stopped, unless the application brings it to its end
   const stopHalfway = () =>
-    page.locator('[data-slot="pull-track"]').evaluate(
-      (el) =>
-        new Promise<void>((done) => {
-          const way = el.scrollHeight - el.clientHeight;
-          el.addEventListener("scroll", function stop() {
-            if (el.scrollTop < 10 || el.scrollTop > way - 10) return;
-            el.removeEventListener("scroll", stop);
-            el.scrollTo({ top: el.scrollTop, behavior: "instant" });
-            done();
-          });
-          document.querySelector<HTMLElement>('[data-slot="summary-grip"]')!.click();
-        }),
-    );
-  await stopHalfway();
+    page.locator('[data-slot="pull-track"]').evaluate((el) => {
+      const way = el.scrollHeight - el.clientHeight;
+      (el as HTMLElement).style.scrollSnapType = "none";
+      document.querySelector<HTMLElement>('[data-slot="summary-grip"]')!.click();
+      el.scrollTo({ top: way / 2, behavior: "instant" });
+      return el.scrollTop / way;
+    });
+  expect(await stopHalfway()).toBeCloseTo(0.5, 1);
   await waitOpen();
   expect(await pulled()).toBeGreaterThan(100);
-  await stopHalfway();
+  await letGo(page);
+  expect(await stopHalfway()).toBeCloseTo(0.5, 1);
   await waitClosed();
   expect(await pulled()).toBeLessThan(1);
+  await letGo(page);
 }, 30_000);
 
 test("the summary and its veil appear on the way of the panel, also with Reduce Motion (#740)", async () => {
