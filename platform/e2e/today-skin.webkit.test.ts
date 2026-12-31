@@ -368,7 +368,7 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
   ])
     expect(await page.locator(`[data-slot="${slot}"]`).isVisible()).toBe(false);
   // Engraved lines lie on clean top-lit paper, without grain (#678, #702, #811)
-  const fabs: Array<{ bg: string; sh: string; ring: string }> = [];
+  const fabs: Array<{ bg: string; sh: string }> = [];
   for (const [path, name] of [
     ["/", "today"],
     ["/projects", "projects"],
@@ -390,7 +390,6 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     const chrome = await page.evaluate(() => {
       const fab = document.querySelector('[data-slot="quick-launch"]')!;
       const fs = getComputedStyle(fab);
-      const ring = getComputedStyle(fab, "::before");
       const dock = getComputedStyle(document.querySelector('[data-slot="navdock"]')!);
       const panel = getComputedStyle(document.querySelector('[data-main] [data-slot="panel"]')!);
       const activeBar = getComputedStyle(
@@ -402,7 +401,7 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
         "::after",
       );
       return {
-        fab: { bg: fs.backgroundColor, sh: fs.boxShadow, ring: ring.display },
+        fab: { bg: fs.backgroundColor, sh: fs.boxShadow },
         dockH: dock.height,
         panelR: panel.borderTopLeftRadius,
         barH: activeBar.height,
@@ -413,7 +412,6 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     });
     expect(chrome.fab.bg).toBe("rgb(232, 198, 141)");
     expect(chrome.fab.sh).not.toBe("none");
-    expect(chrome.fab.ring).toBe("none");
     expect(chrome.dockH).toBe("64px");
     expect(chrome.panelR).toBe("16px");
     expect(chrome.barH).toBe("2px");

@@ -264,24 +264,7 @@ html[data-timing] :is([data-slot="panel"], [data-panel]):not([data-main] *) {
   border: 1px solid var(--frost-ctrl-edge);
   box-shadow: none;
 }
-/* ── Tier 4: Quick-add rim and glint (the bar itself: shell.css) ────────── */
-[data-slot="quick-launch"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: var(--fab-rim-w);
-  background: var(--fab-rim);
-  -webkit-mask: var(--frost-rim-mask);
-  -webkit-mask-composite: xor;
-  mask: var(--frost-rim-mask);
-  mask-composite: exclude;
-  pointer-events: none;
-}
-/* Celestial Atlas 2027: flat warm brass disc without engraved inner ring */
-[data-skin="atlas"] [data-slot="quick-launch"]::before {
-  display: none;
-}
+/* ── Tier 4: Quick-add glint (the bar itself: shell.css) ────────────────── */
 /* Living Glass one-shot rim glint on tap (leaves center + icon untouched) */
 [data-slot="quick-glint"] {
   position: absolute;
