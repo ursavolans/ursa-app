@@ -323,6 +323,7 @@
   }
   [data-slot="month-grid"] > button[aria-pressed="true"] {
     background: var(--btn-pri);
+    box-shadow: var(--btn-pri-edge);
     font-weight: 600;
     color: var(--btn-pri-ink);
   }

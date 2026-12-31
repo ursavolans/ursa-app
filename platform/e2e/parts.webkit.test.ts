@@ -90,8 +90,8 @@ const THEMES = {
     danger: "rgb(255, 208, 171)",
     dangerFill: "rgba(255, 208, 171, 0.12)",
     dangerEdge: "rgba(255, 208, 171, 0.34)",
-    primaryInk: "rgb(34, 56, 84)",
-    primaryFill: /radial-gradient\(circle at 68(?:\.\d+)?% 20%, rgba\(255, 252, 246, 0\.98\)/,
+    primaryInk: "rgb(255, 255, 255)",
+    primaryFill: /^none$/,
     ghost: "rgba(238, 248, 255, 0.12)",
     ghostEdge: NONE,
     ghostInk: "rgb(230, 244, 255)",
@@ -103,7 +103,7 @@ const THEMES = {
     segInk: "rgb(255, 255, 255)",
     chipOnFill: "rgba(242, 250, 255, 0.22)",
     chipOnInk: "rgb(255, 255, 255)",
-    primaryBg: NONE,
+    primaryBg: "rgba(214, 234, 252, 0.07)",
     switchOn: "rgb(156, 238, 226)",
     knobOnBg: "rgb(29, 53, 76)",
     knobOnImage: /^none$/,
@@ -186,7 +186,14 @@ for (const skin of ["frosted", "atlas"] as const) {
         color: t.primaryInk,
       });
       expect(primary.image).toMatch(t.primaryFill);
-      if (skin === "atlas") expect(primary.bg).toBe(t.primaryBg);
+      expect(primary.bg).toBe(t.primaryBg);
+      // Frosted Light: a line of light along the whole edge (#823)
+      const edge = await button(copy.design.primary).evaluate(
+        (el) => getComputedStyle(el).boxShadow,
+      );
+      expect(edge.includes("rgba(236, 247, 255, 0.88) 0px 0px 0px 1.5px inset")).toBe(
+        skin === "frosted",
+      );
       expect(await look(button(copy.design.ghost))).toMatchObject({
         h: 44,
         radius: t.ctl,

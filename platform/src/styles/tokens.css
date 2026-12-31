@@ -219,15 +219,13 @@
   --field-bg: rgba(28, 44, 68, 0.42);
   --field-sh: inset 0 1px rgba(246, 252, 255, 0.16);
   /* Buttons */
-  --btn-pri: radial-gradient(
-    circle at var(--wl-spot) 20%,
-    rgba(255, 252, 246, 0.98),
-    rgba(224, 240, 252, 0.88)
-  );
-  --btn-pri-ink: #223854;
+  /* A line of light along the edge and almost no fill (#823) */
+  --btn-pri: rgba(214, 234, 252, 0.07);
+  --btn-pri-ink: #ffffff;
+  --btn-pri-edge: inset 0 0 0 1.5px rgba(236, 247, 255, 0.88);
   --btn-pri-sh:
-    calc(var(--wl-cast) * 0.18) 2px 4px rgba(12, 24, 46, 0.32),
-    calc(var(--wl-cast) * 0.65) 7px 13.8px rgba(8, 18, 36, 0.4), inset 0 1px #ffffff;
+    var(--btn-pri-edge), inset 0 0 12px rgba(190, 224, 252, 0.34),
+    0 0 14px rgba(176, 220, 252, 0.26);
   --btn-glint: linear-gradient(
     100deg,
     transparent 35%,
@@ -351,7 +349,6 @@
   --wl-edge-light: calc(66deg * var(--az));
   /* Direction of a haze, from the source down across the glass; the highlight on a small part */
   --wl-haze: calc(180deg + var(--wl-edge-light));
-  --wl-spot: calc(50% + 26.5% * var(--az));
   --wl-penumbra: clamp(12px, 3.55vw, 26px);
   --wl-drift: 34s;
   /* Diffuse light and matte glass. The lake reflection has its own layer. */
@@ -500,27 +497,9 @@
   --dock-on: #f4f9ff;
   --dock-on-glow: 0 0 12px rgba(176, 220, 252, 0.55);
   --dock-fade: linear-gradient(rgba(45, 69, 103, 0), rgba(45, 69, 103, 0.96));
-  --fab-bg: radial-gradient(
-    circle at var(--wl-spot) 20%,
-    rgba(255, 252, 246, 0.98),
-    rgba(226, 240, 252, 0.9) 52%,
-    rgba(190, 214, 238, 0.88)
-  );
-  --fab-ink: #223854;
-  --fab-sh:
-    calc(var(--wl-cast) * 0.2) 2px 4px rgba(12, 24, 46, 0.34),
-    calc(var(--wl-cast) * 0.85) 8px 13.8px rgba(8, 18, 36, 0.48);
-  --fab-rim-w: 1.4px;
-  --fab-rim: conic-gradient(
-    from calc(var(--wl-edge-light) - 24deg),
-    rgba(255, 252, 244, 1) 0deg,
-    rgba(255, 246, 232, 0.72) 44deg,
-    transparent 96deg,
-    rgba(176, 222, 255, 0.42) 182deg,
-    transparent 236deg,
-    rgba(255, 250, 240, 0.64) 326deg,
-    rgba(255, 252, 244, 1) 360deg
-  );
+  --fab-bg: var(--btn-pri);
+  --fab-ink: var(--btn-pri-ink);
+  --fab-sh: var(--btn-pri-sh);
   --fab-glint-bg: conic-gradient(
     from calc(var(--wl-edge-light) - 42deg),
     transparent 0deg,
@@ -543,7 +522,7 @@
   /* Opaque fallbacks (@supports not backdrop-filter & prefers-reduced-transparency) */
   --frost-fallback-panel: #385174;
   --frost-fallback-chrome: #2d4567;
-  --fab-solid: #eaf4fc;
+  --fab-solid: #385174;
 
   /* Projects (P5.8): cards */
   --pcard-meta-sh: 0 1px 3px rgba(0, 0, 0, 0.35);
@@ -1881,6 +1860,7 @@
   --notice-h: 64px;
   --btn-pri: #e8c68d;
   --btn-pri-ink: #111e2f;
+  --btn-pri-edge: none;
   --btn-pri-sh: 0 2px 10px rgba(3, 9, 18, 0.32);
   --btn-sec: #18293d;
   --btn-sec-edge: rgba(218, 229, 240, 0.14);
@@ -1971,7 +1951,6 @@
   --fab-bg: var(--btn-pri);
   --fab-ink: #111e2f;
   --fab-sh: 0 2px 10px rgba(3, 9, 18, 0.36);
-  --fab-rim: none;
   --fab-glint-bg: conic-gradient(
     from 18deg,
     transparent 0deg,
