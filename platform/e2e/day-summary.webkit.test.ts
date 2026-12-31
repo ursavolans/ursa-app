@@ -435,48 +435,57 @@ test("day state: pick mood and energy beside photo, persist across reload, and c
   await waitClosed();
 }, 30_000);
 
-test("an empty photo slot grows into the middle of the screen and asks for a photo (#819)", async () => {
+test("+ Photo opens the picker at once; the photo appears in its place while it is saved (#830)", async () => {
   await tapHandle(page, copy.summary.showButton);
   await waitOpen();
-  const slot = page.locator('[data-slot="sum-photo"][data-empty]');
-  const ask = page.locator('[data-slot="dayphoto-ask"]');
-  const frame = page.locator('[data-slot="dayphoto-frame"]');
-  const middle = (b: { x: number; y: number; width: number; height: number }) => ({
-    x: b.x + b.width / 2,
-    y: b.y + b.height / 2,
-  });
-  const small = (await slot.boundingBox())!;
-  const slow = await page.addStyleTag({
-    content: '[data-slot="dayphoto-frame"] { transition-duration: 3s !important; }',
-  });
-
-  await page.touchscreen.tap(middle(small).x, middle(small).y);
-  await page.locator('[data-slot="dayphoto-ask"][data-phase="open"]').waitFor();
-  const moving = (await frame.boundingBox())!;
-  await frame.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
-  const large = (await frame.boundingBox())!;
-  expect(moving.width).toBeLessThan(large.width);
-  expect(middle(moving).x).toBeLessThan(middle(large).x);
-  expect(Math.abs(middle(large).x - 195)).toBeLessThan(1);
-  expect(Math.abs(middle(large).y - 422)).toBeLessThan(1);
-  expect(await page.locator('[data-slot="sheet"]').count()).toBe(0);
-  await slow.evaluate((el) => (el as Element).remove());
-
-  // The whole frame opens the photo picker, up to its corners
+  const slot = page.locator('[data-slot="sum-photo"]');
+  const box = (await slot.boundingBox())!;
+  // The whole place, up to its corners
   for (const [x, y] of [
-    [middle(large).x, middle(large).y],
-    [large.x + 20, large.y + 20],
+    [box.x + box.width / 2, box.y + box.height / 2],
+    [box.x + 8, box.y + 8],
   ] as const) {
     const chooser = page.waitForEvent("filechooser");
     await page.touchscreen.tap(x, y);
     await chooser;
-    expect(await ask.count()).toBe(1);
+    expect(await page.getByRole("dialog").count()).toBe(0);
   }
 
-  // A tap beside it closes, nothing is added
-  await page.touchscreen.tap(195, large.y + large.height + 60);
-  await ask.waitFor({ state: "detached" });
-  await slot.waitFor();
+  // The save fails after a while: the photo is there meanwhile, then the place is empty again
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/_serverFn/**", async (route) => {
+    if (route.request().method() !== "POST") return route.continue();
+    await held;
+    await route.abort();
+  });
+  await slot.getByLabel(copy.summary.newPhoto).setInputFiles({
+    name: "fictitious-lost.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGN4/+IOSYhhVMOohuGrAQBsDrMf9OsywwAAAABJRU5ErkJggg==",
+      "base64",
+    ),
+  });
+  const photo = page.locator('[data-slot="sum-photo"][data-saving] img');
+  await photo.waitFor();
+  expect(await photo.evaluate((el) => getComputedStyle(el).filter)).toContain("blur");
+  release();
+  await photo.waitFor({ state: "detached" });
+  await page.locator('[data-slot="sum-photo"][data-empty]').waitFor();
+  await page.unroute("**/_serverFn/**");
+}, 30_000);
+
+test("the mood and the energy stand at the upper edge of the photo (#830)", async () => {
+  await tapHandle(page, copy.summary.showButton);
+  await waitOpen();
+  const top = (selector: string) =>
+    page.locator(selector).evaluate((el) => el.getBoundingClientRect().top);
+  expect(
+    Math.abs(
+      (await top('[data-slot="sum-slot"]:first-child')) - (await top('[data-slot="sum-photo"]')),
+    ),
+  ).toBeLessThan(0.5);
 }, 30_000);
 
 test("no page errors", () => {

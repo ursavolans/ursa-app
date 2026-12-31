@@ -297,7 +297,7 @@ A tap on the photo in the day summary SHALL open it in the middle of the screen 
 
 #### Scenario: A day without a photo
 - **WHEN** `+ Photo` is tapped and a picture is chosen
-- **THEN** the frame closes and the summary shows the photo
+- **THEN** the summary shows the photo
 
 ### Requirement: Settings gear on Today
 Under docs/design-spec.md §2, Today SHALL show a Settings gear in its header and SHALL open the Settings sheet from it. The Menu gear SHALL stay.
@@ -322,19 +322,21 @@ A mood or an energy that is not chosen for the shown day SHALL be a slot named `
 - **WHEN** the mood and the energy are chosen
 - **THEN** the summary shows both as text with one chevron and no slots
 
-### Requirement: The empty photo slot asks in the middle of the screen
-A tap on `+ Photo` SHALL open a frame in the middle of the screen and not a sheet. The whole frame SHALL open the photo picker, and a tap beside it SHALL close it without a change. Source: `docs/design-spec.md` 3.4.
+### Requirement: The empty photo slot takes the photo in place
+A tap on `+ Photo` SHALL open the photo picker at once, without a sheet or another window of the application. The chosen photo SHALL appear in the slot, blurred until it is saved. Source: `docs/design-spec.md` 3.4.
 
 #### Scenario: Choosing a photo
-- **WHEN** `+ Photo` is tapped and a picture is chosen in the frame
-- **THEN** the picture stands in the frame, the frame goes back into the slot by itself, and the summary shows the photo
+- **WHEN** `+ Photo` is tapped and a picture is chosen
+- **THEN** the picture stands in the slot, blurred, and becomes sharp when it is saved
 
-#### Scenario: Closing without a photo
-- **GIVEN** the frame is open
-- **WHEN** the screen beside the frame is tapped
-- **THEN** the frame closes and the slot stays empty
+#### Scenario: The save fails
+- **GIVEN** a picture was chosen
+- **WHEN** it cannot be saved
+- **THEN** the slot is empty again and a message says so
 
-#### Scenario: After a removal
-- **GIVEN** the photo of the day was removed
-- **WHEN** `+ Photo` is tapped again
-- **THEN** the frame is empty and does not show the removed photo
+### Requirement: The state of the day is level with the photo
+The mood, or the first empty slot of the state, SHALL be level with the upper edge of the photo or its slot. Source: `docs/design-reference.md`, Today.
+
+#### Scenario: Nothing is chosen
+- **WHEN** the day summary of a day without a photo, a mood and an energy is opened
+- **THEN** the upper edges of `+ Photo` and `+ Mood` are at the same height

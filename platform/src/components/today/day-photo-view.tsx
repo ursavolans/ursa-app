@@ -3,12 +3,39 @@
 // buttons closes it. The movement is a CSS transition between the two places, so closing halfway turns
 // it around from where it is. Look: styles/today.css.
 import { Dialog } from "radix-ui";
-import { useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "~/components/ui/button";
 import { useDayPhotoId, useDayPhotoSrc } from "~/data/use-day-photos";
 import type { Day } from "~/lib/dates";
 import { DayPhotoPicker, useDayPhotoEdit } from "./day-photo-edit";
-import { usePhotoMove } from "./use-photo-move";
+
+/** wait — the picture is being read, it stands in the small photo; leave — on its way back. */
+type Phase = "wait" | "open" | "leave" | "closed";
+
+/** The way back lasts 0.32 s (today.css) */
+const LEAVE_MS = 340;
+
+const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Tells the styles where the small photo is, measured from the place of the large one. */
+function aimAtSmallPhoto(img: HTMLElement) {
+  const small =
+    document.querySelector<HTMLElement>('[data-slot="cal-pv-photo"]') ??
+    document.querySelector<HTMLElement>('[data-slot="sum-photo"]');
+  const { offsetWidth: width, offsetHeight: height } = img;
+  if (!small || !width || !height) return;
+  const at = small.getBoundingClientRect();
+  const side = Math.min(width, height);
+  const scale = at.width / side;
+  const set = (name: string, value: string) => img.style.setProperty(name, value);
+  set("--dp-x", `${at.left + at.width / 2 - img.offsetLeft - width / 2}px`);
+  set("--dp-y", `${at.top + at.height / 2 - img.offsetTop - height / 2}px`);
+  set("--dp-scale", String(scale));
+  // The small photo is a square out of the middle of the picture
+  set("--dp-cut-x", `${(width - side) / 2}px`);
+  set("--dp-cut-y", `${(height - side) / 2}px`);
+  set("--dp-r", `${parseFloat(getComputedStyle(small).borderTopLeftRadius) / scale}px`);
+}
 
 export function DayPhotoView({
   day,
@@ -26,7 +53,32 @@ export function DayPhotoView({
   if (stored && stored !== src) setSrc(stored);
   const { saving, choose, remove } = useDayPhotoEdit(day);
 
-  const { phase, largeRef: img, start } = usePhotoMove<HTMLImageElement>(open, Boolean(src));
+  const [phase, setPhase] = useState<Phase>("closed");
+  if (open && phase === "closed") setPhase(src ? "wait" : "open");
+  if (open && phase === "leave") setPhase("open");
+  if (!open && (phase === "open" || phase === "wait")) setPhase("leave");
+
+  const img = useRef<HTMLImageElement | null>(null);
+  const start = useCallback(() => {
+    const el = img.current;
+    if (!el) return;
+    aimAtSmallPhoto(el);
+    // The first place has to be laid out before the way to the second one begins
+    void el.getBoundingClientRect();
+    setPhase((p) => (p === "wait" ? "open" : p));
+  }, []);
+
+  useLayoutEffect(() => {
+    if (phase === "leave" && img.current) aimAtSmallPhoto(img.current);
+  }, [phase]);
+  useEffect(() => {
+    if (phase !== "leave") return;
+    const timer = window.setTimeout(
+      () => setPhase((p) => (p === "leave" ? "closed" : p)),
+      calm() ? 0 : LEAVE_MS,
+    );
+    return () => window.clearTimeout(timer);
+  }, [phase]);
 
   return (
     <Dialog.Root open={phase !== "closed"} onOpenChange={(next) => !next && onClose()}>

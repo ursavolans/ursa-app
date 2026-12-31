@@ -1,24 +1,16 @@
-// Photo of the day (#467, #656, #776, #819), opened from the day summary and from the calendar, always in
-// the middle of the screen: a day with a photo shows it (day-photo-view.tsx), a day without one shows an
-// empty frame that asks for it (day-photo-ask.tsx). The only place where the photo is added, replaced or
-// removed. Look: styles/today.css.
+// The photo of the day in the middle of the screen (#467, #776), opened from the day summary and from the
+// calendar. Only a day with a photo opens it; an empty place asks for a photo by itself
+// (day-photo-slot.tsx). Look: styles/today.css.
 import { useState } from "react";
-import { useDayPhotoMap } from "~/data/use-day-photos";
 import type { Day } from "~/lib/dates";
-import { DayPhotoAsk } from "./day-photo-ask";
 import { DayPhotoView } from "./day-photo-view";
 
 export function DayPhoto({ day, onClose }: { day: Day | null; onClose: () => void }) {
-  const photoMap = useDayPhotoMap();
-  // Chosen on opening and kept while it leaves, also when the photo came or went meanwhile
-  const [asked, setAsked] = useState<Day | null>(null);
-  const [shown, setShown] = useState<{ day: Day; photo: boolean } | null>(null);
-  if (day !== asked) {
-    setAsked(day);
-    if (day) setShown({ day, photo: photoMap.has(day) });
-  }
+  // The day is kept while its photo leaves
+  const [shown, setShown] = useState<Day | null>(null);
+  if (day && day !== shown) setShown(day);
 
-  if (!shown) return null;
-  const Large = shown.photo ? DayPhotoView : DayPhotoAsk;
-  return <Large key={shown.day} day={shown.day} open={day !== null} onClose={onClose} />;
+  return shown ? (
+    <DayPhotoView key={shown} day={shown} open={day !== null} onClose={onClose} />
+  ) : null;
 }

@@ -3,12 +3,12 @@
 // Time and rows: sphere-times.tsx. Styles: day-summary.css.
 import { useMemo, useState } from "react";
 import { Icon } from "~/components/icons/icon";
+import { DayPhotoSlot } from "./day-photo-slot";
 import { DayStateSheet } from "./day-state-sheet";
 import { DayTimes, type StageRow, type TaskDuration } from "./sphere-times";
 import { useBalanceData } from "~/data/sphere-activity";
 import { useCollection } from "~/data/use-data";
 import { parallelMinutes } from "~/lib/parallel-time";
-import { useDayPhotoId, useDayPhotoSrc } from "~/data/use-day-photos";
 import { addDays, type Day, today, weekStart } from "~/lib/dates";
 import { doneText } from "~/lib/day-preview";
 import type { DialPart } from "~/lib/day-summary";
@@ -41,7 +41,6 @@ export function DaySummary({
 }) {
   // The whole week, so moving between its days shows the time at once
   const { timeEntries } = useBalanceData(weekStart(day), addDays(weekStart(day), 6));
-  const photoSrc = useDayPhotoSrc(useDayPhotoId(day));
   const { data: diary } = useCollection("diary");
   const { data: milestones } = useCollection("milestones");
   const [stateOpen, setStateOpen] = useState(false);
@@ -124,22 +123,13 @@ export function DaySummary({
       <section data-slot="day-summary" aria-label="Day summary">
         <h2>Day summary</h2>
         <div data-slot="sum-top">
-          <button
-            type="button"
-            data-slot="sum-photo"
-            data-empty={photoSrc ? undefined : ""}
-            aria-label={photoSrc ? "Photo of the day" : "Add photo of the day"}
-            onClick={onOpenPhoto}
-          >
-            {photoSrc ? (
-              <img src={photoSrc} alt="" />
-            ) : (
-              <>
-                <b aria-hidden="true">+</b>
-                <span>Photo</span>
-              </>
-            )}
-          </button>
+          <DayPhotoSlot
+            key={day}
+            day={day}
+            place="sum-photo"
+            openLabel="Photo of the day"
+            onOpen={onOpenPhoto}
+          />
           <button
             type="button"
             data-slot="sum-state"
