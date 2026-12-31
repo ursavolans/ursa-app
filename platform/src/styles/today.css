@@ -81,12 +81,7 @@
       transition: none;
     }
   }
-  [data-slot="dayphoto-text"] {
-    margin: var(--sp-2) 0 var(--sp-7);
-    font-size: var(--fs-body);
-    line-height: var(--sp-8);
-    color: var(--ink2);
-  }
+
   [data-slot="sphere-dot"] {
     width: var(--sphere-chip-dot);
     height: var(--sphere-chip-dot);
@@ -96,21 +91,67 @@
 }
 
 /* The two buttons under the photo. Outside the layer: they override the utilities of the button */
-:is([data-slot="dayphoto-sheet"], [data-slot="dayphoto-view"]) [data-slot="button"] {
+[data-slot="dayphoto-view"] [data-slot="button"] {
   position: relative;
   gap: var(--sp-4);
   padding: 0 var(--sp-3);
   font-size: var(--fs-body);
   white-space: nowrap;
 }
-:is([data-slot="dayphoto-sheet"], [data-slot="dayphoto-view"]) [data-slot="button"][data-danger] {
+[data-slot="dayphoto-view"] [data-slot="button"][data-danger] {
   color: var(--danger);
 }
-:is([data-slot="dayphoto-sheet"], [data-slot="dayphoto-view"]) [data-upload] input {
+:is(
+    [data-slot="sum-photo"] > label,
+    [data-slot="cal-pv-photo"] > label,
+    [data-slot="dayphoto-view"] [data-upload]
+  )
+  > input {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   opacity: 0;
   cursor: pointer;
+}
+
+/* The small place of the photo: its label or button lies over the whole of it (#830) */
+:is([data-slot="sum-photo"], [data-slot="cal-pv-photo"]) {
+  position: relative;
+}
+:is([data-slot="sum-photo"], [data-slot="cal-pv-photo"]) > :is(label, button) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  outline: none;
+  cursor: pointer;
+}
+:is([data-slot="sum-photo"], [data-slot="cal-pv-photo"]):has(:focus-visible) {
+  outline: var(--focus-w) solid var(--accent);
+  outline-offset: 2px;
+}
+/* A chosen photo is blurred while it is saved and then becomes sharp */
+:is([data-slot="sum-photo"], [data-slot="cal-pv-photo"]) > img {
+  transition:
+    filter 0.6s var(--spring),
+    transform 0.6s var(--spring);
+}
+:is([data-slot="sum-photo"], [data-slot="cal-pv-photo"])[data-saving] > img {
+  filter: var(--day-photo-saving);
+  transform: scale(1.12);
+  animation: photo-slot-in 0.24s ease;
+}
+@keyframes photo-slot-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is([data-slot="sum-photo"], [data-slot="cal-pv-photo"]) > img {
+    transition: none;
+  }
 }

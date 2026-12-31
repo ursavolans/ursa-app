@@ -303,7 +303,7 @@ export function GlassPlants() {
         </div>
       </div>
       <i data-slot="glass-body" />
-      <GlassEdge today />
+      <GlassEdge />
       <div data-slot="glass-room">
         <div data-slot="glass-still">
           <canvas data-slot="glass-front" style={style} />

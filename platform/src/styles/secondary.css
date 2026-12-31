@@ -94,6 +94,7 @@ html:has([data-sec-page]) [data-slot="navdock"]::before {
 }
 :is(
   [data-sec-page="notes"],
+  [data-sec-page="goals"],
   [data-sec-page="ideas"],
   [data-sec-page="shopping"],
   [data-sec-page="subscriptions"],
@@ -106,6 +107,7 @@ html:has([data-sec-page]) [data-slot="navdock"]::before {
 }
 :is(
     [data-sec-page="notes"],
+    [data-sec-page="goals"],
     [data-sec-page="ideas"],
     [data-sec-page="shopping"],
     [data-sec-page="subscriptions"],
@@ -120,6 +122,7 @@ html:has([data-sec-page]) [data-slot="navdock"]::before {
 }
 :is(
     [data-sec-page="notes"],
+    [data-sec-page="goals"],
     [data-sec-page="ideas"],
     [data-sec-page="shopping"],
     [data-sec-page="subscriptions"],
@@ -158,6 +161,7 @@ html[data-timing] [data-slot="sec-scroll"] {
 }
 :is(
     [data-sec-page="notes"],
+    [data-sec-page="goals"],
     [data-sec-page="ideas"],
     [data-sec-page="shopping"],
     [data-sec-page="subscriptions"],
@@ -173,6 +177,7 @@ html[data-timing] [data-slot="sec-scroll"] {
 }
 :is(
     [data-sec-page="notes"],
+    [data-sec-page="goals"],
     [data-sec-page="ideas"],
     [data-sec-page="shopping"],
     [data-sec-page="subscriptions"],

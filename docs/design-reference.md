@@ -133,8 +133,12 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 30 Dec | Summary panels, both themes — “Сделай еще чтобы дашборды были за шторками уже, а не появлялись при открытии из прозрачности” (owner, translated: make the dashboards already stand behind the curtains, and not appear from transparency when opening). The summary stays fully opaque behind the closed panel. See [Motion](#motion) and [Settings](#settings). |
 | 30 Dec | Task sheet, both themes — “Note теряется в этом дизайне… Вариант 1” (owner, translated: Note gets lost in this design… Variant 1). The task note sits in a compact recessed field with a leading note icon, growing from one line, with text in primary ink. See [Task sheet](#task-sheet). |
 | 31 Dec | Celestial Atlas — “Да, убираем шум совсем, остальное как предлагаешь” (owner, translated: yes, we remove the noise completely, the rest as you propose). No grain anywhere in this theme; the Bear of the sign-in screen is flat brass; the Swift stands at 72 %; the glow of the `Now` star stays. See [Grain](#grain). |
+| 31 Dec | Frosted Light, panel of Today — “В тудей у шторки не такой край как в шторках других экранах. Надо сделать такую же” (owner, translated: on Today the edge of the panel is not like on the panels of other screens. Make it the same). Today takes the thin edge, the even top line and the shadow of Projects and Spheres. |
 | 31 Dec | Frosted Light, main buttons — “Давай е, что-то как0то стекло на стекле и лпастик на стекле утяжелают и удешевляют” (owner, translated: let's take E, glass on glass and plastic on glass somehow make it heavy and cheap; after seven variants on the running interface). A line of light along the edge and almost no fill replace the milky white. See [Materials](#materials). |
+| 31 Dec | Projects, both themes — goals must not harm how projects look. Of three variants (a row with a screen of its own, tabs, a gallery): “Let’s take the first variant, and show goals at random (those not reached yet)” (owner, translated). See [Screen of the goals](#screen-of-the-goals). The same day: “Let’s move the goals under the projects that are in focus”; a tab `Goals` in the bottom bar was considered and is not made for now (owner, translated). |
 | 31 Dec | Today, both themes — “сделай выход на большой календарь свайпом с экраном тудей” (owner, translated: make a way to the large calendar by a swipe from the Today screen), to the right. The calendar comes in from the left under the finger. See [Calendar](#calendar). |
+| 31 Dec | Day summary, both themes — “Let’s make the dashed slots” for the mood and the energy that are not chosen yet, after a mockup on the running interface (owner, translated). See [Today](#today), Empty summary. |
+| 31 Dec | Day summary and photo of the day, both themes — “The mood and the energy have to be aligned with the upper edge of the photo”, and another way to choose a photo from the gallery instead of the frame in the middle of the screen, which the owner did not like in the end; then “Yes, roll it out” to the slot that takes the photo in place (owner, translated). See [Today](#today) and [Photo of the day](#photo-of-the-day). |
 
 ## How to read the tables
 
@@ -322,14 +326,13 @@ Frosted Light list panels on Projects and Spheres and bottom sheets on every scr
 | 5 | Glass body, Today (owner, 26 Dec) | glow at the source: ellipse 90 × 30 %, `rgba(255,240,218,.16)`, gone at 70 %, over smoky blue: `rgba(40,61,91,.74)`, `rgba(40,60,90,.72)` at 20 %, `rgba(42,63,93,.66)` at 45 %, `rgba(40,60,90,.80)` |
 | 5 | Glass body, secondary screens (owner, 26 Dec) | the same glow, over `rgba(40,61,91,.72)`, `rgba(40,60,90,.72)` at 45 %, `rgba(40,58,86,.82)` |
 | 5 | Glass body, Projects and Spheres (owner, 26 Dec) | over the reflection, from the top `rgba(27,48,74,.56)`, `rgba(27,48,75,.62)` at 35 %, `rgba(32,52,81,.72)` |
-| 5 | Bent edge, Today (owner, 26 Dec) | a strip of 10 px along the top edge and its corners shows the lake 34 px further inside, less and less towards the end of the strip; there a thin dark line, 16 %. On the very edge a light of `.12`, `.72` at the source. It fades down the corners like the pearl edge. It is as soft as the glass. It moves with the panel and stands still otherwise |
-| 5 | Bent edge, Projects and Spheres (owner, 26 Dec) | Thin 6 px strip following the rounded top. Sample the lake and the independent reflection together, shifted inward along the normal by 18 × (1 − t)² px, where t is the distance from the rim divided by 6. Opacity is .64 × (1 − t)^1.25 × ny^1.65, where ny is the vertical component of the inward unit normal. A narrow warm highlight faces the sun. Fade down both corners. The refracting layer is at 60 % opacity. Outside the arc the background continues uninterrupted. Recompute the sampled area as the panel moves. |
+| 5 | Bent edge, Today, Projects and Spheres (owner, 31 Dec) | Thin 6 px strip following the rounded top. Sample the lake with the independent reflection where present, shifted inward along the normal by 18 × (1 − t)² px, where t is the distance from the rim divided by 6. Opacity is .64 × (1 − t)^1.25 × ny^1.65, where ny is the vertical component of the inward unit normal. A narrow warm highlight faces the sun. Fade down both corners. The refracting layer is at 60 % opacity. Outside the arc the background continues uninterrupted. Recompute the sampled area as the panel moves. |
 | 6 | Nearest stem, Today | in front of the glass and of the sheen, sharp (.48), 42 % (owner, 26 Dec); the text of the list lies over it. The fireflies stay above the panel |
 | 6 | Sheen | under the top edge at the source: Today ellipse 68 × 24 %, `rgba(255,244,228,.16)`, `rgba(212,238,255,.05)` at 55 %, gone at 78 %; secondary screens 68 × 22 %, gone at 76 %. None on Projects and Spheres |
-| 7 | Pearl edge, Today and secondary screens | 1.25 px along the top edge, thinning out in the rounded corners; the sides have no line (owner, 25 Dec; drawn as a ring). Brightness runs around the panel from 44.9°: warm `rgba(255,250,240,.92)` facing the light, `rgba(244,250,255,.54)` 36° further, `rgba(220,240,255,.06)` at 84°, cool reflection `rgba(182,222,252,.22)` at 178°, `.04` at 232°, `rgba(244,250,255,.46)` at 322°. On secondary screens .50 and .44 instead of .54 and .46 |
-| 7 | Thickness, Today and secondary screens (owner, 26 Dec) | inside the panel: line 1 px `rgba(255,250,240,.34)` under the top edge, light bevel `0 7 9 −6 rgba(255,244,226,.42)`, dark line `0 17 16 −13 rgba(37,50,82,.50)`, on secondary screens .45 |
-| 7 | Edge, Projects and Spheres | even top line 1 px `rgba(245,248,255,.34)`, no ring, inside `0 8 10 −9 rgba(202,235,255,.35)` (owner, 26 Dec) |
-| 8 | Panel shadow (owner, 27 Dec) | Today `−3.3 −3 10 rgba(37,50,82,.34)` and `−7.1 −10 22 rgba(45,70,104,.26)`; secondary screens .30 and .22; Projects and Spheres `0 −5 16 rgba(45,70,104,.21)` |
+| 7 | Pearl edge, secondary screens | 1.25 px along the top edge, thinning out in the rounded corners; the sides have no line (owner, 25 Dec; drawn as a ring). Brightness runs around the panel from 44.9°: warm `rgba(255,250,240,.92)` facing the light, `rgba(244,250,255,.50)` 36° further, `rgba(220,240,255,.06)` at 84°, cool reflection `rgba(182,222,252,.22)` at 178°, `.04` at 232°, `rgba(244,250,255,.44)` at 322°. |
+| 7 | Thickness, secondary screens (owner, 26 Dec) | inside the panel: line 1 px `rgba(255,250,240,.34)` under the top edge, light bevel `0 7 9 −6 rgba(255,244,226,.42)`, dark line `0 17 16 −13 rgba(37,50,82,.45)` |
+| 7 | Edge, Today, Projects and Spheres | even top line 1 px `rgba(245,248,255,.34)`, no ring, inside `0 8 10 −9 rgba(202,235,255,.35)` (owner, 31 Dec) |
+| 8 | Panel shadow (owner, 31 Dec) | Today, Projects and Spheres `0 −5 16 rgba(45,70,104,.21)`; secondary screens `−3.3 −3 10 rgba(37,50,82,.30)` and `−7.1 −10 22 rgba(45,70,104,.22)` |
 | 9 | List edges | the text itself fades. Today: 6–32 px at the top, 22 px at the bottom. Projects and Spheres: 0–14 px at the top only. Project screen: 0–14 and 18 px. A painted 32 px strip lies above the bottom bar; on `Timeline` it is 76 tall while the pill `↓ Now` stands on it |
 | 10 | Bottom bar | opaque, top line `rgba(255,255,255,.15)`, Today `.16` |
 
@@ -643,7 +646,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Lies on | the landscape; shade on the left `rgba(28,46,72,.54)`, `.38` at 48 %, `.14` at 68 %, gone at 82 %. Continue the shade outside the upper corners without a step at the height of the handle, including at zero tracked time | paper `#162639`, `#111f30` at 58 %, `#0d1927`; top line `rgba(236,214,176,.22)` |
 | Caption `Day summary` | x 22, y 200, 10.5 w500 ls 1.8 caps, `#e0f0ff` | y 199, 11 ls 2 caps, `#b6c4d2` |
 | Photo of the day | x 22, y 222, r 14, 12 to the text; 88 × 88 (owner, 24 and 25 Dec); drawn 64 | y 235, r 10; 88 × 88 (owner, 24 and 25 Dec); drawn 66 |
-| Mood | x 122, 22/24 ls −0.2 | Literata 22 |
+| Mood | x 122, 22/24 ls −0.2, its capitals level with the upper edge of the photo (owner, 31 Dec); 6 after it the chevron of the date, 14: the value can be changed (owner, 31 Dec) | Literata 22; the same chevron |
 | Energy `7 / 10` | 13.5/18 `#dceaf7` | 14/19 `#b6c4d2` |
 | Facts `4 tasks · 2 habits` (owner, 23 Dec) | third line, 3 below the energy, 13/18, caption color (owner, 24 Dec) | same |
 | Waterline | y 329, between the photo and the total | — |
@@ -663,8 +666,9 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
 | Photo slot | dashed 1 px `rgba(232,246,255,.58)`, fill `rgba(42,64,94,.46)`; `+` 18 w300 and `Photo` 12 `#eaf4fd` | dashed `rgba(218,229,240,.24)`, `rgba(13,25,39,.65)`; `+` 17 `#e8c68d`, `Photo` 12 `#b6c4d2` |
-| `No mood yet` | 18.5 `#dceaf7` | Literata 19 `#b6c4d2` |
-| `Energy —` | `#bdd2e6` | `#8395a8` |
+| `+ Mood`, `+ Energy` (owner, 31 Dec) | slots in the colors of the photo slot, one under another at x 122, the first level with the upper edge of the photo: 30 tall, as wide as the text and 12 on each side, r 14, gap 5; `+` as in the photo slot, 6 to the text 14. With the facts under them they are as high as the photo, 88 | the same with its own colors |
+| Only one is chosen | the other one stays a slot; the chevron stands at the chosen value | same |
+| Low screens, below 712 px | the slots 24 tall, text 12.5, side by side, the facts under them | the slots 24 tall, text 12.5, one under another |
 | `0 min tracked` | `#dceaf7`; the bar is one line `rgba(206,225,244,.22)` | `#b6c4d2`; the dial is one ring `rgba(218,229,240,.14)`, 3.5 wide |
 | Facts, spheres, stage | absent | absent |
 
@@ -701,7 +705,8 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 | Date, a swipe to the right | the month [calendar](#calendar) |
 | `From Inbox ›` | the [Inbox](#inbox) sheet |
 | Day of the strip | that day; a swipe moves by a whole week |
-| Photo or `+ Photo` | the [photo of the day](#photo-of-the-day) in the middle of the screen, or the sheet that asks for one |
+| Photo | the [photo of the day](#photo-of-the-day) in the middle of the screen |
+| `+ Photo` | the photo picker of the phone (owner, 31 Dec) |
 | Mood and energy | the sheet of the day state |
 | Grouping icon | switches at once, the list keeps its place in each grouping |
 | Checkbox | done, the row stays where it is |
@@ -735,7 +740,7 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 
 All projects of a year: the ones in focus as large covers, the active ones as cards, the rest in three closed shelves. The theme mockups draw the header, the summary, the shelves and the rows; the gallery, the two columns and the card texts come from the layout. The application returns to them (owner, 24 Dec).
 
-**Structure, top to bottom:** title · years · panel: handle, `Goals`, `In focus`, `In progress`, `+ New project`, `Frozen`, `Completed`, `Archive` · bottom bar. When the panel is pulled down, the projects summary appears between the years and the panel.
+**Structure, top to bottom:** title · years · panel: handle, `In focus`, `Goals`, `In progress`, `+ New project`, `Frozen`, `Completed`, `Archive` · bottom bar. When the panel is pulled down, the projects summary appears between the years and the panel.
 
 **Header**
 
@@ -748,7 +753,7 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | Element | Geometry |
 | --- | --- |
 | Section heading | 11/16 w500 ls 1.6 caps, accent color at 92 %; the first at y 164. Count 12 at the right edge, caption color |
-| Goals (proposed) | the row of a future year (below) with a flag in the icon tile, a check for a reached goal; a long name wraps; the name of a goal with an outcome is in secondary text. `+ New goal` as `+ New project`. Empty: one line 14/20 in secondary text. The sections below keep their gaps |
+| Goals | one row 16 below the focus gallery, without focus projects in the place of the first heading; no rule: icon tile 40 × 40 with a flag 19 in the accent color, `Goals` as the name of a row, under it one line of text 12.5/17 with an ellipsis, `›` 18 in caption color at the right edge. The next heading follows with its usual gap (owner, 31 Dec) |
 | In focus | gallery at y 190; cards 328 × 174, gap 10, one card per swipe; the next one looks in from the right edge |
 | Cover of a focus card | 119 tall; body 55 (owner, 24 Dec) |
 | In progress | heading 16 below the gallery, cards 25 below the top of the heading; two columns, gap 10, card 170.5 × 160, cover 105 |
@@ -765,7 +770,8 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | Place | Text |
 | --- | --- |
 | Handle | `Projects summary`, open: `Back to projects` |
-| Headings | `Goals`, `In focus`, `In progress · 2026`, `Awaiting attention`, `Planned for 2027` |
+| Goals | names of the open goals: `Run ten kilometres · Sing in a choir`; `2 reached · 1 let go`; `What do you want from 2027?` |
+| Headings | `In focus`, `In progress · 2026`, `Awaiting attention`, `Planned for 2027` |
 | Shelves | `Frozen`, `Completed`, `Archive` |
 | Caption of a card | stages, then one signal: `2 of 4 · Due 31 Dec`, `1 of 3 · No next step`, `1 of 3 · Quiet 16 d`, `2 of 4 · 2 d ago`; `No stages yet`; a focus card without stages `Health · 4 active days`, counted over the last 7 days (owner, 24 Dec) |
 | Order of signals | deadline, no next step, quiet for more than 14 days, last activity; one only (owner, 24 Dec) |
@@ -842,6 +848,14 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | `Awaiting attention` | filters the list; a second tap or `Show all` removes the filter |
 
 **Motion.** The panel follows [Motion](#motion). Shelf arrow turns by 90° in 160 ms. The gauge does not animate on its own. With Reduce Motion the panel settles at once.
+
+#### Screen of the goals
+
+A secondary screen like Notes: round `Back`, title `Goals · 2027`, panel (owner, 31 Dec).
+
+**Structure, top to bottom:** `Open` with its count · open goals · `+ New goal` · `Closed` with its count · goals with an outcome. A part without goals is absent; without any goal the text `What do you want from 2027?` 14/20 in secondary text stands above `+ New goal`.
+
+Headings and rows are those of [Projects](#projects): the row of a future year with a flag in the icon tile, a check for a reached goal. A long name wraps; the name of a closed goal is in secondary text. `+ New goal` looks as `+ New project`.
 
 #### Goal sheet
 
@@ -1868,7 +1882,7 @@ On phones up to 345 px wide the texts of 14 are 12.
 | The day of the preview again, `Open day` | the calendar closes, Today shows that day |
 | Arrows | the previous and the next day with a photo; past the last one they start over. The months scroll when the card of that day is out of view |
 | Photo in the preview | the [photo of the day](#photo-of-the-day) in the middle of the screen |
-| `+ Photo` | the sheet [Photo of the day](#photo-of-the-day) for that day |
+| `+ Photo` | the photo picker of the phone, for the [photo of that day](#photo-of-the-day) (owner, 31 Dec) |
 | `Today` | selects today and scrolls to it; the calendar stays open |
 | `Close`, a swipe to the left | closes, the day does not change; the swipe is (proposed) |
 
@@ -2019,7 +2033,7 @@ One field over tasks, habits, projects, ideas, shopping items, subscriptions and
 
 ### Note editor
 
-A sheet for one note of a day: time and text, nothing else. Opened by a tap on a note and by `+ Note`. A photo is never part of a note: the photo of the day has its own sheet.
+A sheet for one note of a day: time and text, nothing else. Opened by a tap on a note and by `+ Note`. A photo is never part of a note: the photo of the day has its own place.
 
 **Structure, top to bottom:** handle · `Cancel`, day and time, `Save` · text · `Delete note` for a saved note. A saved note has the switch `Note` in the header and its time on a line below (owner, 25 Dec).
 
@@ -2047,7 +2061,7 @@ A sheet for one note of a day: time and text, nothing else. Opened by a tap on a
 
 ### Photo of the day
 
-The one photo of a day, opened from the day summary and from the preview of the [Calendar](#calendar). A day with a photo shows it in the middle of the screen (owner, 29 Dec 2026), a day without one opens a sheet that asks for it. Only here the photo is added, replaced or removed.
+The one photo of a day, opened from the day summary and from the preview of the [Calendar](#calendar). A day with a photo shows it in the middle of the screen (owner, 29 Dec 2026), a day without one has a slot that takes it in place, without a window (owner, 31 Dec 2026). Only here the photo is added, replaced or removed.
 
 **The photo in the middle of the screen**
 
@@ -2063,15 +2077,12 @@ The one photo of a day, opened from the day summary and from the preview of the 
 - `Remove` closes the photo; toast `Photo removed` with `Undo`, which brings the same photo back.
 - On phones up to 345 px wide the texts of the two buttons stay in one line. The photo has no caption and nothing is read from it.
 
-**The sheet of a day without a photo**
+**The slot of a day without a photo** (owner, 31 Dec 2026)
 
-| Element | Geometry |
-| --- | --- |
-| Title, close button | 22 in a row 44 tall; 32 × 32 (owner, 24 Dec) |
-| Text and button | text 14/20, then one button `Choose photo` with the camera icon, 350 × 44, 14 below |
-
-- Text: `One photo for Sat, 19 Dec. It is shown in the day circle and the day summary.` (owner, 24 Dec; shortened from the layout).
-- `Choose photo` opens the photo picker of the phone. After the choice the sheet closes, the photo stands in the place of `+ Photo`, and a toast says `Photo saved`.
+- A tap on `+ Photo` opens the photo picker of the phone at once. There is no sheet, frame or button of the application before it.
+- While the picture is prepared, the word in the slot is `Saving…`. Then the photo stands in the slot without a text, blurred by 7 and with 70 % of its color. When it is saved, it becomes sharp in 600 ms, in the same place and size; toast `Photo saved`. With Reduce Motion it is sharp at once.
+- After a failed save the slot is empty again, with the usual message.
+- In the preview of the [Calendar](#calendar) the slot does the same.
 
 ### All habits
 

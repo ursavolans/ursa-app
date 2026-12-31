@@ -121,19 +121,19 @@ test("Compact Stars keeps list rows visible, renders glass orb & layers, and pin
   const target = (await star.first().boundingBox())!;
   await page.touchscreen.tap(target.x + 25, target.y + 20);
   await wave.waitFor();
-  const [wx, wy] = await wave.evaluate((el) => {
-    const m = (el as SVGGraphicsElement).getScreenCTM()!;
-    return [m.e, m.f];
-  });
-  const starCentre = await page
-    .locator('[data-slot="pearl-node"]')
-    .first()
-    .evaluate((el) => {
-      const m = (el as SVGGraphicsElement).getScreenCTM()!;
+  // The tap also folds the stars, and the wave travels with its star: read both in the same frame
+  const { waveAt, starAt } = await page.evaluate(() => {
+    const at = (selector: string) => {
+      const m = document.querySelector<SVGGraphicsElement>(selector)!.getScreenCTM()!;
       return [m.e, m.f];
-    });
-  expect(wx).toBeCloseTo(starCentre[0]!, 0);
-  expect(wy).toBeCloseTo(starCentre[1]!, 0);
+    };
+    return {
+      waveAt: at('[data-slot="water-wave"]'),
+      starAt: at('[data-slot="pearl-node"]'),
+    };
+  });
+  expect(waveAt[0]).toBeCloseTo(starAt[0]!, 0);
+  expect(waveAt[1]).toBeCloseTo(starAt[1]!, 0);
   await page.locator('[data-slot="compact-stars"]:not([data-wide])').waitFor();
   const compactStar = (await star.first().boundingBox())!;
   await page.touchscreen.tap(

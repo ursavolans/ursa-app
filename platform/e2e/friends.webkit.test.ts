@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { type Browser, type BrowserContext, type Page, webkit } from "playwright";
 import postgres from "postgres";
 import { copy } from "./support/copy";
-import { type AppSession, E2E_URL, openApp, sheetSettled } from "./support/session";
+import { type AppSession, E2E_URL, hydrated, openApp, sheetSettled } from "./support/session";
 
 const db = postgres(process.env.DATABASE_URL ?? "", { max: 1, onnotice: () => {} });
 const FRIEND_NAME = "Anna";
@@ -77,6 +77,26 @@ afterAll(async () => {
 
 const { friends } = copy.settings;
 
+/** Fills the one field of a sign-in step and sends it; `next` waits for the step that follows. */
+async function friendStep(
+  label: string,
+  value: string,
+  button: string,
+  next: () => Promise<unknown>,
+): Promise<void> {
+  const field = friendPage.getByLabel(label, { exact: true });
+  await hydrated(field);
+  await field.fill(value);
+  await friendPage.getByRole("button", { name: button, exact: true }).tap();
+  await next().catch(async (error: unknown) => {
+    const kept = await field.inputValue({ timeout: 1000 }).catch(() => "no field");
+    throw new Error(`"${button}" led to ${friendPage.url()}, "${label}": ${kept}`, {
+      cause: error,
+    });
+  });
+}
+const codeStep = () => friendPage.getByLabel(copy.login.codeLabel, { exact: true }).waitFor();
+
 test("owner creates invite; friend joins with email code into isolated space, returns via email login, gets revoked & deleted", async () => {
   // 1. Owner opens Menu -> Settings -> Friends and creates a personal invite link
   await ownerPage.goto(E2E_URL + "/menu?settings=1");
@@ -113,14 +133,12 @@ test("owner creates invite; friend joins with email code into isolated space, re
     390,
   );
 
-  await friendPage.getByLabel(copy.login.emailLabel, { exact: true }).fill(FRIEND_EMAIL);
-  await friendPage.getByRole("button", { name: copy.login.sendCode, exact: true }).tap();
-  await friendPage.getByLabel(copy.login.codeLabel, { exact: true }).waitFor();
+  await friendStep(copy.login.emailLabel, FRIEND_EMAIL, copy.login.sendCode, codeStep);
 
   const inviteCode = latestCodeFor(FRIEND_EMAIL);
-  await friendPage.getByLabel(copy.login.codeLabel, { exact: true }).fill(inviteCode);
-  await friendPage.getByRole("button", { name: copy.login.verifyEnter, exact: true }).tap();
-  await friendPage.waitForURL(E2E_URL + "/");
+  await friendStep(copy.login.codeLabel, inviteCode, copy.login.verifyEnter, () =>
+    friendPage.waitForURL(E2E_URL + "/"),
+  );
   await friendPage.waitForLoadState("networkidle");
 
   // 3. Friend's space is isolated: owner's seeded task is NOT visible
@@ -173,17 +191,19 @@ test("owner creates invite; friend joins with email code into isolated space, re
   await friendSettings.getByRole("button", { name: copy.settings.signOut, exact: true }).tap();
   await friendPage.waitForURL(E2E_URL + "/login");
 
-  await friendPage.getByRole("link", { name: copy.login.emailSwitch, exact: true }).tap();
-  await friendPage.getByLabel(copy.login.emailLabel, { exact: true }).fill(FRIEND_EMAIL);
-  await friendPage.getByRole("button", { name: copy.login.sendCode, exact: true }).tap();
-  await friendPage.getByLabel(copy.login.codeLabel, { exact: true }).waitFor();
+  // A tap on a page that is still loading may be answered with a reload instead of the link (#815)
+  const emailSwitch = friendPage.getByRole("link", { name: copy.login.emailSwitch, exact: true });
+  await hydrated(emailSwitch);
+  await emailSwitch.tap();
+  await friendStep(copy.login.emailLabel, FRIEND_EMAIL, copy.login.sendCode, codeStep);
 
   const loginCode = latestCodeFor(FRIEND_EMAIL);
-  await friendPage.getByLabel(copy.login.codeLabel, { exact: true }).fill(loginCode);
-  await friendPage.getByRole("button", { name: copy.login.submit, exact: true }).tap();
-  await friendPage.waitForURL(E2E_URL + "/");
+  await friendStep(copy.login.codeLabel, loginCode, copy.login.submit, () =>
+    friendPage.waitForURL(E2E_URL + "/"),
+  );
 
   await friendPage.goto(E2E_URL + "/shopping");
+  await friendPage.waitForLoadState("networkidle");
   await friendPage
     .locator('[data-slot="shop-row-body"]')
     .filter({ hasText: FRIEND_ITEM })
