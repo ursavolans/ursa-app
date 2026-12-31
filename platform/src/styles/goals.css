@@ -1,4 +1,4 @@
-/* Goals of a year (#804): what the rows of projects-list.css and the form of project-sheets.css do not
+/* Goals of a year (#804, #816): what the rows of projects-list.css and the form of project-sheets.css do not
    give already. Components: components/goals/. No @layer, like the files it refines. */
 
 [data-slot="goals"] [data-slot="prow-title"] {
@@ -12,12 +12,29 @@
 [data-slot="prow-wrap"][data-goal="reached"] [data-slot="prow-icon"] {
   color: var(--goal);
 }
-[data-slot="goals"] + [data-slot="pempty-year"] {
+/* ── Board of a year: one row, its height does not depend on the number of goals (#816) ── */
+[data-slot="goals-row"] [data-slot="prow"] {
+  padding-top: 0;
+  text-decoration: none;
+}
+[data-slot="goals-row"] [data-slot="prow-icon"] {
+  color: var(--accent);
+}
+[data-slot="goals-row"] [data-slot="prow"] > svg {
+  flex: none;
+  color: var(--ink3);
+}
+[data-slot="goals-row"] + [data-slot="pempty-year"] {
   padding-top: var(--sp-7);
 }
-[data-slot="goals"] + [data-slot="pactions"],
-[data-slot="goals"] + [data-slot="pshelves"] {
+[data-slot="goals-row"] + [data-slot="pactions"],
+[data-slot="goals-row"] + [data-slot="pshelves"] {
   margin-top: var(--sp-5);
+}
+
+/* ── Screen of the goals ────────────────────────────────────────────────── */
+[data-slot="goals"] > [data-slot="psec-head"]:not(:first-child) {
+  margin-top: var(--sp-7);
 }
 
 /* ── Sheet ──────────────────────────────────────────────────────────────── */

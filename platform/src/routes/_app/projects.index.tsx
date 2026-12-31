@@ -1,9 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { ListGate } from "~/components/cloud-notice";
-import type { GoalTarget } from "~/components/goals/goal-form";
-import { GoalSection } from "~/components/goals/goal-section";
-import { GoalSheet } from "~/components/goals/goal-sheet";
+import { GoalsRow } from "~/components/goals/goals-row";
 import { ProjectEdit, type ProjectEditTarget } from "~/components/projects/project-edit";
 import { ProjectList } from "~/components/projects/project-list";
 import { ProjectRolloverSheet } from "~/components/projects/project-rollover-sheet";
@@ -29,9 +27,9 @@ import {
 // Projects: years, the summary behind the panel, the list of a year, settings and year sheets.
 export const Route = createFileRoute("/_app/projects/")({
   staticData: { view: "projects" },
-  loader: ({ context }) => {
+  loader: async ({ context }) => {
     const nowDay = today();
-    return waitOnServer(
+    await waitOnServer(
       Promise.all([
         context.queryClient.prefetchQuery(collectionQuery("projects")),
         context.queryClient.prefetchQuery(collectionQuery("goals")),
@@ -43,6 +41,7 @@ export const Route = createFileRoute("/_app/projects/")({
         context.queryClient.prefetchQuery(timeRangeQuery(addDays(nowDay, -29), nowDay)),
       ]),
     );
+    return { draw: Math.random() };
   },
   component: Projects,
 });
@@ -58,7 +57,11 @@ function Projects() {
   const [year, setYear] = useKeptState("year", cy);
   const front = useRef<HTMLCanvasElement>(null);
   const [edit, setEdit] = useState<ProjectEditTarget>(null);
-  const [goal, setGoal] = useState<GoalTarget | null>(null);
+  // The order of the goals in their row: another one at every opening, the same while it is open.
+  // The first paint repeats the draw of the server.
+  const hydrated = useHydrated();
+  const { draw: serverDraw } = Route.useLoaderData();
+  const [draw] = useState(() => (hydrated ? Math.random() : serverDraw));
   const [rolloverOpen, setRolloverOpen] = useState(false);
   const [focusIds, setFocusIds] = useKeptState<readonly string[] | null>("waiting", null);
 
@@ -116,15 +119,7 @@ function Projects() {
             waiting={focusIds ? new Set(focusIds) : null}
             onShowAll={() => setFocusIds(null)}
             onNew={() => setEdit("new")}
-            goals={
-              <GoalSection
-                year={year}
-                projects={projects}
-                spheres={spheres}
-                onOpen={(id) => setGoal({ mode: "edit", id })}
-                onNew={() => setGoal({ mode: "new", year })}
-              />
-            }
+            goals={<GoalsRow goals={goals} year={year} draw={draw} />}
             onContinue={hasRollover && year >= cy ? () => setRolloverOpen(true) : undefined}
           />
         </ListGate>
@@ -134,13 +129,6 @@ function Projects() {
         open={rolloverOpen}
         onOpenChange={setRolloverOpen}
         year={year}
-        projects={projects}
-        spheres={spheres}
-      />
-
-      <GoalSheet
-        target={goal}
-        onClose={() => setGoal(null)}
         projects={projects}
         spheres={spheres}
       />

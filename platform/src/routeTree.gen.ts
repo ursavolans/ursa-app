@@ -34,6 +34,7 @@ import { Route as AppProjectsIndexRouteImport } from './routes/_app/projects.ind
 import { Route as AppProjectsProjectIdRouteImport } from './routes/_app/projects.$projectId'
 import { Route as AppSpheresIndexRouteImport } from './routes/_app/spheres.index'
 import { Route as AppSpheresSphereIdRouteImport } from './routes/_app/spheres.$sphereId'
+import { Route as AppProjectsGoalsYearRouteImport } from './routes/_app/projects.goals.$year'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -159,6 +160,11 @@ const AppSpheresSphereIdRoute = AppSpheresSphereIdRouteImport.update({
   path: '/spheres/$sphereId',
   getParentRoute: () => AppRoute,
 } as any)
+const AppProjectsGoalsYearRoute = AppProjectsGoalsYearRouteImport.update({
+  id: '/projects/goals/$year',
+  path: '/projects/goals/$year',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
@@ -185,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/habits/': typeof AppHabitsIndexRoute
   '/projects/': typeof AppProjectsIndexRoute
   '/spheres/': typeof AppSpheresIndexRoute
+  '/projects/goals/$year': typeof AppProjectsGoalsYearRoute
 }
 export interface FileRoutesByTo {
   '/design': typeof DesignRoute
@@ -211,6 +218,7 @@ export interface FileRoutesByTo {
   '/habits': typeof AppHabitsIndexRoute
   '/projects': typeof AppProjectsIndexRoute
   '/spheres': typeof AppSpheresIndexRoute
+  '/projects/goals/$year': typeof AppProjectsGoalsYearRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -239,6 +247,7 @@ export interface FileRoutesById {
   '/_app/habits/': typeof AppHabitsIndexRoute
   '/_app/projects/': typeof AppProjectsIndexRoute
   '/_app/spheres/': typeof AppSpheresIndexRoute
+  '/_app/projects/goals/$year': typeof AppProjectsGoalsYearRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -267,6 +276,7 @@ export interface FileRouteTypes {
     | '/habits/'
     | '/projects/'
     | '/spheres/'
+    | '/projects/goals/$year'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/design'
@@ -293,6 +303,7 @@ export interface FileRouteTypes {
     | '/habits'
     | '/projects'
     | '/spheres'
+    | '/projects/goals/$year'
   id:
     | '__root__'
     | '/_app'
@@ -320,6 +331,7 @@ export interface FileRouteTypes {
     | '/_app/habits/'
     | '/_app/projects/'
     | '/_app/spheres/'
+    | '/_app/projects/goals/$year'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -511,6 +523,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSpheresSphereIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/projects/goals/$year': {
+      id: '/_app/projects/goals/$year'
+      path: '/projects/goals/$year'
+      fullPath: '/projects/goals/$year'
+      preLoaderRoute: typeof AppProjectsGoalsYearRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
@@ -531,6 +550,7 @@ interface AppRouteChildren {
   AppHabitsIndexRoute: typeof AppHabitsIndexRoute
   AppProjectsIndexRoute: typeof AppProjectsIndexRoute
   AppSpheresIndexRoute: typeof AppSpheresIndexRoute
+  AppProjectsGoalsYearRoute: typeof AppProjectsGoalsYearRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -550,6 +570,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppHabitsIndexRoute: AppHabitsIndexRoute,
   AppProjectsIndexRoute: AppProjectsIndexRoute,
   AppSpheresIndexRoute: AppSpheresIndexRoute,
+  AppProjectsGoalsYearRoute: AppProjectsGoalsYearRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
