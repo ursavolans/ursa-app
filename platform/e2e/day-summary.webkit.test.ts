@@ -5,6 +5,7 @@
 // panel by its scroll place and check who gets a pull. How it feels under a finger is tried on a phone.
 import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
+import type { MoodWord } from "../src/lib/day-state";
 import { copy } from "./support/copy";
 import { holdPanel, letGo, pulledBy, tapHandle, waitPanel } from "./support/pulldown";
 import { saved, signIn } from "./support/session";
@@ -445,9 +446,12 @@ test("the answer to a quick edit does not take back the edits after it (#833)", 
   await page.locator('[data-slot="sum-state"]').click();
   const sheet = page.locator('[data-slot="daystate-sheet"]');
   await sheet.waitFor();
-  const calm = sheet.getByRole("button", { name: "Calm", exact: true });
-  const tired = sheet.getByRole("button", { name: "Tired", exact: true });
-  const seven = sheet.locator('[data-slot="daystate-energy"] button', { hasText: "7" }).first();
+  const mood = (word: MoodWord) =>
+    sheet.locator('[data-slot="daystate-moods"] button', { hasText: word });
+  const calm = mood("Calm");
+  const tired = mood("Tired");
+  const level = String(7);
+  const seven = sheet.locator('[data-slot="daystate-energy"] button', { hasText: level }).first();
   const pressed = (b: typeof calm) => b.getAttribute("aria-pressed");
 
   // The writes go out one after another; each waits here for its turn
