@@ -137,7 +137,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 31 Dec | Projects, both themes — goals must not harm how projects look. Of three variants (a row with a screen of its own, tabs, a gallery): “Let’s take the first variant, and show goals at random (those not reached yet)” (owner, translated). See [Screen of the goals](#screen-of-the-goals). The same day: “Let’s move the goals under the projects that are in focus”; a tab `Goals` in the bottom bar was considered and is not made for now (owner, translated). |
 | 31 Dec | Today, both themes — “сделай выход на большой календарь свайпом с экраном тудей” (owner, translated: make a way to the large calendar by a swipe from the Today screen), to the right. The calendar comes in from the left under the finger. See [Calendar](#calendar). |
 | 31 Dec | Day summary, both themes — “Let’s make the dashed slots” for the mood and the energy that are not chosen yet, after a mockup on the running interface (owner, translated). See [Today](#today), Empty summary. |
-| 31 Dec | Day summary and photo of the day, both themes — “The mood and the energy have to be aligned with the upper edge of the photo”, and another way to choose a photo from the gallery instead of the frame in the middle of the screen, which the owner did not like in the end (owner, translated). See [Today](#today) and [Photo of the day](#photo-of-the-day). |
+| 31 Dec | Day summary and photo of the day, both themes — “The mood and the energy have to be aligned with the upper edge of the photo”, and another way to choose a photo from the gallery instead of the frame in the middle of the screen, which the owner did not like in the end; then “Yes, roll it out” to the slot that takes the photo in place (owner, translated). See [Today](#today) and [Photo of the day](#photo-of-the-day). |
 
 ## How to read the tables
 
@@ -706,7 +706,7 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 | `From Inbox ›` | the [Inbox](#inbox) sheet |
 | Day of the strip | that day; a swipe moves by a whole week |
 | Photo | the [photo of the day](#photo-of-the-day) in the middle of the screen |
-| `+ Photo` | the photo picker of the phone (proposed) |
+| `+ Photo` | the photo picker of the phone (owner, 31 Dec) |
 | Mood and energy | the sheet of the day state |
 | Grouping icon | switches at once, the list keeps its place in each grouping |
 | Checkbox | done, the row stays where it is |
@@ -1882,7 +1882,7 @@ On phones up to 345 px wide the texts of 14 are 12.
 | The day of the preview again, `Open day` | the calendar closes, Today shows that day |
 | Arrows | the previous and the next day with a photo; past the last one they start over. The months scroll when the card of that day is out of view |
 | Photo in the preview | the [photo of the day](#photo-of-the-day) in the middle of the screen |
-| `+ Photo` | the photo picker of the phone, for the [photo of that day](#photo-of-the-day) (proposed) |
+| `+ Photo` | the photo picker of the phone, for the [photo of that day](#photo-of-the-day) (owner, 31 Dec) |
 | `Today` | selects today and scrolls to it; the calendar stays open |
 | `Close`, a swipe to the left | closes, the day does not change; the swipe is (proposed) |
 
@@ -2061,7 +2061,7 @@ A sheet for one note of a day: time and text, nothing else. Opened by a tap on a
 
 ### Photo of the day
 
-The one photo of a day, opened from the day summary and from the preview of the [Calendar](#calendar). A day with a photo shows it in the middle of the screen (owner, 29 Dec 2026), a day without one has a slot that takes it in place, without a window (proposed). Only here the photo is added, replaced or removed.
+The one photo of a day, opened from the day summary and from the preview of the [Calendar](#calendar). A day with a photo shows it in the middle of the screen (owner, 29 Dec 2026), a day without one has a slot that takes it in place, without a window (owner, 31 Dec 2026). Only here the photo is added, replaced or removed.
 
 **The photo in the middle of the screen**
 
@@ -2077,7 +2077,7 @@ The one photo of a day, opened from the day summary and from the preview of the 
 - `Remove` closes the photo; toast `Photo removed` with `Undo`, which brings the same photo back.
 - On phones up to 345 px wide the texts of the two buttons stay in one line. The photo has no caption and nothing is read from it.
 
-**The slot of a day without a photo** (proposed)
+**The slot of a day without a photo** (owner, 31 Dec 2026)
 
 - A tap on `+ Photo` opens the photo picker of the phone at once. There is no sheet, frame or button of the application before it.
 - While the picture is prepared, the word in the slot is `Saving…`. Then the photo stands in the slot without a text, blurred by 7 and with 70 % of its color. When it is saved, it becomes sharp in 600 ms, in the same place and size; toast `Photo saved`. With Reduce Motion it is sharp at once.
