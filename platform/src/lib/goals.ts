@@ -51,6 +51,40 @@ export function goalsOfYear<T extends GoalLike>(goals: readonly T[], year: numbe
     );
 }
 
+/** A number for the text, evenly spread: FNV-1a with a last mixing. */
+function hashOf(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  return (h ^ (h >>> 13)) >>> 0;
+}
+
+/**
+ * The line under "Goals" on the board of a year (#816): the names of the open goals in the order of
+ * this draw, so every opening of Projects leads with another one. A goal keeps its place in a draw
+ * whatever happens to the others. Without open goals, what became of them; null without goals.
+ */
+export function goalsLine(goals: readonly GoalLike[], year: number, draw: number): string | null {
+  const all = goalsOfYear(goals, year);
+  if (!all.length) return null;
+  const open = all
+    .filter((g) => goalStateIn(g, year) === "open")
+    .map((g) => ({ title: g.title, place: hashOf(`${draw}:${g.id}`) }))
+    .sort((a, b) => a.place - b.place);
+  if (open.length) return open.map((g) => g.title).join(" · ");
+  const count = (state: string) => all.filter((g) => goalStateIn(g, year) === state).length;
+  return (
+    [
+      [count("reached"), "reached"],
+      [count("continued"), "continued"],
+      [count("let_go"), "let go"],
+    ] as const
+  )
+    .filter(([n]) => n)
+    .map(([n, name]) => `${n} ${name}`)
+    .join(" · ");
+}
+
 /** The projects a goal leads to, without the deleted ones. */
 export function goalProjects<T extends LinkedProject>(
   goal: Pick<GoalLike, "projectIds">,

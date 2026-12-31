@@ -166,8 +166,7 @@ test("Delete note deletes at once; Undo brings it back with its time", async () 
 test("photo of the day: separate from Note sheet (169 A), attach/replace/remove via Today quick slot, in strip & calendar", async () => {
   const now = today();
   const stripCircle = page.locator(`[data-slot="days"] [data-slot="day"][data-d="${now}"]`);
-  // A day without a photo asks for one in a sheet; a day with one shows it in the middle of the screen
-  const photoSheet = page.locator('[data-slot="dayphoto-sheet"]');
+  // An empty place takes the photo itself; a day with a photo shows it in the middle of the screen
   const photoView = page.locator('[data-slot="dayphoto-view"][data-phase="open"]');
   const viewClosed = () =>
     page.locator('[data-slot="dayphoto-view"]').waitFor({ state: "detached" });
@@ -182,15 +181,11 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
   await tapHandle(page, copy.summary.showButton);
   const photoSlot = page.locator('[data-slot="sum-photo"]');
   await photoSlot.waitFor();
-  await photoSlot.click();
-  await photoSheet.waitFor();
-  await sheetSettled(photoSheet);
-  await photoSheet.getByLabel(copy.dayLogs.uploadPhoto).setInputFiles({
+  await photoSlot.getByLabel(copy.summary.newPhoto).setInputFiles({
     name: "fictitious-day-a.png",
     mimeType: "image/png",
     buffer: PHOTO_A,
   });
-  await sheetClosed();
   await photoSlot.locator("img").waitFor();
   await tapHandle(page, copy.summary.hideButton);
 
@@ -281,17 +276,13 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
   await page.getByRole("button", { name: copy.dayLogs.undo, exact: true }).click();
   await photoSlot.locator("img").waitFor();
   expect(await photoSlot.locator("img").getAttribute("src")).toBe(slotSrc);
-  // Removed again, the sheet of a day without a photo says what it is for.
+  // Removed again: the place is empty and asks for a new photo.
   await photoSlot.click();
   await photoView.waitFor();
   await remove.click();
   await viewClosed();
   await photoSlot.locator("img").waitFor({ state: "detached" });
-  await photoSlot.click();
-  await sheetSettled(photoSheet);
-  await photoSheet.getByText(copy.dayLogs.choosePhotoPattern).waitFor();
-  await page.keyboard.press("Escape");
-  await sheetClosed();
+  expect(await photoSlot.getByLabel(copy.summary.newPhoto).count()).toBe(1);
   // Close pull-down and delete the test text note so Today returns clean.
   await tapHandle(page, copy.summary.hideButton);
   await page.waitForFunction(

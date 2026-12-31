@@ -4,13 +4,13 @@
 import { useMemo } from "react";
 import { Icon } from "~/components/icons/icon";
 import { useCollection } from "~/data/use-data";
-import { useDayPhotoSrc } from "~/data/use-day-photos";
 import { type Day, weekday } from "~/lib/dates";
 import { dayLogsOf } from "~/lib/day-logs";
 import { photoStep, previewFacts, stateText } from "~/lib/day-preview";
 import { dayFull, dayMonth, WEEKDAYS_SHORT } from "~/lib/format";
 import { habitOnDay, liveHabits } from "~/lib/habits";
 import type { BoardProject, BoardTask } from "~/lib/today-board";
+import { DayPhotoSlot } from "./day-photo-slot";
 
 export function DayPreview({
   day,
@@ -35,8 +35,6 @@ export function DayPreview({
   const { data: logs } = useCollection("dayLogs");
   const { data: habits } = useCollection("habits");
   const { data: marks } = useCollection("habitMarks");
-  const photoId = photoMap.get(day) ?? null;
-  const photoSrc = useDayPhotoSrc(photoId);
 
   const entry = (diary ?? []).find((d) => !d.deletedAt && d.day === day);
   const note = dayLogsOf(logs ?? [], day)[0]?.text;
@@ -51,27 +49,13 @@ export function DayPreview({
 
   return (
     <section data-slot="cal-preview" data-d={day} aria-label="Day preview">
-      {photoId ? (
-        <button
-          type="button"
-          data-slot="cal-pv-photo"
-          aria-label="Open photo"
-          onClick={() => onPhoto(day)}
-        >
-          {photoSrc ? <img src={photoSrc} alt="" /> : null}
-        </button>
-      ) : (
-        <button
-          type="button"
-          data-slot="cal-pv-photo"
-          data-empty=""
-          aria-label="Add photo of the day"
-          onClick={() => onPhoto(day)}
-        >
-          <b aria-hidden="true">+</b>
-          <span>Photo</span>
-        </button>
-      )}
+      <DayPhotoSlot
+        key={day}
+        day={day}
+        place="cal-pv-photo"
+        openLabel="Open photo"
+        onOpen={() => onPhoto(day)}
+      />
       <div data-slot="cal-pv-info">
         <h2 aria-live="polite" aria-label={dayFull(day)}>
           {dayMonth(day)} · {WEEKDAYS_SHORT[weekday(day)]}

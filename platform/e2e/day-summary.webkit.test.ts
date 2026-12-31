@@ -7,7 +7,7 @@ import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
 import { copy } from "./support/copy";
 import { holdPanel, letGo, pulledBy, tapHandle, waitPanel } from "./support/pulldown";
-import { signIn } from "./support/session";
+import { saved, signIn } from "./support/session";
 
 const BASE = process.env.E2E_URL ?? "http://127.0.0.1:3000";
 const HOLD_MS = 500;
@@ -391,17 +391,32 @@ test("day state: pick mood and energy beside photo, persist across reload, and c
   const energy = "7";
   await tapHandle(page, copy.summary.showButton);
   await waitOpen();
+  // A value that is not chosen yet is a slot, like the photo (#819)
+  const slots = page.locator('[data-slot="sum-slot"]');
+  expect(await slots.allTextContents()).toEqual(["+Mood", "+Energy"]);
+  expect(await page.locator('[data-slot="sum-state"] svg').count()).toBe(0);
 
   await page.locator('[data-slot="sum-state"]').click();
   const sheet = page.locator('[data-slot="daystate-sheet"]');
+  const moodButton = sheet.locator('[data-slot="daystate-moods"] button', { hasText: mood });
+  const energyButton = sheet
+    .locator('[data-slot="daystate-energy"] button', { hasText: energy })
+    .first();
   await sheet.waitFor();
-  await sheet.locator('[data-slot="daystate-moods"] button', { hasText: mood }).click();
-  await sheet.locator('[data-slot="daystate-energy"] button', { hasText: energy }).first().click();
+  await saved(page, "moodLabel", () => moodButton.click());
+  await page.waitForFunction(
+    () => document.querySelectorAll('[data-slot="sum-slot"]').length === 1,
+  );
+  expect(await slots.allTextContents()).toEqual(["+Energy"]);
+  await saved(page, "energy", () => energyButton.click());
   await page.getByRole("button", { name: copy.common.close }).click();
   await sheet.waitFor({ state: "hidden" });
 
   expect(await page.locator('[data-slot="sum-mood"]').textContent()).toBe(mood);
   expect(await page.locator('[data-slot="sum-energy"]').textContent()).toContain("7 / 10");
+  // Chosen values lie on the landscape as text; one chevron says that they can be changed
+  expect(await slots.count()).toBe(0);
+  expect(await page.locator('[data-slot="sum-state"] svg').count()).toBe(1);
 
   await page.reload();
   await page.waitForLoadState("networkidle");
@@ -413,15 +428,68 @@ test("day state: pick mood and energy beside photo, persist across reload, and c
   // Clear state again so seed stays clean
   await page.locator('[data-slot="sum-state"]').click();
   await sheet.waitFor();
-  await sheet.locator('[data-slot="daystate-moods"] button', { hasText: mood }).click();
-  await sheet.locator('[data-slot="daystate-energy"] button', { hasText: energy }).first().click();
+  await saved(page, "moodLabel", () => moodButton.click());
+  await saved(page, "energy", () => energyButton.click());
   await page.getByRole("button", { name: copy.common.close }).click();
   await sheet.waitFor({ state: "hidden" });
-  expect(await page.locator('[data-slot="sum-state"][data-empty]').count()).toBe(1);
+  expect(await slots.count()).toBe(2);
 
   await grip().focus();
   await page.keyboard.press("Escape");
   await waitClosed();
+}, 30_000);
+
+test("+ Photo opens the picker at once; the photo appears in its place while it is saved (#830)", async () => {
+  await tapHandle(page, copy.summary.showButton);
+  await waitOpen();
+  const slot = page.locator('[data-slot="sum-photo"]');
+  const box = (await slot.boundingBox())!;
+  // The whole place, up to its corners
+  for (const [x, y] of [
+    [box.x + box.width / 2, box.y + box.height / 2],
+    [box.x + 8, box.y + 8],
+  ] as const) {
+    const chooser = page.waitForEvent("filechooser");
+    await page.touchscreen.tap(x, y);
+    await chooser;
+    expect(await page.getByRole("dialog").count()).toBe(0);
+  }
+
+  // The save fails after a while: the photo is there meanwhile, then the place is empty again
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/_serverFn/**", async (route) => {
+    if (route.request().method() !== "POST") return route.continue();
+    await held;
+    await route.abort();
+  });
+  await slot.getByLabel(copy.summary.newPhoto).setInputFiles({
+    name: "fictitious-lost.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGN4/+IOSYhhVMOohuGrAQBsDrMf9OsywwAAAABJRU5ErkJggg==",
+      "base64",
+    ),
+  });
+  const photo = page.locator('[data-slot="sum-photo"][data-saving] img');
+  await photo.waitFor();
+  expect(await photo.evaluate((el) => getComputedStyle(el).filter)).toContain("blur");
+  release();
+  await photo.waitFor({ state: "detached" });
+  await page.locator('[data-slot="sum-photo"][data-empty]').waitFor();
+  await page.unroute("**/_serverFn/**");
+}, 30_000);
+
+test("the mood and the energy stand at the upper edge of the photo (#830)", async () => {
+  await tapHandle(page, copy.summary.showButton);
+  await waitOpen();
+  const top = (selector: string) =>
+    page.locator(selector).evaluate((el) => el.getBoundingClientRect().top);
+  expect(
+    Math.abs(
+      (await top('[data-slot="sum-slot"]:first-child')) - (await top('[data-slot="sum-photo"]')),
+    ),
+  ).toBeLessThan(0.5);
 }, 30_000);
 
 test("no page errors", () => {

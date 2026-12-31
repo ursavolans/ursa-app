@@ -2,12 +2,13 @@
 // of facts, time by sphere (bar of light or dial), rows of spheres, a stage reached that day.
 // Time and rows: sphere-times.tsx. Styles: day-summary.css.
 import { useMemo, useState } from "react";
+import { Icon } from "~/components/icons/icon";
+import { DayPhotoSlot } from "./day-photo-slot";
 import { DayStateSheet } from "./day-state-sheet";
 import { DayTimes, type StageRow, type TaskDuration } from "./sphere-times";
 import { useBalanceData } from "~/data/sphere-activity";
 import { useCollection } from "~/data/use-data";
 import { parallelMinutes } from "~/lib/parallel-time";
-import { useDayPhotoId, useDayPhotoSrc } from "~/data/use-day-photos";
 import { addDays, type Day, today, weekStart } from "~/lib/dates";
 import { doneText } from "~/lib/day-preview";
 import type { DialPart } from "~/lib/day-summary";
@@ -40,7 +41,6 @@ export function DaySummary({
 }) {
   // The whole week, so moving between its days shows the time at once
   const { timeEntries } = useBalanceData(weekStart(day), addDays(weekStart(day), 6));
-  const photoSrc = useDayPhotoSrc(useDayPhotoId(day));
   const { data: diary } = useCollection("diary");
   const { data: milestones } = useCollection("milestones");
   const [stateOpen, setStateOpen] = useState(false);
@@ -123,33 +123,36 @@ export function DaySummary({
       <section data-slot="day-summary" aria-label="Day summary">
         <h2>Day summary</h2>
         <div data-slot="sum-top">
-          <button
-            type="button"
-            data-slot="sum-photo"
-            data-empty={photoSrc ? undefined : ""}
-            aria-label={photoSrc ? "Photo of the day" : "Add photo of the day"}
-            onClick={onOpenPhoto}
-          >
-            {photoSrc ? (
-              <img src={photoSrc} alt="" />
-            ) : (
-              <>
-                <b aria-hidden="true">+</b>
-                <span>Photo</span>
-              </>
-            )}
-          </button>
+          <DayPhotoSlot
+            key={day}
+            day={day}
+            place="sum-photo"
+            openLabel="Photo of the day"
+            onOpen={onOpenPhoto}
+          />
           <button
             type="button"
             data-slot="sum-state"
-            data-empty={mood ? undefined : ""}
             aria-label={hasState ? "Edit day state" : "Add mood and energy"}
             onClick={() => setStateOpen(true)}
           >
-            <b data-slot="sum-mood">{mood ?? "No mood yet"}</b>
-            <span data-slot="sum-energy">
-              {energy == null ? "Energy —" : `Energy ${energy} / 10`}
-            </span>
+            {mood ? (
+              <b data-slot="sum-mood">
+                {mood}
+                <Icon name="chevronDown" size={14} stroke={1.6} />
+              </b>
+            ) : (
+              <StateSlot label="Mood" />
+            )}
+            {energy == null ? (
+              <StateSlot label="Energy" />
+            ) : (
+              <span data-slot="sum-energy">
+                {`Energy ${energy} / 10`}
+                {/* One chevron for both values, at the first one there is */}
+                {mood ? null : <Icon name="chevronDown" size={12} stroke={1.6} />}
+              </span>
+            )}
             {facts ? <span data-slot="sum-facts">{facts}</span> : null}
           </button>
         </div>
@@ -164,5 +167,15 @@ export function DaySummary({
       </section>
       <DayStateSheet day={stateOpen ? day : null} onOpenChange={setStateOpen} />
     </>
+  );
+}
+
+/** A value that is not chosen yet: a slot of the same family as "+ Photo" */
+function StateSlot({ label }: { label: string }) {
+  return (
+    <span data-slot="sum-slot">
+      <b aria-hidden="true">+</b>
+      {label}
+    </span>
   );
 }

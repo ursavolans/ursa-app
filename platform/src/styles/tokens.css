@@ -337,6 +337,7 @@
   /* The same veil on the small circle of the day strip */
   --day-photo-dim: 0.62;
   --day-photo-actions-w: 350px;
+  --day-photo-saving: blur(7px) saturate(0.7);
 
   /* ── Window Light, Fresnel Pearl Edge & Cloud Shadow (Frosted Light) ──
      One light per screen: --az says where its source stands, from -1 (left) to 1 (right). Every haze,
@@ -737,9 +738,13 @@
   --sum-mood-ls: -0.2px;
   --sum-energy-fs: 13.5px;
   --sum-energy-gap: 5px;
-  --sum-quiet: #dceaf7;
   --sum-quiet2: #bdd2e6;
-  --sum-quiet-fs: 18.5px;
+  --sum-cap-lift: -4px;
+  --sum-state-flow: column nowrap;
+  --sum-slot-h: 30px;
+  --sum-slot-px: var(--sp-6);
+  --sum-slot-gap: 5px;
+  --sum-slot-fs: 14px;
   --sum-main-y: 142px;
   --sum-main-w: 230px;
   --sum-end: 14px;
@@ -1083,7 +1088,7 @@
   --list-fade-h: 0px;
   --end-fade-h: 32px;
   --end-fade: linear-gradient(transparent, rgba(45, 69, 103, 0.82) 55%, rgba(45, 69, 103, 0.98));
-  /* Glass of the panels. Today has the pearl edge and the sheen of the window, the lists a thin bevel */
+  /* Glass of the panels. All three share the thin bevel. Today also has the sheen of the window */
   --main-r: var(--r-sheet);
   /* So far a sheet goes past its place (GIVE in lib/glide.ts); the summary panel paints so far under the
      bottom bar */
@@ -1102,12 +1107,6 @@
       rgba(42, 63, 93, 0.66) 45%,
       rgba(40, 60, 90, 0.8)
     );
-  /* Thickness of the glass: lit bevel, dark line where the edge ends, contact shadow and far shadow */
-  --today-panel-sh:
-    inset 0 1px rgba(255, 250, 240, 0.34), inset 0 7px 9px -6px rgba(255, 244, 226, 0.42),
-    inset 0 17px 16px -13px rgb(var(--glass-contact) / 0.5),
-    calc(var(--wl-cast) * 0.35) -3px 10px rgb(var(--glass-contact) / 0.34),
-    calc(var(--wl-cast) * 0.75) -10px 22px rgb(var(--glass-cast) / 0.26);
   --today-sheen: radial-gradient(
     ellipse 68% 24% at var(--wl-source) 0%,
     rgba(255, 244, 228, 0.16),
@@ -1115,25 +1114,16 @@
     transparent 78%
   );
   --pearl-w: 1.25px;
-  --pearl: conic-gradient(
-    from var(--wl-edge-light) at 50% 18%,
-    rgba(255, 250, 240, 0.92) 0deg,
-    rgba(244, 250, 255, 0.54) 36deg,
-    rgba(220, 240, 255, 0.06) 84deg,
-    rgba(182, 222, 252, 0.22) 178deg,
-    rgba(182, 222, 252, 0.04) 232deg,
-    rgba(244, 250, 255, 0.46) 322deg,
-    rgba(255, 250, 240, 0.92) 360deg
-  );
   /* The glow of the lists stands under the sun of their horizon */
   --lists-panel: linear-gradient(
     rgba(27, 48, 74, 0.56),
     rgba(27, 48, 75, 0.62) 35%,
     rgba(32, 52, 81, 0.72)
   );
-  --lists-panel-sh:
-    inset 0 1px rgba(245, 248, 255, 0.34), inset 0 8px 10px -9px rgba(202, 235, 255, 0.35),
-    0 -5px 16px rgb(var(--glass-cast) / 0.21);
+  --lists-bevel:
+    inset 0 1px rgba(245, 248, 255, 0.34), inset 0 8px 10px -9px rgba(202, 235, 255, 0.35);
+  --lists-shadow: 0 -5px 16px rgb(var(--glass-cast) / 0.21);
+  --lists-panel-sh: var(--lists-bevel), var(--lists-shadow);
   /* Strip along the edge of the panel where the glass bends the lake (components/shell/glass-edge.tsx) */
   --edge-h: 30px;
   /* Finer grain over the whole of Today: specks of .67 px, 0-5.1 %, 2.5 % on average */
@@ -1601,6 +1591,8 @@
 /* ── Celestial Atlas ([data-skin="atlas"]): editorial ink-navy matte paper, Literata, warm brass & sage ── */
 [data-skin="atlas"] {
   font-optical-sizing: auto;
+  /* Capitals of Literata stand lower in their line than those of Manrope (#830) */
+  --sum-cap-lift: -5.5px;
   /* Light falls straight from above: no shadow falls sideways (#702) */
   --az: 0;
   /* Clean matte paper without grain (owner, 31 Dec) */
@@ -1632,9 +1624,7 @@
   --sum-mood-ls: -0.02em;
   --sum-energy-fs: 14px;
   --sum-energy-gap: 6px;
-  --sum-quiet: #b6c4d2;
   --sum-quiet2: #8395a8;
-  --sum-quiet-fs: 19px;
   --sum-main-y: 156px;
   --sum-main-w: 100%;
   --sum-end: 15px;
@@ -2033,9 +2023,7 @@
   --lines-summary: url("/art/atlas-lines-summary.svg") calc(78.6% + 286px) 0 no-repeat;
   --today-panel: linear-gradient(180deg, #132234 0%, #0f1c2c 100%);
   --today-panel-end: #0f1c2c;
-  --today-panel-sh: inset 0 1px 0 rgba(236, 214, 176, 0.22), 0 -8px 24px rgba(3, 9, 18, 0.36);
   --today-sheen: none;
-  --pearl: none;
   --lists-panel: linear-gradient(180deg, #132234 0%, #0f1c2c 100%);
   --lists-panel-end: #0f1c2c;
   --lists-panel-sh: inset 0 1px 0 rgba(236, 214, 176, 0.22), 0 -8px 24px rgba(3, 9, 18, 0.36);
@@ -2353,7 +2341,6 @@
     --tl-fs: 15px;
     --sum-photo: 78px;
     --sum-main-w: 65%;
-    --sum-quiet-fs: 16.5px;
     --sum-total-fs: 20px;
     --pd-col: 118px;
     --pd-gap: 10px;
@@ -2365,7 +2352,6 @@
     --gauge-w: 134px;
     --gauge-h: 76px;
     --sum-main-w: 100%;
-    --sum-quiet-fs: 16px;
     --sum-row-fs: 14px;
     --sum-value-fs: 14px;
     --sum-more-fs: 13px;
@@ -2397,9 +2383,13 @@
     --sum-top-y: 20px;
     --sum-photo: 46px;
     --sum-mood-fs: 18px;
-    --sum-quiet-fs: 15.5px;
     --sum-energy-fs: 12.5px;
     --sum-energy-gap: 3px;
+    --sum-state-flow: row wrap;
+    --sum-slot-h: 24px;
+    --sum-slot-px: var(--sp-4);
+    --sum-slot-gap: 4px;
+    --sum-slot-fs: 12.5px;
     --sum-main-y: 84px;
     --sum-total-fs: 18px;
     --sum-light-m: 4px 0;
@@ -2417,8 +2407,8 @@
     --sum-top-y: 41px;
     --sum-photo: 53px;
     --sum-mood-fs: 20px;
-    --sum-quiet-fs: 17px;
     --sum-energy-fs: 13px;
+    --sum-state-flow: column nowrap;
     --sum-main-y: 114px;
     --sum-row-h: 24px;
     --sum-row-fs: 13px;

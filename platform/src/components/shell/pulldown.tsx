@@ -27,6 +27,11 @@ const onTimeline = () => CSS.supports("animation-timeline: scroll()") && !reduce
  *  it sooner, but not every browser has it */
 const STANDS = typeof window !== "undefined" && "onscrollend" in window ? 400 : 140;
 
+/** The panel still comes in with its screen, or waits for the first frame of it. Its shift (glass-enter,
+ *  theme-d.css) makes the scroll range longer, and snap would pull the closed panel to that end (#829) */
+const entering = (panel: HTMLElement) =>
+  panel.getAnimations().some((a) => "animationName" in a && a.animationName === "glass-enter");
+
 const px = (value: string) => parseFloat(value) || 0;
 
 export function Pulldown({
@@ -145,7 +150,7 @@ export function Pulldown({
       track.style.setProperty("--span", `${next}px`);
     }
     const max = track.scrollHeight - track.clientHeight;
-    const ready = Math.abs(max - span.current) <= 1;
+    const ready = Math.abs(max - span.current) <= 1 && !entering(panel);
     // Hold the end only while the first layout is still settling, or when the span itself changes.
     // After that a hold, a pull past the end, or a tap must be able to move the panel (#791).
     if (!finger.current && (spanChanged || !track.hasAttribute("data-ready"))) {
@@ -157,7 +162,8 @@ export function Pulldown({
 
   useLayoutEffect(fit, [fit, has, behind]);
 
-  // The first frames can still change the scroll range: measure again until snap can take over
+  // The first frames can still change the scroll range: measure again until snap can take over. The frames
+  // of the entrance do not count
   useLayoutEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -165,7 +171,8 @@ export function Pulldown({
     let raf = 0;
     const settle = () => {
       fit();
-      if (track.hasAttribute("data-ready") || frames++ > 90) return;
+      if (track.hasAttribute("data-ready")) return;
+      if (!(panelRef.current && entering(panelRef.current)) && frames++ > 90) return;
       raf = requestAnimationFrame(settle);
     };
     raf = requestAnimationFrame(settle);

@@ -109,6 +109,7 @@ export const copy = {
     showButton: "Show day summary",
     hideButton: "Hide day summary",
     regionLabel: "Day summary",
+    newPhoto: "Add photo of the day",
   },
   timer: {
     startButton: (title: string) => `Timer: ${title}`,
@@ -241,6 +242,7 @@ export const copy = {
   },
   goals: {
     title: "Goals",
+    screen: (year: number) => `Goals · ${year}`,
     create: "+ New goal",
     name: "What do you want?",
     why: "Why",
@@ -653,10 +655,8 @@ export const copy = {
     today: "Today",
     yesterday: "Yesterday",
     photoRemovedToast: "Photo removed",
-    choosePhotoPattern: /^One photo for /,
     uploadPhoto: "Upload photo of the day",
     removePhoto: "Remove photo of the day",
-    photoSheetTitle: "Photo of the day",
     openPhoto: "Open photo of the day",
     removeButton: "Remove",
   },

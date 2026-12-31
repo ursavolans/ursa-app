@@ -284,7 +284,7 @@ Pre-existing device-local timers in `lifeapp.timer` SHALL be imported to the ser
 - **THEN** the stopped timer does not reappear
 
 ### Requirement: The photo of the day opens in the middle of the screen
-A tap on the photo in the day summary SHALL open it in the middle of the screen and not in a sheet, with `Replace photo` and `Remove` under it. A day without a photo SHALL open the sheet that asks for one. Source: `docs/design-spec.md` 3.4.
+A tap on the photo in the day summary SHALL open it in the middle of the screen and not in a sheet, with `Replace photo` and `Remove` under it. Source: `docs/design-spec.md` 3.4.
 
 #### Scenario: A day with a photo
 - **WHEN** the photo in the day summary is tapped
@@ -297,7 +297,7 @@ A tap on the photo in the day summary SHALL open it in the middle of the screen 
 
 #### Scenario: A day without a photo
 - **WHEN** `+ Photo` is tapped and a picture is chosen
-- **THEN** the sheet closes and the summary shows the photo
+- **THEN** the summary shows the photo
 
 ### Requirement: Settings gear on Today
 Under docs/design-spec.md §2, Today SHALL show a Settings gear in its header and SHALL open the Settings sheet from it. The Menu gear SHALL stay.
@@ -305,3 +305,38 @@ Under docs/design-spec.md §2, Today SHALL show a Settings gear in its header an
 #### Scenario: Open Settings from Today
 - **WHEN** the owner taps the Settings gear on Today
 - **THEN** the Settings sheet opens over Today
+
+### Requirement: Empty mood and energy ask to be chosen
+A mood or an energy that is not chosen for the shown day SHALL be a slot named `+ Mood` or `+ Energy`; a chosen value SHALL be text, with one chevron for both. A tap on either SHALL open the sheet of the day state. Source: `docs/design-spec.md` 3.4.
+
+#### Scenario: Nothing is chosen
+- **WHEN** the day summary of a day without a mood and an energy is opened
+- **THEN** it shows the slots `+ Mood` and `+ Energy` and no chevron
+
+#### Scenario: Only the mood is chosen
+- **GIVEN** a day without a mood and an energy
+- **WHEN** `Calm` is chosen in the sheet of the day state
+- **THEN** the summary shows `Calm` and the slot `+ Energy`
+
+#### Scenario: Both are chosen
+- **WHEN** the mood and the energy are chosen
+- **THEN** the summary shows both as text with one chevron and no slots
+
+### Requirement: The empty photo slot takes the photo in place
+A tap on `+ Photo` SHALL open the photo picker at once, without a sheet or another window of the application. The chosen photo SHALL appear in the slot, blurred until it is saved. Source: `docs/design-spec.md` 3.4.
+
+#### Scenario: Choosing a photo
+- **WHEN** `+ Photo` is tapped and a picture is chosen
+- **THEN** the picture stands in the slot, blurred, and becomes sharp when it is saved
+
+#### Scenario: The save fails
+- **GIVEN** a picture was chosen
+- **WHEN** it cannot be saved
+- **THEN** the slot is empty again and a message says so
+
+### Requirement: The state of the day is level with the photo
+The mood, or the first empty slot of the state, SHALL be level with the upper edge of the photo or its slot. Source: `docs/design-reference.md`, Today.
+
+#### Scenario: Nothing is chosen
+- **WHEN** the day summary of a day without a photo, a mood and an energy is opened
+- **THEN** the upper edges of `+ Photo` and `+ Mood` are at the same height
