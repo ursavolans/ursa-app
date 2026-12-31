@@ -57,7 +57,7 @@ export function ProjectList({
   onShowAll?: () => void;
   /** Hold a card of In progress to reorder; off on the sphere screen, the order is common to all projects */
   reorder?: boolean;
-  /** Goals of the year (#804), above everything; absent on the sphere screen */
+  /** Goals of the year (#816), under In focus; absent on the sphere screen */
   goals?: ReactNode;
 }) {
   const { save } = useRecords("projects");
@@ -167,7 +167,6 @@ export function ProjectList({
 
   return (
     <div ref={place} data-slot="projects-list">
-      {goals}
       {inFocus.length ? (
         <Section title="In focus" count={inFocus.length} slot="pfocus-sec">
           <div ref={galleryPlace} data-slot="pfocus" data-strip="">
@@ -175,6 +174,8 @@ export function ProjectList({
           </div>
         </Section>
       ) : null}
+
+      {goals}
 
       {ahead && rest.length ? (
         <Section title={`Planned for ${year}`} count={rest.length} slot="pactive-sec">

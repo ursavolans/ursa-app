@@ -135,6 +135,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 31 Dec | Celestial Atlas — “Да, убираем шум совсем, остальное как предлагаешь” (owner, translated: yes, we remove the noise completely, the rest as you propose). No grain anywhere in this theme; the Bear of the sign-in screen is flat brass; the Swift stands at 72 %; the glow of the `Now` star stays. See [Grain](#grain). |
 | 31 Dec | Frosted Light, panel of Today — “В тудей у шторки не такой край как в шторках других экранах. Надо сделать такую же” (owner, translated: on Today the edge of the panel is not like on the panels of other screens. Make it the same). Today takes the thin edge, the even top line and the shadow of Projects and Spheres. |
 | 31 Dec | Frosted Light, main buttons — “Давай е, что-то как0то стекло на стекле и лпастик на стекле утяжелают и удешевляют” (owner, translated: let's take E, glass on glass and plastic on glass somehow make it heavy and cheap; after seven variants on the running interface). A line of light along the edge and almost no fill replace the milky white. See [Materials](#materials). |
+| 31 Dec | Projects, both themes — goals must not harm how projects look. Of three variants (a row with a screen of its own, tabs, a gallery): “Let’s take the first variant, and show goals at random (those not reached yet)” (owner, translated). See [Screen of the goals](#screen-of-the-goals). The same day: “Let’s move the goals under the projects that are in focus”; a tab `Goals` in the bottom bar was considered and is not made for now (owner, translated). |
 | 31 Dec | Today, both themes — “сделай выход на большой календарь свайпом с экраном тудей” (owner, translated: make a way to the large calendar by a swipe from the Today screen), to the right. The calendar comes in from the left under the finger. See [Calendar](#calendar). |
 | 31 Dec | Day summary, both themes — “Let’s make the dashed slots” for the mood and the energy that are not chosen yet, after a mockup on the running interface, and “something light in the centre” instead of the bottom sheet that asks for a photo (owner, translated). See [Today](#today), Empty summary, and [Photo of the day](#photo-of-the-day). |
 
@@ -737,7 +738,7 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 
 All projects of a year: the ones in focus as large covers, the active ones as cards, the rest in three closed shelves. The theme mockups draw the header, the summary, the shelves and the rows; the gallery, the two columns and the card texts come from the layout. The application returns to them (owner, 24 Dec).
 
-**Structure, top to bottom:** title · years · panel: handle, `Goals`, `In focus`, `In progress`, `+ New project`, `Frozen`, `Completed`, `Archive` · bottom bar. When the panel is pulled down, the projects summary appears between the years and the panel.
+**Structure, top to bottom:** title · years · panel: handle, `In focus`, `Goals`, `In progress`, `+ New project`, `Frozen`, `Completed`, `Archive` · bottom bar. When the panel is pulled down, the projects summary appears between the years and the panel.
 
 **Header**
 
@@ -750,7 +751,7 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | Element | Geometry |
 | --- | --- |
 | Section heading | 11/16 w500 ls 1.6 caps, accent color at 92 %; the first at y 164. Count 12 at the right edge, caption color |
-| Goals (proposed) | the row of a future year (below) with a flag in the icon tile, a check for a reached goal; a long name wraps; the name of a goal with an outcome is in secondary text. `+ New goal` as `+ New project`. Empty: one line 14/20 in secondary text. The sections below keep their gaps |
+| Goals | one row 16 below the focus gallery, without focus projects in the place of the first heading; no rule: icon tile 40 × 40 with a flag 19 in the accent color, `Goals` as the name of a row, under it one line of text 12.5/17 with an ellipsis, `›` 18 in caption color at the right edge. The next heading follows with its usual gap (owner, 31 Dec) |
 | In focus | gallery at y 190; cards 328 × 174, gap 10, one card per swipe; the next one looks in from the right edge |
 | Cover of a focus card | 119 tall; body 55 (owner, 24 Dec) |
 | In progress | heading 16 below the gallery, cards 25 below the top of the heading; two columns, gap 10, card 170.5 × 160, cover 105 |
@@ -767,7 +768,8 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | Place | Text |
 | --- | --- |
 | Handle | `Projects summary`, open: `Back to projects` |
-| Headings | `Goals`, `In focus`, `In progress · 2026`, `Awaiting attention`, `Planned for 2027` |
+| Goals | names of the open goals: `Run ten kilometres · Sing in a choir`; `2 reached · 1 let go`; `What do you want from 2027?` |
+| Headings | `In focus`, `In progress · 2026`, `Awaiting attention`, `Planned for 2027` |
 | Shelves | `Frozen`, `Completed`, `Archive` |
 | Caption of a card | stages, then one signal: `2 of 4 · Due 31 Dec`, `1 of 3 · No next step`, `1 of 3 · Quiet 16 d`, `2 of 4 · 2 d ago`; `No stages yet`; a focus card without stages `Health · 4 active days`, counted over the last 7 days (owner, 24 Dec) |
 | Order of signals | deadline, no next step, quiet for more than 14 days, last activity; one only (owner, 24 Dec) |
@@ -844,6 +846,14 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | `Awaiting attention` | filters the list; a second tap or `Show all` removes the filter |
 
 **Motion.** The panel follows [Motion](#motion). Shelf arrow turns by 90° in 160 ms. The gauge does not animate on its own. With Reduce Motion the panel settles at once.
+
+#### Screen of the goals
+
+A secondary screen like Notes: round `Back`, title `Goals · 2027`, panel (owner, 31 Dec).
+
+**Structure, top to bottom:** `Open` with its count · open goals · `+ New goal` · `Closed` with its count · goals with an outcome. A part without goals is absent; without any goal the text `What do you want from 2027?` 14/20 in secondary text stands above `+ New goal`.
+
+Headings and rows are those of [Projects](#projects): the row of a future year with a flag in the icon tile, a check for a reached goal. A long name wraps; the name of a closed goal is in secondary text. `+ New goal` looks as `+ New project`.
 
 #### Goal sheet
 

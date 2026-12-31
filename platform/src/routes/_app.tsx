@@ -45,6 +45,7 @@ const PULL_VIEWS = new Set([
   "search",
   "habits",
   "habit",
+  "goals",
   "project",
   "sphere",
   "agents",
@@ -121,6 +122,7 @@ declare module "@tanstack/react-router" {
       | "habits"
       | "habit"
       | "projects"
+      | "goals"
       | "project"
       | "spheres"
       | "sphere"

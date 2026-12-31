@@ -241,6 +241,7 @@ export const copy = {
   },
   goals: {
     title: "Goals",
+    screen: (year: number) => `Goals · ${year}`,
     create: "+ New goal",
     name: "What do you want?",
     why: "Why",

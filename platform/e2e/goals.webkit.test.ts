@@ -1,4 +1,4 @@
-// #804: goals of a year on the Projects board. WebKit, iPhone 390×844. Fictitious goals.
+// #804, #816: goals of a year, their row on the Projects board and their own screen. WebKit, iPhone 390×844. Fictitious goals.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import type { Page } from "playwright";
 import postgres from "postgres";
@@ -46,6 +46,8 @@ const form = () => page.locator("[data-goal-form]");
 const closed = () => page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
 const row = (title: string) =>
   page.locator('[data-slot="goals"] [data-slot="prow"]').filter({ hasText: title });
+const boardRow = () => page.locator('[data-slot="goals-row"] a');
+const line = () => boardRow().locator('[data-slot="prow-sub"]');
 const saved = async (title: string) =>
   (await db`select * from ursa.goals where title = ${title} and deleted_at is null`)[0];
 
@@ -58,6 +60,13 @@ async function board(year: number) {
   await page.goto(E2E_URL + "/projects");
   await page.waitForLoadState("networkidle");
   if (year !== CY) await button(String(year)).tap();
+  await boardRow().waitFor();
+}
+/** The screen of the goals, the way it is opened by hand. */
+async function list(year: number) {
+  await board(year);
+  await boardRow().tap();
+  await page.getByRole("heading", { name: goals.screen(year) }).waitFor();
   await page.locator('[data-slot="goals"]').waitFor();
 }
 async function openGoal(title: string) {
@@ -74,7 +83,9 @@ async function newGoal(title: string) {
 
 test("a goal of the coming year is written down with its name and why", async () => {
   await board(CY + 1);
-  await page.getByText(goals.ask(CY + 1)).waitFor();
+  expect(await line().textContent()).toBe(goals.ask(CY + 1));
+  expect(await boardRow().evaluate((a) => getComputedStyle(a).textDecorationLine)).toBe("none");
+  await list(CY + 1);
   await newGoal(LAKE);
   await page.getByLabel(goals.why, { exact: true }).fill(WHY);
   await button(copy.common.save).tap();
@@ -96,7 +107,7 @@ test("→ Project fills in New project and links it, the goal stays", async () =
   // Nothing exists before Create
   expect((await db`select 1 from ursa.projects where title = ${LAKE}`).length).toBe(0);
   await button(goals.createProject).tap();
-  await page.waitForURL(/\/projects\/.+/);
+  await page.waitForURL(/\/projects\/(?!goals\/).+/);
   const [made] = await db`select id, year from ursa.projects where title = ${LAKE}`;
   expect(made?.year).toBe(CY + 1);
   await until(async () => (await saved(LAKE))?.project_ids?.[0] === made?.id);
@@ -108,7 +119,7 @@ test("→ Project fills in New project and links it, the goal stays", async () =
 });
 
 test("cancelling New project of one goal does not carry it into the next goal", async () => {
-  await board(CY + 1);
+  await list(CY + 1);
   await newGoal(CHOIR);
   await button(copy.common.save).tap();
   await closed();
@@ -151,7 +162,7 @@ test("Reached closes the goal, Undo opens it again", async () => {
 
 test("a goal of this year continues into the next and stays on both boards", async () => {
   await db`update ursa.goals set years = ${[CY]}, updated_at = now() where title = ${CHOIR}`;
-  await board(CY);
+  await list(CY);
   await openGoal(CHOIR);
   await button(goals.outcome).tap();
   await button(goals.continueInto(CY + 1)).tap();
@@ -160,7 +171,7 @@ test("a goal of this year continues into the next and stays on both boards", asy
   await until(async () =>
     ((await row(CHOIR).textContent()) ?? "").includes(goals.continued(CY + 1)),
   );
-  await button(String(CY + 1)).tap();
+  await list(CY + 1);
   await until(async () => ((await row(CHOIR).textContent()) ?? "").includes("1 project"));
 });
 
@@ -172,4 +183,67 @@ test("a deleted goal comes back with Undo, its project is not touched", async ()
   await button(goals.undo).tap();
   await until(async () => (await saved(CHOIR))?.project_ids?.[0] === "e2e-goal-project");
   expect(app.errors).toEqual([]);
+});
+
+test("many goals take one row of the board, and Back returns to the same year", async () => {
+  await db`delete from ursa.goals`;
+  await board(CY + 1);
+  const height = async () => (await boardRow().boundingBox())!.height;
+  const alone = await height();
+  const titles = Array.from({ length: 12 }, (_, i) => `Dummy goal number ${i + 1} of many`);
+  for (const [i, title] of titles.entries())
+    await db`insert into ursa.goals (id, title, years, "order")
+      values (${"e2e-goal-" + i}, ${title}, ${[CY + 1]}, ${i})`;
+  await db`insert into ursa.goals (id, title, years, status, closed_at)
+    values ('e2e-goal-reached', 'Dummy goal reached', ${[CY + 1]}, 'reached', now())`;
+
+  // Another order at every opening, always all the open ones and never a closed one
+  const lines = new Set<string>();
+  for (let i = 0; i < 4; i++) {
+    await board(CY + 1);
+    await until(async () => (await line().textContent()) !== goals.ask(CY + 1));
+    expect(await height()).toBe(alone);
+    const text = (await line().textContent())!;
+    expect(text.split(" · ").sort()).toEqual([...titles].sort());
+    lines.add(text);
+  }
+  expect(lines.size).toBeGreaterThan(1);
+
+  // The same while the screen stays open
+  const before = await line().textContent();
+  await button(String(CY)).tap();
+  await button(String(CY + 1)).tap();
+  expect(await line().textContent()).toBe(before);
+
+  await boardRow().tap();
+  await row(titles[0]!).waitFor();
+  expect(await page.locator('[data-slot="goals"] [data-slot="prow"]').count()).toBe(13);
+  await button(copy.common.back).tap();
+  await boardRow().waitFor();
+  expect(await button(String(CY + 1)).getAttribute("aria-pressed")).toBe("true");
+  expect(app.errors).toEqual([]);
+});
+
+test("a past year without goals has no row, a wrong year leads to Projects", async () => {
+  await page.goto(E2E_URL + "/projects/goals/soon");
+  await page.waitForURL(E2E_URL + "/projects");
+  await page.waitForLoadState("networkidle");
+  await boardRow().waitFor();
+  await button(String(CY - 1)).tap();
+  await boardRow().waitFor({ state: "detached" });
+});
+
+const FOCUS = "Dummy goal focus";
+const REST = "Dummy goal rest";
+test("the row stands between the projects in focus and the others", async () => {
+  await db`insert into ursa.projects (id, title, year, starred, "order") values
+    ('e2e-goal-focus', ${FOCUS}, ${CY}, true, 98),
+    ('e2e-goal-rest', ${REST}, ${CY}, false, 99)`;
+  await board(CY);
+  const top = async (text: string) =>
+    (await page.locator('[data-slot="pfocus-card"]').filter({ hasText: text }).boundingBox())!.y;
+  await page.getByText(REST).waitFor();
+  const own = (await boardRow().boundingBox())!.y;
+  expect(own).toBeGreaterThan(await top(FOCUS));
+  expect(own).toBeLessThan(await top(REST));
 });
