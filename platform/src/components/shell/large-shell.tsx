@@ -45,7 +45,7 @@ function LargeList() {
     const { inFocus, rest } = activeProjects(projects, currentYear());
     return [...inFocus, ...rest];
   }, [projects]);
-  const scroller = useListPlace(shown.map((p) => p.id).join());
+  const scroller = useListPlace(shown.map((p) => p.id).join(), projectId);
   // The list counts the tasks of today, also when Today itself has not been opened
   useAutoshift();
 
@@ -86,7 +86,7 @@ function LargeList() {
  * The open project stays in view, on a shelf in its middle. `data-more` stands on the list while its last
  * card is not whole in view: only then the edge dissolves.
  */
-function useListPlace(ids: string) {
+function useListPlace(ids: string, projectId: string | undefined) {
   const scroller = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
 
@@ -109,7 +109,8 @@ function useListPlace(ids: string) {
     });
     size.observe(list);
     return () => size.disconnect();
-  }, [pathname, ids]);
+    // The address changes before the open project does, so both are followed
+  }, [pathname, projectId, ids]);
 
   useLayoutEffect(() => {
     const list = scroller.current!;

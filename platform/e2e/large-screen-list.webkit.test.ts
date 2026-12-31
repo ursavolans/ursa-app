@@ -148,6 +148,30 @@ test("the open project comes into view, in landscape and on the shelf, and when 
   expect(Math.abs(at.x + at.width / 2 - 410)).toBeLessThan(2);
 }, 60_000);
 
+test("with motion a chosen card glides to its place and arrives there", async () => {
+  await app.page.emulateMedia({ reducedMotion: "no-preference" });
+  await open(`/projects/${id("a")}`, PORTRAIT);
+  const edge = () => card("Dummy choose").evaluate((el) => el.getBoundingClientRect().left);
+  const start = await edge();
+  await card("Dummy choose").tap({ position: { x: 20, y: 30 } });
+  await app.page.waitForURL(`${E2E_URL}/projects/${id("b")}`);
+  await app.page.waitForTimeout(1200);
+  expect(await edge()).toBeLessThan(start);
+  expect(Math.abs((await edge()) + 106 - 410)).toBeLessThan(2);
+
+  await open(`/projects/${id("a")}`, LANDSCAPE);
+  // The last card in view lies under the dissolving edge
+  const cut = await box("Dummy late");
+  await app.page.touchscreen.tap(cut.x + 40, cut.y + 8);
+  await app.page.waitForURL(`${E2E_URL}/projects/${id("d")}`);
+  await app.page.waitForTimeout(1200);
+  const shell = (await list().boundingBox())!;
+  const at = await box("Dummy late");
+  expect(at.y).toBeLessThan(cut.y);
+  expect(at.y + at.height + 47).toBeLessThanOrEqual(shell.y + shell.height);
+  await app.page.emulateMedia({ reducedMotion: "reduce" });
+}, 60_000);
+
 test("words stay readable over a white photo", async () => {
   await open(`/projects/${id("g")}`, LANDSCAPE);
   const at = await box("Dummy white photo");
