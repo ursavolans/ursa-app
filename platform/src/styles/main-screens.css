@@ -29,7 +29,6 @@ html:has([data-main]) {
   --grip-box: var(--today-grip);
   --main-panel: var(--today-panel);
   --main-panel-end: var(--today-panel-end);
-  --main-panel-sh: var(--today-panel-sh);
   --main-end: var(--list-end-today);
 }
 [data-main="projects"] {
@@ -43,7 +42,6 @@ html:has([data-main]) {
 :is([data-main="projects"], [data-main="spheres"]) {
   --main-panel: var(--lists-panel);
   --main-panel-end: var(--lists-panel-end);
-  --main-panel-sh: var(--lists-panel-sh);
   --main-end: var(--list-end);
 }
 [data-skin="atlas"] [data-main="today"] {
@@ -64,9 +62,7 @@ html:has([data-main]) {
   --main-grain: var(--quiet-grain, var(--grain));
   --main-blur: var(--lists-blur);
 }
-:root:not([data-skin="atlas"])
-  :is([data-main="projects"], [data-main="spheres"])
-  [data-slot="glass-edge"] {
+:root:not([data-skin="atlas"]) [data-main] [data-slot="glass-edge"] {
   opacity: var(--lists-edge-opacity);
 }
 /* Frosted Light: one fine grain over the whole of Today, above the text as well */
@@ -138,18 +134,11 @@ html:has([data-main]) {
   border-radius: var(--main-r) var(--main-r) 0 0;
   background: var(--main-grain), var(--main-panel);
   background-origin: border-box;
-  box-shadow: var(--main-panel-sh);
+  box-shadow: var(--lists-panel-sh);
   -webkit-backdrop-filter: var(--main-blur);
   backdrop-filter: var(--main-blur);
 }
-/* Pearl edge along the top arc of the glass of Today: it thins out in the corners, the sides of the
-   screen have no line. The lists have an even line on top (--lists-panel-sh) */
 [data-main] [data-slot="panel"]::before {
-  padding: var(--pearl-w) 0 0;
-  background: var(--pearl);
-}
-:is([data-main="projects"], [data-main="spheres"]) [data-slot="panel"]::before,
-[data-skin="atlas"] [data-main] [data-slot="panel"]::before {
   display: none;
 }
 /* Frosted Light: sheen of the window on the glass of Today.
@@ -180,7 +169,7 @@ html:has([data-main]) {
   margin: 0;
 }
 /* Glass of Today in Frosted Light, from back to front: the blurred lake, the far and the near stems,
-   the body of the glass, the nearest stem; then sheen, text and pearl edge. The stems stand still while
+   the body of the glass, the nearest stem; then sheen and text. The stems stand still while
    the panel moves (components/shell/sky-life.tsx): they stick to the screen. Clipped, not hidden: a box
    with hidden overflow would be what they stick to */
 [data-slot="panel-glass"] {
@@ -197,7 +186,18 @@ html:has([data-main]) {
 [data-main="today"] [data-slot="panel-glass"] {
   inset: 0 0 calc(-1 * var(--below));
 }
+/* Today paints its fill above the panel, so the inset bevel belongs on that fill. */
+@media not all and (prefers-reduced-transparency: reduce) {
+  :root:not([data-skin="atlas"]) [data-main="today"] [data-slot="panel"] {
+    box-shadow: var(--lists-shadow);
+  }
+}
+[data-slot="glass-body"] {
+  border-radius: inherit;
+}
 [data-slot="glass-body"]::before {
+  border-radius: inherit;
+  box-shadow: var(--lists-bevel);
   content: "";
   position: absolute;
   inset: 0 0 var(--below);
