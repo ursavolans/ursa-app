@@ -11,6 +11,7 @@ import { FromInbox, InboxSheet } from "~/components/today/inbox-sheet";
 import type { TaskSheetTarget } from "~/components/today/task-sheet";
 import { type DayRowActions, TodayGroups } from "~/components/today/today-groups";
 import { TodayTimeline } from "~/components/today/today-timeline";
+import { EdgeGuard, useHasBack } from "~/components/shell/edge-guard";
 import { Pulldown } from "~/components/shell/pulldown";
 import { DueSubscriptions } from "~/components/subscriptions/due-subscriptions";
 import { SubscriptionSheet } from "~/components/subscriptions/subscription-sheet";
@@ -47,7 +48,7 @@ import { type BoardHabit, type BoardTask, habitRecord } from "~/lib/today-board"
 
 // Today: header, day strip (P5.3), groupings & drag (P5.6), task sheet (P5.5),
 // inbox & autoshift (P5.7), habits (P5.12),
-// month calendar (#110), day summary behind the panel (components/shell/pulldown.tsx): the header
+// month calendar (#110) by a tap on the date or a swipe (#817), day summary behind the panel (components/shell/pulldown.tsx): the header
 // stays in place, the list scrolls inside the panel.
 export const Route = createFileRoute("/_app/")({
   staticData: { view: "today" },
@@ -100,6 +101,7 @@ function Today() {
   const activeFilter = effectiveDayFilter(filter, mode);
   const calendar = useCalendarSlide();
   const large = useLargeScreen();
+  const hasBack = useHasBack();
   const now = today();
   const board = useTodayBoard(selected);
   const actions = useTodayActions(selected);
@@ -181,11 +183,13 @@ function Today() {
           fixed sky layers to the section and make them jump (#555) */}
       <SkyArt screen="today" front={front} />
       <section
+        ref={calendar.todayRef}
         aria-label="Today"
         data-slot="today-screen"
         data-main="today"
         data-cal={calendar.phase === "closed" ? undefined : calendar.phase}
-        inert={calendar.phase !== "closed"}
+        // Under a swipe it can still be caught
+        inert={calendar.phase !== "closed" && calendar.phase !== "pull"}
       >
         <Pulldown
           screen="today"
@@ -286,6 +290,8 @@ function Today() {
             </ListGate>
           </div>
         </Pulldown>
+        {/* The swipe to the calendar also begins at the edge, where iOS would go back to another section */}
+        {hasBack && !large ? <EdgeGuard side="left" /> : null}
         <SettingsSheet open={settingsOpen} onOpenChange={setSettingsOpen} />
         <InboxSheet open={inboxOpen} onOpenChange={setInboxOpen} onOpenTask={openInboxEdit} />
         <TaskSheet target={sheet} onOpenChange={(o) => !o && setSheet(null)} onTop={inboxOpen} />
