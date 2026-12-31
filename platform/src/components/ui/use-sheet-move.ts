@@ -5,7 +5,6 @@
 // otherwise.
 import { type RefCallback, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
-  FLICK,
   type Finger,
   type Glide,
   SLOP,
@@ -15,12 +14,8 @@ import {
   reach,
   soften,
   speedPast,
+  turnsOver,
 } from "~/lib/glide";
-
-// Pulled down by more than this, in px, the sheet closes; a flick closes it from a shorter way (#534).
-// It is the way of the finger: a sheet caught while it comes in does not close by itself
-const CLOSE_AT = 110;
-const FLICK_MIN = 40;
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -227,8 +222,8 @@ function usePull(
       y0 = from = null;
       if (!taken || !m) return;
       const speed = finger.at(e.timeStamp);
-      const leaves = speed > FLICK ? pulled > FLICK_MIN : speed > -FLICK && pulled > CLOSE_AT;
-      if (!leaves) return m.come(speedPast(speed, m.place(), 0, Infinity));
+      // By the way of the finger: a sheet caught while it comes in does not close by itself
+      if (!turnsOver(pulled, speed)) return m.come(speedPast(speed, m.place(), 0, Infinity));
       now.current.onClose(speed);
       // The caller may keep the sheet open
       requestAnimationFrame(() => {
