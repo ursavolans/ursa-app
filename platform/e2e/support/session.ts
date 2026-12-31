@@ -141,6 +141,43 @@ export async function openSettings(page: Page): Promise<void> {
   }
 }
 
+/**
+ * Runs an action that saves one record and waits until the server has answered. A page load right
+ * after the action would otherwise read the record before it is saved, or cut the write off (#815);
+ * `networkidle` does not help: it was already reached when the page loaded. `text` is a part of the
+ * request, such as the id of the record.
+ */
+export async function saved(
+  page: Page,
+  text: string,
+  action: () => Promise<unknown>,
+): Promise<void> {
+  const [response] = await Promise.all([
+    page.waitForResponse(
+      (r) =>
+        r.request().method() === "POST" &&
+        r.url().includes("/_serverFn/") &&
+        (r.request().postData() ?? "").includes(text),
+    ),
+    action(),
+  ]);
+  if (!response.ok()) throw new Error(`The write was refused: ${response.status()}`);
+}
+
+/**
+ * Waits until React has taken over the element of a server-rendered page. Sending a form earlier
+ * aborts the loading of the screen's module, and the router answers that with a reload, which can
+ * cancel the form (#815).
+ */
+export async function hydrated(inner: Locator): Promise<void> {
+  await inner.waitFor();
+  const page = inner.page();
+  await page.waitForFunction(
+    (el) => Object.keys(el!).some((key) => key.startsWith("__reactProps$")),
+    await inner.elementHandle(),
+  );
+}
+
 /** A sheet slides in for 0.32 s; taps and measurements wait until it stands in its place (#281). */
 export async function sheetSettled(inner: Locator): Promise<void> {
   await inner.evaluate((el) =>

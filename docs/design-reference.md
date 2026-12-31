@@ -134,6 +134,8 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 30 Dec | Task sheet, both themes — “Note теряется в этом дизайне… Вариант 1” (owner, translated: Note gets lost in this design… Variant 1). The task note sits in a compact recessed field with a leading note icon, growing from one line, with text in primary ink. See [Task sheet](#task-sheet). |
 | 31 Dec | Celestial Atlas — “Да, убираем шум совсем, остальное как предлагаешь” (owner, translated: yes, we remove the noise completely, the rest as you propose). No grain anywhere in this theme; the Bear of the sign-in screen is flat brass; the Swift stands at 72 %; the glow of the `Now` star stays. See [Grain](#grain). |
 | 31 Dec | Frosted Light, panel of Today — “В тудей у шторки не такой край как в шторках других экранах. Надо сделать такую же” (owner, translated: on Today the edge of the panel is not like on the panels of other screens. Make it the same). Today takes the thin edge, the even top line and the shadow of Projects and Spheres. |
+| 31 Dec | Frosted Light, main buttons — “Давай е, что-то как0то стекло на стекле и лпастик на стекле утяжелают и удешевляют” (owner, translated: let's take E, glass on glass and plastic on glass somehow make it heavy and cheap; after seven variants on the running interface). A line of light along the edge and almost no fill replace the milky white. See [Materials](#materials). |
+| 31 Dec | Today, both themes — “сделай выход на большой календарь свайпом с экраном тудей” (owner, translated: make a way to the large calendar by a swipe from the Today screen), to the right. The calendar comes in from the left under the finger. See [Calendar](#calendar). |
 
 ## How to read the tables
 
@@ -204,6 +206,7 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 | Bottom sheet past its place | under the finger it goes on ever harder, never further than 8 px. It moves as it is and is never stretched: it goes on below the edge of the screen |
 | Bottom sheet under the finger | follows exactly down; can be caught while it comes in; closes when pulled down more than 110 px |
 | Flick of a sheet | faster than 0.35 px/ms over the last 77 ms; it decides by its direction. A finger that stood longer before it was lifted makes no flick |
+| Swipe between Today and the calendar | both screens follow the finger exactly, side by side, and can be caught on the way; the way, the flick and the spring are those of a sheet, without passing the goal (proposed) |
 | Backdrop of a sheet | as light as the sheet is far from its place, also under the finger |
 | Handle caption | crossfades while the panel moves. Old text leaves / new one arrives, in % of the travel: Today A 36–56 / 44–64, Today F 48–60 / 56–68, both with a 2 px shift; Projects and Spheres 0–48 / 32–80, 4 px |
 | Summary content | already stands behind the closed panel, fully opaque; opening the panel reveals it (owner, 30 Dec) |
@@ -238,8 +241,8 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 | Personal feeling | `#ffd4ab` | `#e8c68d` |
 | Active tab | `#f4f9ff` with a cool glow | `#e8c68d`, no glow |
 | Bottom bar | `#2d4567` | `#0c1725` |
-| "+" fill, icon | the same lit glass on every tab (owner, 26 Dec): `rgba(255,252,246,.98)` at the light, `rgba(226,240,252,.90)` at 52 %, `rgba(190,214,238,.88)` at the edge; icon `#223854` | flat matte warm brass `#e8c68d` on every tab; icon `#111e2f` (owner, 30 Dec) |
-| Primary button | milky white to `rgba(224,240,252,.88)`, text `#223854` | flat warm brass `#e8c68d`, text `#111e2f` (owner, 30 Dec) |
+| "+" fill, icon | as the primary button, on every tab (owner, 31 Dec); icon `#ffffff` | flat matte warm brass `#e8c68d` on every tab; icon `#111e2f` (owner, 30 Dec) |
+| Primary button | almost no fill, `rgba(214,234,252,.07)`, text `#ffffff`; the edge is a line of light, see [Materials](#materials) (owner, 31 Dec) | flat warm brass `#e8c68d`, text `#111e2f` (owner, 30 Dec) |
 | Card on the panel | `rgba(238,248,255,.11)`, light line on top | flat matte `#18293d`, frame `rgba(218,229,240,.10)`, top highlight `rgba(248,240,226,.05)` (owner, 30 Dec) |
 | Dark card: tiles and cards on the sky, cards with small text on the light part of the panel (owner, 24 Dec) | haze `rgba(244,251,255,.16)` from the side of the source, `rgba(232,246,255,.05)` at 60 %, over `rgba(46,68,98,.72)`; light line on top. Tiles of [Menu](#menu) are clear glass | as the card on the panel; tiles of [Menu](#menu) carry fine grain over `rgba(24,41,61,.94)` to `rgba(20,35,53,.96)` |
 | Button of a dangerous action (owner, 24 Dec) | text `#ffd0ab`, fill 12 % and frame 34 % of it | text `#e69b7a`, fill 10 % and frame 30 % of it |
@@ -265,7 +268,7 @@ Every screen of Frosted Light has one source. Its place is one number on a scale
 | Today, project screen, other secondary screens | the window, high on the right | .68 | 80.6 % |
 | Projects, Spheres, Menu, sign-in | the low sun of their horizon | .05 | 52 % |
 
-Calculated from the place `a`: x of the light 50 % + 45 % × a; highlight on a "+" and a primary button 50 % + 26.5 % × a, at y 20 %; haze runs from the source, 180° + 66° × a; shadows fall aside by 14 px × a at full strength. Offsets below are written for .68; on the screens with a low sun they are close to 0. Celestial Atlas has no window light: its relief is lit from straight above, and a slow light runs over the foil ([Motion](#motion)).
+Calculated from the place `a`: x of the light 50 % + 45 % × a; haze runs from the source, 180° + 66° × a; shadows fall aside by 14 px × a at full strength. Offsets below are written for .68; on the screens with a low sun they are close to 0. Celestial Atlas has no window light: its relief is lit from straight above, and a slow light runs over the foil ([Motion](#motion)).
 
 | Part of the light | Today | Project screen and other secondary screens |
 | --- | --- | --- |
@@ -354,8 +357,8 @@ Fills are in [Colors](#colors). A top line is the first 1 px of the part itself,
 | --- | --- | --- |
 | Handle of the panel | `rgba(205,228,248,.44)`, `rgba(248,253,255,.96)` in the middle | matte neutral slate `rgba(182,196,210,.44)`, no shadow (owner, 30 Dec) |
 | Spark on the panel edge | 1 px, 44 % of the width, `rgba(235,248,255,.65)` in the middle; runs to the right while the panel is pulled | same, `#fff0c778` |
-| "+" | shadows `−1.9 2 4 rgba(12,24,46,.34)` and `−8.1 8 13.8 rgba(8,18,36,.48)`, rim 1.4 px lit from the source | flat matte warm brass `#e8c68d`, shadow `0 2 10 rgba(3,9,18,.36)`, no inner ring (owner, 30 Dec) |
-| Primary button | `−1.7 2 4 rgba(12,24,46,.32)` and `−6.2 7 13.8 rgba(8,18,36,.40)`, top line white; brightest at x 68 %, y 20 % | flat matte warm brass `#e8c68d`, shadow `0 2 10 rgba(3,9,18,.32)`, no border (owner, 30 Dec) |
+| "+" | as the primary button, without a shadow | flat matte warm brass `#e8c68d`, shadow `0 2 10 rgba(3,9,18,.36)`, no inner ring (owner, 30 Dec) |
+| Primary button | line of light 1.5 px `rgba(236,247,255,.88)` along the whole edge, inner glow `0 0 12 rgba(190,224,252,.34)`, outer glow `0 0 14 rgba(176,220,252,.26)`; no shadow and no highlight (owner, 31 Dec) | flat matte warm brass `#e8c68d`, shadow `0 2 10 rgba(3,9,18,.32)`, no border (owner, 30 Dec) |
 | Secondary button | top line `rgba(246,252,255,.18)` | flat ink fill `#18293d` with quiet frame `rgba(218,229,240,.14)` (owner, 30 Dec) |
 | Card | top line `rgba(246,252,255,.26)`, Projects .28 | flat matte `#18293d`, quiet frame `rgba(218,229,240,.10)`, subtle top highlight `inset 0 1 0 rgba(248,240,226,.05)` (owner, 30 Dec) |
 | Field | top line `rgba(246,252,255,.16)` | recessed `#0d1927`, quiet frame `rgba(218,229,240,.14)`, no inset shadow (owner, 30 Dec) |
@@ -373,7 +376,7 @@ Fills are in [Colors](#colors). A top line is the first 1 px of the part itself,
 | Active tab | glow 12 px `rgba(176,220,252,.55)` | 2 px flat warm brass bar `#e8c68d` (r 2), no shadow and no text glow (owner, 30 Dec) |
 | Text over the picture | Today header `0 2 10 rgba(20,36,60,.36)`, the years of Projects also `0 1 3 rgba(20,36,60,.50)` (owner, 26 Dec), list `0 1 4 rgba(18,34,56,.34)`; titles of Projects and Spheres `0 2 12 rgba(24,40,66,.26)` | titles of Projects and Spheres `0 1 8 rgba(8,18,34,.45)` |
 
-**Reduce Transparency:** light, Cloud Shadow, blur, sheen, pearl edge and bent edge go; the tiles of Menu are plain dark cards; the Frosted panel is solid `#385174`, cards on Projects `#425e84`, "+" `#eaf4fc`. Opaque Celestial Atlas keeps its normal surfaces (owner, 30 Dec). **Reduce Motion:** light, glass and grain stay, Cloud Shadow stops.
+**Reduce Transparency:** light, Cloud Shadow, blur, sheen, pearl edge and bent edge go; the tiles of Menu are plain dark cards; the Frosted panel is solid `#385174`, cards on Projects `#425e84`, "+" `#385174`. Opaque Celestial Atlas keeps its normal surfaces (owner, 30 Dec). **Reduce Motion:** light, glass and grain stay, Cloud Shadow stops.
 
 Instruments of the summaries are described with their screens: bar of light and dial on [Today](#today), halo and sextant on [Projects](#projects), [Compact Stars](#compact-stars) on [Spheres](#spheres).
 
@@ -695,7 +698,7 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 | Action | Result |
 | --- | --- |
 | Handle: pull or tap | the summary opens and closes |
-| Date | the month [calendar](#calendar) |
+| Date, a swipe to the right | the month [calendar](#calendar) |
 | `From Inbox ›` | the [Inbox](#inbox) sheet |
 | Day of the strip | that day; a swipe moves by a whole week |
 | Photo or `+ Photo` | the [photo of the day](#photo-of-the-day) in the middle of the screen, or the sheet that asks for one |
@@ -1694,7 +1697,7 @@ Opened by a tap on the title of a task anywhere, by `Edit` in Inbox, and by `+ A
 | `Save` | primary button | primary button |
 | `Start`, `Stop`, two time fields | secondary button, field | same |
 | Running time | `#9ceee2` | `#e8c68d` |
-| Chosen day of the calendar | milky white as a primary button, number `#223854` w600 | `#e8c68d`, number `#101d2e` w600 |
+| Chosen day of the calendar | fill and line of light of a primary button without the glow, number `#ffffff` w600 | `#e8c68d`, number `#101d2e` w600 |
 | Rules between groups | fade at both ends | full width |
 
 **Motion**
@@ -1867,7 +1870,7 @@ On phones up to 345 px wide the texts of 14 are 12.
 | Photo in the preview | the [photo of the day](#photo-of-the-day) in the middle of the screen |
 | `+ Photo` | the sheet [Photo of the day](#photo-of-the-day) for that day |
 | `Today` | selects today and scrolls to it; the calendar stays open |
-| `Close` | closes, the day does not change |
+| `Close`, a swipe to the left | closes, the day does not change; the swipe is (proposed) |
 
 - Opens with the month of the selected day at the top.
 - Opens in the view used last, in `Month` after a reload (proposed).
@@ -1891,7 +1894,7 @@ On phones up to 345 px wide the texts of 14 are 12.
 
 **Look** (owner, 24 Dec). The background and the panel are those of secondary screens in [Materials](#materials): F sky with the window light and mist glass, A night paper without engraving. `Today` is in the accent color, `Close` and the initials in secondary text. The months fade at the edges of the panel: 14 at the top, 18 at the bottom.
 
-**Motion.** Today moves to the right and the calendar comes in from the left, 320 ms, `cubic-bezier(.22, 1, .36, 1)`; closing runs back (owner, 24 Dec). A pressed day shrinks to .95 in 140 ms, the photo of the preview to .96. With Reduce Motion the screens change at once.
+**Motion.** Today moves to the right and the calendar comes in from the left, 320 ms, `cubic-bezier(.22, 1, .36, 1)`; closing runs back (owner, 24 Dec). Under a swipe both screens follow the finger, see [Motion](#motion). A pressed day shrinks to .95 in 140 ms, the photo of the preview to .96. With Reduce Motion the screens change at once.
 
 **Phones.** Text and the preview keep their size, the cards stay square: 40 at 320, 46 at 360, 52 at 402. On a screen too short for the whole month the calendar opens lower, with the week of the day in view.
 

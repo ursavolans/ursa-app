@@ -1,4 +1,5 @@
-// The one movement of the sheets and of the menu of a sphere (#723). A spring that starts with the speed of
+// The one movement of the sheets, of the menu of a sphere (#723) and of the swipe to the calendar (#817).
+// A spring that starts with the speed of
 // the finger: it stands still at its goal after a tap and passes it by a hair after a throw; what counts as
 // a flick, and how an end of the way gives.
 // Pure functions in px and ms; components/ui/use-sheet-move.ts moves things by them. Numbers:
@@ -10,6 +11,15 @@ export const clamp = (n: number, min = 0, max = 1) => Math.max(min, Math.min(max
 export const SLOP = 6;
 /** From this speed, in px/ms, the finger throws: the direction decides and not the place */
 export const FLICK = 0.35;
+
+/** From a longer way than this, in px, a thing goes to its other place; a flick needs less (#534) */
+const TURN_AT = 110;
+const FLICK_MIN = 40;
+
+/** Let go here, the thing goes to its other place. Way of the finger and its speed, both positive toward
+ *  that place. */
+export const turnsOver = (way: number, speed: number) =>
+  speed > FLICK ? way > FLICK_MIN : speed > -FLICK && way > TURN_AT;
 
 /** How fast the spring answers, in ms: after a tap or a slow pull any way looks finished after about
  *  320 ms. After a throw it answers the slower the longer the way is for its speed: a spring that is too

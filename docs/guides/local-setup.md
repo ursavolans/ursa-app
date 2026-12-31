@@ -33,7 +33,7 @@ bun run dev
 - After sign-in, the Today screen opens with the fictitious seed data from `db:seed` (spheres, projects, tasks, habits, and notes). A session lasts a year; signing out goes through `POST /logout`.
 - Unit tests: `bun run test`.
 - Full local check (`lint`, `format --check`, `typecheck`, `check:specs`, unit tests): `bun run check`.
-- End-to-end and screen tests: `bun run test:e2e`. There is no need to run `bun run dev` separately: the command creates a test database `ursa_e2e` (the working database is untouched), fills it with fictitious data, starts the application on port 3100 and checks it in WebKit at phone width (390 px). The Menu glass test also checks the rendered blur in Chromium. Install both before the first run with `bunx playwright install webkit chromium-headless-shell`.
+- End-to-end and screen tests: `bun run test:e2e`. There is no need to run `bun run dev` separately: the command creates a test database `ursa_e2e` (the working database is untouched), fills it with fictitious data, starts the application on port 3100 and checks it in WebKit at phone width (390 px). The Menu glass test also checks the rendered blur in Chromium. Every test file starts from the same seed data. To run only some files, add parts of their names: `bun run test:e2e timer task-sheet`. Install both before the first run with `bunx playwright install webkit chromium-headless-shell`.
 - To check an application that is already running: `E2E_URL=http://127.0.0.1:3000 bun run test:e2e` (the password comes from `.env`).
 
 ## Opening it on a phone
