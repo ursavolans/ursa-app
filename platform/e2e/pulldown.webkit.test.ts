@@ -40,6 +40,16 @@ async function openScreen(name: (typeof SCREENS)[number]) {
     return out;
   });
   await waitPanel(page, false);
+  // On a slow machine the entrance outlasts the samples: the last one is taken when the panel is settled
+  const track = page.locator("[data-main] [data-slot='pull-track'][data-ready]");
+  await track.waitFor();
+  samples.push(
+    await track.evaluate((el) => ({
+      scrollTop: el.scrollTop,
+      span: parseFloat(getComputedStyle(el).getPropertyValue("--span")) || 0,
+      max: el.scrollHeight - el.clientHeight,
+    })),
+  );
   return samples;
 }
 

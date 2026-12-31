@@ -270,6 +270,23 @@ test("the edge of the glass bends the lake and shines at the source of light of 
     }
     expect(at).toBeGreaterThan(from);
     expect(at).toBeLessThan(to);
+    const edge = await page.locator('[data-slot="glass-edge"]').evaluate((el) => {
+      const canvas = el as HTMLCanvasElement;
+      const scale = canvas.height / canvas.clientHeight;
+      const alpha = (depth: number) =>
+        canvas.getContext("2d")!.getImageData(canvas.width / 2, depth * scale, 1, 1).data[3];
+      const panel = canvas.closest('[data-slot="panel"]')!;
+      return {
+        opacity: getComputedStyle(canvas).opacity,
+        ring: getComputedStyle(panel, "::before").display,
+        inside: alpha(5),
+        outside: alpha(6),
+      };
+    });
+    expect(edge.opacity).toBe("0.6");
+    expect(edge.ring).toBe("none");
+    expect(edge.inside).toBeGreaterThan(0);
+    expect(edge.outside).toBe(0);
   }
 });
 

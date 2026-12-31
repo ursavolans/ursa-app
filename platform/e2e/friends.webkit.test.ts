@@ -191,7 +191,10 @@ test("owner creates invite; friend joins with email code into isolated space, re
   await friendSettings.getByRole("button", { name: copy.settings.signOut, exact: true }).tap();
   await friendPage.waitForURL(E2E_URL + "/login");
 
-  await friendPage.getByRole("link", { name: copy.login.emailSwitch, exact: true }).tap();
+  // A tap on a page that is still loading may be answered with a reload instead of the link (#815)
+  const emailSwitch = friendPage.getByRole("link", { name: copy.login.emailSwitch, exact: true });
+  await hydrated(emailSwitch);
+  await emailSwitch.tap();
   await friendStep(copy.login.emailLabel, FRIEND_EMAIL, copy.login.sendCode, codeStep);
 
   const loginCode = latestCodeFor(FRIEND_EMAIL);

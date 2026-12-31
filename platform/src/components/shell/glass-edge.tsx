@@ -1,5 +1,5 @@
 // Thickness of the glass on Today, Projects and Spheres (#701, Frosted Light): along its top edge the panel
-// bends the lake behind it. The still picture of the lake is read once, small and soft; the strip is
+// bends the lake behind it. The still picture of the lake is read once, at screen resolution; the strip is
 // drawn when the panel appears, changes its size or moves, and costs nothing while it stands still.
 // The maths is in lib/glass-edge.ts, the place in styles/main-screens.css.
 import { useEffect, useRef } from "react";
@@ -10,8 +10,8 @@ const MAX_DPR = 2;
 
 const px = (value: string) => parseFloat(value) || 0;
 
-/** The lake as it lies on the screen, one point for `soft` px */
-async function readLake(soft: number): Promise<Lake | null> {
+/** The lake as it lies on the screen, one point per CSS pixel */
+async function readLake(): Promise<Lake | null> {
   const el = document.querySelector<HTMLElement>('[data-slot="landscape"]');
   const style = el && getComputedStyle(el);
   const src = style?.backgroundImage.match(/url\("?(.*?)"?\)/)?.[1];
@@ -20,8 +20,8 @@ async function readLake(soft: number): Promise<Lake | null> {
   picture.src = src;
   await picture.decode();
   const canvas = document.createElement("canvas");
-  const w = (canvas.width = Math.ceil(el.offsetWidth / soft) + 1);
-  const h = (canvas.height = Math.ceil(el.offsetHeight / soft) + 1);
+  const w = (canvas.width = Math.ceil(el.offsetWidth) + 1);
+  const h = (canvas.height = Math.ceil(el.offsetHeight) + 1);
   const c = canvas.getContext("2d", { willReadFrequently: true });
   if (!c) return null;
   c.imageSmoothingQuality = "high";
@@ -32,7 +32,7 @@ async function readLake(soft: number): Promise<Lake | null> {
     x: style.backgroundPositionX,
     y: style.backgroundPositionY,
   });
-  c.drawImage(picture, lake.x / soft, lake.y / soft, lake.w / soft, lake.h / soft);
+  c.drawImage(picture, lake.x, lake.y, lake.w, lake.h);
   // Sample the same fixed reflection that lies behind the list. Only resize
   // rebuilds the composite; a drag merely changes the lookup coordinates.
   const reflection = el.querySelector<HTMLElement>('[data-slot="lake-reflection"]');
@@ -45,19 +45,17 @@ async function readLake(soft: number): Promise<Lake | null> {
       try {
         await mirror.decode();
         c.globalAlpha = Number(material.opacity);
-        const wide = el.offsetWidth / soft;
-        c.drawImage(mirror, 0, reflection.offsetTop / soft, wide, reflection.offsetHeight / soft);
+        const wide = el.offsetWidth;
+        c.drawImage(mirror, 0, reflection.offsetTop, wide, reflection.offsetHeight);
       } catch {
         // If only the reflection fails, the lake still supplies the rim.
       }
     }
   }
-  return { data: c.getImageData(0, 0, w, h).data, w, h, size: soft };
+  return { data: c.getImageData(0, 0, w, h).data, w, h };
 }
 
-/** Today samples a softer lake than the thin edges of Projects and Spheres. */
-export function GlassEdge({ today = false }: { today?: boolean }) {
-  const soft = today ? 14 : 1;
+export function GlassEdge() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -88,13 +86,12 @@ export function GlassEdge({ today = false }: { today?: boolean }) {
         radius,
         Math.min(MAX_DPR, devicePixelRatio),
         sun,
-        today ? "today" : "list",
       );
       el.width = map.w;
       el.height = map.h;
       image = c.createImageData(map.w, map.h);
       // The picture may fail to load: the glass stays without its bent edge
-      const next = await readLake(soft).catch(() => null);
+      const next = await readLake().catch(() => null);
       if (current !== generation) return;
       lake = next;
       draw();
@@ -109,6 +106,6 @@ export function GlassEdge({ today = false }: { today?: boolean }) {
       size.disconnect();
       move.disconnect();
     };
-  }, [soft, today]);
+  }, []);
   return <canvas ref={ref} data-slot="glass-edge" />;
 }
