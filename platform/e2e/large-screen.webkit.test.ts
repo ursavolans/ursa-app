@@ -66,12 +66,17 @@ async function open(path: string, size: { width: number; height: number }) {
   await page.waitForLoadState("networkidle");
 }
 
-test("a phone has no list, no water and does not load them", async () => {
+test("a phone has no list, no water and no page of a project, and does not load them", async () => {
   await open("/", DEFAULT_VIEWPORT);
   expect(await list().count()).toBe(0);
   expect(await water().count()).toBe(0);
   expect(await page.locator('[data-slot="summary-grip"]').count()).toBe(1);
-  expect(asked.filter((url) => url.includes("large-shell"))).toEqual([]);
+  await page.getByRole("link", { name: copy.nav.projects }).tap();
+  await page.locator("[data-project-card]").first().tap();
+  await page.waitForURL(/\/projects\/.+/);
+  await page.getByRole("button", { name: copy.projects.tabs.history }).waitFor();
+  await page.waitForLoadState("networkidle");
+  expect(asked.filter((url) => /large-shell|project-page/.test(url))).toEqual([]);
 });
 
 test("landscape and portrait: the four parts stand on the same place on every route", async () => {

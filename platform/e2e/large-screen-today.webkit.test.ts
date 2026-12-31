@@ -173,3 +173,23 @@ test("Habits stand in two columns; the other modes show the list of the phone", 
   await loc('[data-slot="day-cols"]').waitFor();
   expect(app.errors).toEqual([]);
 }, 60_000);
+
+test("the name of a running timer leads to its task from another tab", async () => {
+  await open({ width: 1133, height: 660 });
+  await row("noon").locator('[data-slot="row-timer"]').tap();
+  const pill = loc('[data-slot="timer-pill"]');
+  await pill.waitFor();
+  await tab(filters.notes).tap();
+  await row("noon").waitFor({ state: "detached" });
+  await pill.getByRole("button", { name: copy.timer.showOnToday(name("noon")) }).tap();
+  await row("noon").waitFor();
+  expect(await tab(filters.all).getAttribute("aria-pressed")).toBe("true");
+  await app.page.waitForTimeout(500);
+  const at = (await row("noon").boundingBox())!;
+  const surface = await box('[data-slot="panel"]');
+  expect(at.y).toBeGreaterThanOrEqual(surface.y);
+  expect(at.y + at.height).toBeLessThanOrEqual((await pill.boundingBox())!.y);
+  // Under 5 seconds nothing is recorded
+  await pill.getByRole("button", { name: copy.timer.stopAndSave }).tap();
+  await pill.waitFor({ state: "detached" });
+}, 60_000);

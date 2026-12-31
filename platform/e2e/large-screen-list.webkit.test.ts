@@ -122,7 +122,7 @@ test("the open project comes into view, in landscape and on the shelf, and when 
   const shell = (await list().boundingBox())!;
   const before = await todayBox();
   // Opened from Projects, not from the list
-  await app.page.locator(`[data-slot="pfocus-card"][data-id="${id("h")}"]`).tap();
+  await app.page.locator(`[data-slot="pov"][data-id="${id("h")}"]`).tap();
   await app.page.waitForURL(`${E2E_URL}/projects/${id("h")}`);
   await settled();
   expect(await card(LAST).getAttribute("aria-current")).toBe("page");

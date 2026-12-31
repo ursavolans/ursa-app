@@ -145,6 +145,13 @@ test("Goals, the summary, a year ahead and a new project work as on the phone", 
   await open();
   await tapHandle(app.page, copy.projects.showSummary);
   await waitPanel(app.page, true);
+  // The filter of the summary: the projects without a next step
+  await loc('[data-slot="pd-row"][data-k="awaiting"]').tap();
+  await loc('[data-slot="pnotice"]').waitFor({ state: "attached" });
+  expect(await loc(`[data-slot="prow"][data-id="${P}-first"]`).count()).toBe(1);
+  expect(await loc(`[data-slot="prow"][data-id="${P}-focus"]`).count()).toBe(0);
+  await loc('[data-slot="pd-row"][data-k="awaiting"]').tap();
+  await loc('[data-slot="pnotice"]').waitFor({ state: "detached" });
   await tapHandle(app.page, copy.projects.hideSummary);
   await waitPanel(app.page, false);
   expect(await loc('[data-slot="goals-row"]').count()).toBe(1);

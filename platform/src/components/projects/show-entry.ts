@@ -14,6 +14,8 @@ export function showEntry(scroller: HTMLElement, entry: HTMLElement, ms: number)
   const box = entry.getBoundingClientRect();
   const free = (scroller.clientHeight - box.height) / 2;
   scroller.scrollTop += box.top - scroller.getBoundingClientRect().top - Math.max(ABOVE, free);
-  if (!calm())
-    entry.animate([{ backgroundColor: "var(--ls-lit)" }, { backgroundColor: "transparent" }], ms);
+  if (calm()) return;
+  const borderRadius = "var(--r-xs)";
+  const light = (backgroundColor: string) => ({ backgroundColor, borderRadius });
+  entry.animate([light("var(--ls-lit)"), light("transparent")], ms);
 }

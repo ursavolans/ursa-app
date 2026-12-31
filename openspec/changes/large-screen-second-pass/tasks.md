@@ -4,7 +4,7 @@ Every group ends with its tests, its documents and a look by the owner. Fixtures
 
 ## 1. Decisions
 
-- [ ] 1.1 The owner decides the values marked `(proposed)` in `docs/design-reference.md`, Large screens; verify that no `(proposed)` that affects the group being built is left
+- [x] 1.1 The owner decides the questions of the mockup (1 January 2027) and asks for the whole pass without a stop between the groups; the details still marked `(proposed)` in `docs/design-reference.md`, Large screens, are listed in the pull request for the owner
 
 ## 2. List and shelf
 
@@ -42,9 +42,9 @@ Every group ends with its tests, its documents and a look by the owner. Fixtures
 
 ## 7. Acceptance
 
-- [ ] 7.1 Parity checklist of `AGENTS.md`, Visual acceptance, against the mockup and the reference: layers, touch areas, motion; deliver it in the pull request
-- [ ] 7.2 Full frames, enlarged crops and mid-motion frames in Chromium and WebKit, Reduce Motion, Reduce Transparency, long names and an empty account; deliver them in the pull request, not in git
-- [ ] 7.3 The phone equals `main` pixel by pixel at 390 px in both themes on Today, Projects, a project and Spheres, and does not download the new parts; verify by comparison and in `e2e/large-screen.webkit.test.ts`
-- [ ] 7.4 Update `docs/design-system.md` (files) and the code map of `AGENTS.md`; verify with `bun run check` and `bun run test:e2e`
+- [x] 7.1 Parity checklist of `AGENTS.md`, Visual acceptance, against the mockup and the reference: layers, touch areas, motion; deliver it in the pull request
+- [x] 7.2 Full frames, enlarged crops and mid-motion frames in Chromium and WebKit, Reduce Motion, Reduce Transparency, long names and an empty account; deliver them in the pull request, not in git
+- [x] 7.3 The phone equals `main` pixel by pixel at 390 px in both themes on Today, Projects, a project and Spheres, and does not download the new parts; verify by comparison and in `e2e/large-screen.webkit.test.ts`
+- [x] 7.4 Update `docs/design-system.md` (files) and the code map of `AGENTS.md`; verify with `bun run check` and `bun run test:e2e`
 
 Acceptance on an iPad follows the release; its result goes to #844.

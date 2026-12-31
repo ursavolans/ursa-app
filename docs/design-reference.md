@@ -580,9 +580,9 @@ One page without tabs (owner, 31 Dec): the left column is the work and its histo
 | Row | 48 tall: icon 32, name, context in one line with an ellipsis, seven dots of the shown week, `···` 44 × 44. The rule of the phone between rows |
 | Dots | 7, 14 apart. An active day has the color of the sphere with its glow, a past day without activity a quiet fill, a coming day a dashed outline |
 | `+ New sphere` | 44 tall under the last row |
-| `Light & balance` | the right column: label 11/16 caps in the middle, [Compact Stars](#compact-stars) under it, 26 from the top of the surface (proposed: centred in the height of the surface that is in view) |
+| `Light & balance` | the right column: label 11/16 caps in the middle, 26 from the top of the surface, under it [Compact Stars](#compact-stars) in the middle of the height of the list, or of the surface when the list is longer (proposed) |
 
-- There is no handle and no button that closes the summary (owner, 31 Dec). A choice of a star, its details and the period work as in [Compact Stars](#compact-stars).
+- There is no handle and no button that closes the summary (owner, 31 Dec); the button that returns from a chosen star to all of them is shown only while a star is chosen (proposed). A choice of a star, its details and the period work as in [Compact Stars](#compact-stars).
 - **`Month`:** the dots and their initials are absent, because a month does not fit seven of them (owner, 1 Jan 2027).
 - Eight spheres and `+ New sphere` fit a landscape iPad without scrolling. In a low window the list scrolls and `Light & balance` stays in place.
 
