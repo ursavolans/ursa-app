@@ -24,10 +24,10 @@ Every group ends with its tests, its documents and a look by the owner. Fixtures
 
 ## 4. Today
 
-- [ ] 4.1 Finished tasks of a day with their time in `lib/today-board.ts`; verify in `lib/today-board.test.ts`, including a past day
-- [ ] 4.2 `All` with tasks beside habits and notes, `Tasks` over the full width, the name of the part beside its tasks, the card of the current part; verify in a new `e2e/large-screen-today.webkit.test.ts`
-- [ ] 4.3 The line of finished tasks, returning a task, a past day; verify in `e2e/large-screen-today.webkit.test.ts`
-- [ ] 4.4 `Habits`, `Notes` and the other four modes, moving a task between the parts, a tap on the name of a running timer; verify in `e2e/large-screen-today.webkit.test.ts`
+- [x] 4.1 Finished tasks of a day with their time in `lib/today-board.ts`; verify in `lib/today-board.test.ts`, including a past day
+- [x] 4.2 `All` with tasks beside habits and notes, `Tasks` over the full width, the name of the part beside its tasks, the card of the current part; verify in a new `e2e/large-screen-today.webkit.test.ts`
+- [x] 4.3 The line of finished tasks, returning a task, a past day; verify in `e2e/large-screen-today.webkit.test.ts`
+- [x] 4.4 `Habits`, `Notes` and the other four modes, moving a task between the parts, a tap on the name of a running timer; verify in `e2e/large-screen-today.webkit.test.ts`
 
 ## 5. Projects
 

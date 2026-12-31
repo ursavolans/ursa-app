@@ -3,12 +3,14 @@
 import { type ReactNode, useRef } from "react";
 import { Icon } from "~/components/icons/icon";
 import { useLargeScreen } from "~/components/shell/use-large-screen";
+import { DoneFold } from "~/components/today/done-fold";
 import { HabitDayRow } from "~/components/today/habit-day-row";
 import { TaskRow } from "~/components/today/task-row";
 import { useMinute } from "~/components/today/use-minute";
 import { useTaskDrag, type TaskDropResult } from "~/components/today/use-task-drag";
 import { type Day, today } from "~/lib/dates";
 import { type DayFilter, emptyDayText } from "~/lib/day-filter";
+import { fmtMin } from "~/lib/format";
 import type { GroupMode } from "~/lib/group-mode";
 import type { HabitMarkRecord } from "~/lib/habits";
 import { currentPart } from "~/lib/large-screen";
@@ -21,6 +23,7 @@ import {
   cardDone,
   isBoardHabit,
   itemNowOn,
+  openAndFinished,
   prepareGroups,
   rowCaption,
   tasksForDay,
@@ -41,6 +44,7 @@ export function TodayGroups({
   mode,
   menu,
   filter = "all",
+  fold = false,
   tasks,
   habits,
   habitMarks,
@@ -57,6 +61,8 @@ export function TodayGroups({
   /** The menu of groupings, at the right edge of the first heading */
   menu: ReactNode;
   filter?: DayFilter;
+  /** Finished tasks stand in one line under the parts of the day, on a large screen (#844) */
+  fold?: boolean;
   tasks: BoardTask[];
   habits: BoardHabit[];
   habitMarks: ReadonlyMap<string, HabitMarkRecord>;
@@ -68,15 +74,18 @@ export function TodayGroups({
   onDrop: (result: TaskDropResult) => void;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
-  useTaskDrag({ boxRef, enabled: dragEnabled, onDrop });
+  const large = useLargeScreen();
+  useTaskDrag({ boxRef, enabled: dragEnabled, sideways: large && mode === "now", onDrop });
 
   // On a large screen the current part of the day is marked (docs/design-spec.md, 2.4)
-  const marksPart = useLargeScreen() && mode === "parts";
+  const marksPart = large && mode === "parts";
   const now = useMinute(marksPart && day === today());
   const partNow = marksPart ? currentPart(day, now) : null;
 
+  const planned = tasksForDay(tasks, projects, day);
+  const { open, finished, minutes } = openAndFinished(planned, minutesByTask);
   const items: BoardItem[] = [
-    ...(filter === "habits" ? [] : tasksForDay(tasks, projects, day)),
+    ...(filter === "habits" ? [] : fold ? open : planned),
     ...(filter === "tasks" ? [] : habits),
   ];
 
@@ -137,35 +146,88 @@ export function TodayGroups({
   const first = groups.find((g) => g.items.length || g.key === "now");
 
   return (
-    <div ref={boxRef} data-slot="parts" data-mode={mode}>
-      {items.length ? (
-        groups.map((g) => (
-          <section
-            key={g.key}
-            data-slot="part"
-            data-g={g.key}
-            data-empty={g.items.length ? undefined : ""}
-            data-inner-scroll={g.key === "now" ? "" : undefined}
-            aria-current={g.key === partNow ? "time" : undefined}
-            aria-label={g.title}
-          >
-            <div data-slot="part-head">
-              <h2 data-slot="part-name">
-                {g.dot ? <i style={{ background: g.dot }} aria-hidden="true" /> : null}
-                {g.title}
-              </h2>
-              {g === first ? menu : null}
-            </div>
-            {g.items.map(row)}
-            {g.key === "now" && !g.items.length ? (
-              <p data-slot="now-hint">Drag here from Later</p>
-            ) : null}
-          </section>
-        ))
-      ) : (
-        <EmptyDay day={day} filter={filter} menu={menu} />
-      )}
-    </div>
+    <>
+      <div
+        ref={boxRef}
+        data-slot="parts"
+        data-mode={mode}
+        data-filter={filter}
+        data-fold={fold ? "" : undefined}
+      >
+        {items.length ? (
+          groups.map((g) => (
+            <section
+              key={g.key}
+              data-slot="part"
+              data-g={g.key}
+              data-empty={g.items.length ? undefined : ""}
+              data-inner-scroll={g.key === "now" ? "" : undefined}
+              aria-current={g.key === partNow ? "time" : undefined}
+              aria-label={g.title}
+            >
+              <div data-slot="part-head">
+                <h2 data-slot="part-name">
+                  {g.dot ? <i style={{ background: g.dot }} aria-hidden="true" /> : null}
+                  {g.title}
+                </h2>
+                {g === first ? menu : null}
+              </div>
+              {g.items.map(row)}
+              {g.key === "now" && !g.items.length ? (
+                <p data-slot="now-hint">Drag here from Later</p>
+              ) : null}
+            </section>
+          ))
+        ) : fold && finished.length ? (
+          // Everything is done: the line below says so
+          menu
+        ) : (
+          <EmptyDay day={day} filter={filter} menu={menu} />
+        )}
+      </div>
+      {fold && finished.length ? (
+        <DoneFold
+          key={day}
+          count={finished.length}
+          time={minutes ? fmtMin(minutes) : undefined}
+          startOpen={day < today()}
+        >
+          {finished.map(row)}
+        </DoneFold>
+      ) : null}
+    </>
+  );
+}
+
+/** Habits of a day beside its tasks, on a large screen: one list in the order of the day (#844). */
+export function DayHabits({
+  day,
+  habits,
+  habitMarks,
+  ...on
+}: Pick<DayRowActions, "onOpenHabit" | "onHabitTap" | "onHabitStep" | "onHabitMark"> & {
+  day: Day;
+  habits: BoardHabit[];
+  habitMarks: ReadonlyMap<string, HabitMarkRecord>;
+}) {
+  if (!habits.length) return null;
+  const rows = prepareGroups("parts", habits, day, [], new Map()).flatMap((g) => g.items);
+  return (
+    <section data-slot="day-habits" aria-label="Habits">
+      <h2 data-slot="part-name">Habits</h2>
+      {rows.filter(isBoardHabit).map((habit) => (
+        <HabitDayRow
+          key={habit.id}
+          habit={habit}
+          day={day}
+          marks={habitMarks}
+          onOpen={() => on.onOpenHabit(habit)}
+          onTap={() => on.onHabitTap(habit)}
+          onStep={(delta) => on.onHabitStep(habit, delta)}
+          onOpenMark={() => on.onHabitMark(habit)}
+        />
+      ))}
+    </section>
   );
 }
 

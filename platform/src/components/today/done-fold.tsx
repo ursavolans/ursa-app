@@ -1,14 +1,17 @@
 // Finished tasks in one line of a large screen, "✓ 3 done": it opens in place, and a finished task is
 // returned by its check (docs/design-spec.md, 2.4). Look: styles/large-screen.css.
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Icon } from "~/components/icons/icon";
 
 export function DoneFold({
-  text,
+  count,
+  time,
   startOpen = false,
   children,
 }: {
-  /** "3 done", with their time when it is known */
-  text: string;
+  count: number;
+  /** What they took, "1h 5m" */
+  time?: string;
   startOpen?: boolean;
   children: ReactNode;
 }) {
@@ -43,7 +46,9 @@ export function DoneFold({
           setOpen(!open);
         }}
       >
-        ✓ {text}
+        <span>✓ {count} done</span>
+        {time ? <small>{time}</small> : null}
+        <Icon name="chevronDown" size={12} stroke={1.6} />
       </button>
       {open ? (
         <div ref={rows} data-slot="done-rows" data-list="">

@@ -1,0 +1,175 @@
+// Today on a large screen (#844): tasks beside habits and day notes, the line of finished tasks, a past
+// day, the tabs and the modes, moving a task, with real touches. Own fictitious tasks.
+import { afterAll, beforeAll, expect, test } from "bun:test";
+import postgres from "postgres";
+import { addDays, today } from "~/lib/dates";
+import { copy } from "./support/copy";
+import { type AppSession, E2E_URL, openApp, setMode } from "./support/session";
+
+const STAMP = Date.now().toString(36);
+const T = `e2e-day-${STAMP}`;
+const YESTERDAY = addDays(today(), -1);
+const { filters, groupModes } = copy.today;
+const label = copy.largeScreen;
+const name = (key: string) => `Dummy ${key} ${STAMP}`;
+const TASKS = [
+  ["one", "morning", "open", today()],
+  ["two", "morning", "open", today()],
+  ["noon", "day", "open", today()],
+  ["late", "evening", "done", today()],
+  ["past", "day", "done", YESTERDAY],
+] as const;
+
+let app: AppSession;
+const db = postgres(process.env.DATABASE_URL ?? "", { max: 1, onnotice: () => {} });
+
+const loc = (selector: string) => app.page.locator(selector);
+const row = (key: string) =>
+  loc('[data-slot="twrap"]:not([data-habit])').filter({ hasText: name(key) });
+const part = (key: string) => loc(`[data-slot="part"][data-g="${key}"]`);
+const fold = () => loc('[data-slot="done-fold"]');
+const tab = (title: string) =>
+  app.page
+    .getByRole("group", { name: copy.today.tabsLabel })
+    .getByRole("button", { name: title, exact: true });
+const box = async (selector: string) => (await loc(selector).first().boundingBox())!;
+const partIn = async (key: string) =>
+  (await db`select day_part, now_day::text as now from ursa.tasks where id = ${`${T}-${key}`}`)[0]!;
+
+async function open(size = { width: 1180, height: 820 }) {
+  await app.page.setViewportSize(size);
+  await app.page.goto(E2E_URL);
+  await app.page.waitForLoadState("networkidle");
+  await loc('[data-slot="day-cols"]').waitFor();
+}
+/** Holds a row and carries it to a point with the mouse */
+async function carry(key: string, x: number, y: number) {
+  const from = (await row(key).boundingBox())!;
+  const x0 = from.x + 120;
+  const y0 = from.y + from.height / 2;
+  await app.page.mouse.move(x0, y0);
+  await app.page.mouse.down();
+  await loc('[data-slot="twrap"].is-drag').waitFor();
+  for (let i = 1; i <= 10; i++) {
+    await app.page.mouse.move(x0 + ((x - x0) * i) / 10, y0 + ((y - y0) * i) / 10);
+    await app.page.waitForTimeout(30);
+  }
+  await app.page.mouse.up();
+  await loc('[data-slot="twrap"].is-drag').waitFor({ state: "detached" });
+}
+
+beforeAll(async () => {
+  for (const [i, [key, dayPart, status, date]] of TASKS.entries())
+    await db`insert into ursa.tasks (id, title, date, first_planned_date, day_part, status, done_at, "order")
+      values (${`${T}-${key}`}, ${name(key)}, ${date}, ${date}, ${dayPart}, ${status},
+        ${status === "done" ? new Date() : null}, ${i - 50})`;
+  await db`insert into ursa.time_entries (task_id, day, minutes) values (${`${T}-late`}, ${today()}, 65)`;
+  app = await openApp({ hasTouch: true, waitForSelector: '[data-slot="parts"]' });
+  await setMode(app.page, groupModes.parts);
+}, 60_000);
+
+afterAll(async () => {
+  await app?.close();
+  await db`delete from ursa.time_entries where task_id like ${`${T}%`}`;
+  await db`delete from ursa.tasks where id like ${`${T}%`}`;
+  await db.end();
+});
+
+test("All: tasks beside habits and notes; Tasks: the same rows over the full width", async () => {
+  await open();
+  const work = await box('[data-slot="day-cols"] > :first-child');
+  const side = await box('[data-slot="day-cols"] > :last-child');
+  expect(Math.round(side.x - work.x - work.width)).toBe(24);
+  expect(work.width / side.width).toBeCloseTo(1.5, 1);
+  expect((await box('[data-slot="day-habits"]')).x).toBe(side.x);
+  const notes = await box('[data-slot="daylogs"]');
+  expect(notes.x).toBe(side.x);
+  expect(await part("morning").locator("[data-habit]").count()).toBe(0);
+  // The name of a part stands beside its first task, level with its title
+  const title = (await row("one").locator('[data-slot="tt"]').boundingBox())!;
+  const head = (await part("morning").locator('[data-slot="part-name"]').boundingBox())!;
+  expect(head.x + head.width).toBeLessThanOrEqual(title.x);
+  expect(Math.abs(head.y + head.height / 2 - title.y - title.height / 2)).toBeLessThanOrEqual(4);
+
+  await tab(filters.tasks).tap();
+  await loc('[data-slot="day-habits"]').waitFor({ state: "detached" });
+  expect((await box('[data-slot="day-cols"] > :first-child')).width).toBeCloseTo(
+    side.x + side.width - work.x,
+    0,
+  );
+  expect(await loc('[data-slot="daylogs"]').count()).toBe(0);
+  await tab(filters.all).tap();
+}, 60_000);
+
+test("a finished task joins one line with its time and is returned from there", async () => {
+  await open();
+  const line = fold().locator("> button");
+  const count = async () => Number(/\d+/.exec((await line.innerText())!)![0]);
+  const before = await count();
+  expect(await row("late").count()).toBe(0);
+  expect(await line.locator("small").innerText()).toMatch(/h/);
+  await row("one").locator('[data-slot="ring"]').tap();
+  await line.getByText(label.done(before + 1), { exact: true }).waitFor();
+  expect(await row("one").count()).toBe(0);
+  await line.tap();
+  await app.page.waitForTimeout(600);
+  const surface = await box('[data-slot="panel-scroll"]');
+  const last = (await fold().locator('[data-slot="twrap"]').last().boundingBox())!;
+  expect(last.y + last.height).toBeLessThanOrEqual(surface.y + surface.height);
+  await row("one").locator('[data-slot="ring"]').tap();
+  await part("morning").getByText(name("one"), { exact: true }).waitFor();
+  expect(await count()).toBe(before);
+  await app.page.waitForLoadState("networkidle");
+}, 60_000);
+
+test("the line of a past day is open from the start", async () => {
+  await open();
+  expect(await fold().locator("> button").getAttribute("aria-expanded")).toBe("false");
+  const strip = loc(`[data-slot="days"] [data-d="${YESTERDAY}"]`);
+  await strip.scrollIntoViewIfNeeded();
+  await strip.tap();
+  await row("past").waitFor();
+  expect(await fold().locator("> button").getAttribute("aria-expanded")).toBe("true");
+}, 60_000);
+
+test("a task is carried to another part of the day, and from Later to Now beside it", async () => {
+  await open();
+  const evening = await box('[data-slot="part"][data-g="evening"]');
+  await carry("noon", evening.x + 200, evening.y + evening.height - 12);
+  await part("evening").getByText(name("noon"), { exact: true }).waitFor();
+  await app.page.waitForLoadState("networkidle");
+  expect((await partIn("noon")).day_part).toBe("evening");
+
+  await setMode(app.page, groupModes.now);
+  const now = await box('[data-slot="part"][data-g="now"]');
+  const later = await box('[data-slot="part"][data-g="later"]');
+  expect(Math.abs(now.y - later.y)).toBeLessThanOrEqual(1);
+  expect(later.x).toBeGreaterThan(now.x + now.width);
+  await carry("two", now.x + now.width / 2, now.y + now.height / 2);
+  await part("now").getByText(name("two"), { exact: true }).waitFor();
+  await app.page.waitForLoadState("networkidle");
+  expect((await partIn("two")).now).toBe(today());
+}, 60_000);
+
+test("Habits stand in two columns; the other modes show the list of the phone", async () => {
+  await app.page.setViewportSize({ width: 1180, height: 820 });
+  await setMode(app.page, groupModes.parts);
+  await tab(filters.habits).tap();
+  await loc('[data-slot="habits-end"]').waitFor();
+  const parts = loc('[data-slot="part"]:not([data-empty])');
+  const [first, second] = [
+    (await parts.nth(0).boundingBox())!,
+    (await parts.nth(1).boundingBox())!,
+  ];
+  expect(Math.abs(first.y - second.y)).toBeLessThanOrEqual(1);
+  expect(second.x).toBeGreaterThan(first.x + first.width);
+  await tab(filters.all).tap();
+  for (const mode of [groupModes.projects, groupModes.spheres, groupModes.timeline]) {
+    await setMode(app.page, mode);
+    expect(await loc('[data-slot="day-cols"]').count()).toBe(0);
+    expect(await fold().count()).toBe(0);
+  }
+  await setMode(app.page, groupModes.parts);
+  await loc('[data-slot="day-cols"]').waitFor();
+  expect(app.errors).toEqual([]);
+}, 60_000);

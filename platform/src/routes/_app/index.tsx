@@ -12,7 +12,7 @@ import type { HabitSheetTarget } from "~/components/today/habit-sheet";
 import { HabitsEnd } from "~/components/today/habits-end";
 import { FromInbox, InboxSheet } from "~/components/today/inbox-sheet";
 import type { TaskSheetTarget } from "~/components/today/task-sheet";
-import { type DayRowActions, TodayGroups } from "~/components/today/today-groups";
+import { DayHabits, type DayRowActions, TodayGroups } from "~/components/today/today-groups";
 import { TodayTimeline } from "~/components/today/today-timeline";
 import { EdgeGuard, useHasBack } from "~/components/shell/edge-guard";
 import { Pulldown } from "~/components/shell/pulldown";
@@ -183,6 +183,39 @@ function Today() {
   };
   const menu = <GroupMenu value={mode} onChange={setMode} />;
   const openNote = (id: string) => setNoteSheet({ mode: "edit", id });
+  // On a large screen the tasks of the parts of the day stand beside the habits and the notes (#844)
+  const beside = large && mode === "parts" && (filter === "all" || filter === "tasks");
+  const groups = (
+    <TodayGroups
+      day={selected}
+      mode={mode}
+      menu={menu}
+      filter={beside ? "tasks" : filter}
+      fold={beside}
+      tasks={board.tasks}
+      habits={board.habits}
+      habitMarks={board.habitMarksById}
+      projects={board.projects}
+      spheres={board.spheres}
+      minutesByTask={board.minutesByTask}
+      dragEnabled={actions.cloud.ok}
+      onNow={actions.setNow}
+      onDrop={onDrop}
+      {...rows}
+    />
+  );
+  const due =
+    filter === "all" ? (
+      <DueSubscriptions day={selected} currentDay={now} onOpen={setSubSheetId} />
+    ) : null;
+  const fromInbox = <FromInbox onOpen={() => setInboxOpen(true)} />;
+  const notes = (
+    <DayLogs
+      day={selected}
+      onOpen={openNote}
+      onNew={() => setNoteSheet({ mode: "new", day: selected })}
+    />
+  );
 
   return (
     <>
@@ -255,42 +288,40 @@ function Today() {
                   onOpenNote={openNote}
                   {...rows}
                 />
+              ) : beside ? (
+                <>
+                  {due}
+                  <div data-slot="day-cols" data-filter={filter}>
+                    <div>
+                      {groups}
+                      {fromInbox}
+                    </div>
+                    {filter === "all" ? (
+                      <div>
+                        <DayHabits
+                          day={selected}
+                          habits={board.habits}
+                          habitMarks={board.habitMarksById}
+                          {...rows}
+                        />
+                        {notes}
+                      </div>
+                    ) : null}
+                  </div>
+                </>
               ) : filter === "notes" ? null : (
                 <>
-                  {filter === "all" ? (
-                    <DueSubscriptions day={selected} currentDay={now} onOpen={setSubSheetId} />
-                  ) : null}
-                  <TodayGroups
-                    day={selected}
-                    mode={mode}
-                    menu={menu}
-                    filter={filter}
-                    tasks={board.tasks}
-                    habits={board.habits}
-                    habitMarks={board.habitMarksById}
-                    projects={board.projects}
-                    spheres={board.spheres}
-                    minutesByTask={board.minutesByTask}
-                    dragEnabled={actions.cloud.ok}
-                    onNow={actions.setNow}
-                    onDrop={onDrop}
-                    {...rows}
-                  />
+                  {due}
+                  {groups}
                 </>
               )}
               {ready && filter === "habits" ? (
                 <HabitsEnd onNew={() => setHabitSheet({ mode: "new", day: now })} />
               ) : null}
-              {ready && (filter === "all" || filter === "tasks") ? (
-                <FromInbox onOpen={() => setInboxOpen(true)} />
-              ) : null}
-              {ready && mode !== "timeline" && (filter === "all" || filter === "notes") ? (
-                <DayLogs
-                  day={selected}
-                  onOpen={openNote}
-                  onNew={() => setNoteSheet({ mode: "new", day: selected })}
-                />
-              ) : null}
+              {ready && !beside && (filter === "all" || filter === "tasks") ? fromInbox : null}
+              {ready && !beside && mode !== "timeline" && (filter === "all" || filter === "notes")
+                ? notes
+                : null}
             </ListGate>
           </div>
         </Pulldown>

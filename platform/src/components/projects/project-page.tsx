@@ -129,7 +129,7 @@ export function ProjectPage(props: ProjectPageProps) {
               {(all ? open : open.slice(0, limit)).map(row)}
             </div>
           ) : null}
-          {done.length ? <DoneFold text={`${done.length} done`}>{done.map(row)}</DoneFold> : null}
+          {done.length ? <DoneFold count={done.length}>{done.map(row)}</DoneFold> : null}
 
           <Line title="History" slot="pj-history">
             <button type="button" onClick={history.onNew}>

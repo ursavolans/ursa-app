@@ -288,6 +288,95 @@
       gap: var(--sp-10);
     }
 
+    /* ── Today: tasks beside habits and day notes. One row of a task in "All" and in "Tasks" ── */
+    [data-slot="day-cols"] {
+      display: grid;
+      align-items: start;
+      gap: var(--sp-9);
+    }
+    [data-slot="day-cols"][data-filter="all"] {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+    [data-slot="day-cols"] > * {
+      min-width: 0;
+    }
+    /* The name of a part stands beside its tasks, level with the title of the first one */
+    [data-slot="parts"][data-fold] > [data-slot="part"] {
+      padding: var(--sp-3) var(--sp-4);
+      border-radius: var(--ls-part-r);
+    }
+    [data-slot="parts"][data-fold] > [data-slot="part"]:not([data-empty]),
+    [data-slot="parts"][data-fold][data-dragging] > [data-slot="part"] {
+      display: grid;
+      grid-template-columns: var(--ls-part-name-w) minmax(0, 1fr);
+    }
+    [data-slot="parts"][data-fold] > [data-slot="part"]:not([data-empty]) ~ [data-slot="part"] {
+      margin-top: var(--ls-part-gap);
+    }
+    [data-slot="parts"][data-fold] [data-slot="part-head"] {
+      grid-row: 1 / span 40;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0;
+      align-items: flex-start;
+      padding-top: var(--ls-part-name-y);
+    }
+    /* A task without a caption has its title in the middle of the row */
+    [data-slot="parts"][data-fold]
+      [data-slot="part-head"]:has(+ [data-slot="twrap"]:not(:has([data-slot="meta"]))) {
+      padding-top: var(--ls-part-name-mid);
+    }
+    [data-slot="parts"][data-fold] [data-slot="part-name"] {
+      margin: 0;
+    }
+    [data-slot="parts"][data-fold] [data-slot="twrap"] {
+      grid-column: 2;
+      min-width: 0;
+    }
+    [data-slot="parts"][data-fold] > [data-slot="part"][aria-current="time"] {
+      background: var(--ls-part-now);
+      box-shadow: inset 0 1px 0 var(--ls-part-now-light);
+    }
+    [data-slot="day-habits"] > [data-slot="part-name"] {
+      margin-bottom: var(--sp-2);
+    }
+    [data-slot="day-cols"] [data-slot="done-fold"] {
+      margin-top: var(--sp-4);
+      padding: 0 var(--sp-4);
+    }
+    [data-slot="day-cols"] [data-slot="done-fold"] > button {
+      min-height: var(--ls-done-h);
+    }
+    [data-slot="day-cols"] [data-slot="done-rows"] {
+      margin-left: var(--ls-part-name-w);
+    }
+    [data-slot="day-cols"] [data-slot="from-inbox"] {
+      margin-top: 0;
+      padding: 0 var(--sp-4);
+    }
+
+    /* Habits alone: the parts of the day in two columns */
+    [data-slot="parts"][data-mode="parts"][data-filter="habits"]:not(:has([data-slot="day-empty"])),
+    [data-slot="parts"][data-mode="now"]:not(:has([data-slot="day-empty"])) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: var(--part-gap) var(--sp-10);
+    }
+    [data-slot="parts"]:is([data-mode="now"], [data-filter="habits"][data-mode="parts"])
+      > [data-slot="part"][data-slot] {
+      margin-top: 0;
+    }
+    /* Now beside Later: both go with the surface, without a scroll of their own */
+    [data-slot="parts"][data-mode="now"] > [data-slot="part"][data-g="now"] {
+      max-height: none;
+      margin-inline: 0;
+      overflow: visible;
+    }
+    [data-slot="parts"][data-mode="now"] > [data-slot="part"][data-g="later"] {
+      padding-top: var(--sp-6);
+    }
+
     /* ── Today: soft mark of the current part of the day ── */
     [data-slot="part"][aria-current="time"] [data-slot="part-name"] {
       opacity: 1;
@@ -520,9 +609,32 @@
 
     /* ── Finished tasks in one line ── */
     [data-slot="done-fold"] > button {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-6);
+      width: 100%;
       min-height: var(--btn-l);
       font-size: var(--fs-body);
+      text-align: left;
       color: var(--ink2);
+    }
+    [data-slot="done-fold"] > button > span {
+      flex: 1;
+    }
+    [data-slot="done-fold"] > button > small {
+      font-size: var(--fs-ui);
+    }
+    [data-slot="done-fold"] > button > svg {
+      margin-right: var(--sp-2);
+      transition: transform 0.18s;
+    }
+    [data-slot="done-fold"] > button[aria-expanded="true"] > svg {
+      transform: rotate(180deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-slot="done-fold"] > button > svg {
+        transition: none;
+      }
     }
 
     /* A long menu scrolls inside the window */

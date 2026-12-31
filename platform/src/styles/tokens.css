@@ -2729,6 +2729,15 @@
     );
     /* Page of a habit: circles of the month */
     --ls-hp-day: 34px;
+    /* Today: the name of a part beside its tasks, the card of the current part */
+    --ls-part-r: 16px;
+    --ls-part-gap: 12px;
+    --ls-part-name-w: 104px;
+    --ls-part-name-y: 13px;
+    --ls-part-name-mid: 21px;
+    --ls-part-now: rgba(201, 230, 255, 0.09);
+    --ls-part-now-light: rgba(239, 250, 255, 0.15);
+    --ls-done-h: 48px;
     /* Page of a project: the work beside what the project is for (433 and 289 of 750 at 1180) */
     --ls-pj-cols: minmax(0, 3fr) minmax(0, 2fr);
     --ls-pj-gap: 28px;
@@ -2785,6 +2794,12 @@
   :root:not([data-skin="atlas"]):has(:is([data-main], [data-sec-page])) {
     --dock-h: 54px;
     --dock-btn: 37px;
+  }
+}
+
+@media (min-width: 744px) and (min-height: 960px) and (orientation: portrait) {
+  :root:not([data-skin="atlas"]) {
+    --ls-part-gap: 24px;
   }
 }
 
