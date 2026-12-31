@@ -158,6 +158,10 @@ Ursa exposes a single owner-only OAuth-protected MCP endpoint at `https://<your-
 | `mark_habit` | read and write | Mark a habit for a day |
 | `archive_task` | read and write | Soft-delete (archive) a task |
 | `restore_task` | read and write | Restore an archived task |
+| `add_shopping_items` | read and write | Add up to 100 items to the end of `Buy now`, each with an optional section, link and note; all or none |
+| `add_wishlist_items` | read and write | Add up to 100 things to `Wishlist`, each with an optional category, link and note; all or none |
+| `add_subscription` | read and write | Add a subscription; price, currency, cycle and next renewal are required, so that an agent does not guess them |
+| `add_idea` | read and write | Add one idea to the Idea catcher under today |
 
 ### 6.3 Configuration and security notes
 
@@ -165,7 +169,7 @@ Ursa exposes a single owner-only OAuth-protected MCP endpoint at `https://<your-
 - **OAuth stack:** Better Auth (`mcp()`, `cimd()`, `jwt()`). Clients register via CIMD with DCR fallback (max 20 registrations/hour/IP). Access tokens are 1-hour JWTs bound to `/mcp`; refresh tokens last 30 days and rotate on refresh. Only `authorize`, `token`, `revoke`, `register`, `jwks`, and `.well-known` are exposed.
 - **Authorization:** single user authenticated via app password; a 1-hour Better Auth session opens only after verifying a regular app session. Every request checks consent revocation and intersects consent scope with token scope; write tools are registered only in read-and-write mode.
 - **Auditing:** no per-action confirmation prompt and no UI change journal yet; server logs record agent name, tool name, and affected record ID.
-- **Data boundary:** the agent tools do not read `ideas` yet (planned with the vault), nor `goals`. `diary` is **not** exposed to agents until a read journal in Settings, key rotation, and a host security review (SSH, firewall) exist. Whatever an agent reads reaches that agent's provider. Automated encrypted off-server backups are live ([section 5](#5-portability-and-backups)).
+- **Data boundary:** the agent tools do not read `ideas` yet (planned with the vault), nor `goals`, `shopping_items` and `subscriptions`. They add ideas, shopping items and subscriptions without reading, changing or removing them; the answer holds only what was just added. `diary` is **not** exposed to agents until a read journal in Settings, key rotation, and a host security review (SSH, firewall) exist. Whatever an agent reads reaches that agent's provider. Automated encrypted off-server backups are live ([section 5](#5-portability-and-backups)).
 
 ## 7. Obsidian Vault Bridge
 

@@ -28,7 +28,11 @@ const READ_TOOLS = [
   "search_tasks",
 ];
 const WRITE_TOOLS = [
+  "add_idea",
+  "add_shopping_items",
+  "add_subscription",
   "add_task",
+  "add_wishlist_items",
   "archive_task",
   "mark_habit",
   "move_task",
@@ -232,6 +236,8 @@ test("read-only mode exposes no write tools at all", async () => {
 
   const attempt = await agent.call("add_task", { title: "should not appear" }).catch(() => null);
   expect(attempt === null || attempt.isError === true).toBe(true);
+  const idea = await agent.call("add_idea", { text: "should not appear" }).catch(() => null);
+  expect(idea === null || idea.isError === true).toBe(true);
   expect((await agent.read("search_tasks", { query: "should not appear" })).total).toBe(0);
   await agent.client.close();
 }, 45_000);
@@ -330,6 +336,44 @@ test("read and write mode: adds, completes, reschedules, and marks habit", async
   });
   expect(future.isError).toBe(true);
   await agent.client.close();
+}, 90_000);
+
+test("read and write mode: adds shopping, wishes, a subscription and an idea (#825)", async () => {
+  const agent = await mcpClient(writer.access_token);
+  const name = (what: string) => `Agent ${what} ${STAMP}`;
+  await agent.read("add_shopping_items", {
+    items: [{ title: name("pears"), section: "Produce" }, { title: name("bread") }],
+  });
+  await agent.read("add_wishlist_items", { items: [{ title: name("lamp"), category: "home" }] });
+  const sub = { name: name("cloud"), amount: 5, currency: "EUR", cycle: "monthly" };
+  const added = await agent.read("add_subscription", { ...sub, next_renewal: "2031-03-14" });
+  expect(added).toMatchObject({ ...sub, nextRenewal: "2031-03-14", status: "active" });
+  await agent.read("add_idea", { text: name("idea") });
+
+  // Without a date or with a wrong value nothing is saved
+  expect((await agent.call("add_subscription", sub)).isError).toBe(true);
+  expect(
+    (
+      await agent.call("add_wishlist_items", {
+        items: [{ title: name("refused"), url: "javascript:alert(1)" }],
+      })
+    ).isError,
+  ).toBe(true);
+  await agent.client.close();
+
+  await signInIfAsked();
+  const shows = async (path: string, ...texts: string[]) => {
+    await page.goto(E2E_URL + path);
+    // The server draws the page before a tap on it works
+    await page.waitForLoadState("networkidle");
+    for (const text of texts) await page.getByText(text, { exact: true }).first().waitFor();
+  };
+  await shows("/shopping", name("pears"), name("bread"));
+  await page.getByRole("button", { name: copy.shopping.wishlistTab, exact: true }).click();
+  await page.getByText(name("lamp"), { exact: true }).waitFor();
+  expect(await page.getByText(name("refused")).count()).toBe(0);
+  await shows("/subscriptions", name("cloud"));
+  await shows("/ideas", name("idea"));
 }, 90_000);
 
 test("token refreshes even after logging out of the app", async () => {

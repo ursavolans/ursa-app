@@ -16,7 +16,8 @@ export const MODE_TEXT: Record<AccessMode, { title: string; description: string 
   },
   write: {
     title: "Read & write",
-    description: "Also add, complete, move and archive tasks, and mark habits.",
+    description:
+      "Also add and change tasks, mark habits, and add shopping, subscriptions and ideas.",
   },
 };
 

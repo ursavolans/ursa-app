@@ -251,6 +251,10 @@ export function AgentsScreen() {
                     <Icon name="check" size={15} stroke={2.2} />
                     <span>Add, complete, move and archive tasks; mark habits</span>
                   </div>
+                  <div>
+                    <Icon name="check" size={15} stroke={2.2} />
+                    <span>Add shopping, subscriptions and ideas</span>
+                  </div>
                   <div data-blocked="">
                     <Icon name="minus" size={15} stroke={2.2} />
                     <span>Cannot erase data permanently or view photos</span>
