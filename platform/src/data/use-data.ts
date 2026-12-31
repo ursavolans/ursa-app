@@ -217,8 +217,18 @@ function useRowWrites<C extends CollName>(coll: C) {
   const settle = (res: Awaited<ReturnType<typeof saveRecordFn>>, call: WriteCall<Row<C>>) => {
     const { row, opts, retry } = call;
     if (res.ok) {
-      pending.confirm(row.id, res.record as Row<C>);
-      qc.setQueryData<Row<C>[]>(key, (list) => upsert(list, res.record as Row<C>));
+      const saved = res.record as Row<C>;
+      pending.confirm(row.id, saved);
+      qc.setQueryData<Row<C>[]>(key, (list) =>
+        upsert(
+          list,
+          pending.shown(
+            row.id,
+            saved,
+            list?.find((r) => r.id === row.id),
+          ),
+        ),
+      );
     } else if (res.code === "conflict") {
       pending.confirm(row.id, res.record as Row<C>);
       qc.setQueryData<Row<C>[]>(key, (list) => upsert(list, res.record as Row<C>));

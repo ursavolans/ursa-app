@@ -7,7 +7,9 @@
 
 type Known<T> = { row: T | undefined; pending: number };
 
-export class PendingRows<T extends { id: string }> {
+type Stamped = { id: string; createdAt?: unknown; updatedAt?: unknown };
+
+export class PendingRows<T extends Stamped> {
   private known = new Map<string, Known<T>>();
 
   /** Before optimistic edit: current row in cache (undefined if newly created). */
@@ -21,6 +23,17 @@ export class PendingRows<T extends { id: string }> {
   confirm(id: string, row: T) {
     const k = this.known.get(id);
     if (k) k.row = row;
+  }
+
+  /**
+   * After a success: the row to show. The answer to an earlier write does not know the later ones that are
+   * still on their way, so the shown row keeps their edits and takes only what the server sets (#833).
+   * Call before end(): the settled write itself still counts as pending.
+   */
+  shown(id: string, saved: T, current: T | undefined): T {
+    const later = (this.known.get(id)?.pending ?? 0) > 1;
+    if (!later || !current) return saved;
+    return { ...current, createdAt: saved.createdAt, updatedAt: saved.updatedAt };
   }
 
   /** On failure: state to restore for this row; undefined removes an unsaved row. */

@@ -67,3 +67,33 @@ describe("single-record rollback (#325)", () => {
     expect(p.fallback("a")?.title).toBe("2");
   });
 });
+
+describe("answer to an earlier write (#833)", () => {
+  type Day = { id: string; mood: number; energy: number; createdAt: number; updatedAt: number };
+  const day: Day = { id: "a", mood: 0, energy: 0, createdAt: 1, updatedAt: 1 };
+
+  test("keeps the later edit and takes the time of the server; the last answer is shown whole", () => {
+    const p = new PendingRows<Day>();
+    p.begin("a", day);
+    p.begin("a", { ...day, mood: 4 });
+    const shown = { ...day, mood: 4, energy: 3 };
+
+    const first = { ...day, mood: 4, updatedAt: 2 };
+    p.confirm("a", first);
+    expect(p.shown("a", first, shown)).toEqual({ ...shown, updatedAt: 2 });
+    p.end("a");
+    // If the later write fails, the row goes back to what the server has
+    expect(p.fallback("a")).toEqual(first);
+
+    const second = { ...shown, updatedAt: 3 };
+    expect(p.shown("a", second, { ...shown, updatedAt: 2 })).toBe(second);
+  });
+
+  test("a later write of another record changes nothing", () => {
+    const p = new PendingRows<Day>();
+    p.begin("a", day);
+    p.begin("b", { ...day, id: "b" });
+    const saved = { ...day, mood: 4, updatedAt: 2 };
+    expect(p.shown("a", saved, { ...day, mood: 4 })).toBe(saved);
+  });
+});

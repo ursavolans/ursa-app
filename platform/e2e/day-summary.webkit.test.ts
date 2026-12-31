@@ -5,6 +5,7 @@
 // panel by its scroll place and check who gets a pull. How it feels under a finger is tried on a phone.
 import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
+import type { MoodWord } from "../src/lib/day-state";
 import { copy } from "./support/copy";
 import { holdPanel, letGo, pulledBy, tapHandle, waitPanel } from "./support/pulldown";
 import { saved, signIn } from "./support/session";
@@ -437,6 +438,65 @@ test("day state: pick mood and energy beside photo, persist across reload, and c
   await grip().focus();
   await page.keyboard.press("Escape");
   await waitClosed();
+}, 30_000);
+
+test("the answer to a quick edit does not take back the edits after it (#833)", async () => {
+  await tapHandle(page, copy.summary.showButton);
+  await waitOpen();
+  await page.locator('[data-slot="sum-state"]').click();
+  const sheet = page.locator('[data-slot="daystate-sheet"]');
+  await sheet.waitFor();
+  const mood = (word: MoodWord) =>
+    sheet.locator('[data-slot="daystate-moods"] button', { hasText: word });
+  const calm = mood("Calm");
+  const tired = mood("Tired");
+  const level = String(7);
+  const seven = sheet.locator('[data-slot="daystate-energy"] button', { hasText: level }).first();
+  const pressed = (b: typeof calm) => b.getAttribute("aria-pressed");
+
+  // The writes go out one after another; each waits here for its turn
+  const gates = [0, 1, 2].map(() => Promise.withResolvers<void>());
+  const sent = [0, 1, 2].map(() => Promise.withResolvers<void>());
+  let writes = 0;
+  await page.route("**/_serverFn/**", async (route) => {
+    if (route.request().method() !== "POST") return route.continue();
+    const n = writes++;
+    sent[n]?.resolve();
+    await gates[n]?.promise;
+    await route.continue();
+  });
+
+  await calm.click();
+  await sent[0]!.promise;
+  await seven.click();
+  gates[0]!.resolve();
+  // The second write leaves once the first answer is on the screen
+  await sent[1]!.promise;
+  expect(await pressed(calm)).toBe("true");
+  expect(await pressed(seven)).toBe("true");
+
+  // An edit made at this moment is based on the shown row: the energy must not be lost with it
+  await tired.click();
+  gates[1]!.resolve();
+  await sent[2]!.promise;
+  expect(await pressed(tired)).toBe("true");
+  await saved(page, "Tired", async () => gates[2]!.resolve());
+  await page.unroute("**/_serverFn/**");
+
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  await tapHandle(page, copy.summary.showButton);
+  await waitOpen();
+  expect(await page.locator('[data-slot="sum-mood"]').textContent()).toBe("Tired");
+  expect(await page.locator('[data-slot="sum-energy"]').textContent()).toContain("7 / 10");
+
+  // Clear the state again
+  await page.locator('[data-slot="sum-state"]').click();
+  await sheet.waitFor();
+  await saved(page, "moodLabel", () => tired.click());
+  await saved(page, "energy", () => seven.click());
+  await page.getByRole("button", { name: copy.common.close }).click();
+  await sheet.waitFor({ state: "hidden" });
 }, 30_000);
 
 test("+ Photo opens the picker at once; the photo appears in its place while it is saved (#830)", async () => {
