@@ -550,12 +550,18 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
     content:
       '[data-art="swift-glint"] > i { animation: none !important; transform: translateX(27%) !important; }',
   });
-  const withShimmer = await meanRed(swiftClip);
-  const hideShimmer = await page.addStyleTag({
-    content: '[data-art="swift-glint"] { display: none; }',
-  });
-  const withoutShimmer = await meanRed(swiftClip);
-  await hideShimmer.evaluate((el) => el.parentNode?.removeChild(el));
+  // The sky picture may be painted only after the first screenshot, which makes the second one
+  // lighter (#815): measure again until both show it. This cannot pass without the shimmer.
+  let withShimmer = 0;
+  let withoutShimmer = 0;
+  for (let i = 0; i < 10 && withShimmer <= withoutShimmer + 2; i++) {
+    withShimmer = await meanRed(swiftClip);
+    const hideShimmer = await page.addStyleTag({
+      content: '[data-art="swift-glint"] { display: none; }',
+    });
+    withoutShimmer = await meanRed(swiftClip);
+    await hideShimmer.evaluate((el) => el.parentNode?.removeChild(el));
+  }
   await freezeShimmer.evaluate((el) => el.parentNode?.removeChild(el));
   expect(withShimmer).toBeGreaterThan(withoutShimmer + 2);
 

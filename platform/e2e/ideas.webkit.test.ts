@@ -5,7 +5,14 @@ import postgres from "postgres";
 import { addDays, today } from "../src/lib/dates";
 import { dayMonth, dayMonthYear } from "../src/lib/format";
 import { copy } from "./support/copy";
-import { type AppSession, E2E_URL, openApp, sheetSettled, taskForm } from "./support/session";
+import {
+  type AppSession,
+  E2E_URL,
+  openApp,
+  saved,
+  sheetSettled,
+  taskForm,
+} from "./support/session";
 
 const db = postgres(process.env.DATABASE_URL ?? "", { max: 1, onnotice: () => {} });
 const now = today();
@@ -89,10 +96,9 @@ test("Menu opens the list; one old idea stands apart, Keep returns it to its mon
   await waitTitles(recent);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
-  await press(ideas.keep);
+  await saved(page, "id-old", () => press(ideas.keep));
   await again().waitFor({ state: "detached" });
   await waitTitles([...recent, OLD_TITLE]);
-  await page.waitForLoadState("networkidle");
   await open();
   expect(await again().count()).toBe(0);
 }, 45_000);
@@ -162,7 +168,7 @@ test("→ Project fills in New project; Cancel leaves the idea, Create moves it 
   await openIdea(GIFT);
   await form().getByRole("button", { name: ideas.toProject, exact: true }).tap();
   await name().waitFor();
-  await press("Create");
+  await saved(page, "id-gift", () => press("Create"));
   await onProject();
   await closed();
   await open();
