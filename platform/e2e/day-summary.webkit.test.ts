@@ -7,7 +7,7 @@ import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
 import { copy } from "./support/copy";
 import { holdPanel, letGo, pulledBy, tapHandle, waitPanel } from "./support/pulldown";
-import { signIn } from "./support/session";
+import { saved, signIn } from "./support/session";
 
 const BASE = process.env.E2E_URL ?? "http://127.0.0.1:3000";
 const HOLD_MS = 500;
@@ -398,13 +398,17 @@ test("day state: pick mood and energy beside photo, persist across reload, and c
 
   await page.locator('[data-slot="sum-state"]').click();
   const sheet = page.locator('[data-slot="daystate-sheet"]');
+  const moodButton = sheet.locator('[data-slot="daystate-moods"] button', { hasText: mood });
+  const energyButton = sheet
+    .locator('[data-slot="daystate-energy"] button', { hasText: energy })
+    .first();
   await sheet.waitFor();
-  await sheet.locator('[data-slot="daystate-moods"] button', { hasText: mood }).click();
+  await saved(page, "moodLabel", () => moodButton.click());
   await page.waitForFunction(
     () => document.querySelectorAll('[data-slot="sum-slot"]').length === 1,
   );
   expect(await slots.allTextContents()).toEqual(["+Energy"]);
-  await sheet.locator('[data-slot="daystate-energy"] button', { hasText: energy }).first().click();
+  await saved(page, "energy", () => energyButton.click());
   await page.getByRole("button", { name: copy.common.close }).click();
   await sheet.waitFor({ state: "hidden" });
 
@@ -424,8 +428,8 @@ test("day state: pick mood and energy beside photo, persist across reload, and c
   // Clear state again so seed stays clean
   await page.locator('[data-slot="sum-state"]').click();
   await sheet.waitFor();
-  await sheet.locator('[data-slot="daystate-moods"] button', { hasText: mood }).click();
-  await sheet.locator('[data-slot="daystate-energy"] button', { hasText: energy }).first().click();
+  await saved(page, "moodLabel", () => moodButton.click());
+  await saved(page, "energy", () => energyButton.click());
   await page.getByRole("button", { name: copy.common.close }).click();
   await sheet.waitFor({ state: "hidden" });
   expect(await slots.count()).toBe(2);
