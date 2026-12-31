@@ -2459,8 +2459,8 @@ Which AI agents may work with the records, opened from Settings.
 
 | Access | Lines |
 | --- | --- |
-| `Read & write` | ✓ `View tasks, habits, projects and spheres` · ✓ `Add, complete, move and archive tasks; mark habits` · ✓ `Add shopping, subscriptions and ideas` (proposed, 31 Dec) · – `Cannot erase data permanently or view photos` |
-| `Read only` | ✓ `View tasks, habits, projects and spheres` · – `Cannot change anything or view photos` (owner, 24 Dec) |
+| `Read & write` | ✓ `View tasks, habits, projects, spheres and shopping lists` (owner, 31 Dec) · ✓ `Add, complete, move and archive tasks; mark habits` · ✓ `Add shopping, subscriptions and ideas` (owner, 31 Dec) · – `Cannot erase data permanently or view photos` |
+| `Read only` | ✓ `View tasks, habits, projects, spheres and shopping lists` (owner, 31 Dec) · – `Cannot change anything or view photos` (owner, 24 Dec) |
 
 - Note: `To change access level, disconnect and connect again.`
 - `Disconnect agent` is a dangerous button, `Done` a secondary one. The first tap changes them to `Confirm disconnect — revoke now` and `Cancel`; the second one takes the access away at once, closes the sheet and says `Claude Desktop disconnected` (toast: owner, 24 Dec). There is no `Undo`: the agent has to be connected again.
@@ -2566,8 +2566,8 @@ Shown in the browser when an agent asks to connect, after signing in. There was 
 
 | Place | Text |
 | --- | --- |
-| `Read only`, chosen at first | `View tasks, habits, projects and spheres. No changes.` |
-| `Read & write` | `Also add and change tasks, mark habits, and add shopping, subscriptions and ideas.` (proposed, 31 Dec) |
+| `Read only`, chosen at first | `View tasks, habits, projects, spheres and shopping lists. No changes.` (owner, 31 Dec) |
+| `Read & write` | `Also add and change tasks, mark habits, and add shopping, subscriptions and ideas.` (owner, 31 Dec) |
 | Note | `Agents can never erase data or see photos. You can disconnect them at any time in Settings.` |
 | Request too old | `This request has expired`, `Start connecting again in the agent app.`, secondary button `Open Ursa` |
 

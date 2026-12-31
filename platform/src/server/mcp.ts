@@ -12,11 +12,13 @@ import { z } from "zod";
 import { type AccessMode, modeOf, REQUESTED_SCOPES } from "~/lib/agent-access";
 import { isDay, today } from "~/lib/dates";
 import {
+  BOUGHT_LIMIT,
   dayView,
   inboxView,
   projectsView,
   projectView,
   searchTasks,
+  shoppingView,
   spheresView,
   taskView,
 } from "~/lib/agent-view";
@@ -29,7 +31,7 @@ import {
 } from "~/lib/subscriptions";
 import { CLOCK_TIME } from "~/lib/task-time";
 import { PART_KEYS } from "~/lib/today-board";
-import { loadAgentData } from "~/server/agent-data";
+import { loadAgentData, loadShopping } from "~/server/agent-data";
 import {
   addIdea,
   addShoppingItems,
@@ -55,8 +57,9 @@ const ACCESS: Record<AccessMode, string> = {
   read: "Read-only access: you cannot add, change, or delete anything. ",
   write:
     "You can add tasks, mark tasks and habits, and reschedule tasks. " +
-    "You can also add shopping items, wishes, subscriptions, and ideas; " +
-    "you cannot read, change, or remove those here, so add each entry once. " +
+    "You can also add shopping items, wishes, subscriptions, and ideas, but not change or remove them. " +
+    "Look at get_shopping_lists before adding to a list; " +
+    "subscriptions and ideas cannot be read here, so add each one once. " +
     "Unwanted tasks can go to the archive (archive_task) and come back (restore_task); " +
     "permanent deletion is not allowed. " +
     "Change something only when the person asked you to. ",
@@ -275,7 +278,8 @@ function registerEntryTools(server: McpServer, agent: string) {
       title: "Add to shopping list",
       description:
         `Add 1–${MAX_ITEMS} items to the end of the shopping list (Buy now), in the given order. ` +
-        "Things to buy some day go to add_wishlist_items. Either all items are added or none.",
+        "Things to buy some day go to add_wishlist_items. " +
+        "Leave out what get_shopping_lists already shows under buyNow. Either all items are added or none.",
       inputSchema: z.object({
         items: z
           .array(
@@ -305,7 +309,7 @@ function registerEntryTools(server: McpServer, agent: string) {
       title: "Add to wishlist",
       description:
         `Add 1–${MAX_ITEMS} things to the wishlist: wanted, but not to be bought now. ` +
-        "Either all items are added or none.",
+        "Leave out what get_shopping_lists already shows under wishlist. Either all items are added or none.",
       inputSchema: z.object({
         items: z
           .array(
@@ -475,6 +479,21 @@ function buildServer(agent: string, mode: AccessMode) {
       annotations: READ_ONLY,
     },
     () => safely(agent, "list_spheres", async () => answer(spheresView(await loadAgentData()))),
+  );
+
+  server.registerTool(
+    "get_shopping_lists",
+    {
+      title: "Shopping list and wishlist",
+      description:
+        "buyNow: what is left to buy, by store section. " +
+        `bought: up to ${BOUGHT_LIMIT} items already checked off, the latest first. ` +
+        "wishlist: things wanted some day, by category.",
+      inputSchema: z.object({}),
+      annotations: READ_ONLY,
+    },
+    () =>
+      safely(agent, "get_shopping_lists", async () => answer(shoppingView(await loadShopping()))),
   );
 
   return server;

@@ -12,7 +12,7 @@ export type AccessMode = (typeof MODES)[number];
 export const MODE_TEXT: Record<AccessMode, { title: string; description: string }> = {
   read: {
     title: "Read only",
-    description: "View tasks, habits, projects and spheres. No changes.",
+    description: "View tasks, habits, projects, spheres and shopping lists. No changes.",
   },
   write: {
     title: "Read & write",

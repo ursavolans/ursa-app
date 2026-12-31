@@ -243,7 +243,7 @@ export function AgentsScreen() {
             <div data-slot="agent-perms">
               <div>
                 <Icon name="check" size={15} stroke={2.2} />
-                <span>View tasks, habits, projects and spheres</span>
+                <span>View tasks, habits, projects, spheres and shopping lists</span>
               </div>
               {selectedWrite ? (
                 <>
