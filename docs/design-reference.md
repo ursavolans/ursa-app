@@ -133,6 +133,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 30 Dec | Summary panels, both themes — “Сделай еще чтобы дашборды были за шторками уже, а не появлялись при открытии из прозрачности” (owner, translated: make the dashboards already stand behind the curtains, and not appear from transparency when opening). The summary stays fully opaque behind the closed panel. See [Motion](#motion) and [Settings](#settings). |
 | 30 Dec | Task sheet, both themes — “Note теряется в этом дизайне… Вариант 1” (owner, translated: Note gets lost in this design… Variant 1). The task note sits in a compact recessed field with a leading note icon, growing from one line, with text in primary ink. See [Task sheet](#task-sheet). |
 | 31 Dec | Celestial Atlas — “Да, убираем шум совсем, остальное как предлагаешь” (owner, translated: yes, we remove the noise completely, the rest as you propose). No grain anywhere in this theme; the Bear of the sign-in screen is flat brass; the Swift stands at 72 %; the glow of the `Now` star stays. See [Grain](#grain). |
+| 31 Dec | Frosted Light, panel of Today — “В тудей у шторки не такой край как в шторках других экранах. Надо сделать такую же” (owner, translated: on Today the edge of the panel is not like on the panels of other screens. Make it the same). Today takes the thin edge, the even top line and the shadow of Projects and Spheres. |
 
 ## How to read the tables
 
