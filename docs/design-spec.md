@@ -54,7 +54,7 @@ Look, labels and the screen after skipping: [First run](design-reference.md#firs
 
 The same application and the same data on an iPad and in a desktop browser. The phone layout does not change. Sizes, colors and materials: [Large screens](design-reference.md#large-screens). Task: [#525](../../../issues/525).
 
-Decided by the owner on 24 December ("Стоят на месте") and 30 December 2026 ("да, мне нравится", "Пока одна тема - фросте", "Ок, все подтверждаю", "Ручку убираем, остальное утверждаю").
+Decided by the owner on 24 December ("Стоят на месте") and 30 December 2026 ("да, мне нравится", "Пока одна тема - фросте", "Ок, все подтверждаю", "Ручку убираем, остальное утверждаю"). Second pass: decided on 31 December 2026, given for the transfer on 1 January 2027 ("Проверяй, обновляй спеки и готовь к переносу"); the words of each decision stand in the [design reference](design-reference.md#decisions-after-the-approval). Task: [#844](../../../issues/844).
 
 **Layout**
 
@@ -69,14 +69,32 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 
 - Today in the list or on the shelf shows how many tasks are left and which one is next.
 - The tabs and the menu of modes are those of the phone ([§3.1](#31-parts-of-the-day-and-view-modes)); the tabs stand together at the left (proposed).
+- In Parts of the day `All` shows the tasks on the left and the habits with the day notes on the right; `Tasks` gives the tasks the full width. The other modes, `Habits` and `Notes` show the content of the phone.
+- Finished tasks of all parts fold into one line with their number and time; it opens in place, and a finished task can be returned from there. On a past day it is open from the start (proposed). This does not apply to the other modes.
 - The current part of the day is marked softly.
 - The day strip stays on Today.
 - The panel has no summary handle, because the summary is already in view.
 
+**List and Projects**
+
+- Projects in the list and on the shelf are cards with their picture. The line under a name is the next step, `Choose the next step`, or `Add a task` without open tasks (proposed). A passed deadline or one at most seven days away stands there instead (proposed).
+- Today stays in place while the projects scroll. The open project is always in view.
+- On Projects the projects in focus and in progress are rows over the full width with their stages and the last active day; their pictures are left to the list. `Goals`, the shelves, the years and the summary work as on the phone.
+
 **Project**
 
-- The surface keeps the phone order of the `Project` tab: vision, pinned note, `Next step`, tasks, habits. Stages stay on the path above the tabs. Vision and the pinned note stand side by side.
+- One page without the tabs `Project | History | Links`. Left: `Next step`, tasks, tasks finished today, history. Right: vision, pinned note, habits, links. The head holds the name, the deadline and the path of the stages with `Edit stages`.
+- Five open tasks are shown, seven in a tall portrait window (proposed); `Show N more` opens the rest. A task finished today leaves the list for the line `✓ N done` under it, from which it can be returned.
+- `Change` chooses the next step from the open tasks or clears it. When the next step is finished, nothing takes its place by itself.
+- A new task is always shown after it is added, also in a folded list. `Open in history ›` and a reached stage scroll to their entry on the same page and mark it for a moment.
+- The pinned note has its full text once, on the right; the history names it and leads to it. `Notes only` shows it in full.
 - A task has `→ Today` and a choice of another day; both answer with an `Undo` toast. `→ Today` is absent when the task is already on today. A repeating task opens its sheet instead, because only there one day or the series can be chosen ([§3.2](#32-task-row)); a frozen project has no `→ Today`.
+- A frozen or an ended project shows its cover and the card of its status first.
+
+**Spheres**
+
+- The list and `Light & balance` stand side by side; the summary is always in view and has no handle.
+- A row shows the days of the shown week: active, quiet, still to come. For a month the days are left to `Light & balance` (proposed).
 
 **Calendar and the page of a habit**
 
@@ -88,11 +106,11 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 **Same application**
 
 - The functions of the phone stay reachable: the day strip, `+`, `From Inbox ›`, the habits of the day, and the bottom bar.
-- Rows, habits, notes, the project head and the bottom bar keep the type and proportions of the phone.
+- Rows, habits, notes and the bottom bar keep the type and proportions of the phone.
 - Sheets keep the width of the phone and open in the middle of the window.
 - Reduce Motion replaces the content of the surface without a transition.
 
-**Open:** Celestial Atlas; own compositions for `History`, Now and Later, Timeline, Spheres and Menu, which until then show the content of the phone on the surface.
+**Open:** Celestial Atlas; own compositions for Now and Later, Timeline and Menu, which until then show the content of the phone on the surface.
 
 ### 2.5 New versions
 
