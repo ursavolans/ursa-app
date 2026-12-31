@@ -1,4 +1,5 @@
-// Month calendar (#110): not a sheet — Today moves right while the calendar comes in from the left.
+// Month calendar (#110): not a sheet — Today moves right while the calendar comes in from the left, after a
+// tap on the date or under the finger (use-calendar-pull.ts, #817).
 // Two views: Month, below, and Week (week-overview.tsx, #474).
 // A day of the month is a card with its photo (month-day.tsx, #770). A tap shows the day in the preview
 // at the bottom (day-preview.tsx), a second one opens it on Today; "Today" selects today and stays;
@@ -8,8 +9,18 @@
 // Months form one vertical list opening on the month of the selected day: whole years, each under its
 // own heading (#776). Days render as you scroll: distant months keep an empty placeholder
 // of the same height, so the list never jumps.
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  type RefCallback,
+  memo,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
+import { EdgeGuard } from "~/components/shell/edge-guard";
 import { SecondarySky } from "~/components/shell/secondary-sky";
 import { isLargeScreen, useLargeScreen } from "~/components/shell/use-large-screen";
 import { Segmented } from "~/components/ui/segmented";
@@ -21,14 +32,16 @@ import { MONTHS, WEEKDAYS_SHORT } from "~/lib/format";
 import type { BoardProject, BoardTask } from "~/lib/today-board";
 import { DayPreview } from "./day-preview";
 import { MonthDay } from "./month-day";
+import { useCalendarPull } from "./use-calendar-pull";
 import { WeekOverview } from "./week-overview";
 
 type CalendarView = "week" | "month";
 /** The view chosen last; the calendar opens with it until the application is reloaded. */
 let lastView: CalendarView = "month";
 
-/** closed → enter (calendar off left edge) → open → leave (slides out) → closed. */
-export type CalendarPhase = "closed" | "enter" | "open" | "leave";
+/** closed → enter (calendar off left edge) → open → leave (slides out) → closed. A swipe leads through
+ *  "pull" from closed or open to either of them. */
+export type CalendarPhase = "closed" | "enter" | "open" | "leave" | "pull";
 
 /** Fallback if transitionend never fires: the slide lasts 0.32 s (calendar.css). */
 const LEAVE_FALLBACK_MS = 500;
@@ -76,7 +89,9 @@ export function useCalendarSlide() {
     return () => window.clearTimeout(t);
   }, [phase, done]);
 
-  return { phase, open, close, done };
+  const { todayRef, calendarRef } = useCalendarPull(phase, setPhase);
+
+  return { phase, open, close, done, todayRef, calendarRef };
 }
 
 export type CalendarSlide = ReturnType<typeof useCalendarSlide>;
@@ -114,6 +129,7 @@ export function Calendar({
       onPhoto={onPhoto}
       onClose={slide.close}
       onDone={slide.done}
+      pullRef={slide.calendarRef}
     />,
     document.body,
   );
@@ -130,6 +146,7 @@ function CalendarPanel({
   onPhoto,
   onClose,
   onDone,
+  pullRef,
 }: {
   phase: Exclude<CalendarPhase, "closed">;
   selected: Day;
@@ -141,6 +158,7 @@ function CalendarPanel({
   onPhoto: (day: Day) => void;
   onClose: () => void;
   onDone: () => void;
+  pullRef: RefCallback<HTMLElement>;
 }) {
   const large = useLargeScreen();
   const tasksQ = useCollection("tasks");
@@ -177,6 +195,13 @@ function CalendarPanel({
   };
 
   const panelRef = useRef<HTMLDivElement>(null);
+  const panel = useCallback(
+    (el: HTMLDivElement | null) => {
+      panelRef.current = el;
+      return pullRef(el);
+    },
+    [pullRef],
+  );
   const boxRef = useRef<HTMLDivElement>(null);
   // Day at which the months open: the selected one, and the one of the preview on return from Week.
   const [openDay, setOpenDay] = useState<Day>(selected);
@@ -217,7 +242,11 @@ function CalendarPanel({
     sync();
   }, [openDay, sync, view]);
 
-  useLayoutEffect(() => panelRef.current?.focus({ preventScroll: true }), []);
+  // A swipe that is only tried takes no focus
+  const pulled = phase === "pull";
+  useLayoutEffect(() => {
+    if (!pulled) panelRef.current?.focus({ preventScroll: true });
+  }, [pulled]);
 
   // Months were prepended (an earlier record arrived) — keep the same anchor month in place.
   const firstMonth = months[0]!;
@@ -273,7 +302,7 @@ function CalendarPanel({
 
   return (
     <div
-      ref={panelRef}
+      ref={panel}
       data-slot="cal"
       data-state={phase}
       data-no-ptr=""
@@ -357,6 +386,12 @@ function CalendarPanel({
           </>
         )}
       </div>
+      {large ? null : (
+        <>
+          <EdgeGuard side="left" />
+          <EdgeGuard side="right" />
+        </>
+      )}
     </div>
   );
 }

@@ -1,5 +1,15 @@
 import { describe, expect, test } from "bun:test";
-import { FLICK, GIVE, fingerSpeed, glide, glideFrames, reach, soften, speedPast } from "./glide";
+import {
+  FLICK,
+  GIVE,
+  fingerSpeed,
+  glide,
+  glideFrames,
+  reach,
+  soften,
+  speedPast,
+  turnsOver,
+} from "./glide";
 
 const places = (g: ReturnType<typeof glide>) => Array.from({ length: g.ms + 1 }, (_, t) => g.at(t));
 
@@ -149,6 +159,20 @@ describe("speed of the finger", () => {
         [90, 5],
       ]).at(5),
     ).toBe(0);
+  });
+});
+
+describe("which place a thing goes to when it is let go", () => {
+  test("slowly, only after a long way", () => {
+    expect(turnsOver(100, 0)).toBe(false);
+    expect(turnsOver(120, 0)).toBe(true);
+  });
+  test("a flick needs a short way, but not none", () => {
+    expect(turnsOver(50, 1)).toBe(true);
+    expect(turnsOver(20, 1)).toBe(false);
+  });
+  test("a flick back keeps the place after any way", () => {
+    expect(turnsOver(300, -1)).toBe(false);
   });
 });
 
