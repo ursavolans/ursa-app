@@ -203,13 +203,14 @@ html:has([data-main]) {
   inset: 0 0 var(--below);
   background: var(--today-panel);
 }
-/* Under the bottom bar the last line of the glass goes on evenly */
+/* Under the bottom bar the last line of the glass goes on evenly. It comes into view when a finger pulls the
+   panel past its place, so it is the fill alone: the light belongs to the top of the panel */
 [data-slot="glass-body"]::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
   height: var(--below);
-  background: var(--today-panel) 0 100% / 100% 10000%;
+  background: var(--today-fill) 0 100% / 100% 10000%;
 }
 [data-skin="atlas"] [data-main] [data-slot="panel"] {
   background:

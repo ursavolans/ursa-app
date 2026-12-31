@@ -209,6 +209,44 @@ test("the Today shade continues past the top line outside the left arc (#734)", 
   await tapHandle(page);
 }, 30000);
 
+test("the panel pulled past its place shows an even glass down to the bottom bar (#834)", async () => {
+  await page.goto(E2E_URL + "/");
+  await page.waitForLoadState("networkidle");
+  await waitPanel(page, false);
+  // The rubber band of iOS moves the whole track; Playwright cannot pull it, so it stands moved
+  const track = page.locator('[data-slot="pull-track"]');
+  await track.evaluate((el) => ((el as HTMLElement).style.transform = "translateY(-104px)"));
+  const seam = await page.locator('[data-slot="panel-glass"]').evaluate((el) => {
+    const body = el.querySelector('[data-slot="glass-body"]')!;
+    const below = parseFloat(getComputedStyle(body, "::after").height);
+    return Math.round(el.getBoundingClientRect().bottom - below);
+  });
+  const bar = (await page.locator('[data-slot="navdock"]').boundingBox())!;
+  expect(seam).toBeGreaterThan(bar.y - 104);
+  expect(seam).toBeLessThan(bar.y - 24);
+  const width = 24;
+  const step = async () => {
+    const red = await redChannel(page, { x: 290, y: seam - 10, width, height: 20 });
+    const mean = (a: number[]) => a.reduce((sum, v) => sum + v, 0) / a.length;
+    return Math.abs(mean(red.slice(0, 8 * width)) - mean(red.slice(-8 * width)));
+  };
+  try {
+    expect(await step()).toBeLessThan(3);
+    // The light of the top drawn once more at the seam must be detected
+    const old = await page.addStyleTag({
+      content:
+        '[data-slot="glass-body"]::after {background:var(--today-panel) 0 100% / 100% 10000%!important}',
+    });
+    try {
+      expect(await step()).toBeGreaterThan(8);
+    } finally {
+      await old.evaluate((el) => el.parentNode?.removeChild(el));
+    }
+  } finally {
+    await track.evaluate((el) => ((el as HTMLElement).style.transform = ""));
+  }
+}, 30000);
+
 test("the list reflection stays at the shore and the summary mask follows both corners (#725)", async () => {
   for (const [path, y] of [
     ["/projects", 128],
