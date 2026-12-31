@@ -162,6 +162,71 @@
     [data-slot="ls-list"] [data-slot="prow-wrap"]::before {
       display: none;
     }
+    /* A card of a project. The picture lies under the veil, the outline of the open one over both */
+    [data-slot="ls-card"] {
+      position: relative;
+      isolation: isolate;
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: var(--ls-card-h);
+      padding: 0 var(--sp-6) 0 var(--ls-card-text-x);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      line-height: 1.25;
+      color: var(--ink);
+      text-decoration: none;
+      text-shadow: var(--ls-card-text-sh);
+      box-shadow: var(--card-sh);
+    }
+    [data-slot="ls-card-picture"] {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-size: cover;
+      background-position: 50% 62%;
+    }
+    [data-slot="ls-card-picture"][data-plate] {
+      background-position: 100% 20%;
+    }
+    [data-slot="ls-card-picture"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--ls-card-veil-photo);
+    }
+    [data-slot="ls-card-picture"][data-plate]::after {
+      background: var(--ls-card-veil);
+    }
+    [data-slot="ls-card"][aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--ink);
+      border-radius: inherit;
+    }
+    [data-slot="ls-card"] > svg {
+      position: absolute;
+      left: var(--ls-card-icon-x);
+    }
+    [data-slot="ls-card"] > :is(b, span:not([data-slot])) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    [data-slot="ls-card"] > b {
+      font-size: var(--fs-h3);
+      font-weight: 500;
+      letter-spacing: var(--plist-title-ls);
+    }
+    [data-slot="ls-card"] > span:not([data-slot]) {
+      font-size: var(--fs-ui);
+      color: var(--ink2);
+    }
+    [data-slot="ls-card"] > span[data-late] {
+      color: var(--ls-late);
+    }
 
     /* ── Imprint of the day on the water, without a panel ── */
     [data-slot="ls-water"] {
@@ -558,16 +623,22 @@
       height: var(--ls-shelf-h);
     }
     [data-slot="ls-scroll"] {
-      gap: var(--sp-2);
+      gap: var(--ls-card-gap);
       padding: var(--sp-3);
-      scroll-snap-type: x proximity;
-      scroll-padding: var(--sp-3);
+    }
+    [data-slot="ls-scroll"][data-more] {
       -webkit-mask-image: linear-gradient(90deg, black calc(100% - var(--sp-10)), transparent);
       mask-image: linear-gradient(90deg, black calc(100% - var(--sp-10)), transparent);
     }
-    [data-slot="ls-list"] [data-slot="prow-wrap"] {
+    /* Today and the projects scroll together */
+    [data-slot="ls-cards"] {
+      display: contents;
+    }
+    [data-slot="ls-list"] [data-slot="prow-wrap"],
+    [data-slot="ls-card"] {
       flex: 0 0 var(--ls-shelf-card);
-      scroll-snap-align: start;
+      box-sizing: border-box;
+      height: 100%;
     }
     [data-slot="ls-list"] [data-slot="prow"] {
       height: 100%;
@@ -589,10 +660,27 @@
     }
     [data-slot="ls-scroll"] {
       flex-direction: column;
-      gap: var(--sp-1);
+      gap: var(--ls-card-gap);
       padding: var(--sp-4) var(--sp-4) var(--sp-9);
-      -webkit-mask-image: linear-gradient(black calc(100% - var(--sp-10)), transparent);
-      mask-image: linear-gradient(black calc(100% - var(--sp-10)), transparent);
+      overflow: hidden;
+    }
+    /* Today stands still, the projects scroll under it */
+    [data-slot="ls-cards"] {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ls-card-gap);
+      min-height: 0;
+      border-radius: var(--r-card);
+      overflow: hidden auto;
+      scroll-padding-bottom: var(--ls-list-fade);
+      scrollbar-width: none;
+    }
+    [data-slot="ls-cards"]::-webkit-scrollbar {
+      display: none;
+    }
+    [data-slot="ls-scroll"][data-more] > [data-slot="ls-cards"] {
+      -webkit-mask-image: linear-gradient(black calc(100% - var(--ls-list-fade)), transparent);
+      mask-image: linear-gradient(black calc(100% - var(--ls-list-fade)), transparent);
     }
   }
 }

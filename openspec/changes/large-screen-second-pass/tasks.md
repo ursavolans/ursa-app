@@ -8,9 +8,9 @@ Every group ends with its tests, its documents and a look by the owner. Fixtures
 
 ## 2. List and shelf
 
-- [ ] 2.1 Line of a project in `lib/large-screen.ts`: near and passed deadline, next step, `Choose the next step`, `Add a task`; verify in `lib/large-screen.test.ts` with fixed days
-- [ ] 2.2 Cards with cover, plate and veil in `large-shell.tsx` and `large-screen.css`, tokens in `tokens.css`; verify frames and the pixels under the text in `e2e/large-screen.webkit.test.ts`
-- [ ] 2.3 Today in place, the open project in view, the fading edge only while there is more below; verify by touch scrolling in `e2e/large-screen.webkit.test.ts`
+- [x] 2.1 Line of a project in `lib/large-screen.ts`: near and passed deadline, next step, `Choose the next step`, `Add a task`; verify in `lib/large-screen.test.ts` with fixed days
+- [x] 2.2 Cards with cover, plate and veil in `large-shell.tsx` and `large-screen.css`, tokens in `tokens.css`; verify frames and the pixels under the text in `e2e/large-screen-list.webkit.test.ts`
+- [x] 2.3 Today in place, the open project in view, the fading edge only while there is more below; verify in `e2e/large-screen-list.webkit.test.ts`
 
 ## 3. Project
 

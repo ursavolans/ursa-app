@@ -70,21 +70,21 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 - Today in the list or on the shelf shows how many tasks are left and which one is next.
 - The tabs and the menu of modes are those of the phone ([§3.1](#31-parts-of-the-day-and-view-modes)); the tabs stand together at the left (proposed).
 - In Parts of the day `All` shows the tasks on the left and the habits with the day notes on the right; `Tasks` gives the tasks the full width. The other modes, `Habits` and `Notes` show the content of the phone.
-- Finished tasks of all parts fold into one line with their number and time; it opens in place, and a finished task can be returned from there. On a past day it is open from the start (proposed). This does not apply to the other modes.
+- Finished tasks of all parts fold into one line with their number and time; it opens in place, and a finished task can be returned from there. On a past day it is open from the start (owner, 1 January 2027). This does not apply to the other modes.
 - The current part of the day is marked softly.
 - The day strip stays on Today.
 - The panel has no summary handle, because the summary is already in view.
 
 **List and Projects**
 
-- Projects in the list and on the shelf are cards with their picture. The line under a name is the next step, `Choose the next step`, or `Add a task` without open tasks (proposed). A passed deadline or one at most seven days away stands there instead (proposed).
+- Projects in the list and on the shelf are cards with their picture. The line under a name is the next step, `Choose the next step`, or `Add a task` without open tasks. A passed deadline or one at most seven days away stands there instead (owner, 1 January 2027).
 - Today stays in place while the projects scroll. The open project is always in view.
 - On Projects the projects in focus and in progress are rows over the full width with their stages and the last active day; their pictures are left to the list. `Goals`, the shelves, the years and the summary work as on the phone.
 
 **Project**
 
 - One page without the tabs `Project | History | Links`. Left: `Next step`, tasks, tasks finished today, history. Right: vision, pinned note, habits, links. The head holds the name, the deadline and the path of the stages with `Edit stages`.
-- Five open tasks are shown, seven in a tall portrait window (proposed); `Show N more` opens the rest. A task finished today leaves the list for the line `✓ N done` under it, from which it can be returned.
+- Five open tasks are shown, seven in a tall portrait window (owner, 1 January 2027); `Show N more` opens the rest. A task finished today leaves the list for the line `✓ N done` under it, from which it can be returned.
 - `Change` chooses the next step from the open tasks or clears it. When the next step is finished, nothing takes its place by itself.
 - A new task is always shown after it is added, also in a folded list. `Open in history ›` and a reached stage scroll to their entry on the same page and mark it for a moment.
 - The pinned note has its full text once, on the right; the history names it and leads to it. `Notes only` shows it in full.
@@ -94,7 +94,7 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 **Spheres**
 
 - The list and `Light & balance` stand side by side; the summary is always in view and has no handle.
-- A row shows the days of the shown week: active, quiet, still to come. For a month the days are left to `Light & balance` (proposed).
+- A row shows the days of the shown week: active, quiet, still to come. For a month the days are left to `Light & balance` (owner, 1 January 2027).
 
 **Calendar and the page of a habit**
 

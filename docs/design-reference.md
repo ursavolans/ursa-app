@@ -146,6 +146,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 31 Dec | Large screens — finished tasks of Today fold into one line, the cards of the list are 72 tall, and projects in progress are rows on Projects (owner, answers to four questions about the mockup). See [Today on the surface](#today-on-the-surface) and [Projects on the surface](#projects-on-the-surface). |
 | 31 Dec | Large screens, project — “Плюсу к варианту а”, then “Показывать пять открытых задач” (owner, translated: plus one for variant A; show five open tasks). Work and history on the left, what the project is for on the right. This replaces the phone order of the project and the vision beside the pinned note, decided on 30 December. |
 | 1 Jan 2027 | Large screens — the mockup of the second pass is given for the transfer into the application: “Проверяй, обновляй спеки и готовь к переносу” (owner, translated: check it, update the specs and prepare the transfer). Values marked `(proposed)` in [Large screens](#large-screens) differ from that mockup or are not decided and wait for the owner. |
+| 1 Jan 2027 | Large screens — “Да по всем пунктам” (owner, translated: yes to all points). A project in the list shows a deadline only when it has passed or is at most seven days away; the head of a project shows it always; finished tasks of a past day are open; no days in the rows of Spheres for a month; seven open tasks in a tall portrait window; `Add a task` for a project without open tasks. See [Large screens](#large-screens). |
 
 ## How to read the tables
 
@@ -465,12 +466,13 @@ The safe areas of the device are added at the top and at the bottom.
 | Size | the width of the list without 8 at each side, 72 tall (owner, 31 Dec) | 212 × 60 |
 | Gap, radius | 7, r 18 | the same |
 | Picture | the cover photo, otherwise the drawing of its [plate](#plate-of-a-project-without-a-photo); it fills the card | the same |
-| Veil over the picture | from the left at 92°: `rgba(16,42,73,.93)`, `rgba(24,53,81,.66)` at 65 %, `rgba(10,28,52,.15)` at the right edge | the same |
+| Veil over a drawing | from the left at 92°: `rgba(16,42,73,.93)`, `rgba(24,53,81,.66)` at 65 %, `rgba(10,28,52,.15)` at the right edge | the same |
+| Veil over a photo | the same at the left, `.76` at 65 %, `.55` at the right edge, so that a long name is readable over a white photo (proposed) | the same |
 | Icon | 22, white, 14 from the left edge, in the middle of the height | the same |
 | Text | from x 46, 12 free at the right: name in the size of a row title w500 and one line under it, both one line with an ellipsis | the same |
 | Open project | light outline of 1 px in full ink around the card | the same |
 
-- **Line under the name:** `Next · Water seedlings`; without a next step `Choose the next step`; without open tasks `Add a task` (proposed). A deadline that has passed or is at most seven days away takes its place, in the words of the [project screen](#project-screen); a passed one in `#ffdcad` (proposed: a later deadline does not hide the next step).
+- **Line under the name:** `Next · Water seedlings`; without a next step `Choose the next step`; without open tasks `Add a task` (owner, 1 Jan 2027). A deadline that has passed or is at most seven days away takes its place, in the words of the [project screen](#project-screen); a passed one in `#ffdcad`. A later deadline does not hide the next step (owner, 1 Jan 2027).
 - **Landscape:** Today stands still and only the projects scroll under it. While there is more below, the lower 47 dissolve; at the end of the list nothing does. The open project is scrolled into view.
 - **Shelf:** Today and the projects scroll sideways together and dissolve at the right; the card of the open project comes to the middle.
 
@@ -501,7 +503,7 @@ The safe areas of the device are added at the top and at the bottom.
 | `Habits` | the first heading of the right column, rows of the phone |
 | `Day notes` | 12 under the habits, `+ Note` at the right edge |
 
-- **Finished tasks** of all parts share that line. A tap opens them under it as ordinary done rows and brings them into view (proposed); a tap on a check returns the task to its part. On a past day the line is open from the start (proposed).
+- **Finished tasks** of all parts share that line. A tap opens them under it as ordinary done rows and brings them into view (proposed); a tap on a check returns the task to its part. On a past day the line is open from the start (owner, 1 Jan 2027).
 - **`Habits` and `Notes`:** the content of the phone; parts of the day in two columns.
 - **By project, By sphere, Now and Later, Timeline:** the content of the phone. Now and Later stand in two columns that scroll together with the surface (proposed). `↓ Now` of Timeline stands in the middle of the surface.
 
@@ -527,7 +529,7 @@ One page without tabs (owner, 31 Dec): the left column is the work and its histo
 | --- | --- |
 | Place | padding 20 of the surface, the head at least 14 above and below its content, a hairline under it |
 | Name | F Manrope w300, 23 to 31 with the width of the surface, two lines at most; as wide as the left column |
-| Line under the name | 13: the deadline in the words of the [project screen](#project-screen), and `View cover` for a project with a photo, in the accent color; without both the line is absent (proposed: the mockup shows the deadline in the list only) |
+| Line under the name | 13: the deadline in the words of the [project screen](#project-screen), and `View cover` for a project with a photo, in the accent color; without both the line is absent (owner, 1 Jan 2027: the deadline; proposed: `View cover` here) |
 | Path of the stages | from the left edge of the right column to `Edit stages`; names or marks only by the rule of the [project screen](#project-screen) |
 | `Edit stages`, `+ Add stages` | at the right edge, 14, accent color, in the line of the path, also without stages |
 | Cover | not in the head of a project in progress; its picture stands in the list |
@@ -539,7 +541,7 @@ One page without tabs (owner, 31 Dec): the left column is the work and its histo
 | `Next step` | section label in `#a7f3e5`, at the right `Change ⌄`, without a next step `Choose the next step ⌄` |
 | Card of the next step | 44 tall, r 16, fill from `rgba(113,212,206,.21)` to `rgba(178,216,255,.09)` at 112°, frame `rgba(160,244,230,.33)`; check, name 18 w500, day of the task |
 | `Tasks · 7` | the number of open tasks without the next step; beside it `Show 2 more ⌄` or `Show fewer ⌃`, at the right edge `+ Add task` |
-| Tasks | card r 18, rows 46. Five open tasks (owner, 31 Dec); seven in a portrait window from 1000 tall (proposed) |
+| Tasks | card r 18, rows 46. Five open tasks (owner, 31 Dec); seven in a portrait window from 1000 tall (owner, 1 Jan 2027) |
 | `✓ 3 done` | under the card, 44 tall, tasks finished today, closed |
 | `History` | section label; at the right in the same line `+ Note`, `Latest ↑`, `Notes only` |
 | Day of the history | the date in a column of 90, the entries beside it on the baseline of the date (proposed) |
@@ -580,7 +582,7 @@ One page without tabs (owner, 31 Dec): the left column is the work and its histo
 | `Light & balance` | the right column: label 11/16 caps in the middle, [Compact Stars](#compact-stars) under it, 26 from the top of the surface (proposed: centred in the height of the surface that is in view) |
 
 - There is no handle and no button that closes the summary (owner, 31 Dec). A choice of a star, its details and the period work as in [Compact Stars](#compact-stars).
-- **`Month`:** the dots and their initials are absent, because a month does not fit seven of them (proposed).
+- **`Month`:** the dots and their initials are absent, because a month does not fit seven of them (owner, 1 Jan 2027).
 - Eight spheres and `+ New sphere` fit a landscape iPad without scrolling. In a low window the list scrolls and `Light & balance` stays in place.
 
 ### Calendar on the surface

@@ -2693,6 +2693,27 @@
     --ls-foot: calc(var(--dock-h) + env(safe-area-inset-bottom) + var(--ls-water-h));
     --ls-shelf-h: 72px;
     --ls-shelf-card: 212px;
+    /* Cards of the projects: the picture under a veil that is dark behind the words */
+    --ls-card-h: 72px;
+    --ls-card-gap: 7px;
+    --ls-card-icon-x: 14px;
+    --ls-card-text-x: 46px;
+    --ls-card-veil: linear-gradient(
+      92deg,
+      rgba(16, 42, 73, 0.93),
+      rgba(24, 53, 81, 0.66) 65%,
+      rgba(10, 28, 52, 0.15)
+    );
+    /* A photo can be white where a long name ends */
+    --ls-card-veil-photo: linear-gradient(
+      92deg,
+      rgba(16, 42, 73, 0.93),
+      rgba(24, 53, 81, 0.76) 65%,
+      rgba(10, 28, 52, 0.55)
+    );
+    --ls-card-text-sh: 0 1px 4px rgba(10, 28, 52, 0.55);
+    --ls-late: #ffdcad;
+    --ls-list-fade: 47px;
     --ls-strip-w: 440px;
     /* Calendar: its switch in the header, the months beside the preview of a day (484 of 790) */
     --ls-view-w: 300px;

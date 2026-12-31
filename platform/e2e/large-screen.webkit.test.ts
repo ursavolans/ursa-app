@@ -28,7 +28,7 @@ afterAll(async () => {
 
 const list = () => page.getByRole("navigation", { name: copy.largeScreen.list });
 const water = () => page.locator('[data-slot="ls-water"]');
-const row = (title: string) => list().locator('[data-slot="prow"]').filter({ hasText: title });
+const row = (title: string) => list().getByRole("link").filter({ hasText: title });
 const tab = (name: string) =>
   page.getByRole("navigation", { name: copy.nav.label }).getByRole("link", { name });
 
@@ -128,7 +128,6 @@ test("the list opens Today and projects, the landscape does not change", async (
   const today_ = row(copy.today.title);
   await today_.getByText(copy.largeScreen.left).waitFor();
   expect(await today_.getAttribute("aria-current")).toBe("page");
-  expect(await row(garden).textContent()).toContain(copy.largeScreen.next);
 
   // Beside the panels: sky above the waterline, lake under it
   const edge = { x: 0, y: 110, width: 16, height: 470 };
