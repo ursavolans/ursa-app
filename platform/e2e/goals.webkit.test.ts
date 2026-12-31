@@ -232,3 +232,16 @@ test("a past year without goals has no row, a wrong year leads to Projects", asy
   await button(String(CY - 1)).tap();
   await boardRow().waitFor({ state: "detached" });
 });
+
+test("the row stands between the projects in focus and the others", async () => {
+  await db`insert into ursa.projects (id, title, year, starred, "order") values
+    ('e2e-goal-focus', 'Dummy goal focus', ${CY}, true, 98),
+    ('e2e-goal-rest', 'Dummy goal rest', ${CY}, false, 99)`;
+  await board(CY);
+  const top = async (text: string) =>
+    (await page.locator('[data-slot="pfocus-card"]').filter({ hasText: text }).boundingBox())!.y;
+  await page.getByText("Dummy goal rest").waitFor();
+  const own = (await boardRow().boundingBox())!.y;
+  expect(own).toBeGreaterThan(await top("Dummy goal focus"));
+  expect(own).toBeLessThan(await top("Dummy goal rest"));
+});

@@ -1,4 +1,4 @@
-// Goals on the board of a year (#816): one row above the projects, however many goals there are. It
+// Goals on the board of a year (#816): one row under the projects in focus, however many goals there are. It
 // names the open ones and leads to their screen. A past year without goals shows nothing.
 // Look: rows of styles/projects-list.css, goals.css.
 import { Link } from "@tanstack/react-router";

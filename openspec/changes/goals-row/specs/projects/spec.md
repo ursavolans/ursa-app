@@ -7,12 +7,16 @@
 ## ADDED Requirements
 
 ### Requirement: A year board has one row for its goals
-The board of a year SHALL show its goals as one row above the projects, of the same height for any number of goals. The row SHALL lead to the screen of the goals of that year. Source: `docs/design-spec.md` 4.1.
+The board of a year SHALL show its goals as one row under `In focus` and above the other projects, of the same height for any number of goals. The row SHALL lead to the screen of the goals of that year. Source: `docs/design-spec.md` 4.1.
 
 #### Scenario: Many goals
 - **GIVEN** a year with twelve open goals
 - **WHEN** its board is opened
 - **THEN** the row is as tall as without goals
+
+#### Scenario: Projects in focus
+- **GIVEN** a year with projects in focus and in progress
+- **THEN** the row stands between them
 
 #### Scenario: No goals yet
 - **GIVEN** the board of the coming year without goals

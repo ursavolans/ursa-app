@@ -133,7 +133,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 30 Dec | Summary panels, both themes — “Сделай еще чтобы дашборды были за шторками уже, а не появлялись при открытии из прозрачности” (owner, translated: make the dashboards already stand behind the curtains, and not appear from transparency when opening). The summary stays fully opaque behind the closed panel. See [Motion](#motion) and [Settings](#settings). |
 | 30 Dec | Task sheet, both themes — “Note теряется в этом дизайне… Вариант 1” (owner, translated: Note gets lost in this design… Variant 1). The task note sits in a compact recessed field with a leading note icon, growing from one line, with text in primary ink. See [Task sheet](#task-sheet). |
 | 31 Dec | Celestial Atlas — “Да, убираем шум совсем, остальное как предлагаешь” (owner, translated: yes, we remove the noise completely, the rest as you propose). No grain anywhere in this theme; the Bear of the sign-in screen is flat brass; the Swift stands at 72 %; the glow of the `Now` star stays. See [Grain](#grain). |
-| 31 Dec | Projects, both themes — goals must not harm how projects look. Of three variants (a row with a screen of its own, tabs, a gallery): “Let’s take the first variant, and show goals at random (those not reached yet)” (owner, translated). See [Screen of the goals](#screen-of-the-goals). |
+| 31 Dec | Projects, both themes — goals must not harm how projects look. Of three variants (a row with a screen of its own, tabs, a gallery): “Let’s take the first variant, and show goals at random (those not reached yet)” (owner, translated). See [Screen of the goals](#screen-of-the-goals). The same day: “Let’s move the goals under the projects that are in focus”; a tab `Goals` in the bottom bar was considered and is not made for now (owner, translated). |
 
 ## How to read the tables
 
@@ -733,7 +733,7 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 
 All projects of a year: the ones in focus as large covers, the active ones as cards, the rest in three closed shelves. The theme mockups draw the header, the summary, the shelves and the rows; the gallery, the two columns and the card texts come from the layout. The application returns to them (owner, 24 Dec).
 
-**Structure, top to bottom:** title · years · panel: handle, `Goals`, `In focus`, `In progress`, `+ New project`, `Frozen`, `Completed`, `Archive` · bottom bar. When the panel is pulled down, the projects summary appears between the years and the panel.
+**Structure, top to bottom:** title · years · panel: handle, `In focus`, `Goals`, `In progress`, `+ New project`, `Frozen`, `Completed`, `Archive` · bottom bar. When the panel is pulled down, the projects summary appears between the years and the panel.
 
 **Header**
 
@@ -746,7 +746,7 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | Element | Geometry |
 | --- | --- |
 | Section heading | 11/16 w500 ls 1.6 caps, accent color at 92 %; the first at y 164. Count 12 at the right edge, caption color |
-| Goals | one row in the place of the first heading, without a rule: icon tile 40 × 40 with a flag 19 in the accent color, `Goals` as the name of a row, under it one line of text 12.5/17 with an ellipsis, `›` 18 in caption color at the right edge. The next heading follows with its usual gap (owner, 31 Dec) |
+| Goals | one row 16 below the focus gallery, without focus projects in the place of the first heading; no rule: icon tile 40 × 40 with a flag 19 in the accent color, `Goals` as the name of a row, under it one line of text 12.5/17 with an ellipsis, `›` 18 in caption color at the right edge. The next heading follows with its usual gap (owner, 31 Dec) |
 | In focus | gallery at y 190; cards 328 × 174, gap 10, one card per swipe; the next one looks in from the right edge |
 | Cover of a focus card | 119 tall; body 55 (owner, 24 Dec) |
 | In progress | heading 16 below the gallery, cards 25 below the top of the heading; two columns, gap 10, card 170.5 × 160, cover 105 |

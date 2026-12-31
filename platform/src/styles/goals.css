@@ -17,6 +17,9 @@
   padding-top: 0;
   text-decoration: none;
 }
+section + [data-slot="goals-row"] {
+  margin-top: var(--sp-7);
+}
 [data-slot="goals-row"] [data-slot="prow-icon"] {
   color: var(--accent);
 }
