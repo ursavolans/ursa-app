@@ -578,20 +578,20 @@ test("Celestial Atlas shows the Bear over the night coast instead", async () => 
   await freezeFoil.evaluate((el) => el.parentNode?.removeChild(el));
   expect(withHalo).toBeGreaterThan(withoutHalo + 3);
 
-  // Atlas 2027 (#789): active grouping label uses --ink while icon uses --accent,
+  // Atlas 2027 (#789, #840): the chosen tab uses --ink over a flat brass line,
   // and completed tasks use a hollow patinated-sage ring instead of an embossed brass dot
   const modesLook = await page.evaluate(() => {
-    const btn = document.querySelector('[data-slot="modes"] button[aria-pressed="true"]')!;
+    const btn = document.querySelector('[data-slot="day-tabs"] button[aria-pressed="true"]')!;
     const doneRing = document.querySelector('[data-slot="twrap"].done [data-slot="ring"] i');
     return {
       text: getComputedStyle(btn).color,
-      icon: getComputedStyle(btn.querySelector("svg")!).color,
+      line: getComputedStyle(btn, "::after").backgroundColor,
       doneBg: doneRing ? getComputedStyle(doneRing).backgroundColor : null,
       doneBorder: doneRing ? getComputedStyle(doneRing).borderTopColor : null,
     };
   });
   expect(modesLook.text).toBe("rgb(245, 237, 224)");
-  expect(modesLook.icon).toBe("rgb(232, 198, 141)");
+  expect(modesLook.line).toBe("rgb(232, 198, 141)");
   if (modesLook.doneBg) {
     expect(modesLook.doneBg).toBe("rgba(142, 199, 184, 0.15)");
     expect(modesLook.doneBorder).toBe("rgba(142, 199, 184, 0.68)");

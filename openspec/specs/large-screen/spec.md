@@ -75,7 +75,7 @@ A phone SHALL neither show nor download the list and the imprint on the water. S
 - **THEN** the parts of the large screen are not requested
 
 ### Requirement: One menu of modes
-On a large screen Today SHALL offer its five modes in one menu beside the title of the panel. Source: `docs/design-spec.md` 2.4.
+On a large screen Today SHALL offer its five modes in the menu beside the first heading of the list, as on a phone. Source: `docs/design-spec.md` 2.4.
 
 #### Scenario: Choosing a mode
 - **WHEN** the menu is opened and `Timeline` is chosen

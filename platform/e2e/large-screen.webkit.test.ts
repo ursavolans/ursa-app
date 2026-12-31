@@ -39,7 +39,7 @@ async function tapAt(target: Locator) {
 
 /** Chooses one of the five modes in their menu */
 async function chooseMode(name: string) {
-  await tapAt(page.locator('[data-slot="modes-menu"]'));
+  await tapAt(page.locator('[data-slot="group-menu"]'));
   await page.getByRole("menuitemradio", { name, exact: true }).tap();
   await page.getByRole("button", { name: copy.today.groupingMenu(name) }).waitFor();
 }
@@ -210,11 +210,9 @@ test("an open summary of Spheres stays beside the list, the panel keeps to the s
 test("one menu holds the five modes and marks the chosen one", async () => {
   await open("/", LANDSCAPE);
   const { parts, projects, spheres, now, timeline } = copy.today.groupModes;
-  // The row of the phone is not there
-  expect(await page.getByRole("group", { name: copy.today.groupingsLabel }).count()).toBe(0);
   await chooseMode(spheres);
   await page.locator('[data-slot="parts"][data-mode="spheres"]').waitFor();
-  await tapAt(page.locator('[data-slot="modes-menu"]'));
+  await tapAt(page.locator('[data-slot="group-menu"]'));
   const items = page.getByRole("menuitemradio");
   expect(await items.allInnerTexts()).toEqual([parts, projects, spheres, now, timeline]);
   expect(
@@ -252,6 +250,9 @@ test("the timer and the way back to Now lie over the surface, never over the wat
   const at = (await way.boundingBox())!;
   expect(Math.abs(at.x + at.width / 2 - (surface.x + surface.width / 2))).toBeLessThanOrEqual(1);
   expect(at.y + at.height).toBeLessThan(end);
+  // The menu of modes stands at the end of the "Now" line
+  await way.tap();
+  await way.waitFor({ state: "detached" });
   await chooseMode(copy.today.groupModes.parts);
 
   await page.locator('[data-slot="row-timer"]').first().tap();

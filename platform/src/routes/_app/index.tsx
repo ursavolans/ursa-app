@@ -1,12 +1,15 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Calendar, useCalendarSlide } from "~/components/today/calendar";
-import { DayLogSheet, TaskSheet } from "~/components/today/entry-sheet";
+import { DayLogSheet, HabitSheet, TaskSheet } from "~/components/today/entry-sheet";
 import { DayLogs, type DayLogTarget } from "~/components/today/day-logs";
 import { DayPhoto } from "~/components/today/day-photo";
 import { DayStrip } from "~/components/today/day-strip";
 import { DaySummary } from "~/components/today/day-summary";
-import { GroupModes, useDayFilter } from "~/components/today/group-modes";
+import { DayTabs, useDayFilter } from "~/components/today/day-tabs";
+import { GroupMenu } from "~/components/today/group-menu";
+import type { HabitSheetTarget } from "~/components/today/habit-sheet";
+import { HabitsEnd } from "~/components/today/habits-end";
 import { FromInbox, InboxSheet } from "~/components/today/inbox-sheet";
 import type { TaskSheetTarget } from "~/components/today/task-sheet";
 import { type DayRowActions, TodayGroups } from "~/components/today/today-groups";
@@ -36,7 +39,6 @@ import {
   useTodayBoard,
 } from "~/data/use-today-board";
 import { addDays, type Day, today, weekStart } from "~/lib/dates";
-import { effectiveDayFilter } from "~/lib/day-filter";
 import {
   forgetWantedDay,
   onShowToday,
@@ -93,12 +95,12 @@ function Today() {
   const [noteSheet, setNoteSheet] = useState<DayLogTarget>(null);
   const [photoDay, setPhotoDay] = useState<Day | null>(null);
   const [habitMark, setHabitMark] = useState<HabitDayTarget>(null);
+  const [habitSheet, setHabitSheet] = useState<HabitSheetTarget>(null);
   const [subSheetId, setSubSheetId] = useState<string | null>(null);
   const [inboxOpen, setInboxOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const { mode, setMode } = useGroupMode();
   const [filter, setFilter] = useDayFilter();
-  const activeFilter = effectiveDayFilter(filter, mode);
   const calendar = useCalendarSlide();
   const large = useLargeScreen();
   const hasBack = useHasBack();
@@ -109,7 +111,7 @@ function Today() {
   const front = useRef<HTMLCanvasElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const ready = !board.loading && !dayLogs.isLoading;
-  useListPlace(listRef, { day: selected, mode, ready });
+  useListPlace(listRef, { day: selected, mode, filter, ready });
   useAutoshift();
 
   const selectDay = useCallback((day: Day, opts?: { pop?: boolean }) => {
@@ -175,6 +177,7 @@ function Today() {
     onHabitStep: (habit, delta) => actions.stepHabit(habit, delta, board.habitMarksById),
     onHabitMark: (habit) => setHabitMark({ habit: habitRecord(habit), day: selected }),
   };
+  const menu = <GroupMenu value={mode} onChange={setMode} />;
   const openNote = (id: string) => setNoteSheet({ mode: "edit", id });
 
   return (
@@ -227,14 +230,7 @@ function Today() {
               />
             )
           }
-          bar={
-            <GroupModes
-              value={mode}
-              onChange={setMode}
-              filter={filter}
-              onFilterChange={setFilter}
-            />
-          }
+          bar={<DayTabs value={filter} onChange={setFilter} />}
         >
           <div ref={listRef} data-slot="day-list">
             <ListGate
@@ -245,6 +241,8 @@ function Today() {
                 <TodayTimeline
                   key={selected}
                   day={selected}
+                  menu={menu}
+                  filter={filter}
                   tasks={board.tasks}
                   habits={board.habits}
                   habitMarks={board.habitMarksById}
@@ -253,15 +251,16 @@ function Today() {
                   onOpenNote={openNote}
                   {...rows}
                 />
-              ) : activeFilter === "notes" ? null : (
+              ) : filter === "notes" ? null : (
                 <>
-                  {activeFilter === "all" ? (
+                  {filter === "all" ? (
                     <DueSubscriptions day={selected} currentDay={now} onOpen={setSubSheetId} />
                   ) : null}
                   <TodayGroups
                     day={selected}
                     mode={mode}
-                    filter={activeFilter}
+                    menu={menu}
+                    filter={filter}
                     tasks={board.tasks}
                     habits={board.habits}
                     habitMarks={board.habitMarksById}
@@ -275,12 +274,13 @@ function Today() {
                   />
                 </>
               )}
-              {ready && (activeFilter === "all" || activeFilter === "tasks") ? (
+              {ready && filter === "habits" ? (
+                <HabitsEnd onNew={() => setHabitSheet({ mode: "new", day: now })} />
+              ) : null}
+              {ready && (filter === "all" || filter === "tasks") ? (
                 <FromInbox onOpen={() => setInboxOpen(true)} />
               ) : null}
-              {ready &&
-              mode !== "timeline" &&
-              (activeFilter === "all" || activeFilter === "notes") ? (
+              {ready && mode !== "timeline" && (filter === "all" || filter === "notes") ? (
                 <DayLogs
                   day={selected}
                   onOpen={openNote}
@@ -296,6 +296,7 @@ function Today() {
         <InboxSheet open={inboxOpen} onOpenChange={setInboxOpen} onOpenTask={openInboxEdit} />
         <TaskSheet target={sheet} onOpenChange={(o) => !o && setSheet(null)} onTop={inboxOpen} />
         <DayLogSheet target={noteSheet} onOpenChange={(o) => !o && setNoteSheet(null)} />
+        <HabitSheet target={habitSheet} onOpenChange={(o) => !o && setHabitSheet(null)} />
         <DayPhoto day={photoDay} onClose={() => setPhotoDay(null)} />
         <HabitDaySheet
           target={habitMark}

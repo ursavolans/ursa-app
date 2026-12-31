@@ -1,6 +1,6 @@
 // Today header: the day in a large title, the date line that opens the month calendar (#110),
 // and the Settings gear (owner, 30 Dec). From another day "Today" in the bottom bar returns to today,
-// so the header has no button for it. Groupings live under the panel handle (group-modes.tsx),
+// so the header has no button for it. Groupings live beside the first heading (group-menu.tsx),
 // Inbox at the end of the list (#706). Settings also open from the Menu header.
 import { Icon } from "~/components/icons/icon";
 import { Round } from "~/components/ui/button";

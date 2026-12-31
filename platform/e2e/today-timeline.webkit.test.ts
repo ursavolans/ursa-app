@@ -34,7 +34,7 @@ test("one thread: done rows above Now, open rows below it, Any time after the th
   await tl.waitFor();
   expect(await page.locator('[data-slot="parts"]').count()).toBe(0);
   expect(await tl.locator('[data-slot="tl-thread"]').count()).toBe(1);
-  expect(await tl.locator('[data-slot="tl-now"]').innerText()).toMatch(/^Now\s+\d{2}:\d{2}$/);
+  expect(await tl.locator('[data-slot="tl-now"]').innerText()).toMatch(/^Now\s+\d{2}:\d{2}\s/);
 
   const y = async (text: string) => (await tl.getByText(text, { exact: true }).boundingBox())!.y;
   const now = (await tl.locator('[data-slot="tl-now"]').boundingBox())!.y;
@@ -42,9 +42,8 @@ test("one thread: done rows above Now, open rows below it, Any time after the th
   expect(await y(copy.seed.tasks.callFriend)).toBeGreaterThan(now);
   expect(await tl.locator('[data-slot="tl-any"]').innerText()).toContain(copy.seed.habits.water);
 
-  // Day notes stand in the stream, not in a block of their own; the filter is not offered here
+  // Day notes stand in the stream, not in a block of their own
   expect(await page.locator('[data-slot="daylogs"]').count()).toBe(0);
-  expect(await page.locator('[data-slot="modes-filter"]').count()).toBe(0);
 }, 45_000);
 
 test("a row marked in Timeline stays where it stood", async () => {

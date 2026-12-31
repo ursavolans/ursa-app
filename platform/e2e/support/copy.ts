@@ -67,7 +67,7 @@ export const copy = {
   today: {
     title: "Today",
     calendarTodayButton: "Today",
-    groupingsLabel: "Groupings",
+    tabsLabel: "Show",
     groupingMenu: (name: string) => `Grouping: ${name}`,
     groupModes: {
       parts: "Parts of day",
@@ -88,6 +88,10 @@ export const copy = {
     inNow: "In Now",
     emptyDay: "Nothing planned for this day.",
     emptyDayHint: "Add a task with +, or pull one from Inbox.",
+    emptyHabits: "No habits scheduled for this day.",
+    emptyNotes: "No notes for this day.",
+    allHabits: "All habits ›",
+    newHabit: "New habit",
     nowPill: /^[↑↓] Now · \d{2}:\d{2}$/,
   },
   calendar: {

@@ -14,6 +14,7 @@ import {
   pickDate,
   quickTask,
   saveTask,
+  setMode,
   taskForm,
 } from "./support/session";
 
@@ -125,11 +126,8 @@ test("the footer leads to Today; every opening starts anew", async () => {
 
 test("the way in ends every grouping; it is gone under Habits and Notes and with an empty Inbox", async () => {
   const entry = page.locator('[data-slot="from-inbox"]');
-  const modes = page.getByRole("group", { name: copy.today.groupingsLabel }).getByRole("button");
-  const count = await modes.count();
-  expect(count).toBe(5);
-  for (let i = 0; i < count; i++) {
-    await modes.nth(i).click();
+  for (const mode of Object.values(copy.today.groupModes)) {
+    await setMode(page, mode);
     await entry.waitFor();
     expect(
       await entry.evaluate((el) => {
@@ -138,7 +136,7 @@ test("the way in ends every grouping; it is gone under Habits and Notes and with
       }),
     ).toBe(true);
   }
-  await modes.first().click();
+  await setMode(page, copy.today.groupModes.parts);
 
   const reopen = async (filter: string) => {
     await page.evaluate((f) => sessionStorage.setItem("ursa.today-filter", f), filter);

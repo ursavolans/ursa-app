@@ -1316,10 +1316,12 @@
   --note-pad-y: 12px;
   --note-time-w: 76px;
   --note-arrow-gap: 5px;
-  /* Grouping row */
+  /* Tabs of Today: the row, and the light on its rule under the chosen word */
   --modes-h: 40px;
-  --modes-ink: #e2ebf6;
-  --modes-on: #e6f4ff;
+  --tab-mark-x: -7px;
+  --tab-mark-h: 1px;
+  --tab-mark: linear-gradient(90deg, transparent, #e6f4ff 25%, #e6f4ff 75%, transparent);
+  --tab-mark-sh: 0 0 6px rgba(226, 242, 255, 0.55);
   --modes-hairline: linear-gradient(
     90deg,
     transparent,
@@ -2091,8 +2093,10 @@
   --cal-year-line: linear-gradient(90deg, rgba(236, 214, 176, 0.36), rgba(218, 229, 240, 0.04));
   --cal-pv-photo-r: 7px;
   --cal-pv-photo-sh: 0 0 0 1px rgba(218, 229, 240, 0.18), 0 4px 12px rgba(2, 10, 20, 0.46);
-  --modes-ink: #8395a8;
-  --modes-on: #f5ede0;
+  --tab-mark-x: 0px;
+  --tab-mark-h: 2px;
+  --tab-mark: #e8c68d;
+  --tab-mark-sh: none;
   --modes-hairline: var(--frost-divider-grad);
   /* Chart of Today: sky, quieter coast & marks, the Bear, paper under the day strip */
   --chart-sky-h: 280px;
