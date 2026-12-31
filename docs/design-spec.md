@@ -182,7 +182,7 @@ The application on the Home Screen keeps itself current; the owner does nothing 
   - **Celestial Atlas:** the photo and mood/energy sit beside an engraved dial with an arc per sphere and the total in the centre; the list spans the full width below.
 - **Pull-to-refresh:** on a screen with a list a pull at its top refreshes it. On Today, Projects and Spheres the pull opens the summary and data refreshes by itself.
 - **Loading, no connection, failed save:** common for all screens; nothing typed is lost, codes are never shown. States and texts: [Loading, offline and failed save](design-reference.md#loading-offline-and-failed-save).
-- **Bottom bar:** flat and opaque, full column width, down to the screen edge, with a hairline on top; content dissolves into it instead of being cut. Frosted Light: icy active label with a soft glow and a milky "+"; Celestial Atlas: brass active label and "+".
+- **Bottom bar:** flat and opaque, full column width, down to the screen edge, with a hairline on top; content dissolves into it instead of being cut. Frosted Light: icy active label with a soft glow and a "+" drawn by a line of light; Celestial Atlas: brass active label and "+".
 
 ## 4. Projects
 
