@@ -5,6 +5,7 @@ import {
   inboxView,
   projectView,
   searchTasks,
+  shoppingView,
   spheresView,
   taskView,
 } from "./agent-view";
@@ -211,5 +212,53 @@ describe("what the agent sees", () => {
 
   test("spheres excluding archived", () => {
     expect(spheresView(data).spheres.map((s) => s.title)).toEqual(["Здоровье"]);
+  });
+});
+
+describe("shopping lists (#827)", () => {
+  const item = (id: string, extra: Record<string, unknown> = {}) =>
+    ({
+      ...base,
+      id,
+      list: "buy",
+      title: id,
+      section: "",
+      category: null,
+      checked: false,
+      checkedAt: null,
+      photoId: null,
+      url: "",
+      note: "",
+      order: null,
+      ...extra,
+    }) as unknown as Parameters<typeof shoppingView>[0][number];
+
+  test("groups both lists as the screen does, and leaves out what was deleted", () => {
+    const view = shoppingView([
+      item("bread", { section: "Bakery", order: 2 }),
+      item("pears", { section: "Produce", order: 1, note: "ripe", photoId: "photo-1" }),
+      item("tape", { order: 3 }),
+      item("milk", { section: "Dairy", checked: true, checkedAt: at }),
+      item("lamp", { list: "wishlist", category: "home", url: "https://example.com/" }),
+      item("kite", { list: "wishlist" }),
+      item("gone", { deletedAt: at }),
+      item("gone wish", { list: "wishlist", deletedAt: at }),
+    ]);
+    // As an agent receives it: without empty fields
+    expect(JSON.parse(JSON.stringify(view))).toEqual({
+      buyNow: [
+        { items: [{ id: "tape", title: "tape" }] },
+        {
+          section: "Produce",
+          items: [{ id: "pears", title: "pears", note: "ripe", hasPhoto: true }],
+        },
+        { section: "Bakery", items: [{ id: "bread", title: "bread" }] },
+      ],
+      bought: [{ id: "milk", title: "milk", section: "Dairy" }],
+      wishlist: [
+        { category: "home", items: [{ id: "lamp", title: "lamp", url: "https://example.com/" }] },
+        { category: "other", items: [{ id: "kite", title: "kite" }] },
+      ],
+    });
   });
 });

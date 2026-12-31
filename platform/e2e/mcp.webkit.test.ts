@@ -23,6 +23,7 @@ const READ_TOOLS = [
   "get_day",
   "get_inbox",
   "get_project",
+  "get_shopping_lists",
   "list_projects",
   "list_spheres",
   "search_tasks",
@@ -349,6 +350,17 @@ test("read and write mode: adds shopping, wishes, a subscription and an idea (#8
   const added = await agent.read("add_subscription", { ...sub, next_renewal: "2031-03-14" });
   expect(added).toMatchObject({ ...sub, nextRenewal: "2031-03-14", status: "active" });
   await agent.read("add_idea", { text: name("idea") });
+
+  // The lists can be read back, by a read-only connection too (#827)
+  const reading = await mcpClient(reader.access_token);
+  for (const who of [agent, reading]) {
+    const lists = await who.read("get_shopping_lists");
+    const produce = lists.buyNow.find((g: { section?: string }) => g.section === "Produce");
+    const home = lists.wishlist.find((g: { category: string }) => g.category === "home");
+    expect(produce.items.map((i: { title: string }) => i.title)).toContain(name("pears"));
+    expect(home.items.map((i: { title: string }) => i.title)).toContain(name("lamp"));
+  }
+  await reading.client.close();
 
   // Without a date or with a wrong value nothing is saved
   expect((await agent.call("add_subscription", sub)).isError).toBe(true);

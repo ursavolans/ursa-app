@@ -12,6 +12,7 @@ import {
 } from "./habits";
 import { isInboxTask, isSomedayTask } from "./inbox";
 import { liveProjects, projectStats, projectTaskBuckets, projectYear, statusOf } from "./projects";
+import { type ShoppingItemLike, groupWishlist, splitBuyNow } from "./shopping";
 import { latestRatingOverall } from "./sphere-feeling";
 import { repeatLabel } from "./repeat";
 import { isNow, PART_KEYS, PARTS, tasksForDay } from "./today-board";
@@ -265,5 +266,29 @@ export function spheresView(data: AgentData) {
           feeling: latest ? { value: latest.value, day: latest.day } : undefined,
         };
       }),
+  };
+}
+
+export const BOUGHT_LIMIT = 50;
+
+/** Both shopping lists (#827), grouped and ordered as on the screen; a photo is only named. */
+export function shoppingView(rows: readonly ShoppingItemLike[]) {
+  const item = (r: ShoppingItemLike) => ({
+    id: r.id,
+    title: r.title,
+    url: r.url || undefined,
+    note: r.note || undefined,
+    hasPhoto: !!r.photoId || undefined,
+  });
+  const { groups, bought } = splitBuyNow(rows);
+  return {
+    buyNow: groups.map((g) => ({ section: g.section || undefined, items: g.items.map(item) })),
+    bought: bought
+      .slice(0, BOUGHT_LIMIT)
+      .map((r) => ({ ...item(r), section: r.section || undefined })),
+    wishlist: groupWishlist(rows).groups.map((g) => ({
+      category: g.category,
+      items: g.items.map(item),
+    })),
   };
 }

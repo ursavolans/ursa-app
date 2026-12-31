@@ -56,3 +56,6 @@ export async function loadAgentData(): Promise<AgentData> {
     timeEntries: times.map(stripUserId),
   };
 }
+
+/** The shopping lists (#827) are read on their own: no other tool needs them. */
+export const loadShopping = () => listRecords("shoppingItems", OWNER_USER_ID);
