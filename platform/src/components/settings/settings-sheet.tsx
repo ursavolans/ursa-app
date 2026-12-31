@@ -173,7 +173,7 @@ function MainPage({ onPage }: { onPage: (page: Page) => void }) {
         </div>
         <div data-slot="set-row" data-tall="">
           <span>
-            Summary behind glass<small>Shows through the frosted panel</small>
+            Summary behind glass<small>Already stands behind the panel</small>
           </span>
           <Switch
             aria-label="Summary behind glass"

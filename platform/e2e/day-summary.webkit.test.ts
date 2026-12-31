@@ -170,12 +170,12 @@ test("the summary and its veil appear on the way of the panel, also with Reduce 
   for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await page.emulateMedia({ reducedMotion });
     await resetToday();
-    for (const slot of ["summary-box", "pull-veil"]) expect(await shown(slot)).toBe(0);
-    await holdPanel(page, 0.4);
-    for (const slot of ["summary-box", "pull-veil"]) {
-      expect(await shown(slot)).toBeGreaterThan(0.3);
-      expect(await shown(slot)).toBeLessThan(0.8);
-    }
+    expect(await shown("summary-box")).toBe(1);
+    expect(await shown("pull-veil")).toBe(0);
+    await holdPanel(page, 0.07);
+    expect(await shown("summary-box")).toBe(1);
+    expect(await shown("pull-veil")).toBeGreaterThan(0.3);
+    expect(await shown("pull-veil")).toBeLessThan(0.8);
     await holdPanel(page, 1);
     for (const slot of ["summary-box", "pull-veil"]) expect(await shown(slot)).toBe(1);
   }

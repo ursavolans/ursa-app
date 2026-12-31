@@ -130,6 +130,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 30 Dec | Large screens — “Подходят, если что - подправим в следующем выкате” (owner, translated: they fit; if anything, we will adjust in the next release). The Settings gear right of the day strip; the timer over the lower end of the surface; the open summary of Projects and Spheres beside the list. See [Large screens](#large-screens). |
 | 30 Dec | Large screens — “Да, всё подходит, рисуй календарь и страницу привычки”, then “да” to the drawings (owner, translated: yes, everything fits, draw the calendar and the page of a habit; yes). The day of a task in a small menu, a repeating, a frozen and a finished task; Calendar and the page of a habit on the surface. See [Large screens](#large-screens). |
 | 30 Dec | Today — “И мне нужна шестеренка настроек на экране тудей” (owner, translated: and I need a Settings gear on the Today screen). The same Settings sheet opens from a gear in the Today header. The Menu gear stays. See [Today](#today) and [Settings](#settings). |
+| 30 Dec | Summary panels, both themes — “Сделай еще чтобы дашборды были за шторками уже, а не появлялись при открытии из прозрачности” (owner, translated: make the dashboards already stand behind the curtains, and not appear from transparency when opening). The summary stays fully opaque behind the closed panel. See [Motion](#motion) and [Settings](#settings). |
 | 30 Dec | Task sheet, both themes — “Note теряется в этом дизайне… Вариант 1” (owner, translated: Note gets lost in this design… Variant 1). The task note sits in a compact recessed field with a leading note icon, growing from one line, with text in primary ink. See [Task sheet](#task-sheet). |
 | 31 Dec | Celestial Atlas — “Да, убираем шум совсем, остальное как предлагаешь” (owner, translated: yes, we remove the noise completely, the rest as you propose). No grain anywhere in this theme; the Bear of the sign-in screen is flat brass; the Swift stands at 72 %; the glow of the `Now` star stays. See [Grain](#grain). |
 
@@ -204,7 +205,7 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 | Flick of a sheet | faster than 0.35 px/ms over the last 77 ms; it decides by its direction. A finger that stood longer before it was lifted makes no flick |
 | Backdrop of a sheet | as light as the sheet is far from its place, also under the finger |
 | Handle caption | crossfades while the panel moves. Old text leaves / new one arrives, in % of the travel: Today A 36–56 / 44–64, Today F 48–60 / 56–68, both with a 2 px shift; Projects and Spheres 0–48 / 32–80, 4 px |
-| Summary content | appears while the panel moves: Today A from 14 % of the travel, Today F between 6 and 68 % |
+| Summary content | already stands behind the closed panel, fully opaque; opening the panel reveals it (owner, 30 Dec) |
 | Bear, Swift | with the summary opening the bear shrinks by 21 % while its right edge stays in place, left of the Settings gear (`x 182–324, y 20–102`) and its labels 01–03 fade in the first 38 % of the travel; the swift fades from .72 to .30. With Reduce Motion the bear turns into a blind impression (owner, 30 Dec) |
 | Segmented thumb | 260 ms, `cubic-bezier(.22, 1, .36, 1)`; label color 180 ms |
 | Switch knob | 260 ms with a light overshoot, `cubic-bezier(.22, 1.25, .36, 1)`; track 220 ms |
@@ -2344,7 +2345,7 @@ The fourth tab: a door to the parts that have no tab of their own. Everything th
 
 A sheet over Today or Menu, opened with the gear. A choice works at once, there is nothing to save.
 
-**Structure, top to bottom:** handle · title and `Done` · `Personalisation`: theme, moving light, menu items, task notes · `Data & access`: data, agents · `Sign out`.
+**Structure, top to bottom:** handle · title and `Done` · `Personalisation`: theme, moving light, summary behind glass, menu items, task notes · `Data & access`: data, agents · `Sign out`.
 
 | Element | Geometry |
 | --- | --- |
@@ -2355,6 +2356,7 @@ A sheet over Today or Menu, opened with the gear. A choice works at once, there 
 | Row | 54 tall, text 16/20; value 13 in secondary text and a chevron 15 at the right; a rule between rows; A chevron `#8395a8` (owner, 30 Dec) |
 | `Theme` | 98 tall: the name, 10 below it a common segmented control 40 tall over the full width (owner, 24 Dec); A selected theme: `#21354c` with subtle brass rim `rgba(232,198,141,.38)`, text `#f5ede0` (owner, 30 Dec) |
 | `Moving light` | 60 tall: name 16/20, caption 13/16, switch at the right (owner, 24 Dec) |
+| `Summary behind glass` | 60 tall: name 16/20, caption 13/16, switch at the right; on by default (owner, 30 Dec) |
 | `Sign out` | text 15 in the accent color in the middle, 44 tall, 22 below the last block (owner, 24 Dec) |
 
 **Labels**
@@ -2363,6 +2365,7 @@ A sheet over Today or Menu, opened with the gear. A choice works at once, there 
 | --- | --- | --- |
 | `Theme` | `Frosted Light`, `Celestial Atlas` | changes the theme at once, the sheet stays open |
 | `Moving light` | `Clouds and light drift slowly` | on by default; see below |
+| `Summary behind glass` | `Already stands behind the panel` | on by default; the summary stays behind the closed panel |
 | `Menu items` | `10 of 10` | [Menu items](#menu-items) |
 | `Task notes` | `Note button` or `Two lines` | [Task notes](#task-notes) |
 | `Data` | `Export & import` | the screen [Data and backups](#data-and-backups) |

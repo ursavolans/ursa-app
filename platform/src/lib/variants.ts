@@ -32,12 +32,12 @@ export const VARIANTS = {
   summaryGlass: {
     key: "lifeapp.v.summaryGlass",
     title: "Summary behind glass",
-    hint: "In Frosted Light, keep the summary behind the panel so it shows through the glass",
+    hint: "Keep the summary behind the panel so it is already there when the panel opens",
     options: [
       { value: "fade", label: "Fade in" },
       { value: "behind", label: "Behind glass" },
     ],
-    fallback: "fade",
+    fallback: "behind",
   },
 } as const satisfies Record<string, VariantDef>;
 
