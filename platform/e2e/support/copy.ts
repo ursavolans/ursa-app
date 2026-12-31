@@ -785,6 +785,17 @@ export const copy = {
     addedToday: "Added to Today",
     moved: (label: string) => `Moved to ${label}`,
     undo: "Undo",
+    viewCover: "View cover",
+    tasks: (n: number) => `Tasks · ${n}`,
+    showMore: (n: number) => `Show ${n} more ⌄`,
+    showFewer: "Show fewer ⌃",
+    done: (n: number) => `✓ ${n} done`,
+    newTask: "+ Add task",
+    firstTask: "+ Add a task",
+    changeStep: "Change ⌄",
+    chooseStep: "Choose the next step ⌄",
+    clearStep: "Clear next step",
+    pinnedLine: "Pinned note ↗",
   },
   seed: {
     spheres: {

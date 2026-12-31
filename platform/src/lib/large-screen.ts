@@ -16,6 +16,13 @@ import {
 /** From 744 × 600 px; the same condition as in styles/large-screen.css */
 export const LARGE_SCREEN = "(min-width: 46.5em) and (min-height: 37.5em)";
 
+/** A window tall enough for a longer list of tasks */
+export const TALL_SCREEN = "(orientation: portrait) and (min-height: 1000px)";
+
+/** Open tasks a project shows before "Show N more", in an ordinary and in a tall window. */
+export const OPEN_TASKS = 5;
+export const OPEN_TASKS_TALL = 7;
+
 const nameOf = (title: string) => title.trim() || "Untitled";
 
 /** Second line of Today: "4 left · Water seedlings", in the order of the parts of the day. */
@@ -51,4 +58,20 @@ export function projectLine(
   if (next) return { text: `Next · ${nameOf(next.title)}`, late: false };
   const open = tasks.some((t) => t.projectId === project.id && !t.deletedAt && t.status === "open");
   return { text: open ? "Choose the next step" : "Add a task", late: false };
+}
+
+/**
+ * The page of a project: what is open and what was finished today. A finished next step stands among
+ * the finished tasks, and nothing takes its place.
+ */
+export function openAndDone<T extends { status: string }>(
+  next: T | null,
+  rows: readonly T[],
+): { next: T | null; open: T[]; done: T[] } {
+  const finished = (task: T) => task.status === "done";
+  return {
+    next: next && !finished(next) ? next : null,
+    open: rows.filter((task) => !finished(task)),
+    done: [...(next && finished(next) ? [next] : []), ...rows.filter(finished)],
+  };
 }

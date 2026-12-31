@@ -14,13 +14,13 @@ Every group ends with its tests, its documents and a look by the owner. Fixtures
 
 ## 3. Project
 
-- [ ] 3.1 Split `project-tab.tsx` into sections without a visual change; verify that the phone equals `main` pixel by pixel at 390 px in both themes and that the existing project tests pass
-- [ ] 3.2 `project-page.tsx`: head with name, deadline, `View cover`, path and `Edit stages`, two columns, return to the tabs in a narrow window; verify in `e2e/large-screen-project.webkit.test.ts`
-- [ ] 3.3 Open and finished tasks: five or seven rows, `Show N more`, `✓ N done`, returning a task, a new task in view; verify the rule in a unit test in `lib/` and the flow in `e2e/large-screen-project.webkit.test.ts`
-- [ ] 3.4 Menu of the next step, choosing, clearing, a finished next step; verify in `e2e/large-screen-project.webkit.test.ts`
-- [ ] 3.5 History and links on the page: pinned note told once, `Notes only`, jumps from the pinned note and from a stage, Reduce Motion; verify in `e2e/large-screen-project.webkit.test.ts`
-- [ ] 3.6 New, frozen and ended project; verify in `e2e/large-screen-project.webkit.test.ts`
-- [ ] 3.7 `→ Today`, another day and the drag to the next step still work in the new arrangement; verify with touches in `e2e/large-screen-project.webkit.test.ts`
+- [x] 3.1 Split `project-tab.tsx` into sections without a visual change; verify that the phone equals `main` pixel by pixel at 390 px in both themes and that the existing project tests pass
+- [x] 3.2 `project-page.tsx`: head with name, deadline, `View cover`, path and `Edit stages`, two columns, return to the tabs in a narrow window; verify in `e2e/large-screen-project-page.webkit.test.ts`
+- [x] 3.3 Open and finished tasks: five or seven rows, `Show N more`, `✓ N done`, returning a task, a new task in view; verify the rule in a unit test in `lib/` and the flow in `e2e/large-screen-project-page.webkit.test.ts`
+- [x] 3.4 Menu of the next step, choosing, clearing, a finished next step; verify in `e2e/large-screen-project-page.webkit.test.ts`
+- [x] 3.5 History and links on the page: pinned note told once, `Notes only`, jumps from the pinned note and from a stage, Reduce Motion; verify in `e2e/large-screen-project-page.webkit.test.ts`
+- [x] 3.6 New, frozen and ended project; verify in `e2e/large-screen-project-page.webkit.test.ts`
+- [x] 3.7 `→ Today`, another day and the drag to the next step still work in the new arrangement; verify with touches in `e2e/large-screen-project-page.webkit.test.ts`
 
 ## 4. Today
 

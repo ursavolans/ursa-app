@@ -302,11 +302,233 @@
       box-shadow: var(--strip-dot-sh);
     }
 
-    /* ── Project: vision and the pinned note side by side, so that the next step stays in view ── */
-    [data-slot="pj-about"]:has(> :nth-child(2)) {
+    /* ── Project: one page. Its head, then the work beside what the project is for ── */
+    [data-slot="pj-top"] {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--sp-8);
+      grid-template-columns: var(--ls-pj-cols);
+      gap: var(--ls-pj-gap);
+      align-items: center;
+      min-height: var(--ls-pj-head-h);
+      padding: var(--pj-inset) 0 var(--sp-5);
+      border-bottom: 1px solid var(--ls-pj-rule);
+    }
+    [data-slot="pj-name"] {
+      min-width: 0;
+    }
+    [data-slot="pj-name"] h1 {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      margin: 0;
+      overflow: hidden;
+      font-size: var(--ls-pj-title);
+      font-weight: var(--hero-weight);
+      line-height: 1.24;
+      letter-spacing: var(--plist-title-ls);
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    [data-slot="pj-name"] p {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-6);
+      margin: 0 0 calc(-1 * var(--sp-4));
+      min-height: var(--btn-s);
+      font-size: var(--fs-ui);
+    }
+    [data-slot="pj-name"] [data-slot="pj-deadline"] {
+      font-size: inherit;
+      color: var(--ink2);
+    }
+    [data-slot="pj-name"] [data-slot="pj-deadline"][data-overdue] {
+      color: var(--ls-late);
+    }
+    /* Its touch area reaches over the padding of the head */
+    [data-slot="pj-name"] p button {
+      height: var(--btn-l);
+      margin-block: calc((var(--btn-s) - var(--btn-l)) / 2);
+      color: var(--accent);
+    }
+    [data-slot="pj-top"] [data-slot="pj-cover"] {
+      height: var(--ls-pj-cover-h);
+      margin: 0;
+    }
+    [data-slot="pj-stages"] {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--sp-6);
+      min-width: 0;
+    }
+    [data-slot="pj-stages"] [data-slot="pj-path"] {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+    }
+    [data-slot="pj-stages"] > button {
+      flex: none;
+      min-height: var(--btn-l);
+      font-size: var(--fs-body);
+      color: var(--accent);
+    }
+    [data-slot="pj-cols"] {
+      display: grid;
+      grid-template-columns: var(--ls-pj-cols);
+      gap: var(--ls-pj-gap);
+      align-items: start;
+    }
+    [data-slot="pj-cols"] > * {
+      min-width: 0;
+    }
+    /* A heading with its actions: their texts end at the edge of the column */
+    [data-slot="pj-page"] [data-line] {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-7);
+      min-height: var(--btn-l);
+    }
+    [data-slot="pj-page"] [data-line] > h2 {
+      flex: 1;
+      margin: 0;
+      white-space: nowrap;
+    }
+    [data-slot="pj-page"] [data-line]:has([data-slot="pj-more"]) > h2 {
+      flex: none;
+    }
+    [data-slot="pj-page"] [data-line] > button {
+      flex: none;
+      min-width: var(--btn-l);
+      min-height: var(--btn-l);
+      font-size: var(--fs-body);
+      text-align: end;
+      white-space: nowrap;
+      color: var(--accent);
+    }
+    [data-slot="pj-page"] [data-line] > [data-slot="pj-more"] {
+      margin-right: auto;
+    }
+    [data-slot="pj-page"] [data-line] > button[aria-pressed="true"] {
+      font-weight: 500;
+      color: var(--ls-next-ink);
+    }
+    [data-slot="pj-label"][data-next] {
+      font-weight: 600;
+      color: var(--ls-next-ink);
+      opacity: 1;
+    }
+    [data-slot="pj-page"] [data-list][data-slot="pjslot"] {
+      border: 0;
+      border-radius: var(--ls-next-r);
+      background: var(--ls-next-bg);
+      box-shadow: inset 0 0 0 1px var(--ls-next-edge);
+    }
+    [data-slot="pj-page"] [data-slot="pjslot"] [data-slot="tt"] {
+      font-size: var(--fs-h2);
+      font-weight: 500;
+    }
+    [data-slot="pj-page"] [data-slot="pj-first"] {
+      display: block;
+      width: 100%;
+      min-height: var(--ls-pj-first-h);
+      font-size: var(--fs-h3);
+      text-align: left;
+    }
+    [data-slot="pj-work"] > [data-list] + [data-line] {
+      margin-top: var(--sp-2);
+    }
+    [data-slot="pj-page"]
+      :is([data-slot="pj-tasks"], [data-slot="done-rows"])
+      > [data-slot="twrap"] {
+      min-height: var(--ls-pj-row-h);
+    }
+    [data-slot="pj-work"] > [data-slot="pj-history"] {
+      margin-top: var(--sp-5);
+    }
+
+    /* What the project is for: the first heading stands in the line of "Next step" */
+    [data-slot="pj-side"] > div:first-child > h2 {
+      margin: 0;
+      line-height: var(--btn-l);
+    }
+    [data-slot="pj-side"] :is([data-slot="pj-vision"], [data-slot="pj-novision"]) {
+      font-size: var(--ls-pj-vision);
+      line-height: 1.4118;
+    }
+    [data-slot="pj-side"] > [data-slot="pj-line"] {
+      margin-top: var(--sp-4);
+    }
+    [data-slot="pj-side"] [data-slot="pl-list"] {
+      margin: 0;
+    }
+
+    /* ── Project: a day of the history has its date in a column of its own ── */
+    [data-slot="pj-page"] [data-slot="ph-list"] {
+      min-height: 0;
+    }
+    [data-slot="pj-page"] [data-slot="ph-day"] {
+      display: grid;
+      grid-template-columns: var(--ls-pj-date-w) minmax(0, 1fr);
+      align-items: baseline;
+      padding: var(--sp-4) 0;
+    }
+    [data-slot="pj-page"] [data-slot="ph-day"]:first-child {
+      padding-top: 0;
+    }
+    [data-slot="pj-page"] [data-slot="ph-day"] > h2 {
+      margin: 0;
+      font-family: var(--font);
+      font-size: var(--fs-ui);
+      font-weight: 400;
+      line-height: var(--sp-8);
+      color: var(--ink2);
+    }
+    [data-slot="pj-page"] [data-slot="ph-day"] > :not(h2) {
+      grid-column: 2;
+      margin: 0;
+    }
+    /* A line of its own height in every entry, so that one line and a card of text begin alike */
+    [data-slot="pj-page"] [data-slot="ph-stage"] {
+      min-height: var(--btn-s);
+      align-items: center;
+    }
+    [data-slot="pj-page"] [data-slot="ph-note"] p {
+      padding-top: var(--sp-3);
+      font-size: var(--fs-act);
+    }
+    [data-slot="pj-page"] [data-slot="ph-note"][data-short] {
+      display: flex;
+      align-items: baseline;
+      gap: var(--sp-7);
+    }
+    [data-slot="ph-pinned"] {
+      flex: 1;
+      min-height: var(--btn-l);
+      font-size: var(--fs-act);
+      text-align: left;
+      color: var(--ink);
+    }
+    [data-slot="pj-page"] [data-short] [data-slot="pj-acts"] {
+      gap: var(--sp-7);
+      margin: 0;
+    }
+    [data-slot="ph-none"] {
+      margin: 0;
+      font-size: var(--fs-body);
+      line-height: 1.4286;
+      color: var(--ink2);
+    }
+
+    /* ── Finished tasks in one line ── */
+    [data-slot="done-fold"] > button {
+      min-height: var(--btn-l);
+      font-size: var(--fs-body);
+      color: var(--ink2);
+    }
+
+    /* A long menu scrolls inside the window */
+    [data-slot="menu"][data-long] {
+      max-height: var(--radix-dropdown-menu-content-available-height);
+      overflow: hidden auto;
     }
 
     /* ── Project: the day of a task and → Today ── */

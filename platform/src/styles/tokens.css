@@ -2729,6 +2729,22 @@
     );
     /* Page of a habit: circles of the month */
     --ls-hp-day: 34px;
+    /* Page of a project: the work beside what the project is for (433 and 289 of 750 at 1180) */
+    --ls-pj-cols: minmax(0, 3fr) minmax(0, 2fr);
+    --ls-pj-gap: 28px;
+    --ls-pj-head-h: 72px;
+    --ls-pj-title: clamp(23px, (100vw - 2 * var(--ls-side) - var(--ls-work-x)) * 0.0355, 31px);
+    --ls-pj-rule: rgba(213, 238, 255, 0.16);
+    --ls-pj-cover-h: 88px;
+    --ls-pj-vision: 17px;
+    --ls-pj-row-h: 46px;
+    --ls-pj-first-h: 52px;
+    --ls-pj-date-w: 90px;
+    --ls-next-r: 16px;
+    --ls-next-ink: #a7f3e5;
+    --ls-next-bg: linear-gradient(112deg, rgba(113, 212, 206, 0.21), rgba(178, 216, 255, 0.09));
+    --ls-next-edge: rgba(160, 244, 230, 0.33);
+    --ls-lit: rgba(146, 237, 217, 0.33);
     /* Where the working surface begins and how much is under it */
     --ls-work-x: 0px;
     --ls-under: calc(var(--ls-foot) + var(--ls-shelf-h) + var(--ls-gap));

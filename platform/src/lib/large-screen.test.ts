@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { currentPart, LARGE_SCREEN, projectLine, todayCaption } from "./large-screen";
+import { currentPart, LARGE_SCREEN, projectLine, todayCaption, openAndDone } from "./large-screen";
 import type { BoardProject, BoardTask } from "./today-board";
 
 const DAY = "2026-12-30";
@@ -89,4 +89,20 @@ test("a deadline takes the place of the next step when it has passed or is a wee
   expect(line("2027-01-17")).toEqual({ text: "7 d left · 17 Jan", late: false });
   expect(line("2027-01-18")).toEqual({ text: "Next · Water seedlings", late: false });
   expect(line("2027-03-01")).toEqual({ text: "Next · Water seedlings", late: false });
+});
+
+test("a finished next step stands among the finished tasks, and nothing takes its place", () => {
+  const rows = [
+    task({ id: "a" }),
+    task({ id: "b", status: "done" }),
+    task({ id: "c" }),
+    task({ id: "d", status: "done" }),
+  ];
+  const ids = (next: BoardTask | null) => {
+    const found = openAndDone(next, rows);
+    return [found.next?.id ?? null, found.open.map((t) => t.id), found.done.map((t) => t.id)];
+  };
+  expect(ids(task({ id: "n" }))).toEqual(["n", ["a", "c"], ["b", "d"]]);
+  expect(ids(task({ id: "n", status: "done" }))).toEqual([null, ["a", "c"], ["n", "b", "d"]]);
+  expect(ids(null)).toEqual([null, ["a", "c"], ["b", "d"]]);
 });

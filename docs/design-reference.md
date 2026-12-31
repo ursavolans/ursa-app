@@ -549,6 +549,7 @@ One page without tabs (owner, 31 Dec): the left column is the work and its histo
 
 | Right column | Geometry |
 | --- | --- |
+| Goals the project leads to | above the vision, the lines of the [project screen](#project-screen) (proposed) |
 | `Vision` | 17/24, no card; a tap edits it |
 | `Pinned note` | card r 18, padding 12 / 14, 14/20 with its photo; `Edit` and `Open in history ›` |
 | `Habits` | rows of the project screen |

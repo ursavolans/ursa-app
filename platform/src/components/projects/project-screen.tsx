@@ -1,26 +1,33 @@
-// Project screen: header, cover and path of the stages, and the tabs Project, History, Links.
+// Project screen: header, cover and path of the stages, and the tabs Project, History, Links. On a large
+// screen the same project is one page (project-page.tsx), which a phone does not load.
 // Target: docs/design-reference.md, "Project screen". Look: styles/project-screen.css.
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, useRef, useState } from "react";
+import { type ComponentType, useEffect, useMemo, useRef, useState } from "react";
 import { CloudNotice } from "~/components/cloud-notice";
 import { Icon } from "~/components/icons/icon";
 import { PhotoViewer } from "~/components/projects/note-photo";
 import { useProjectActions } from "~/components/projects/project-actions";
 import { ProjectEdit, type ProjectEditTarget } from "~/components/projects/project-edit";
 import { ProjectCover, StagePath } from "~/components/projects/project-head";
-import { ProjectHistoryTab } from "~/components/projects/project-history-tab";
+import {
+  type ProjectHistoryProps,
+  ProjectHistoryTab,
+} from "~/components/projects/project-history-tab";
 import {
   type LinkSheetTarget,
   LinkSheet,
   ProjectLinksTab,
 } from "~/components/projects/project-links-tab";
 import { type NoteSheetTarget, ProjectNoteSheet } from "~/components/projects/project-note-sheet";
+import type { ProjectSections } from "~/components/projects/project-sections";
 import { ProjectStatusSheet, useProjectStatus } from "~/components/projects/project-status-sheet";
 import { StagesSheet } from "~/components/projects/stages-sheet";
+import type { ProjectPageProps } from "~/components/projects/project-page";
 import { ProjectTab } from "~/components/projects/project-tab";
 import { type ProjectTabName, useKeptPlaces } from "~/components/projects/use-kept-places";
 import { useProjectTaskDrag } from "~/components/projects/use-project-task-drag";
 import { SecondaryScroll, SecondarySky } from "~/components/shell/secondary-sky";
+import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { useGoBack } from "~/components/shell/use-go-back";
 import { TaskSheet } from "~/components/today/entry-sheet";
 import type { TaskSheetTarget } from "~/components/today/task-sheet";
@@ -91,6 +98,24 @@ function Back({ onBack }: { onBack: () => void }) {
   );
 }
 
+type Page = ComponentType<ProjectPageProps>;
+let loadedPage: Page | null = null;
+
+/** The page of a large screen: undefined on a phone, null while it loads. Without it the tabs work. */
+function useProjectPage(large: boolean): Page | null | undefined {
+  const [page, setPage] = useState<Page | null | undefined>(() => loadedPage);
+  useEffect(() => {
+    if (!large || loadedPage) return;
+    let left = false;
+    import("~/components/projects/project-page")
+      .then((m) => (loadedPage = m.ProjectPage))
+      .catch((e: unknown) => void console.error("project-page:", e))
+      .then((found) => !left && setPage(() => found ?? undefined));
+    return () => void (left = true);
+  }, [large]);
+  return large ? (loadedPage ?? page) : undefined;
+}
+
 function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }) {
   const projectId = project.id;
   const projectsQ = useCollection("projects");
@@ -109,7 +134,8 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
   const setStatus = useProjectStatus();
 
   const scrollRef = useRef<HTMLDivElement>(null);
-  const places = useKeptPlaces(scrollRef, !notes.isPending);
+  const Page = useProjectPage(useLargeScreen());
+  const places = useKeptPlaces(scrollRef, !notes.isPending && Page !== null, !!Page);
   const { tab, notesOnly, stuck } = places;
   const [openDays, setOpenDays] = useState<ReadonlySet<Day>>(new Set<Day>());
   const [edit, setEdit] = useState<ProjectEditTarget>(null);
@@ -173,17 +199,16 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
   );
   const days = notesOnly ? historyNotesOnly(history) : history;
 
+  const setNextStep = (taskId: string | null) => {
+    if (!online()) return;
+    projects.save({ id: projectId, nextTaskId: taskId });
+    if (taskId) toast(`Next step: ${tasks.find((t) => t.id === taskId)?.title ?? ""}`);
+  };
   useProjectTaskDrag({
     boxRef: scrollRef,
-    enabled: cloud.ok && tab === "project",
-    onSet: (taskId) => {
-      if (!online()) return;
-      projects.save({ id: projectId, nextTaskId: taskId });
-      toast(`Next step: ${tasks.find((t) => t.id === taskId)?.title ?? ""}`);
-    },
-    onClear: () => {
-      if (online()) projects.save({ id: projectId, nextTaskId: null });
-    },
+    enabled: cloud.ok && (!!Page || tab === "project"),
+    onSet: setNextStep,
+    onClear: () => setNextStep(null),
   });
 
   const pin = (noteId: string | null) => {
@@ -211,6 +236,59 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
     });
   };
   const openTask = (taskId: string, day: Day) => setSheet({ mode: "edit", taskId, day });
+  const openSettings = () => setEdit({ id: projectId });
+  const openDay = (day: Day) =>
+    places.openInHistory(`[data-slot="ph-day"][data-day="${day}"]`, false);
+  const historyProps: ProjectHistoryProps = {
+    days,
+    waiting: notes.isPending,
+    failed: notes.failed,
+    notesOnly,
+    openDays,
+    pinnedId: pinned?.id ?? null,
+    onLatest: places.toLatest,
+    onNotesOnly: () => places.show({ notesOnly: !notesOnly }),
+    onToggleDay: (day) =>
+      setOpenDays((prev) => {
+        const next = new Set(prev);
+        if (!next.delete(day)) next.add(day);
+        return next;
+      }),
+    onNew: () => setNoteSheet({ note: null }),
+    onEdit: (note) => setNoteSheet({ note }),
+    onPin: togglePin,
+    onTask: openTask,
+    onPhoto: setViewer,
+  };
+  const sections: ProjectSections = {
+    project,
+    pinned,
+    next: ended ? null : list.next,
+    tasks: list.rows,
+    hasStages: path.length > 0,
+    onRestore: () => setStatus(project, "active"),
+    onVision: (vision) => {
+      if (online()) projects.save({ id: projectId, vision });
+    },
+    onEditNote: (note) => setNoteSheet({ note }),
+    onOpenInHistory: (note) =>
+      places.openInHistory(`[data-slot="ph-note"][data-note-id="${note.id}"]`, true),
+    onPhoto: setViewer,
+    onTask: (task) => openTask(task.id, (task.date as Day | null) || nowDay),
+    onToggleTask: actions.toggleDone,
+    onTaskDay: (task, day) => moveTask(task.id, day),
+    onStages: () => setStagesOpen(true),
+    onNewTask: () => {
+      if (!online()) return;
+      setSheet({
+        mode: "new",
+        day: nowDay,
+        projectId,
+        sphereIds: (project.sphereIds ?? []).slice(),
+        date: null,
+      });
+    },
+  };
   const tabs: { value: ProjectTabName; label: string }[] = [
     { value: "project", label: "Project" },
     { value: "history", label: "History" },
@@ -244,7 +322,7 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
               </Round>
             </MenuTrigger>
             <MenuContent label="Project actions">
-              <MenuItem onSelect={() => setEdit({ id: projectId })}>
+              <MenuItem onSelect={openSettings}>
                 <Icon name="edit" size={19} stroke={1.55} />
                 <span>Project settings</span>
               </MenuItem>
@@ -276,94 +354,53 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
           data-stuck={stuck ? "" : undefined}
         >
           <CloudNotice colls={["projects", "tasks", "spheres", "milestones"]} />
-          <ProjectCover
-            project={project}
-            onPhoto={setViewer}
-            onPlate={() => setEdit({ id: projectId })}
-          />
-          <StagePath
-            path={path}
-            onOpenDay={(day) => places.openInHistory(`[data-slot="ph-day"][data-day="${day}"]`)}
-          />
-          <div data-slot="pj-tabs-mark" data-nopath={path.length ? undefined : ""} />
-          <div data-slot="pj-tabs" data-sticky={tab === "history" ? "" : undefined}>
-            <Segmented
-              label="Show"
-              value={tab}
-              onChange={(value) => places.show({ tab: value })}
-              options={tabs}
-            />
-            <button
-              type="button"
-              data-slot="pj-new"
-              onClick={() =>
-                tab === "links" ? setLinkSheet({ index: null }) : setNoteSheet({ note: null })
-              }
-            >
-              {tab === "links" ? "+ Link" : "+ Note"}
-            </button>
-          </div>
-
-          {tab === "history" ? (
-            <ProjectHistoryTab
-              days={days}
-              waiting={notes.isPending}
-              failed={notes.failed}
-              notesOnly={notesOnly}
-              openDays={openDays}
-              pinnedId={pinned?.id ?? null}
-              onLatest={places.toLatest}
-              onNotesOnly={() => places.show({ notesOnly: !notesOnly })}
-              onToggleDay={(day) =>
-                setOpenDays((prev) => {
-                  const next = new Set(prev);
-                  if (!next.delete(day)) next.add(day);
-                  return next;
-                })
-              }
-              onNew={() => setNoteSheet({ note: null })}
-              onEdit={(note) => setNoteSheet({ note })}
-              onPin={togglePin}
-              onTask={openTask}
-              onPhoto={setViewer}
-            />
-          ) : tab === "links" ? (
-            <ProjectLinksTab
-              links={project.links}
-              onNew={() => setLinkSheet({ index: null })}
-              onEdit={(index) => setLinkSheet({ index })}
+          {Page === null ? null : Page ? (
+            <Page
+              {...sections}
+              path={path}
+              history={historyProps}
+              creating={sheet?.mode === "new"}
+              onOpenDay={openDay}
+              onPlate={openSettings}
+              onNextStep={setNextStep}
+              onNewLink={() => setLinkSheet({ index: null })}
+              onEditLink={(index) => setLinkSheet({ index })}
             />
           ) : (
-            <ProjectTab
-              project={project}
-              pinned={pinned}
-              next={ended ? null : list.next}
-              tasks={list.rows}
-              hasStages={path.length > 0}
-              onRestore={() => setStatus(project, "active")}
-              onVision={(vision) => {
-                if (online()) projects.save({ id: projectId, vision });
-              }}
-              onEditNote={(note) => setNoteSheet({ note })}
-              onOpenInHistory={(note) =>
-                places.openInHistory(`[data-slot="ph-note"][data-note-id="${note.id}"]`)
-              }
-              onPhoto={setViewer}
-              onTask={(task) => openTask(task.id, (task.date as Day | null) || nowDay)}
-              onToggleTask={actions.toggleDone}
-              onTaskDay={(task, day) => moveTask(task.id, day)}
-              onStages={() => setStagesOpen(true)}
-              onNewTask={() => {
-                if (!online()) return;
-                setSheet({
-                  mode: "new",
-                  day: nowDay,
-                  projectId,
-                  sphereIds: (project.sphereIds ?? []).slice(),
-                  date: null,
-                });
-              }}
-            />
+            <>
+              <ProjectCover project={project} onPhoto={setViewer} onPlate={openSettings} />
+              <StagePath path={path} onOpenDay={openDay} />
+              <div data-slot="pj-tabs-mark" data-nopath={path.length ? undefined : ""} />
+              <div data-slot="pj-tabs" data-sticky={tab === "history" ? "" : undefined}>
+                <Segmented
+                  label="Show"
+                  value={tab}
+                  onChange={(value) => places.show({ tab: value })}
+                  options={tabs}
+                />
+                <button
+                  type="button"
+                  data-slot="pj-new"
+                  onClick={() =>
+                    tab === "links" ? setLinkSheet({ index: null }) : setNoteSheet({ note: null })
+                  }
+                >
+                  {tab === "links" ? "+ Link" : "+ Note"}
+                </button>
+              </div>
+
+              {tab === "history" ? (
+                <ProjectHistoryTab {...historyProps} />
+              ) : tab === "links" ? (
+                <ProjectLinksTab
+                  links={project.links}
+                  onNew={() => setLinkSheet({ index: null })}
+                  onEdit={(index) => setLinkSheet({ index })}
+                />
+              ) : (
+                <ProjectTab {...sections} />
+              )}
+            </>
           )}
         </SecondaryScroll>
       </div>
