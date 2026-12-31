@@ -41,10 +41,11 @@ import {
 import { addDays, type Day, today, weekStart } from "~/lib/dates";
 import {
   forgetWantedDay,
+  forgetWantedRow,
   onShowToday,
   peekWantedDay,
+  peekWantedRow,
   setShownDay,
-  takeWantedRow,
 } from "~/lib/show-today";
 import { type BoardHabit, type BoardTask, habitRecord } from "~/lib/today-board";
 
@@ -141,9 +142,12 @@ function Today() {
   );
   useLayoutEffect(() => {
     if (!ready || selected !== today()) return;
-    const row = takeWantedRow();
-    if (row) showRow(listRef.current, row);
-  }, [ready, selected, asked]);
+    const row = peekWantedRow();
+    if (!row) return;
+    // The tab may hide the row: "All" has it, and the list is searched once more (#842)
+    if (!showRow(listRef.current, row) && filter !== "all") return setFilter("all");
+    forgetWantedRow();
+  }, [ready, selected, asked, filter, setFilter]);
 
   const openEdit = (task: BoardTask) => setSheet({ mode: "edit", taskId: task.id, day: selected });
   // Tapping a habit opens its detail page (11.4); settings are under "…".

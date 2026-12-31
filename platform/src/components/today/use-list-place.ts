@@ -29,14 +29,15 @@ export function showNow(scroll: HTMLElement, behavior: ScrollBehavior = "instant
   scroll.scrollTo({ top, behavior });
 }
 
-/** Brings the row of a task or a habit to the middle of the list, when the list has it. */
-export function showRow(list: HTMLElement | null, id: string) {
+/** Brings the row of a task or a habit to the middle of the list; false when the list does not have it. */
+export function showRow(list: HTMLElement | null, id: string): boolean {
   const scroll = list?.closest<HTMLElement>('[data-slot="panel-scroll"]');
   const row = list?.querySelector(`[data-id="${CSS.escape(id)}"]`);
-  if (!scroll || !row) return;
+  if (!scroll || !row) return false;
   const box = scroll.getBoundingClientRect();
   const at = row.getBoundingClientRect();
   scroll.scrollTop += at.top + at.height / 2 - box.top - box.height / 2;
+  return true;
 }
 
 type Places = { day: Day; top: Map<`${GroupMode} ${DayFilter}`, number> };

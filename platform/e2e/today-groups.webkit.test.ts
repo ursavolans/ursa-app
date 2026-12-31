@@ -84,6 +84,8 @@ test("grouping row: spheres, projects, Now and Later", async () => {
         border: s.borderTopWidth,
         x: box.x,
         width: box.width,
+        top: box.top,
+        bottom: box.bottom,
       };
     });
   const now = await look("now");
@@ -96,6 +98,8 @@ test("grouping row: spheres, projects, Now and Later", async () => {
   expect(later.x).toBe(20);
   expect(later.bg).toBe("rgba(0, 0, 0, 0)");
   expect(later.shadow).toBe("none");
+  // "Later" stands 18 below the card, also while the card is empty (#842)
+  expect(later.top - now.bottom).toBeCloseTo(18, 1);
 
   // No day total under the list: time spent lives in the day-summary pull-down (#505)
   expect(await page.locator('[data-slot="total"]').count()).toBe(0);

@@ -8,7 +8,7 @@ import { timers } from "../src/db/schema";
 import { today } from "../src/lib/dates";
 import { fmtHours } from "../src/lib/format";
 import { copy } from "./support/copy";
-import { signIn } from "./support/session";
+import { pickTab, signIn } from "./support/session";
 
 const KEY = "lifeapp.timer";
 
@@ -139,6 +139,23 @@ test("a tap on the name shows the task on Today from another screen", async () =
     const r = row.getBoundingClientRect();
     return r.top >= 0 && r.bottom <= panel.getBoundingClientRect().top;
   }, copy.seed.tasks.callFriend);
+}, 30_000);
+
+test("a tap on the name opens All when the chosen tab hides the task (#842)", async () => {
+  await pickTab(page, copy.today.filters.habits);
+  await callRow().waitFor({ state: "detached" });
+  await pill()
+    .getByRole("button", { name: copy.timer.showOnToday(copy.seed.tasks.callFriend) })
+    .tap();
+  await callRow().waitFor();
+  const all = page
+    .getByRole("group", { name: copy.today.tabsLabel })
+    .getByRole("button", { name: copy.today.filters.all, exact: true });
+  expect(await all.getAttribute("aria-pressed")).toBe("true");
+  const row = await callRow().boundingBox();
+  const panel = await pill().boundingBox();
+  expect(row!.y).toBeGreaterThanOrEqual(0);
+  expect(row!.y + row!.height).toBeLessThanOrEqual(panel!.y);
 }, 30_000);
 
 test("pause and stop; under 5 seconds is not recorded", async () => {
