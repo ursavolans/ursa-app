@@ -45,7 +45,15 @@ test("opening Today, Projects and Spheres keeps the closed panel at its end", as
       // One pixel is the same rounding the track already treats as settled.
       expect(Math.abs(s.scrollTop - s.span)).toBeLessThanOrEqual(1);
     }
-    const last = samples.at(-1)!;
-    expect(Math.abs(last.max - last.span)).toBeLessThanOrEqual(1);
+    // The entrance of a screen makes the way up to 4 px longer for a moment, and on a slow machine it
+    // outlasts the samples: compare the two only when the panel says that it is settled (#815)
+    const track = page.locator("[data-main] [data-slot='pull-track'][data-ready]");
+    await track.waitFor();
+    const rest = await track.evaluate((el) => ({
+      span: parseFloat(getComputedStyle(el).getPropertyValue("--span")) || 0,
+      max: el.scrollHeight - el.clientHeight,
+    }));
+    expect(rest.span).toBeGreaterThan(0);
+    expect(Math.abs(rest.max - rest.span)).toBeLessThanOrEqual(1);
   }
 }, 30_000);
