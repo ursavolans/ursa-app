@@ -8,6 +8,36 @@
   [data-slot="today-screen"][data-cal="open"] {
     transform: translate3d(100vw, 0, 0);
   }
+  /* Under the finger the script places both screens (use-calendar-pull.ts, #817) */
+  [data-slot="today-screen"][data-cal="pull"],
+  [data-slot="cal"][data-state="pull"] {
+    transition: none;
+  }
+  /* A sideways swipe belongs to the page; without this iOS takes the touch for its own scrolling */
+  [data-slot="today-screen"]
+    :is([data-slot="pull-track"], [data-slot="panel-scroll"], [data-inner-scroll]),
+  [data-slot="cal"] :is([data-slot="cal-scroll"], [data-slot="wk-scroll"]) {
+    touch-action: pan-y pinch-zoom;
+  }
+  /* The edge of the screen, where iOS begins its own swipes (components/shell/edge-guard.tsx) */
+  [data-slot="edge-guard"] {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    bottom: 0;
+    width: var(--sp-8);
+  }
+  [data-slot="edge-guard"][data-side="left"] {
+    left: 0;
+  }
+  [data-slot="edge-guard"][data-side="right"] {
+    right: 0;
+  }
+  @media not (any-pointer: coarse) {
+    [data-slot="edge-guard"] {
+      display: none;
+    }
+  }
   /* Today past the right edge must not widen the page: without this it can be panned sideways (#339).
      On the app wrapper, not on html / body: their overflow belongs to the window, and WebKit does not
      always apply it when it changes on the fly (#554).

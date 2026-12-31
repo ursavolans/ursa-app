@@ -134,6 +134,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 30 Dec | Task sheet, both themes — “Note теряется в этом дизайне… Вариант 1” (owner, translated: Note gets lost in this design… Variant 1). The task note sits in a compact recessed field with a leading note icon, growing from one line, with text in primary ink. See [Task sheet](#task-sheet). |
 | 31 Dec | Celestial Atlas — “Да, убираем шум совсем, остальное как предлагаешь” (owner, translated: yes, we remove the noise completely, the rest as you propose). No grain anywhere in this theme; the Bear of the sign-in screen is flat brass; the Swift stands at 72 %; the glow of the `Now` star stays. See [Grain](#grain). |
 | 31 Dec | Frosted Light, main buttons — “Давай е, что-то как0то стекло на стекле и лпастик на стекле утяжелают и удешевляют” (owner, translated: let's take E, glass on glass and plastic on glass somehow make it heavy and cheap; after seven variants on the running interface). A line of light along the edge and almost no fill replace the milky white. See [Materials](#materials). |
+| 31 Dec | Today, both themes — “сделай выход на большой календарь свайпом с экраном тудей” (owner, translated: make a way to the large calendar by a swipe from the Today screen), to the right. The calendar comes in from the left under the finger. See [Calendar](#calendar). |
 
 ## How to read the tables
 
@@ -204,6 +205,7 @@ The layouts were drawn once, before the themes. Positions and sizes are the same
 | Bottom sheet past its place | under the finger it goes on ever harder, never further than 8 px. It moves as it is and is never stretched: it goes on below the edge of the screen |
 | Bottom sheet under the finger | follows exactly down; can be caught while it comes in; closes when pulled down more than 110 px |
 | Flick of a sheet | faster than 0.35 px/ms over the last 77 ms; it decides by its direction. A finger that stood longer before it was lifted makes no flick |
+| Swipe between Today and the calendar | both screens follow the finger exactly, side by side, and can be caught on the way; the way, the flick and the spring are those of a sheet, without passing the goal (proposed) |
 | Backdrop of a sheet | as light as the sheet is far from its place, also under the finger |
 | Handle caption | crossfades while the panel moves. Old text leaves / new one arrives, in % of the travel: Today A 36–56 / 44–64, Today F 48–60 / 56–68, both with a 2 px shift; Projects and Spheres 0–48 / 32–80, 4 px |
 | Summary content | already stands behind the closed panel, fully opaque; opening the panel reveals it (owner, 30 Dec) |
@@ -696,7 +698,7 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 | Action | Result |
 | --- | --- |
 | Handle: pull or tap | the summary opens and closes |
-| Date | the month [calendar](#calendar) |
+| Date, a swipe to the right | the month [calendar](#calendar) |
 | `From Inbox ›` | the [Inbox](#inbox) sheet |
 | Day of the strip | that day; a swipe moves by a whole week |
 | Photo or `+ Photo` | the [photo of the day](#photo-of-the-day) in the middle of the screen, or the sheet that asks for one |
@@ -1868,7 +1870,7 @@ On phones up to 345 px wide the texts of 14 are 12.
 | Photo in the preview | the [photo of the day](#photo-of-the-day) in the middle of the screen |
 | `+ Photo` | the sheet [Photo of the day](#photo-of-the-day) for that day |
 | `Today` | selects today and scrolls to it; the calendar stays open |
-| `Close` | closes, the day does not change |
+| `Close`, a swipe to the left | closes, the day does not change; the swipe is (proposed) |
 
 - Opens with the month of the selected day at the top.
 - Opens in the view used last, in `Month` after a reload (proposed).
@@ -1892,7 +1894,7 @@ On phones up to 345 px wide the texts of 14 are 12.
 
 **Look** (owner, 24 Dec). The background and the panel are those of secondary screens in [Materials](#materials): F sky with the window light and mist glass, A night paper without engraving. `Today` is in the accent color, `Close` and the initials in secondary text. The months fade at the edges of the panel: 14 at the top, 18 at the bottom.
 
-**Motion.** Today moves to the right and the calendar comes in from the left, 320 ms, `cubic-bezier(.22, 1, .36, 1)`; closing runs back (owner, 24 Dec). A pressed day shrinks to .95 in 140 ms, the photo of the preview to .96. With Reduce Motion the screens change at once.
+**Motion.** Today moves to the right and the calendar comes in from the left, 320 ms, `cubic-bezier(.22, 1, .36, 1)`; closing runs back (owner, 24 Dec). Under a swipe both screens follow the finger, see [Motion](#motion). A pressed day shrinks to .95 in 140 ms, the photo of the preview to .96. With Reduce Motion the screens change at once.
 
 **Phones.** Text and the preview keep their size, the cards stay square: 40 at 320, 46 at 360, 52 at 402. On a screen too short for the whole month the calendar opens lower, with the week of the day in view.
 

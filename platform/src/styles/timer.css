@@ -55,7 +55,7 @@
     opacity: 0;
   }
   /* The calendar and the opened summary cover the panel; sheets lie above it anyway */
-  body:has([data-main][data-pulled], [data-cal="enter"], [data-cal="open"])
+  body:has([data-main][data-pulled], [data-cal="enter"], [data-cal="open"], [data-cal="pull"])
     [data-slot="timer-pill"] {
     opacity: 0;
     pointer-events: none;
