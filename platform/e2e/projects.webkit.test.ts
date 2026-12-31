@@ -6,7 +6,7 @@ import postgres from "postgres";
 import { currentYear } from "../src/lib/projects";
 import { copy } from "./support/copy";
 import { tapHandle } from "./support/pulldown";
-import { signIn } from "./support/session";
+import { saved, signIn } from "./support/session";
 
 const BASE = process.env.E2E_URL ?? "http://127.0.0.1:3000";
 
@@ -72,8 +72,9 @@ test("starring a project moves it to In focus and unstarring hides the section (
   await page.locator("[data-project-screen]").waitFor();
   await page.locator('[data-slot="pfocus-star"]').first().waitFor({ state: "detached" });
 
-  await page.getByRole("button", { name: copy.projects.screen.addToFocus, exact: true }).click();
-  await page.waitForTimeout(300);
+  await saved(page, "seed-project-garden", () =>
+    page.getByRole("button", { name: copy.projects.screen.addToFocus, exact: true }).click(),
+  );
 
   await page.goto(BASE + "/projects");
   await page.waitForLoadState("networkidle");
@@ -89,10 +90,9 @@ test("starring a project moves it to In focus and unstarring hides the section (
   // The address changes before the list with its own star buttons leaves the screen
   await page.locator("[data-project-screen]").waitFor();
   await page.locator('[data-slot="pfocus-star"]').first().waitFor({ state: "detached" });
-  await page
-    .getByRole("button", { name: copy.projects.screen.removeFromFocus, exact: true })
-    .click();
-  await page.waitForTimeout(300);
+  await saved(page, "seed-project-garden", () =>
+    page.getByRole("button", { name: copy.projects.screen.removeFromFocus, exact: true }).click(),
+  );
 
   await page.goto(BASE + "/projects");
   await page.waitForLoadState("networkidle");
