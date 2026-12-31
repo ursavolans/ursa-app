@@ -12,13 +12,37 @@
 [data-slot="prow-wrap"][data-goal="reached"] [data-slot="prow-icon"] {
   color: var(--goal);
 }
-/* ── Board of a year: one row, its height does not depend on the number of goals (#816) ── */
+/* ── Board of a year: one row, its height does not depend on the number of goals (#816). A hairline parts it
+   from what stands above and below; the first row of a board has none above ── */
+[data-slot="goals-row"] {
+  position: relative;
+}
 [data-slot="goals-row"] [data-slot="prow"] {
-  padding-top: 0;
   text-decoration: none;
+}
+[data-slot="goals-row"]:first-child [data-slot="prow"] {
+  padding-top: 0;
 }
 section + [data-slot="goals-row"] {
   margin-top: var(--sp-7);
+}
+section + [data-slot="goals-row"]::before,
+[data-slot="goals-row"]::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--divider-h);
+  background: var(--plist-rule);
+  pointer-events: none;
+}
+[data-slot="goals-row"]::after {
+  inset: auto 0 0;
+}
+/* These begin with a line of their own */
+[data-slot="goals-row"]:has(
+    + :is([data-slot="pactions"][data-rule], [data-slot="pshelves"])
+  )::after {
+  content: none;
 }
 [data-slot="goals-row"] [data-slot="prow-icon"] {
   color: var(--accent);
@@ -30,9 +54,8 @@ section + [data-slot="goals-row"] {
 [data-slot="goals-row"] + [data-slot="pempty-year"] {
   padding-top: var(--sp-7);
 }
-[data-slot="goals-row"] + [data-slot="pactions"],
-[data-slot="goals-row"] + [data-slot="pshelves"] {
-  margin-top: var(--sp-5);
+[data-slot="goals-row"] + [data-slot="pactions"] {
+  margin-top: 0;
 }
 
 /* ── Screen of the goals ────────────────────────────────────────────────── */

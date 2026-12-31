@@ -139,6 +139,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 31 Dec | Today, both themes — “сделай выход на большой календарь свайпом с экраном тудей” (owner, translated: make a way to the large calendar by a swipe from the Today screen), to the right. The calendar comes in from the left under the finger. See [Calendar](#calendar). |
 | 31 Dec | Day summary, both themes — “Let’s make the dashed slots” for the mood and the energy that are not chosen yet, after a mockup on the running interface (owner, translated). See [Today](#today), Empty summary. |
 | 31 Dec | Day summary and photo of the day, both themes — “The mood and the energy have to be aligned with the upper edge of the photo”, and another way to choose a photo from the gallery instead of the frame in the middle of the screen, which the owner did not like in the end; then “Yes, roll it out” to the slot that takes the photo in place (owner, translated). See [Today](#today) and [Photo of the day](#photo-of-the-day). |
+| 31 Dec | Projects, both themes — “Отбивочка для целей” (owner, translated: a divider for the goals), with a line drawn above and below the row on a screenshot. The row `Goals` stands between two thin rules. See [Projects](#projects). |
 
 ## How to read the tables
 
@@ -753,7 +754,7 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | Element | Geometry |
 | --- | --- |
 | Section heading | 11/16 w500 ls 1.6 caps, accent color at 92 %; the first at y 164. Count 12 at the right edge, caption color |
-| Goals | one row 16 below the focus gallery, without focus projects in the place of the first heading; no rule: icon tile 40 × 40 with a flag 19 in the accent color, `Goals` as the name of a row, under it one line of text 12.5/17 with an ellipsis, `›` 18 in caption color at the right edge. The next heading follows with its usual gap (owner, 31 Dec) |
+| Goals | one row 16 below the focus gallery, without focus projects in the place of the first heading. A 1 px rule like the one over the shelves above and below it, none above when it is the first on the board; the row keeps 11 to the upper rule and 10 to the lower one: icon tile 40 × 40 with a flag 19 in the accent color, `Goals` as the name of a row, under it one line of text 12.5/17 with an ellipsis, `›` 18 in caption color at the right edge. The next heading follows with its usual gap (owner, 31 Dec) |
 | In focus | gallery at y 190; cards 328 × 174, gap 10, one card per swipe; the next one looks in from the right edge |
 | Cover of a focus card | 119 tall; body 55 (owner, 24 Dec) |
 | In progress | heading 16 below the gallery, cards 25 below the top of the heading; two columns, gap 10, card 170.5 × 160, cover 105 |

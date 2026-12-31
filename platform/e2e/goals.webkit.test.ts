@@ -246,4 +246,18 @@ test("the row stands between the projects in focus and the others", async () => 
   const own = (await boardRow().boundingBox())!.y;
   expect(own).toBeGreaterThan(await top(FOCUS));
   expect(own).toBeLessThan(await top(REST));
+
+  // A hairline above and below the row; none above when the row is the first on the board
+  const rules = () =>
+    boardRow().evaluate((el) => {
+      const row = el.closest('[data-slot="goals-row"]')!;
+      return ["::before", "::after"].map((side) => {
+        const at = getComputedStyle(row, side);
+        return at.content === "none" ? null : at.height;
+      });
+    });
+  expect(await rules()).toEqual(["1px", "1px"]);
+  await button(String(CY + 1)).tap();
+  await page.getByText(PROJECT).first().waitFor();
+  expect(await rules()).toEqual([null, "1px"]);
 });
