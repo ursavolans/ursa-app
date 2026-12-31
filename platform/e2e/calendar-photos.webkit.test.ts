@@ -222,14 +222,14 @@ test("the photo grows out of the preview into the middle of the screen and goes 
 test("the slot adds a photo to the day of the preview", async () => {
   await card(PLAIN).tap();
   await press(copy.calendar.newPhoto);
-  const sheet = page.locator(`[data-slot="dayphoto-sheet"][data-day="${PLAIN}"]`);
-  await sheet.waitFor();
-  await sheet.getByLabel(copy.dayLogs.uploadPhoto).setInputFiles({
+  const ask = page.locator(`[data-slot="dayphoto-ask"][data-day="${PLAIN}"]`);
+  await ask.waitFor();
+  await ask.getByLabel(copy.dayLogs.uploadPhoto).setInputFiles({
     name: "fictitious-day.png",
     mimeType: "image/png",
     buffer: UPLOAD,
   });
-  await sheet.waitFor({ state: "detached" });
+  await ask.waitFor({ state: "detached" });
   await card(PLAIN).locator('[data-slot="day-photo"]').waitFor();
   await preview().getByRole("button", { name: copy.calendar.openPhoto }).waitFor();
 }, 30_000);

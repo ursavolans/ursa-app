@@ -391,17 +391,28 @@ test("day state: pick mood and energy beside photo, persist across reload, and c
   const energy = "7";
   await tapHandle(page, copy.summary.showButton);
   await waitOpen();
+  // A value that is not chosen yet is a slot, like the photo (#819)
+  const slots = page.locator('[data-slot="sum-slot"]');
+  expect(await slots.allTextContents()).toEqual(["+Mood", "+Energy"]);
+  expect(await page.locator('[data-slot="sum-state"] svg').count()).toBe(0);
 
   await page.locator('[data-slot="sum-state"]').click();
   const sheet = page.locator('[data-slot="daystate-sheet"]');
   await sheet.waitFor();
   await sheet.locator('[data-slot="daystate-moods"] button', { hasText: mood }).click();
+  await page.waitForFunction(
+    () => document.querySelectorAll('[data-slot="sum-slot"]').length === 1,
+  );
+  expect(await slots.allTextContents()).toEqual(["+Energy"]);
   await sheet.locator('[data-slot="daystate-energy"] button', { hasText: energy }).first().click();
   await page.getByRole("button", { name: copy.common.close }).click();
   await sheet.waitFor({ state: "hidden" });
 
   expect(await page.locator('[data-slot="sum-mood"]').textContent()).toBe(mood);
   expect(await page.locator('[data-slot="sum-energy"]').textContent()).toContain("7 / 10");
+  // Chosen values lie on the landscape as text; one chevron says that they can be changed
+  expect(await slots.count()).toBe(0);
+  expect(await page.locator('[data-slot="sum-state"] svg').count()).toBe(1);
 
   await page.reload();
   await page.waitForLoadState("networkidle");
@@ -417,7 +428,7 @@ test("day state: pick mood and energy beside photo, persist across reload, and c
   await sheet.locator('[data-slot="daystate-energy"] button', { hasText: energy }).first().click();
   await page.getByRole("button", { name: copy.common.close }).click();
   await sheet.waitFor({ state: "hidden" });
-  expect(await page.locator('[data-slot="sum-state"][data-empty]').count()).toBe(1);
+  expect(await slots.count()).toBe(2);
 
   await grip().focus();
   await page.keyboard.press("Escape");
@@ -427,3 +438,48 @@ test("day state: pick mood and energy beside photo, persist across reload, and c
 test("no page errors", () => {
   expect(errors).toEqual([]);
 });
+
+test("an empty photo slot grows into the middle of the screen and asks for a photo (#819)", async () => {
+  await tapHandle(page, copy.summary.showButton);
+  await waitOpen();
+  const slot = page.locator('[data-slot="sum-photo"][data-empty]');
+  const ask = page.locator('[data-slot="dayphoto-ask"]');
+  const frame = page.locator('[data-slot="dayphoto-frame"]');
+  const middle = (b: { x: number; y: number; width: number; height: number }) => ({
+    x: b.x + b.width / 2,
+    y: b.y + b.height / 2,
+  });
+  const small = (await slot.boundingBox())!;
+  const slow = await page.addStyleTag({
+    content: '[data-slot="dayphoto-frame"] { transition-duration: 3s !important; }',
+  });
+
+  await page.touchscreen.tap(middle(small).x, middle(small).y);
+  await page.locator('[data-slot="dayphoto-ask"][data-phase="open"]').waitFor();
+  const moving = (await frame.boundingBox())!;
+  await frame.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+  const large = (await frame.boundingBox())!;
+  expect(moving.width).toBeLessThan(large.width);
+  expect(middle(moving).x).toBeLessThan(middle(large).x);
+  expect(Math.abs(middle(large).x - 195)).toBeLessThan(1);
+  expect(Math.abs(middle(large).y - 422)).toBeLessThan(1);
+  expect(await page.locator('[data-slot="sheet"]').count()).toBe(0);
+  await slow.evaluate((el) => (el as Element).remove());
+
+  // The whole frame opens the photo picker, up to its corners
+  for (const [x, y] of [
+    [middle(large).x, middle(large).y],
+    [large.x + 20, large.y + 20],
+  ] as const) {
+    const chooser = page.waitForEvent("filechooser");
+    await page.touchscreen.tap(x, y);
+    await chooser;
+    expect(await ask.count()).toBe(1);
+  }
+
+  // A tap beside it closes, nothing is added
+  await page.touchscreen.tap(195, large.y + large.height + 60);
+  await ask.waitFor({ state: "detached" });
+  await slot.waitFor();
+  expect(errors).toEqual([]);
+}, 30_000);

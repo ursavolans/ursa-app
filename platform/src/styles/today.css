@@ -2,9 +2,10 @@
    timeline.css; other sheets: sheets.css. */
 @layer components {
   /* The photo of the day in the middle of the screen (#776): whole, in its own proportions, over the
-     calendar and the sheets. It grows out of the small photo: --dp-* come from day-photo-view.tsx */
+     calendar and the sheets. It grows out of the small photo: --dp-* come from use-photo-move.ts */
   [data-slot="dayphoto-scrim"],
-  [data-slot="dayphoto-view"] {
+  [data-slot="dayphoto-view"],
+  [data-slot="dayphoto-ask"] {
     position: fixed;
     inset: 0;
     z-index: 10;
@@ -81,11 +82,104 @@
       transition: none;
     }
   }
-  [data-slot="dayphoto-text"] {
-    margin: var(--sp-2) 0 var(--sp-7);
-    font-size: var(--fs-body);
-    line-height: var(--sp-8);
+
+  /* A day without a photo: its empty slot grows into the middle of the screen and asks for one (#819).
+     Nothing large is behind it, so the screen stays in view under a light scrim */
+  [data-slot="dayphoto-scrim"][data-light] {
+    background: var(--day-photo-ask-scrim);
+  }
+  [data-slot="dayphoto-ask"] {
+    display: grid;
+    place-items: center;
+    outline: none;
+  }
+  [data-slot="dayphoto-frame"] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: var(--day-photo-ask);
+    height: var(--day-photo-ask);
+    overflow: hidden;
+    border: 1px dashed var(--sum-photo-dash);
+    border-radius: var(--r-card);
+    background: var(--day-photo-ask-bg);
+    -webkit-backdrop-filter: var(--main-blur);
+    backdrop-filter: var(--main-blur);
+    color: var(--sum-photo-ink);
+    cursor: pointer;
+    transition:
+      transform 0.42s var(--spring),
+      border-radius 0.42s var(--spring),
+      opacity 0.32s ease;
+    will-change: transform;
+  }
+  /* The outline of an empty place goes when the photo stands in it */
+  [data-slot="dayphoto-frame"]:has(> img) {
+    border: 0;
+  }
+  [data-slot="dayphoto-frame"] > b {
+    font-size: var(--day-photo-ask-plus);
+    font-weight: var(--hero-weight);
+    line-height: 1;
+    color: var(--sum-plus);
+  }
+  [data-slot="dayphoto-word"] {
+    margin-top: var(--sp-5);
+    font-size: var(--fs-form);
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  [data-slot="dayphoto-date"] {
+    margin-top: var(--sp-1);
+    font-size: var(--fs-ui);
+    line-height: 1.4;
     color: var(--ink2);
+  }
+  [data-slot="dayphoto-frame"] > span {
+    transition: opacity 0.24s ease 0.1s;
+  }
+  [data-slot="dayphoto-frame"] > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: dayphoto-in 0.24s ease;
+  }
+  @keyframes dayphoto-in {
+    from {
+      opacity: 0;
+    }
+  }
+  [data-slot="dayphoto-ask"]:is([data-phase="wait"], [data-phase="leave"])
+    > [data-slot="dayphoto-frame"] {
+    border-radius: var(--dp-r, var(--r-card));
+    transform: translate3d(var(--dp-x, 0), var(--dp-y, 0), 0) scale(var(--dp-scale, 0.94));
+  }
+  [data-slot="dayphoto-ask"][data-phase="wait"] > [data-slot="dayphoto-frame"] {
+    transition: none;
+  }
+  [data-slot="dayphoto-ask"][data-phase="leave"] > [data-slot="dayphoto-frame"] {
+    transition-duration: 0.32s;
+  }
+  [data-slot="dayphoto-ask"]:is([data-phase="wait"], [data-phase="leave"])
+    [data-slot="dayphoto-frame"]
+    > span {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    [data-slot="dayphoto-frame"] {
+      background: var(--sec-panel-solid);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="dayphoto-frame"],
+    [data-slot="dayphoto-frame"] > span {
+      transition: none;
+    }
   }
   [data-slot="sphere-dot"] {
     width: var(--sphere-chip-dot);
@@ -96,17 +190,17 @@
 }
 
 /* The two buttons under the photo. Outside the layer: they override the utilities of the button */
-:is([data-slot="dayphoto-sheet"], [data-slot="dayphoto-view"]) [data-slot="button"] {
+[data-slot="dayphoto-view"] [data-slot="button"] {
   position: relative;
   gap: var(--sp-4);
   padding: 0 var(--sp-3);
   font-size: var(--fs-body);
   white-space: nowrap;
 }
-:is([data-slot="dayphoto-sheet"], [data-slot="dayphoto-view"]) [data-slot="button"][data-danger] {
+[data-slot="dayphoto-view"] [data-slot="button"][data-danger] {
   color: var(--danger);
 }
-:is([data-slot="dayphoto-sheet"], [data-slot="dayphoto-view"]) [data-upload] input {
+:is([data-slot="dayphoto-frame"], [data-slot="dayphoto-view"] [data-upload]) > input {
   position: absolute;
   inset: 0;
   width: 100%;
