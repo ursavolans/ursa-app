@@ -109,7 +109,7 @@ The arrows of the preview SHALL move to the previous and the next day with a pho
 - **THEN** the preview shows the latest photo day of the earlier months and its card is in view
 
 ### Requirement: The preview opens and adds the photo
-A tap on the photo of the preview SHALL open the photo of the day in the middle of the screen, with `Replace photo` and `Remove` under it; the empty slot SHALL open the sheet that adds the photo of that day. Source: `docs/design-spec.md` 3.3 and 3.4.
+A tap on the photo of the preview SHALL open the photo of the day in the middle of the screen, with `Replace photo` and `Remove` under it; the empty slot SHALL open the frame that asks for the photo of that day. Source: `docs/design-spec.md` 3.3 and 3.4.
 
 #### Scenario: Opening the photo
 - **WHEN** the photo of the preview is tapped
@@ -118,7 +118,7 @@ A tap on the photo of the preview SHALL open the photo of the day in the middle 
 #### Scenario: Adding a photo
 - **GIVEN** a day without a photo in the preview
 - **WHEN** a photo is added through the slot
-- **THEN** the sheet closes, and the card of that day and the preview show the photo
+- **THEN** the frame closes, and the card of that day and the preview show the photo
 
 ### Requirement: The months run over whole years
 The month view SHALL show whole years, two before and two after the present one, and SHALL begin earlier when a record is older. Source: `docs/design-reference.md`, Calendar.

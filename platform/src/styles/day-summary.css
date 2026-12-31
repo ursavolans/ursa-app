@@ -88,6 +88,40 @@
 [data-slot="sum-state"] > * {
   display: block;
 }
+[data-slot="sum-state"] svg {
+  display: inline-block;
+  margin-left: var(--sp-3);
+  vertical-align: middle;
+  color: var(--date-chev);
+}
+/* A value that is not chosen yet: the dashed outline and "+" of the photo slot. Two of them with the
+   facts are as high as the photo */
+[data-slot="sum-state"] > [data-slot="sum-slot"] {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: fit-content;
+  height: var(--sum-slot-h);
+  padding: 0 var(--sum-slot-px);
+  border: 1px dashed var(--sum-photo-dash);
+  border-radius: var(--r-s);
+  background: var(--sum-photo-empty);
+  box-shadow: var(--sum-photo-empty-sh);
+  font-size: var(--sum-slot-fs);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--sum-photo-ink);
+  transition: transform 0.14s ease;
+}
+[data-slot="sum-state"]:active > [data-slot="sum-slot"] {
+  transform: scale(0.96);
+}
+[data-slot="sum-slot"] b {
+  font-size: var(--sum-plus-fs);
+  font-weight: var(--hero-weight);
+  line-height: 1;
+  color: var(--sum-plus);
+}
 [data-slot="sum-mood"] {
   font-family: var(--font-display);
   font-size: var(--sum-mood-fs);
@@ -104,20 +138,26 @@
   word-spacing: 0.1em;
   white-space: nowrap;
 }
-[data-slot="sum-state"][data-empty] {
-  color: var(--sum-quiet2);
-}
-[data-slot="sum-state"][data-empty] [data-slot="sum-mood"] {
-  font-size: var(--sum-quiet-fs);
-  letter-spacing: 0;
-  line-height: 1.15;
-  color: var(--sum-quiet);
-}
 [data-slot="sum-facts"] {
   margin-top: var(--strip-gap);
   font-size: var(--fs-ui);
   line-height: 1.385;
   color: var(--ink3);
+}
+
+/* While a slot is there: one under another, side by side on a low screen where the shore is close */
+[data-slot="sum-state"]:has(> [data-slot="sum-slot"]) {
+  display: flex;
+  flex-flow: var(--sum-state-flow);
+  align-items: flex-start;
+  gap: var(--sum-slot-gap);
+}
+[data-slot="sum-state"]:has(> [data-slot="sum-slot"]) > * {
+  flex: none;
+  margin-top: 0;
+}
+[data-slot="sum-state"]:has(> [data-slot="sum-slot"]) > [data-slot="sum-facts"] {
+  width: 100%;
 }
 
 /* ── Total and the bar of light (Frosted Light) ── */

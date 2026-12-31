@@ -337,6 +337,11 @@
   /* The same veil on the small circle of the day strip */
   --day-photo-dim: 0.62;
   --day-photo-actions-w: 350px;
+  /* The empty frame that asks for a photo, in the middle of the screen */
+  --day-photo-ask: 232px;
+  --day-photo-ask-plus: 46px;
+  --day-photo-ask-bg: rgba(52, 80, 118, 0.6);
+  --day-photo-ask-scrim: rgba(6, 14, 28, 0.36);
 
   /* ── Window Light, Fresnel Pearl Edge & Cloud Shadow (Frosted Light) ──
      One light per screen: --az says where its source stands, from -1 (left) to 1 (right). Every haze,
@@ -737,9 +742,12 @@
   --sum-mood-ls: -0.2px;
   --sum-energy-fs: 13.5px;
   --sum-energy-gap: 5px;
-  --sum-quiet: #dceaf7;
   --sum-quiet2: #bdd2e6;
-  --sum-quiet-fs: 18.5px;
+  --sum-state-flow: column nowrap;
+  --sum-slot-h: 30px;
+  --sum-slot-px: var(--sp-6);
+  --sum-slot-gap: 5px;
+  --sum-slot-fs: 14px;
   --sum-main-y: 142px;
   --sum-main-w: 230px;
   --sum-end: 14px;
@@ -1610,6 +1618,8 @@
   --sum-photo-ink: #b6c4d2;
   --sum-photo-dash: rgba(218, 229, 240, 0.24);
   --sum-photo-empty: rgba(13, 25, 39, 0.65);
+  --day-photo-ask-bg: #132234;
+  --day-photo-ask-scrim: rgba(6, 12, 22, 0.5);
   --sum-photo-empty-sh: none;
   --sum-plus: #e8c68d;
   --sum-plus-fs: 17px;
@@ -1617,9 +1627,7 @@
   --sum-mood-ls: -0.02em;
   --sum-energy-fs: 14px;
   --sum-energy-gap: 6px;
-  --sum-quiet: #b6c4d2;
   --sum-quiet2: #8395a8;
-  --sum-quiet-fs: 19px;
   --sum-main-y: 156px;
   --sum-main-w: 100%;
   --sum-end: 15px;
@@ -2336,7 +2344,6 @@
     --tl-fs: 15px;
     --sum-photo: 78px;
     --sum-main-w: 65%;
-    --sum-quiet-fs: 16.5px;
     --sum-total-fs: 20px;
     --pd-col: 118px;
     --pd-gap: 10px;
@@ -2348,7 +2355,6 @@
     --gauge-w: 134px;
     --gauge-h: 76px;
     --sum-main-w: 100%;
-    --sum-quiet-fs: 16px;
     --sum-row-fs: 14px;
     --sum-value-fs: 14px;
     --sum-more-fs: 13px;
@@ -2380,9 +2386,13 @@
     --sum-top-y: 20px;
     --sum-photo: 46px;
     --sum-mood-fs: 18px;
-    --sum-quiet-fs: 15.5px;
     --sum-energy-fs: 12.5px;
     --sum-energy-gap: 3px;
+    --sum-state-flow: row wrap;
+    --sum-slot-h: 24px;
+    --sum-slot-px: var(--sp-4);
+    --sum-slot-gap: 4px;
+    --sum-slot-fs: 12.5px;
     --sum-main-y: 84px;
     --sum-total-fs: 18px;
     --sum-light-m: 4px 0;
@@ -2400,8 +2410,8 @@
     --sum-top-y: 41px;
     --sum-photo: 53px;
     --sum-mood-fs: 20px;
-    --sum-quiet-fs: 17px;
     --sum-energy-fs: 13px;
+    --sum-state-flow: column nowrap;
     --sum-main-y: 114px;
     --sum-row-h: 24px;
     --sum-row-fs: 13px;
