@@ -15,11 +15,11 @@ export function onShowToday(run: () => void): () => void {
   return () => window.removeEventListener(EVENT, run);
 }
 
-/** The row asked for by showToday, once. */
-export function takeWantedRow(): string | null {
-  const id = wanted;
+/** The row asked for by showToday; `forgetWantedRow` clears it once the list has been searched. */
+export const peekWantedRow = (): string | null => wanted;
+
+export function forgetWantedRow() {
   wanted = null;
-  return id;
 }
 
 let shownDay: string | null = null;

@@ -29,7 +29,8 @@
   [data-slot="part"] {
     position: relative;
   }
-  [data-slot="part"]:not([data-empty]) ~ [data-slot="part"] {
+  /* An empty "Now" is a card too: "Later" keeps its distance from it (#842) */
+  [data-slot="part"]:is(:not([data-empty]), [data-g="now"]) ~ [data-slot="part"] {
     margin-top: var(--part-gap);
   }
   /* A part without rows waits until a row is dragged */
