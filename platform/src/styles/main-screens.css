@@ -411,6 +411,29 @@ html:has([data-main]) {
   -webkit-mask-image: none;
   mask-image: none;
 }
+/* Timeline: the menu of groupings lies over the upper right corner, the rows dissolve before it (#845) */
+[data-main="today"]
+  [data-slot="panel-scroll"]:has(> [data-slot="day-list"] [data-slot="timeline"]) {
+  --corner:
+    linear-gradient(transparent var(--tl-corner-from), black var(--tl-corner-to)),
+    linear-gradient(
+      90deg,
+      black calc(100% - var(--tl-corner-w) - var(--sp-10)),
+      transparent calc(100% - var(--tl-corner-w))
+    );
+  -webkit-mask-image: var(--mask), var(--corner);
+  mask-image: var(--mask), var(--corner);
+  -webkit-mask-composite: source-in, source-over;
+  mask-composite: intersect, add;
+}
+[data-skin="atlas"]
+  [data-main="today"]
+  [data-slot="panel-scroll"]:has(> [data-slot="day-list"] [data-slot="timeline"]) {
+  -webkit-mask-image: var(--corner);
+  mask-image: var(--corner);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
 /* Painted fade above the bottom bar, only while more rows lie below */
 [data-slot="panel-end"] {
   position: absolute;

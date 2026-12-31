@@ -591,6 +591,9 @@
   --tl-time: #dbe8f5;
   --tl-label-m: 10px 0 2px;
   --tl-now-m: 13px 0;
+  --tl-corner-w: 96px;
+  --tl-corner-from: 34px;
+  --tl-corner-to: 52px;
   --tl-now-ink: #ffebd2;
   --tl-now-line: rgba(255, 232, 202, 0.52);
   --tl-star: 19px;

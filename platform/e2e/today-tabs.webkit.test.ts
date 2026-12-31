@@ -74,7 +74,7 @@ test("the menu names the five groupings; its button stands on the line of the fi
     [groupModes.projects, '[data-slot="part"]:not([data-empty]) [data-slot="part-name"]'],
     [groupModes.spheres, '[data-slot="part"]:not([data-empty]) [data-slot="part-name"]'],
     [groupModes.now, '[data-g="now"] [data-slot="part-name"]'],
-    [groupModes.timeline, '[data-slot="tl-now"]'],
+    [groupModes.timeline, '[data-slot="tl-thread"] > :first-child'],
     [groupModes.parts, '[data-slot="part"]:not([data-empty]) [data-slot="part-name"]'],
   ] as const) {
     await tapAt(menu());
@@ -110,7 +110,7 @@ test("after a choice with the keyboard the focus stands on the new button", asyn
   await page.getByRole("menuitemradio").first().waitFor();
   await page.keyboard.press("End");
   await page.keyboard.press("Enter");
-  await page.locator('[data-slot="tl-now"] [data-slot="group-menu"]:focus').waitFor();
+  await page.locator('[data-slot="tl-menu"] [data-slot="group-menu"]:focus').waitFor();
   await setMode(page, groupModes.parts);
 }, 45_000);
 
@@ -128,6 +128,73 @@ test("the tabs work in Timeline, where Now stays", async () => {
   await tapTab(filters.all);
   await setMode(page, groupModes.parts);
 }, 45_000);
+
+test("in Timeline the menu stays in its place while the rows dissolve before it (#845)", async () => {
+  try {
+    for (const theme of [copy.settings.themeFrosted, copy.settings.themeAtlas]) {
+      await pickTheme(page, theme);
+      // A low window leaves the list something to scroll
+      await page.setViewportSize({ width: 390, height: 560 });
+      await page.goto(E2E_URL + "/");
+      await page.waitForLoadState("networkidle");
+      await setMode(page, groupModes.timeline);
+      await page.locator('[data-slot="timeline"]').waitFor();
+      const list = page.locator('[data-slot="panel-scroll"]');
+      const scrollTo = async (top: number) => {
+        await list.evaluate((el, y) => (el.scrollTop = y), top);
+        await page.waitForTimeout(300);
+      };
+      await scrollTo(0);
+      const button = (await menu().boundingBox())!;
+      await scrollTo(60);
+      expect(await list.evaluate((el) => el.scrollTop)).toBe(60);
+      expect(await menu().boundingBox()).toEqual(button);
+
+      // White rows in the whole list: none of them reaches the button, further down they are there
+      await menu().evaluate((el) => (el.style.visibility = "hidden"));
+      const paint = (color: string) =>
+        page
+          .locator('[data-slot="timeline"]')
+          .evaluate((el, c) => ((el as HTMLElement).style.background = c), color);
+      const red = async (y: number) => {
+        const values = await redChannel(page, {
+          x: Math.round(button.x) + 4,
+          y: Math.round(y),
+          width: Math.round(button.width) - 8,
+          height: 4,
+        });
+        return values.reduce((a, b) => a + b, 0) / values.length;
+      };
+      const places = [button.y + 2, button.y + button.height - 4, button.y + button.height + 40];
+      const bare = [];
+      for (const y of places) bare.push(await red(y));
+      await paint("#fff");
+      const lit = [];
+      for (const y of places) lit.push(await red(y));
+      await paint("");
+      await menu().evaluate((el) => (el.style.visibility = ""));
+      expect(Math.abs(lit[0]! - bare[0]!)).toBeLessThan(6);
+      expect(Math.abs(lit[1]! - bare[1]!)).toBeLessThan(6);
+      expect(lit[2]! - bare[2]!).toBeGreaterThan(80);
+
+      // Still a button there
+      await tapAt(menu());
+      await page.getByRole("menuitemradio").first().waitFor();
+      await page.keyboard.press("Escape");
+      await page.getByRole("menuitemradio").first().waitFor({ state: "detached" });
+      await setMode(page, groupModes.parts);
+      await page.waitForLoadState("networkidle");
+    }
+  } finally {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForLoadState("networkidle");
+    await pickTheme(page, copy.settings.themeFrosted);
+    await page.goto(E2E_URL + "/");
+    await page.locator('[data-slot="parts"]').waitFor();
+    // A tap before hydration is lost
+    await page.waitForLoadState("networkidle");
+  }
+}, 120_000);
 
 test("Habits ends with a new habit and the way to All habits; Back returns to the tab", async () => {
   await tapTab(filters.habits);
