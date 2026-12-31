@@ -2,6 +2,7 @@
 // of facts, time by sphere (bar of light or dial), rows of spheres, a stage reached that day.
 // Time and rows: sphere-times.tsx. Styles: day-summary.css.
 import { useMemo, useState } from "react";
+import { Icon } from "~/components/icons/icon";
 import { DayStateSheet } from "./day-state-sheet";
 import { DayTimes, type StageRow, type TaskDuration } from "./sphere-times";
 import { useBalanceData } from "~/data/sphere-activity";
@@ -142,14 +143,26 @@ export function DaySummary({
           <button
             type="button"
             data-slot="sum-state"
-            data-empty={mood ? undefined : ""}
             aria-label={hasState ? "Edit day state" : "Add mood and energy"}
             onClick={() => setStateOpen(true)}
           >
-            <b data-slot="sum-mood">{mood ?? "No mood yet"}</b>
-            <span data-slot="sum-energy">
-              {energy == null ? "Energy —" : `Energy ${energy} / 10`}
-            </span>
+            {mood ? (
+              <b data-slot="sum-mood">
+                {mood}
+                <Icon name="chevronDown" size={14} stroke={1.6} />
+              </b>
+            ) : (
+              <StateSlot label="Mood" />
+            )}
+            {energy == null ? (
+              <StateSlot label="Energy" />
+            ) : (
+              <span data-slot="sum-energy">
+                {`Energy ${energy} / 10`}
+                {/* One chevron for both values, at the first one there is */}
+                {mood ? null : <Icon name="chevronDown" size={12} stroke={1.6} />}
+              </span>
+            )}
             {facts ? <span data-slot="sum-facts">{facts}</span> : null}
           </button>
         </div>
@@ -164,5 +177,15 @@ export function DaySummary({
       </section>
       <DayStateSheet day={stateOpen ? day : null} onOpenChange={setStateOpen} />
     </>
+  );
+}
+
+/** A value that is not chosen yet: a slot of the same family as "+ Photo" */
+function StateSlot({ label }: { label: string }) {
+  return (
+    <span data-slot="sum-slot">
+      <b aria-hidden="true">+</b>
+      {label}
+    </span>
   );
 }

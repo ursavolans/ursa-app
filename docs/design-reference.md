@@ -136,6 +136,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 31 Dec | Frosted Light, main buttons — “Давай е, что-то как0то стекло на стекле и лпастик на стекле утяжелают и удешевляют” (owner, translated: let's take E, glass on glass and plastic on glass somehow make it heavy and cheap; after seven variants on the running interface). A line of light along the edge and almost no fill replace the milky white. See [Materials](#materials). |
 | 31 Dec | Projects, both themes — goals must not harm how projects look. Of three variants (a row with a screen of its own, tabs, a gallery): “Let’s take the first variant, and show goals at random (those not reached yet)” (owner, translated). See [Screen of the goals](#screen-of-the-goals). The same day: “Let’s move the goals under the projects that are in focus”; a tab `Goals` in the bottom bar was considered and is not made for now (owner, translated). |
 | 31 Dec | Today, both themes — “сделай выход на большой календарь свайпом с экраном тудей” (owner, translated: make a way to the large calendar by a swipe from the Today screen), to the right. The calendar comes in from the left under the finger. See [Calendar](#calendar). |
+| 31 Dec | Day summary, both themes — “Let’s make the dashed slots” for the mood and the energy that are not chosen yet, after a mockup on the running interface, and “something light in the centre” instead of the bottom sheet that asks for a photo (owner, translated). See [Today](#today), Empty summary, and [Photo of the day](#photo-of-the-day). |
 
 ## How to read the tables
 
@@ -644,7 +645,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Lies on | the landscape; shade on the left `rgba(28,46,72,.54)`, `.38` at 48 %, `.14` at 68 %, gone at 82 %. Continue the shade outside the upper corners without a step at the height of the handle, including at zero tracked time | paper `#162639`, `#111f30` at 58 %, `#0d1927`; top line `rgba(236,214,176,.22)` |
 | Caption `Day summary` | x 22, y 200, 10.5 w500 ls 1.8 caps, `#e0f0ff` | y 199, 11 ls 2 caps, `#b6c4d2` |
 | Photo of the day | x 22, y 222, r 14, 12 to the text; 88 × 88 (owner, 24 and 25 Dec); drawn 64 | y 235, r 10; 88 × 88 (owner, 24 and 25 Dec); drawn 66 |
-| Mood | x 122, 22/24 ls −0.2 | Literata 22 |
+| Mood | x 122, 22/24 ls −0.2; 6 after it the chevron of the date, 14: the value can be changed (owner, 31 Dec) | Literata 22; the same chevron |
 | Energy `7 / 10` | 13.5/18 `#dceaf7` | 14/19 `#b6c4d2` |
 | Facts `4 tasks · 2 habits` (owner, 23 Dec) | third line, 3 below the energy, 13/18, caption color (owner, 24 Dec) | same |
 | Waterline | y 329, between the photo and the total | — |
@@ -664,8 +665,9 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Part | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
 | Photo slot | dashed 1 px `rgba(232,246,255,.58)`, fill `rgba(42,64,94,.46)`; `+` 18 w300 and `Photo` 12 `#eaf4fd` | dashed `rgba(218,229,240,.24)`, `rgba(13,25,39,.65)`; `+` 17 `#e8c68d`, `Photo` 12 `#b6c4d2` |
-| `No mood yet` | 18.5 `#dceaf7` | Literata 19 `#b6c4d2` |
-| `Energy —` | `#bdd2e6` | `#8395a8` |
+| `+ Mood`, `+ Energy` (owner, 31 Dec) | slots in the colors of the photo slot, one under another at x 122: 30 tall, as wide as the text and 12 on each side, r 14, gap 5; `+` as in the photo slot, 6 to the text 14. With the facts under them they are as high as the photo, 88 | the same with its own colors |
+| Only one is chosen | the other one stays a slot; the chevron stands at the chosen value | same |
+| Low screens, below 712 px | the slots 24 tall, text 12.5, side by side, the facts under them | the slots 24 tall, text 12.5, one under another |
 | `0 min tracked` | `#dceaf7`; the bar is one line `rgba(206,225,244,.22)` | `#b6c4d2`; the dial is one ring `rgba(218,229,240,.14)`, 3.5 wide |
 | Facts, spheres, stage | absent | absent |
 
@@ -702,7 +704,7 @@ The summary has no frame, no card and no blur of its own. Light, grain, glass, p
 | Date, a swipe to the right | the month [calendar](#calendar) |
 | `From Inbox ›` | the [Inbox](#inbox) sheet |
 | Day of the strip | that day; a swipe moves by a whole week |
-| Photo or `+ Photo` | the [photo of the day](#photo-of-the-day) in the middle of the screen, or the sheet that asks for one |
+| Photo or `+ Photo` | the [photo of the day](#photo-of-the-day) in the middle of the screen, or the empty frame that asks for one |
 | Mood and energy | the sheet of the day state |
 | Grouping icon | switches at once, the list keeps its place in each grouping |
 | Checkbox | done, the row stays where it is |
@@ -1878,7 +1880,7 @@ On phones up to 345 px wide the texts of 14 are 12.
 | The day of the preview again, `Open day` | the calendar closes, Today shows that day |
 | Arrows | the previous and the next day with a photo; past the last one they start over. The months scroll when the card of that day is out of view |
 | Photo in the preview | the [photo of the day](#photo-of-the-day) in the middle of the screen |
-| `+ Photo` | the sheet [Photo of the day](#photo-of-the-day) for that day |
+| `+ Photo` | the frame that asks for the [photo of that day](#photo-of-the-day) |
 | `Today` | selects today and scrolls to it; the calendar stays open |
 | `Close`, a swipe to the left | closes, the day does not change; the swipe is (proposed) |
 
@@ -2029,7 +2031,7 @@ One field over tasks, habits, projects, ideas, shopping items, subscriptions and
 
 ### Note editor
 
-A sheet for one note of a day: time and text, nothing else. Opened by a tap on a note and by `+ Note`. A photo is never part of a note: the photo of the day has its own sheet.
+A sheet for one note of a day: time and text, nothing else. Opened by a tap on a note and by `+ Note`. A photo is never part of a note: the photo of the day has its own place.
 
 **Structure, top to bottom:** handle · `Cancel`, day and time, `Save` · text · `Delete note` for a saved note. A saved note has the switch `Note` in the header and its time on a line below (owner, 25 Dec).
 
@@ -2057,7 +2059,7 @@ A sheet for one note of a day: time and text, nothing else. Opened by a tap on a
 
 ### Photo of the day
 
-The one photo of a day, opened from the day summary and from the preview of the [Calendar](#calendar). A day with a photo shows it in the middle of the screen (owner, 29 Dec 2026), a day without one opens a sheet that asks for it. Only here the photo is added, replaced or removed.
+The one photo of a day, opened from the day summary and from the preview of the [Calendar](#calendar). A day with a photo shows it in the middle of the screen (owner, 29 Dec 2026), a day without one shows an empty frame there that asks for it (owner, 31 Dec 2026). Only here the photo is added, replaced or removed.
 
 **The photo in the middle of the screen**
 
@@ -2073,15 +2075,17 @@ The one photo of a day, opened from the day summary and from the preview of the 
 - `Remove` closes the photo; toast `Photo removed` with `Undo`, which brings the same photo back.
 - On phones up to 345 px wide the texts of the two buttons stay in one line. The photo has no caption and nothing is read from it.
 
-**The sheet of a day without a photo**
+**The frame of a day without a photo** (geometry and motion proposed)
 
-| Element | Geometry |
-| --- | --- |
-| Title, close button | 22 in a row 44 tall; 32 × 32 (owner, 24 Dec) |
-| Text and button | text 14/20, then one button `Choose photo` with the camera icon, 350 × 44, 14 below |
+| Element | Frosted Light | Celestial Atlas |
+| --- | --- | --- |
+| Ground | the screen under it stays in view, darkened by `rgba(6,14,28,.36)` | `rgba(6,12,22,.5)` |
+| Frame | 232 × 232 in the middle of the screen, r 18, dashed 1 px as the photo slot; glass `rgba(52,80,118,.6)` over the blur of the panel | the same size, r 10, dashed as the photo slot; paper `#132234`, no blur |
+| In it, centred | `+` 46 w300; `Choose photo` 19, 10 below; the day `Thu, 31 Dec` 13, 2 below | the same; `+` in brass |
 
-- Text: `One photo for Sat, 19 Dec. It is shown in the day circle and the day summary.` (owner, 24 Dec; shortened from the layout).
-- `Choose photo` opens the photo picker of the phone. After the choice the sheet closes, the photo stands in the place of `+ Photo`, and a toast says `Photo saved`.
+- **Motion.** The slot `+ Photo` that was tapped grows into the frame in 420 ms with the curve of the photo; closing runs back into it in 320 ms, also from halfway. With Reduce Motion it is there at once.
+- The whole frame opens the photo picker of the phone. A tap beside it closes it.
+- The chosen photo fills the frame, which loses its outline, stands there for 560 ms and goes back into the slot; toast `Photo saved`. A failed save leaves the frame open.
 
 ### All habits
 

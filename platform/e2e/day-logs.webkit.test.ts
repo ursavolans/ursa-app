@@ -166,8 +166,8 @@ test("Delete note deletes at once; Undo brings it back with its time", async () 
 test("photo of the day: separate from Note sheet (169 A), attach/replace/remove via Today quick slot, in strip & calendar", async () => {
   const now = today();
   const stripCircle = page.locator(`[data-slot="days"] [data-slot="day"][data-d="${now}"]`);
-  // A day without a photo asks for one in a sheet; a day with one shows it in the middle of the screen
-  const photoSheet = page.locator('[data-slot="dayphoto-sheet"]');
+  // Both in the middle of the screen: a day without a photo asks for one, a day with one shows it
+  const photoAsk = page.locator('[data-slot="dayphoto-ask"][data-phase="open"]');
   const photoView = page.locator('[data-slot="dayphoto-view"][data-phase="open"]');
   const viewClosed = () =>
     page.locator('[data-slot="dayphoto-view"]').waitFor({ state: "detached" });
@@ -183,14 +183,16 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
   const photoSlot = page.locator('[data-slot="sum-photo"]');
   await photoSlot.waitFor();
   await photoSlot.click();
-  await photoSheet.waitFor();
-  await sheetSettled(photoSheet);
-  await photoSheet.getByLabel(copy.dayLogs.uploadPhoto).setInputFiles({
+  await photoAsk.waitFor();
+  expect(await page.locator('[data-slot="sheet"]').count()).toBe(0);
+  await photoAsk.getByLabel(copy.dayLogs.uploadPhoto).setInputFiles({
     name: "fictitious-day-a.png",
     mimeType: "image/png",
     buffer: PHOTO_A,
   });
-  await sheetClosed();
+  // The photo stands in the frame for a moment, then the frame goes back into the slot by itself
+  await photoAsk.locator("img").waitFor();
+  await page.locator('[data-slot="dayphoto-ask"]').waitFor({ state: "detached" });
   await photoSlot.locator("img").waitFor();
   await tapHandle(page, copy.summary.hideButton);
 
@@ -281,17 +283,17 @@ test("photo of the day: separate from Note sheet (169 A), attach/replace/remove 
   await page.getByRole("button", { name: copy.dayLogs.undo, exact: true }).click();
   await photoSlot.locator("img").waitFor();
   expect(await photoSlot.locator("img").getAttribute("src")).toBe(slotSrc);
-  // Removed again, the sheet of a day without a photo says what it is for.
+  // Removed again: the empty frame asks for a new photo and does not show the old one.
   await photoSlot.click();
   await photoView.waitFor();
   await remove.click();
   await viewClosed();
   await photoSlot.locator("img").waitFor({ state: "detached" });
   await photoSlot.click();
-  await sheetSettled(photoSheet);
-  await photoSheet.getByText(copy.dayLogs.choosePhotoPattern).waitFor();
+  await photoAsk.getByText(copy.dayLogs.choosePhoto, { exact: true }).waitFor();
+  expect(await photoAsk.locator("img").count()).toBe(0);
   await page.keyboard.press("Escape");
-  await sheetClosed();
+  await page.locator('[data-slot="dayphoto-ask"]').waitFor({ state: "detached" });
   // Close pull-down and delete the test text note so Today returns clean.
   await tapHandle(page, copy.summary.hideButton);
   await page.waitForFunction(
