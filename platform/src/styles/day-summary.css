@@ -33,7 +33,7 @@
   top: var(--sum-top-y);
   left: var(--sum-x);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--sp-6);
   max-width: var(--sum-top-w);
 }
@@ -130,6 +130,10 @@
   line-height: 1.1;
   color: var(--sum-mood);
 }
+/* The capitals, not the line, stand at the upper edge of the photo */
+[data-slot="sum-mood"]:first-child {
+  margin-top: var(--sum-cap-lift);
+}
 [data-slot="sum-energy"] {
   margin-top: var(--sum-energy-gap);
   font-size: var(--sum-energy-fs);
@@ -154,6 +158,8 @@
 }
 [data-slot="sum-state"]:has(> [data-slot="sum-slot"]) > * {
   flex: none;
+}
+[data-slot="sum-state"]:has(> [data-slot="sum-slot"]) > :not(:first-child) {
   margin-top: 0;
 }
 [data-slot="sum-state"]:has(> [data-slot="sum-slot"]) > [data-slot="sum-facts"] {

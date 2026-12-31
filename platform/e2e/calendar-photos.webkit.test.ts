@@ -182,7 +182,7 @@ test("the preview keeps its height and its buttons in place without a photo", as
   expect(withPhoto.preview.x).toBe(0);
   expect(withPhoto.preview.width).toBe(390);
   expect(withPhoto.preview.y + withPhoto.preview.height).toBeGreaterThanOrEqual(844);
-  await preview().getByRole("button", { name: copy.calendar.newPhoto }).waitFor();
+  await preview().getByLabel(copy.calendar.newPhoto).waitFor();
 }, 30_000);
 
 test("the photo grows out of the preview into the middle of the screen and goes back", async () => {
@@ -223,22 +223,17 @@ test("the photo grows out of the preview into the middle of the screen and goes 
 
 test("the slot adds a photo to the day of the preview", async () => {
   await card(PLAIN).tap();
-  await press(copy.calendar.newPhoto);
-  const ask = page.locator(`[data-slot="dayphoto-ask"][data-day="${PLAIN}"]`);
-  await ask.waitFor();
-  await ask.getByLabel(copy.dayLogs.uploadPhoto).setInputFiles({
+  await preview().getByLabel(copy.calendar.newPhoto).setInputFiles({
     name: "fictitious-day.png",
     mimeType: "image/png",
     buffer: UPLOAD,
   });
-  await ask.waitFor({ state: "detached" });
   await card(PLAIN).locator('[data-slot="day-photo"]').waitFor();
   await preview().getByRole("button", { name: copy.calendar.openPhoto }).waitFor();
 }, 30_000);
 
-test("a photo saved after its frame was closed leaves the frame of another day open (#819)", async () => {
-  const ask = (day: Day) => page.locator(`[data-slot="dayphoto-ask"][data-day="${day}"]`);
-  // A slow connection: the save ends when the next frame is already open
+test("a photo saved after the preview moved on belongs to its own day (#819)", async () => {
+  // A slow connection: the save ends when the preview already shows another day
   let release = () => {};
   const held = new Promise<void>((resolve) => (release = resolve));
   let waiting = false;
@@ -250,27 +245,19 @@ test("a photo saved after its frame was closed leaves the frame of another day o
     await route.continue();
   });
   await card(SLOW).tap();
-  await press(copy.calendar.newPhoto);
-  await ask(SLOW).getByLabel(copy.dayLogs.uploadPhoto).setInputFiles({
+  await preview().getByLabel(copy.calendar.newPhoto).setInputFiles({
     name: "fictitious-slow.png",
     mimeType: "image/png",
     buffer: UPLOAD,
   });
   while (!waiting) await page.waitForTimeout(50);
-  await page.keyboard.press("Escape");
-  await ask(SLOW).waitFor({ state: "detached" });
-
   await card(OTHER).tap();
-  await press(copy.calendar.newPhoto);
-  await ask(OTHER).waitFor();
+  await previews(OTHER);
   release();
   await card(SLOW).locator('[data-slot="day-photo"]').waitFor();
-  // Longer than a chosen photo stands in its frame and goes back
-  await page.waitForTimeout(1200);
-  expect(await ask(OTHER).getAttribute("data-phase")).toBe("open");
   await page.unroute("**/_serverFn/**");
-  await page.keyboard.press("Escape");
-  await ask(OTHER).waitFor({ state: "detached" });
+  expect(await preview().getByLabel(copy.calendar.newPhoto).count()).toBe(1);
+  expect(await preview().locator('[data-slot="cal-pv-photo"] img').count()).toBe(0);
 }, 30_000);
 
 test("the days of a month without photos are the same squares", async () => {
