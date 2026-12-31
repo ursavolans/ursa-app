@@ -38,10 +38,10 @@ export function usePhotoMove<T extends HTMLElement>(open: boolean, ready: boolea
   if (open && phase === "leave") setPhase("open");
   if (!open && (phase === "open" || phase === "wait")) setPhase("leave");
 
-  const large = useRef<T | null>(null);
+  const largeRef = useRef<T | null>(null);
   /** Called when the large one is on the screen and has its size */
   const start = useCallback(() => {
-    const el = large.current;
+    const el = largeRef.current;
     if (!el) return;
     aimAtSmallPhoto(el);
     // The first place has to be laid out before the way to the second one begins
@@ -50,7 +50,7 @@ export function usePhotoMove<T extends HTMLElement>(open: boolean, ready: boolea
   }, []);
 
   useLayoutEffect(() => {
-    if (phase === "leave" && large.current) aimAtSmallPhoto(large.current);
+    if (phase === "leave" && largeRef.current) aimAtSmallPhoto(largeRef.current);
   }, [phase]);
   useEffect(() => {
     if (phase !== "leave") return;
@@ -61,5 +61,5 @@ export function usePhotoMove<T extends HTMLElement>(open: boolean, ready: boolea
     return () => window.clearTimeout(timer);
   }, [phase]);
 
-  return { phase, large, start };
+  return { phase, largeRef, start };
 }

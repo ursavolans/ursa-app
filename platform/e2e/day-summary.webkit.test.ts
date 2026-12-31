@@ -435,10 +435,6 @@ test("day state: pick mood and energy beside photo, persist across reload, and c
   await waitClosed();
 }, 30_000);
 
-test("no page errors", () => {
-  expect(errors).toEqual([]);
-});
-
 test("an empty photo slot grows into the middle of the screen and asks for a photo (#819)", async () => {
   await tapHandle(page, copy.summary.showButton);
   await waitOpen();
@@ -481,5 +477,8 @@ test("an empty photo slot grows into the middle of the screen and asks for a pho
   await page.touchscreen.tap(195, large.y + large.height + 60);
   await ask.waitFor({ state: "detached" });
   await slot.waitFor();
-  expect(errors).toEqual([]);
 }, 30_000);
+
+test("no page errors", () => {
+  expect(errors).toEqual([]);
+});

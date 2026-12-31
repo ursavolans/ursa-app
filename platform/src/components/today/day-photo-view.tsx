@@ -26,7 +26,7 @@ export function DayPhotoView({
   if (stored && stored !== src) setSrc(stored);
   const { saving, choose, remove } = useDayPhotoEdit(day);
 
-  const { phase, large: img, start } = usePhotoMove<HTMLImageElement>(open, Boolean(src));
+  const { phase, largeRef: img, start } = usePhotoMove<HTMLImageElement>(open, Boolean(src));
 
   return (
     <Dialog.Root open={phase !== "closed"} onOpenChange={(next) => !next && onClose()}>

@@ -3,7 +3,7 @@
 // the frame for a moment and goes back into the slot. A tap beside the frame closes it.
 // Look: styles/today.css.
 import { Dialog } from "radix-ui";
-import { useCallback } from "react";
+import { useCallback, useEffect, useEffectEvent, useState } from "react";
 import { useDayPhotoId, useDayPhotoSrc } from "~/data/use-day-photos";
 import type { Day } from "~/lib/dates";
 import { dayDateLine } from "~/lib/format";
@@ -24,14 +24,24 @@ export function DayPhotoAsk({
 }) {
   const src = useDayPhotoSrc(useDayPhotoId(day));
   const { saving, choose } = useDayPhotoEdit(day);
-  const { phase, large, start } = usePhotoMove<HTMLLabelElement>(open, true);
+  const { phase, largeRef, start } = usePhotoMove<HTMLLabelElement>(open, true);
   const frame = useCallback(
     (el: HTMLLabelElement | null) => {
-      large.current = el;
+      largeRef.current = el;
       if (el) start();
     },
-    [large, start],
+    [largeRef, start],
   );
+
+  // Only the frame that is still open closes by itself: a slow save may end after it was left
+  const [chosen, setChosen] = useState(false);
+  if (chosen && !open) setChosen(false);
+  const close = useEffectEvent(onClose);
+  useEffect(() => {
+    if (!chosen) return;
+    const timer = window.setTimeout(() => close(), SHOWN_MS);
+    return () => window.clearTimeout(timer);
+  }, [chosen]);
 
   return (
     <Dialog.Root open={phase !== "closed"} onOpenChange={(next) => !next && onClose()}>
@@ -50,9 +60,9 @@ export function DayPhotoAsk({
             <span data-slot="dayphoto-word">{saving ? "Saving…" : "Choose photo"}</span>
             <span data-slot="dayphoto-date">{dayDateLine(day)}</span>
             <DayPhotoInput
-              saving={saving}
+              saving={saving || chosen}
               onFile={async (file) => {
-                if (await choose(file)) window.setTimeout(onClose, SHOWN_MS);
+                if (await choose(file)) setChosen(true);
               }}
             />
             {src ? <img src={src} alt="" /> : null}

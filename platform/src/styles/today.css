@@ -119,6 +119,10 @@
   [data-slot="dayphoto-frame"]:has(> img) {
     border: 0;
   }
+  [data-slot="dayphoto-frame"]:has(> input:focus-visible) {
+    outline: var(--focus-w) solid var(--accent);
+    outline-offset: 2px;
+  }
   [data-slot="dayphoto-frame"] > b {
     font-size: var(--day-photo-ask-plus);
     font-weight: var(--hero-weight);
