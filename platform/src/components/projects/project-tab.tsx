@@ -1,11 +1,10 @@
-// "Project" tab: status card, vision, pinned note, next step, tasks, habits, two buttons.
+// "Project" tab: goals, vision, pinned note, next step, tasks, habits, "+ Add task".
 // Target: docs/design-reference.md, "Project screen". Look: styles/project-screen.css.
 import { ProjectGoals } from "~/components/goals/project-goals";
 import {
   PinnedSection,
   ProjectHabits,
   type ProjectSections,
-  ProjectStatusCard,
   ProjectTaskRow,
   VisionSection,
 } from "~/components/projects/project-sections";
@@ -14,7 +13,7 @@ import { isEndedStatus, statusOf } from "~/lib/projects";
 import type { BoardTask } from "~/lib/today-board";
 
 export function ProjectTab(props: ProjectSections) {
-  const { project, next, tasks, hasStages, onStages, onNewTask } = props;
+  const { project, next, tasks, onNewTask } = props;
   const status = statusOf(project);
   const ended = isEndedStatus(status);
   const row = (task: BoardTask) => (
@@ -30,7 +29,6 @@ export function ProjectTab(props: ProjectSections) {
 
   return (
     <div data-slot="pj-tab">
-      <ProjectStatusCard project={project} onRestore={props.onRestore} />
       <ProjectGoals projectId={project.id} />
       <VisionSection project={project} onVision={props.onVision} />
       <PinnedSection {...props} />
@@ -57,9 +55,6 @@ export function ProjectTab(props: ProjectSections) {
 
       {ended ? null : (
         <div data-slot="pj-foot">
-          <Button variant="ghost" onClick={onStages}>
-            {hasStages ? "Edit stages" : "+ Add stages"}
-          </Button>
           <Button onClick={onNewTask}>+ Add task</Button>
         </div>
       )}

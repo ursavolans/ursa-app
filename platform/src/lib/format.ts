@@ -1,5 +1,5 @@
 // Labels and numeric formatting matching prototype (fmtMin, fmtNum, plural, noteDateText, fmtTime).
-import { type Day, TIME_ZONE, dayOf, dayToDate, diffDays } from "./dates";
+import { type Day, TIME_ZONE, dayOf, dayToDate, diffDays, today as dayNow } from "./dates";
 
 export const MONTHS = [
   "January",
@@ -97,6 +97,10 @@ export const dayMonth = (day: Day): string => {
 
 /** Day, month and year: "19 Dec 2026". */
 export const dayMonthYear = (day: Day): string => `${dayMonth(day)} ${day.slice(0, 4)}`;
+
+/** "31 Dec", with the year when it is not this one. */
+export const dayMonthThisYear = (day: Day, now: Day = dayNow()): string =>
+  day.slice(0, 4) === now.slice(0, 4) ? dayMonth(day) : dayMonthYear(day);
 
 /** Date line under the Today title: "Sat, 19 Dec". */
 export const dayDateLine = (day: Day): string => {

@@ -38,23 +38,17 @@ afterAll(async () => {
 
 const title = () => page.getByRole("heading", { level: 1, name: copy.seed.projects.garden });
 const slot = () => page.locator('[data-slot="pjslot"]');
-const status = () => page.locator('[data-slot="pj-status"]');
+type Status = keyof typeof copy.projects.statuses;
+const status = (key: Status) =>
+  page.getByRole("button", { name: screen.statusButton(copy.projects.statuses[key]) });
 const tab = (name: string) =>
   page.getByRole("group", { name: screen.showGroup }).getByRole("button", { name, exact: true });
 const rows = () => page.locator('[data-slot="pl-row"]');
 
-async function menu(item: string) {
-  await page.getByRole("button", { name: screen.moreButton, exact: true }).click();
-  await page.getByRole("menuitem", { name: item, exact: true }).click();
-}
-
-async function pickStatus(key: "active" | "done" | "frozen") {
-  await menu(screen.projectStatus);
-  const sheet = page.locator('[data-slot="sheet"][data-state="open"]');
-  await sheet.waitFor();
-  await sheet.locator(`[data-status="${key}"]`).click();
-  // Gone, not only closed: until then the page behind it is hidden from role locators
-  await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
+async function pickStatus(from: Status, to: Status) {
+  await status(from).tap();
+  await page.locator(`[data-slot="menu"] [data-status="${to}"]`).tap();
+  await status(to).waitFor();
 }
 
 /** Takes the next step off through the task sheet */
@@ -85,7 +79,8 @@ test("head, path, tabs and the Project tab; Back returns to the list", async () 
 
   expect(await tab(copy.projects.tabs.project).getAttribute("aria-pressed")).toBe("true");
   expect(await tab(copy.projects.tabs.linksCount(1)).count()).toBe(1);
-  expect(await status().count()).toBe(0);
+  // The touch area is taller than the word
+  expect(await status("active").count()).toBe(1);
   expect(await page.getByText(copy.seed.projects.gardenVision).count()).toBe(1);
   await slot().getByText(copy.seed.tasks.waterSeedlings).waitFor();
 
@@ -115,27 +110,23 @@ test("vision is edited in place: Escape drops, leaving the field saves", async (
   await vision.getByText(copy.seed.projects.gardenVision).waitFor();
 }, 45_000);
 
-test("completed: status card, no star, next step or buttons; Restore brings them back", async () => {
-  await pickStatus("done");
-  await status().getByText(copy.projects.statuses.done).waitFor();
-  expect(await slot().count()).toBe(0);
+test("completed: no star, next step or buttons; the chip on the cover brings them back", async () => {
+  await pickStatus("active", "done");
+  await slot().waitFor({ state: "detached" });
   expect(await page.locator('[data-slot="pj-tasks"]').count()).toBe(0);
   expect(await page.getByRole("button", { name: screen.addTask }).count()).toBe(0);
   expect(await page.getByRole("button", { name: screen.removeFromFocus }).count()).toBe(0);
   expect(await page.getByRole("button", { name: screen.addToFocus }).count()).toBe(0);
 
-  await status().getByRole("button", { name: screen.restore }).click();
-  await status().waitFor({ state: "detached" });
+  await pickStatus("done", "active");
   await slot().waitFor();
 }, 45_000);
 
-test("frozen: status card with Resume, the rest stays", async () => {
-  await pickStatus("frozen");
-  await status().getByText(copy.projects.statuses.frozen).waitFor();
+test("frozen: the chip tells it, the rest stays", async () => {
+  await pickStatus("active", "frozen");
   expect(await slot().count()).toBe(1);
   expect(await page.getByRole("button", { name: screen.addTask }).count()).toBe(1);
-  await status().getByRole("button", { name: screen.resume }).click();
-  await status().waitFor({ state: "detached" });
+  await pickStatus("frozen", "active");
 }, 45_000);
 
 test("links: wrong address, add, remove with Undo", async () => {

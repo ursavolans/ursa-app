@@ -8,7 +8,7 @@ import { Icon } from "~/components/icons/icon";
 import { PhotoViewer } from "~/components/projects/note-photo";
 import { useProjectActions } from "~/components/projects/project-actions";
 import { ProjectEdit, type ProjectEditTarget } from "~/components/projects/project-edit";
-import { ProjectCover, ProjectPath } from "~/components/projects/project-head";
+import { ProjectCover } from "~/components/projects/project-head";
 import {
   type ProjectHistoryProps,
   ProjectHistoryTab,
@@ -20,8 +20,7 @@ import {
 } from "~/components/projects/project-links-tab";
 import { type NoteSheetTarget, ProjectNoteSheet } from "~/components/projects/project-note-sheet";
 import type { ProjectSections } from "~/components/projects/project-sections";
-import { ProjectStatusSheet, useProjectStatus } from "~/components/projects/project-status-sheet";
-import { StagesSheet } from "~/components/projects/stages-sheet";
+import { ProjectStages } from "~/components/projects/project-stages";
 import type { ProjectPageProps } from "~/components/projects/project-page";
 import { ProjectTab } from "~/components/projects/project-tab";
 import { type ProjectTabName, useKeptPlaces } from "~/components/projects/use-kept-places";
@@ -51,7 +50,6 @@ import {
 import type { ProjectNote } from "~/lib/project-notes";
 import {
   isEndedStatus,
-  PROJECT_STATUSES,
   projectInFocus,
   projectScreenYear,
   projectTaskList,
@@ -131,7 +129,6 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
   const taskRecords = useRecords("tasks");
   const cloud = useCloud(["projects", "tasks", "habits", "habitMarks", "spheres", "milestones"]);
   const { toggleFocus, removeFromYear } = useProjectActions();
-  const setStatus = useProjectStatus();
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const Page = useProjectPage(useLargeScreen());
@@ -139,8 +136,6 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
   const { tab, notesOnly, stuck } = places;
   const [openDays, setOpenDays] = useState<ReadonlySet<Day>>(new Set<Day>());
   const [edit, setEdit] = useState<ProjectEditTarget>(null);
-  const [statusOpen, setStatusOpen] = useState(false);
-  const [stagesOpen, setStagesOpen] = useState(false);
   const [sheet, setSheet] = useState<TaskSheetTarget>(null);
   const [noteSheet, setNoteSheet] = useState<NoteSheetTarget>(null);
   const [linkSheet, setLinkSheet] = useState<LinkSheetTarget>(null);
@@ -265,8 +260,6 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
     pinned,
     next: ended ? null : list.next,
     tasks: list.rows,
-    hasStages: path.length > 0,
-    onRestore: () => setStatus(project, "active"),
     onVision: (vision) => {
       if (online()) projects.save({ id: projectId, vision });
     },
@@ -277,7 +270,6 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
     onTask: (task) => openTask(task.id, (task.date as Day | null) || nowDay),
     onToggleTask: actions.toggleDone,
     onTaskDay: (task, day) => moveTask(task.id, day),
-    onStages: () => setStagesOpen(true),
     onNewTask: () => {
       if (!online()) return;
       setSheet({
@@ -326,10 +318,6 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
                 <Icon name="edit" size={19} stroke={1.55} />
                 <span>Project settings</span>
               </MenuItem>
-              <MenuItem onSelect={() => setStatusOpen(true)}>
-                <Icon name={PROJECT_STATUSES[status].icon} size={19} stroke={1.55} />
-                <span>Project status</span>
-              </MenuItem>
               {ended ? null : (
                 <MenuItem onSelect={() => online() && toggleFocus(project, year)}>
                   <Icon name="spark" size={19} stroke={1.55} />
@@ -369,8 +357,8 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
           ) : (
             <>
               <ProjectCover project={project} onPhoto={setViewer} onPlate={openSettings} />
-              <ProjectPath project={project} path={path} onOpenDay={openDay} />
-              <div data-slot="pj-tabs-mark" data-nopath={path.length ? undefined : ""} />
+              <ProjectStages project={project} path={path} onOpenDay={openDay} />
+              <div data-slot="pj-tabs-mark" data-nopath={path.length || !ended ? undefined : ""} />
               <div data-slot="pj-tabs" data-sticky={tab === "history" ? "" : undefined}>
                 <Segmented
                   label="Show"
@@ -405,8 +393,6 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
         </SecondaryScroll>
       </div>
 
-      <ProjectStatusSheet project={project} open={statusOpen} onOpenChange={setStatusOpen} />
-      <StagesSheet open={stagesOpen} onOpenChange={setStagesOpen} project={project} />
       <ProjectEdit
         target={edit}
         onOpenChange={(o) => !o && setEdit(null)}

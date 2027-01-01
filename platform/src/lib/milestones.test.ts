@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { Row } from "~/data/collections";
-import { sortMilestones, stageCaption, stagePath, stageSave } from "./milestones";
+import { sortMilestones, stagePath, stageSave } from "./milestones";
 
 function milestone(id: string, options: Partial<Row<"milestones">> = {}): Row<"milestones"> {
   return {
@@ -33,7 +33,7 @@ describe("project milestones", () => {
     ]);
   });
 
-  test("path: reached, current and ahead; a finished stage is never current", () => {
+  test("path: the chosen stage is current while it is open, otherwise the first open one", () => {
     const rows = [
       milestone("Yarn", { order: 1, achieved: "2026-12-02" }),
       milestone("Body", { order: 2 }),
@@ -42,16 +42,9 @@ describe("project milestones", () => {
     const states = (currentStageId: string | null) =>
       stagePath({ id: "demo-project", currentStageId }, rows).map((s) => s.state);
     expect(states("Body")).toEqual(["reached", "current", "ahead"]);
-    expect(states("Yarn")).toEqual(["reached", "ahead", "ahead"]);
-    expect(states(null)).toEqual(["reached", "ahead", "ahead"]);
-  });
-
-  test("caption: the tapped stage, else the current one, else none", () => {
-    const rows = [milestone("Yarn", { order: 1 }), milestone("Body", { order: 2 })];
-    const path = stagePath({ id: "demo-project", currentStageId: "Body" }, rows);
-    expect(stageCaption(path)).toEqual({ name: "Body", rest: "2 of 2" });
-    expect(stageCaption(path, "Yarn")).toEqual({ name: "Yarn", rest: "1 of 2" });
-    expect(stageCaption(stagePath({ id: "demo-project" }, rows)).name).toBe("No current stage");
+    expect(states("Sleeves")).toEqual(["reached", "ahead", "current"]);
+    expect(states("Yarn")).toEqual(["reached", "current", "ahead"]);
+    expect(states(null)).toEqual(["reached", "current", "ahead"]);
   });
 });
 

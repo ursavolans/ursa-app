@@ -68,13 +68,15 @@ test("status: the current one only closes; another is saved, with Undo", async (
   const { page } = app;
   await page.goto(`${E2E_URL}/projects/${KEPT.id}`);
   await page.waitForLoadState("networkidle");
-  await menu(copy.projects.screen.projectStatus);
-  await sheet().locator('[data-status="active"]').click();
-  await gone();
+  const chip = page.locator('[data-slot="pj-status"]');
+  const option = (key: string) => page.locator(`[data-slot="menu"] [data-status="${key}"]`);
+  await chip.click();
+  await option("active").click();
+  await option("active").waitFor({ state: "detached" });
   expect((await row(KEPT.id))?.status).toBe("active");
 
-  await menu(copy.projects.screen.projectStatus);
-  await sheet().locator('[data-status="done"]').click();
+  await chip.click();
+  await option("done").click();
   await toast(copy.projects.status.marked(KEPT.title, copy.projects.statuses.done)).waitFor();
   await until(
     () => row(KEPT.id),

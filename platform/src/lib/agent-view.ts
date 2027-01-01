@@ -11,6 +11,7 @@ import {
   type HabitMarkRecord,
 } from "./habits";
 import { isInboxTask, isSomedayTask } from "./inbox";
+import { stagePath } from "./milestones";
 import { liveProjects, projectStats, projectTaskBuckets, projectYear, statusOf } from "./projects";
 import { type ShoppingItemLike, groupWishlist, splitBuyNow } from "./shopping";
 import { latestRatingOverall } from "./sphere-feeling";
@@ -226,14 +227,11 @@ export function projectView(data: AgentData, id: string) {
     planned: buckets.dated.map(ix.task),
     someday: buckets.someday.map(ix.task),
     recentlyDone: buckets.done.slice(0, PROJECT_LIST_LIMIT).map(ix.task),
-    milestones: data.milestones
-      .filter((m) => !m.deletedAt && m.projectId === p.id)
-      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-      .map((m) => ({
-        title: m.title,
-        achieved: m.achieved ?? undefined,
-        current: (m.id === p.currentStageId && !m.achieved) || undefined,
-      })),
+    milestones: stagePath(p, data.milestones).map((m) => ({
+      title: m.title,
+      achieved: m.achieved ?? undefined,
+      current: m.state === "current" || undefined,
+    })),
     // The pinned note is always included, even when it is older than the latest ones.
     notes: data.notes
       .filter((n) => !n.deletedAt && n.projectId === p.id)
