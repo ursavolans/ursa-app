@@ -89,3 +89,15 @@ What the backup file of the owner carries, so that a download followed by an upl
 #### Scenario: A goal without a year
 - **WHEN** a file holds a goal without a name or a year
 - **THEN** that goal is skipped and the rest is imported
+
+### Requirement: The backup file carries the results of a project
+"Download backup" SHALL include the results of a project and "Upload from file" SHALL restore them. Source: `docs/tech-spec.md`, snapshot and backups.
+
+#### Scenario: Round trip
+- **GIVEN** an ended project with results
+- **WHEN** the data is downloaded, erased and uploaded again
+- **THEN** the project has the same results
+
+#### Scenario: An older file
+- **WHEN** a file without results is uploaded
+- **THEN** its projects are restored with empty results

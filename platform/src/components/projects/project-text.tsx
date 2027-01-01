@@ -1,10 +1,24 @@
-// Vision of a project, edited in place: a tap turns the text into a growing field, leaving the
+// A text of a project edited in place, its vision or its results (#127): a tap turns the text into a growing field, leaving the
 // field saves, Escape drops the change. A tap on a link opens the link.
 import { useRef, useState } from "react";
 import { LinkedText } from "~/components/projects/note-photo";
 import { GrowText } from "~/components/ui/field";
 
-export function ProjectVision({ text, onSave }: { text: string; onSave: (text: string) => void }) {
+export function ProjectText({
+  label,
+  empty,
+  hint,
+  text,
+  onSave,
+}: {
+  label: string;
+  /** The button in the place of a missing text */
+  empty: string;
+  /** What to write about, in the empty field */
+  hint?: string;
+  text: string;
+  onSave: (text: string) => void;
+}) {
   const [draft, setDraft] = useState<string | null>(null);
   const drop = useRef(false);
   const edit = () => {
@@ -15,8 +29,9 @@ export function ProjectVision({ text, onSave }: { text: string; onSave: (text: s
   if (draft !== null)
     return (
       <GrowText
-        className="pj-vision-field"
-        aria-label="Vision"
+        className="pj-text-field"
+        aria-label={label}
+        placeholder={hint}
         autoFocus
         maxLength={5000}
         value={draft}
@@ -37,7 +52,7 @@ export function ProjectVision({ text, onSave }: { text: string; onSave: (text: s
 
   return text.trim() ? (
     <div
-      data-slot="pj-vision"
+      data-slot="pj-text"
       role="button"
       tabIndex={0}
       onClick={(e) => {
@@ -52,8 +67,8 @@ export function ProjectVision({ text, onSave }: { text: string; onSave: (text: s
       <LinkedText text={text} />
     </div>
   ) : (
-    <button type="button" data-slot="pj-novision" onClick={edit}>
-      + Add vision
+    <button type="button" data-slot="pj-notext" onClick={edit}>
+      {empty}
     </button>
   );
 }

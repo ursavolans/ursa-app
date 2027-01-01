@@ -208,8 +208,8 @@
   color: var(--accent);
   opacity: 0.92;
 }
-[data-slot="pj-vision"],
-[data-slot="pj-novision"] {
+[data-slot="pj-text"],
+[data-slot="pj-notext"] {
   display: block;
   width: 100%;
   font-size: var(--fs-act);
@@ -218,21 +218,21 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-[data-skin="atlas"] [data-slot="pj-vision"] {
+[data-skin="atlas"] [data-slot="pj-text"] {
   padding-left: var(--sp-6);
   border-left: 2px solid var(--sphs-vision-bar);
   font-family: var(--font-display);
   font-style: var(--sphs-vision-style);
 }
-[data-slot="pj-novision"] {
+[data-slot="pj-notext"] {
   color: var(--ink3);
 }
 /* 16 px, so that the phone does not zoom into the field */
-.pj-vision-field {
+.pj-text-field {
   font-size: var(--fs-input);
   line-height: 1.4375;
 }
-:is([data-slot="pj-vision"], [data-slot="pj-card"], [data-slot="ph-note"]) a {
+:is([data-slot="pj-text"], [data-slot="pj-card"], [data-slot="ph-note"]) a {
   color: var(--accent);
   text-decoration: underline;
 }

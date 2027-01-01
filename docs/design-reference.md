@@ -150,6 +150,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 1 Jan 2027 | Timeline of Today, both themes — “Таки где переключатель режимов?”, then “Давай” (owner, translated: so where is the switch of modes; let’s do it) to the proposal to fix the button at the top right, directly under the tabs, with the thread scrolling under it and the rows dissolving before it. The button leaves the `Now` line. See [Today](#today). |
 | 1 Jan 2027 | Stages of a project, both themes — “Мильстоуны не отмечаются в проектах”, then “Да” (owner, translated: milestones do not get marked in projects; yes) to the proposal: the circle in the list finishes a stage with one tap and is saved at once with `Undo`, `Mark finished` and `Reopen stage` need no `Save`, the look does not change. A second “Да” (owner, translated: yes) to the question whether `Make current` is to be saved at once, without `Save`, as well. See [Stages](#stages) |
 | 1 Jan 2027 | Stages and status of a project, both themes — “Галочка наконец ставится, но в остальном - очень неудобная юзабилити. И так же за статусом надо далеко лезть” (owner, translated: the tick finally works, but the rest is very inconvenient, and the status is far away as well). Then “1-а согласна” with the question what the checkbox in the closed row is for (owner, translated: I agree with 1-A), and to its second round “не слишком ли много шторок? … 2 да 3 пока да” (owner, translated: are there not too many sheets? 2 yes, 3 yes for now). One row under the cover replaces the path and opens the list in place, without a circle while it is closed; the next open stage becomes current by itself; the status is a word on the cover with a menu, `In progress` too, for now. This replaces the circles of the path, `Edit stages`, the sheet `Stages` and the sheet and card of the status. See [Stages](#stages) and [Project status](#project-status). |
+| 1 Jan 2027 | Results of a project, both themes — “Когда проект закрыт, нужно добавить возможность написать пару строк итогов - где-то под видением” (owner, translated: when a project is closed, there has to be a way to write a couple of lines of results, somewhere under the vision). See [Project screen](#project-screen). |
 | 1 Jan 2027 | Frosted Light — “И еще в шторке проектов осталось шумное зерно на стекле” (owner, translated: noisy grain is also left on the glass of the projects panel). The project screen gets the quiet grain of the lists. See [Grain](#grain). |
 | 1 Jan 2027 | Large screens — “Мне нравится вариант Д”, then “да, убираем”, “строки”, “ок”, “да, без” (owner, translated: I like variant D; yes, we remove it; rows; ok; yes, without). The summary of the day moves into the header of Today and the other screens have none; the water at the bottom goes away; tasks stay rows, not cards; Today in the list keeps its next task; the mood and the energy in the header have no dashed frames. See [Header](#header). |
 | 1 Jan 2027 | Large screens — “вариант с растворением мне кажется не подходит к нашему дизайну, у нас нет растворяющихся стекол, но есть шторки, так что можно сделать по типу шторок, только не шторку”, then “Да” (owner, translated: the dissolving variant does not suit our design, we have no dissolving glass, but we do have sheets, so it can be made in the manner of the sheets, only not a sheet; yes). The glass keeps one height on every screen and its foot goes behind the bottom bar; it has no handle and is not dragged. In portrait the shelf of projects stands on the same glass. See [Geometry](#geometry). |
@@ -566,7 +567,7 @@ One page without tabs (owner, 31 Dec): the left column is the work and its histo
 | Right column | Geometry |
 | --- | --- |
 | Goals the project leads to | above the vision, the lines of the [project screen](#project-screen) (proposed) |
-| `Vision` | 17/24, no card; a tap edits it |
+| `Vision`, `Results` | 17/24, no card; a tap edits it |
 | `Pinned note` | card r 18, padding 12 / 14, 14/20 with its photo; `Edit` and `Open in history ›` |
 | `Habits` | rows of the project screen |
 | `Links` | section label with `+ Link` at the right edge, the rows of [Project links](#project-links) |
@@ -1327,7 +1328,7 @@ One project: what it is for, where it stands, what comes next. Contents, order a
 
 **Structure, top to bottom:** Back, focus star and `···` · cover with the title and the status · row of the stages · tabs with one action beside them · the content of the tab · bottom bar with `Projects` active.
 
-The `Project` tab holds, in this order: vision, pinned note, next step, tasks, habits, `+ Add task`. The other two tabs are [Project history](#project-history) and [Project links](#project-links).
+The `Project` tab holds, in this order: vision, results, pinned note, next step, tasks, habits, `+ Add task`. The other two tabs are [Project history](#project-history) and [Project links](#project-links).
 
 **Head**
 
@@ -1357,6 +1358,7 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 | Section label | 11/16 w500 ls 1.6 caps, accent color; 16 above, 6 below |
 | Card | r F 18 · A 10; padding 12 × 14; list cards 0 × 14 |
 | Vision | plain text 15/21.5, no card; A: Literata italic with 2 px left brass bar `#e8c68d` and 12 px left padding (owner, 30 Dec) |
+| Results | under the vision and in its look; only in an ended project, or where they are already written (owner, 1 Jan 2027: the place; proposed: the look) |
 | Pinned note | 14/20; photo below it 110 tall, 10 between; `Edit` on the left and `Open in history ›` on the right, 13, accent color, 10 above |
 | Next step, task | 44 tall, checkbox 21 with a line 1.4, gap 11, text 15; 1 px rule between tasks |
 | Habit | the same row with the check of the habit on the left and its seven days on the right |
@@ -1367,6 +1369,7 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 | State | Look |
 | --- | --- |
 | No vision | `+ Add vision` 15 in caption color |
+| No results in an ended project | `+ Add results` in the same look; the empty field says `What came of it, what you learned` (wording proposed) |
 | No next step | card with `Choose the next step` in caption color |
 | No pinned note, no tasks, no habits | the section is absent |
 | No deadline | nothing on the right of the title |
@@ -1385,7 +1388,7 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 | Status | the menu of [Project status](#project-status) |
 | Row of the stages | opens and closes the list in place, see [Stages](#stages) |
 | Tab | switches in place, each tab keeps its scroll position |
-| Vision, `+ Add vision` | edits the text in place |
+| Vision, results, `+ Add vision`, `+ Add results` | edits the text in place |
 | `Edit`, `Open in history ›` | the [project note](#project-note); the note in `History` |
 | Row | the task sheet or the habit page |
 
@@ -1567,7 +1570,7 @@ The word of the status stands on the cover of the [project screen](#project-scre
 - Toast with the name and the new status, `Balcony herb garden: Marked completed`, with `Undo`.
 - The word for a project and its shelf is `Completed`, for a stage `finished`.
 
-**Ended project.** The project screen of a completed, closed or cancelled project keeps its head, stages and tabs. The star, the deadline, the next step, the tasks still open and `+ Add task` are absent; vision, notes, links and history stay readable. Notes, photos and links can still be added (owner, 24 Dec). In a frozen project everything stays (owner, 24 Dec). The menu of the status brings both back (owner, 1 Jan 2027).
+**Ended project.** The project screen of a completed, closed or cancelled project keeps its head, stages and tabs. The star, the deadline, the next step, the tasks still open and `+ Add task` are absent; vision, notes, links and history stay readable, and [results](#project-screen) can be written. Notes, photos and links can still be added (owner, 24 Dec). In a frozen project everything stays (owner, 24 Dec). The menu of the status brings both back (owner, 1 Jan 2027).
 
 ### New project
 

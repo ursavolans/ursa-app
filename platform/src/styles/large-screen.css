@@ -580,7 +580,7 @@
       margin: 0;
       line-height: var(--btn-l);
     }
-    [data-slot="pj-side"] :is([data-slot="pj-vision"], [data-slot="pj-novision"]) {
+    [data-slot="pj-side"] :is([data-slot="pj-text"], [data-slot="pj-notext"]) {
       font-size: var(--ls-pj-vision);
       line-height: 1.4118;
     }

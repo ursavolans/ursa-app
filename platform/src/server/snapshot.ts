@@ -198,6 +198,7 @@ export async function loadSnapshot(
         ...base(r),
         title: r.title,
         vision: r.vision,
+        results: r.results,
         icon: r.icon,
         cover: r.cover,
         year: r.year,
