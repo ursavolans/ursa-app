@@ -8,6 +8,7 @@ import { timers } from "../src/db/schema";
 import { today } from "../src/lib/dates";
 import { fmtHours } from "../src/lib/format";
 import { copy } from "./support/copy";
+import { tapHandle, waitPanel } from "./support/pulldown";
 import { pickTab, signIn } from "./support/session";
 
 const KEY = "lifeapp.timer";
@@ -431,5 +432,11 @@ test("time-based habit: reaching goal saves the mark, keeps timing and saves ove
   await walk.getByText("35 / 30 min", { exact: true }).waitFor();
   await reload();
   await walk.getByText("35 / 30 min", { exact: true }).waitFor();
+  await tapHandle(page, copy.summary.showButton);
+  await waitPanel(page, true);
+  await page.locator('button[data-slot="sum-total"]').tap();
+  const detail = page.locator('[data-slot="sum-task"]').filter({ hasText: copy.seed.habits.walk });
+  await detail.waitFor();
+  expect(await detail.locator("b").textContent()).toBe(fmtHours(35));
   expect(errors).toEqual([]);
 }, 40_000);

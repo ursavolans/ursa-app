@@ -131,6 +131,16 @@ function marksByHabit(marks: readonly HabitMarkRecord[]) {
   return by;
 }
 
+/** Use the same daily plan, exclusions and uncapped minutes as sphere balance. */
+export function timedHabitsOn(day: Day, data: BalanceData) {
+  const marks = marksByHabit(data.habitMarks);
+  return data.habits.flatMap((h) => {
+    if (!habitInBalance(h)) return [];
+    const minutes = habitDay(h, day, marks.get(h.id) ?? [], data.today ?? today())?.minutes;
+    return minutes ? [{ id: h.id, title: h.title, minutes, sphereIds: h.sphereIds ?? [] }] : [];
+  });
+}
+
 /** Single unit of activity: day, spheres, minutes, and item count. */
 type Unit = { day: Day; sphereIds: readonly string[]; minutes: number; count: number };
 
