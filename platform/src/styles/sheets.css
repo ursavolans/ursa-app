@@ -3,13 +3,31 @@
    the sheet "Timers" is in timer.css. Also the note editor (#656). Target: docs/design-reference.md. */
 @layer components {
   /* ── Task sheet ───────────────────────────────────────────────────────── */
+  /* The title and the note are two fields of one look (#868) */
+  :is(.ts-title, [data-slot="ts-note-box"]) {
+    border: 1px solid var(--field-edge);
+    border-radius: var(--r-ctl);
+    background: var(--field-bg) var(--field-clip);
+    box-shadow: var(--field-sh);
+  }
+  :is(.ts-title, [data-slot="ts-note-box"]):focus-within {
+    border-color: var(--accent);
+  }
   .ts-title {
-    padding: var(--ts-title-top) 0 var(--sp-2);
+    margin-top: var(--note-field-top);
     font-size: var(--fs-task);
     font-weight: 500;
     line-height: 1.262;
     letter-spacing: -0.01em;
     color: var(--ink);
+  }
+  /* The padding belongs to the text, so that a tap anywhere in the frame puts the caret */
+  .ts-title[data-slot="grow"]::after,
+  .ts-title[data-slot="grow"] > textarea {
+    padding: var(--ts-title-py) var(--field-px);
+  }
+  .ts-title > textarea::placeholder {
+    font-weight: 400;
   }
   [data-slot="ts-note-box"] {
     display: flex;
@@ -17,14 +35,7 @@
     gap: var(--sp-4);
     margin: var(--sp-4) 0 var(--ts-note-bottom);
     padding: var(--sp-5) var(--field-px);
-    border: 1px solid var(--field-edge);
-    border-radius: var(--r-ctl);
-    background: var(--field-bg) var(--field-clip);
-    box-shadow: var(--field-sh);
     cursor: text;
-  }
-  [data-slot="ts-note-box"]:focus-within {
-    border-color: var(--accent);
   }
   [data-slot="ts-note-box"] > svg {
     margin-top: var(--sp-2);

@@ -99,6 +99,31 @@ test("Save waits for a title; text fields do not zoom the page", async () => {
   await cancel();
 }, 45_000);
 
+test("the title is a field of the same look as the note; a tap in its corner puts the caret (#868)", async () => {
+  await openCard(NEW_TASK);
+  const title = field(taskSheet.titleField).locator("..");
+  const note = ed().locator('[data-slot="ts-note-box"]');
+  const look = () =>
+    Promise.all(
+      [title, note].map((box) =>
+        box.evaluate((el) => {
+          const { left, right } = el.getBoundingClientRect();
+          const { backgroundColor, borderRadius, borderTopColor, borderTopWidth } =
+            getComputedStyle(el);
+          return { left, right, backgroundColor, borderRadius, borderTopColor, borderTopWidth };
+        }),
+      ),
+    );
+  const [ofTitle, ofNote] = await look();
+  expect(ofTitle).toEqual(ofNote!);
+  expect(ofTitle!.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+  expect((await title.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+
+  await title.tap({ position: { x: 5, y: 5 } });
+  expect(await page.evaluate(() => document.activeElement?.ariaLabel)).toBe(taskSheet.titleField);
+  await cancel();
+}, 45_000);
+
 test("a tap outside keeps the changes for the next opening; Cancel drops them", async () => {
   await openCard(NEW_TASK);
   await field(taskSheet.noteField).fill(NOTE_DRAFT);
