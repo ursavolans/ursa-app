@@ -27,7 +27,7 @@ afterAll(async () => {
 });
 
 const list = () => page.getByRole("navigation", { name: copy.largeScreen.list });
-const water = () => page.locator('[data-slot="ls-water"]');
+const summary = () => page.locator('[data-slot="day-summary"]');
 const row = (title: string) => list().getByRole("link").filter({ hasText: title });
 const tab = (name: string) =>
   page.getByRole("navigation", { name: copy.nav.label }).getByRole("link", { name });
@@ -44,21 +44,27 @@ async function chooseMode(name: string) {
   await page.getByRole("button", { name: copy.today.groupingMenu(name) }).waitFor();
 }
 
-/** left, right, top, bottom of the four parts of the shell */
+/** left, right, top, bottom of the three parts of the shell. The glass goes on behind the bottom bar, so
+ *  its bottom is the one that is seen; Menu paints it behind its tiles, which end above the shelf */
 const boxes = () =>
-  page.evaluate(() =>
-    Object.fromEntries(
-      Object.entries({
-        list: '[data-slot="ls-list"]',
-        surface: '[data-slot="panel"], [data-slot="sec-panel"], [data-slot="menu-sections"]',
-        water: '[data-slot="ls-water"]',
-        dock: '[data-slot="navdock"]',
-      }).map(([name, selector]) => {
-        const r = document.querySelector(selector)?.getBoundingClientRect();
-        return [name, r ? [r.left, r.right, r.top, r.bottom].map(Math.round) : null];
-      }),
-    ),
-  );
+  page.evaluate(() => {
+    const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+    const dock = box('[data-slot="navdock"]');
+    const at = (r: DOMRect, bottom = r.bottom) =>
+      [r.left, r.right, r.top, Math.min(bottom, dock.top)].map(Math.round);
+    const menu = document.querySelector<HTMLElement>('[data-main="menu"]');
+    const glass = menu && getComputedStyle(menu, "::after");
+    return {
+      list: at(box('[data-slot="ls-list"]')),
+      surface: glass
+        ? at(
+            box('[data-slot="menu-sections"]'),
+            box('[data-slot="menu-sections"]').top + parseFloat(glass.height),
+          )
+        : at(box('[data-slot="panel"], [data-slot="sec-panel"]')),
+      dock: [dock.left, dock.right, dock.top, dock.bottom].map(Math.round),
+    };
+  });
 
 async function open(path: string, size: { width: number; height: number }) {
   await page.setViewportSize(size);
@@ -66,10 +72,9 @@ async function open(path: string, size: { width: number; height: number }) {
   await page.waitForLoadState("networkidle");
 }
 
-test("a phone has no list, no water and no page of a project, and does not load them", async () => {
+test("a phone has no list and no page of a project, and does not load them", async () => {
   await open("/", DEFAULT_VIEWPORT);
   expect(await list().count()).toBe(0);
-  expect(await water().count()).toBe(0);
   expect(await page.locator('[data-slot="summary-grip"]').count()).toBe(1);
   await page.getByRole("link", { name: copy.nav.projects }).tap();
   await page.locator("[data-project-card]").first().tap();
@@ -79,30 +84,28 @@ test("a phone has no list, no water and no page of a project, and does not load 
   expect(asked.filter((url) => /large-shell|project-page/.test(url))).toEqual([]);
 });
 
-test("landscape and portrait: the four parts stand on the same place on every route", async () => {
+test("landscape and portrait: the shell stands on the same place on every route, the glass reaches the bar", async () => {
   for (const [size, expected] of [
     [
       LANDSCAPE,
       {
-        list: [20, 358, 100, 592],
-        surface: [370, 1160, 100, 592],
-        water: [20, 1160, 592, 756],
+        list: [20, 358, 100, 756],
+        surface: [370, 1160, 100, 756],
         dock: [0, 1180, 756, 820],
       },
     ],
     [
       PORTRAIT,
       {
-        list: [20, 800, 860, 932],
-        surface: [20, 800, 100, 848],
-        water: [20, 800, 932, 1116],
+        list: [20, 800, 1043, 1116],
+        surface: [20, 800, 172, 1116],
         dock: [0, 820, 1116, 1180],
       },
     ],
   ] as const) {
     for (const path of ["/", "/projects", "/spheres", "/menu", "/notes", "/habits", "/shopping"]) {
       await open(path, size);
-      await water().waitFor();
+      await list().waitFor();
       expect({ path, ...(await boxes()) }).toEqual({ path, ...expected } as never);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(size.width);
     }
@@ -111,7 +114,7 @@ test("landscape and portrait: the four parts stand on the same place on every ro
 
 test("windows below the limit and a phone on its side keep the phone column", async () => {
   await open("/", LANDSCAPE);
-  await water().waitFor();
+  await list().waitFor();
   for (const size of [
     { width: 743, height: 900 },
     { width: 874, height: 402 },
@@ -135,7 +138,7 @@ test("the list opens Today and projects, the landscape does not change", async (
   expect(await today_.getAttribute("aria-current")).toBe("page");
 
   // Beside the panels: sky above the waterline, lake under it
-  const edge = { x: 0, y: 110, width: 16, height: 470 };
+  const edge = { x: 0, y: 110, width: 16, height: 630 };
   await page.waitForTimeout(1500);
   const before = await redChannel(page, edge);
   await tapAt(row(garden));
@@ -172,19 +175,84 @@ test("from project to project Back does not walk through those that were looked 
   await page.waitForURL(E2E_URL + "/projects");
 }, 60_000);
 
-test("the water shows the day of Today, elsewhere today; Today has no handle", async () => {
+test("the header of Today tells about the shown day, other screens have no summary", async () => {
   await open("/", LANDSCAPE);
-  const total = water().locator('[data-slot="sum-total"] b');
-  await total.filter({ hasNotText: /^0 min$/ }).waitFor();
-  // The seed and the tests before this one decide how much it is
-  const tracked = await total.innerText();
-  expect(await water().getByText(copy.seed.spheres.home, { exact: true }).count()).toBe(1);
+  const total = summary().locator('[data-slot="sum-total"]');
+  await total
+    .locator("b")
+    .filter({ hasNotText: /^0 min$/ })
+    .waitFor();
   expect(await page.locator('[data-main="today"] [data-slot="summary-grip"]').count()).toBe(0);
   await page.locator(`[data-slot="days"] [data-d="${addDays(today(), 1)}"]`).tap();
-  await total.filter({ hasText: /^0 min$/ }).waitFor();
+  await total
+    .locator("b")
+    .filter({ hasText: /^0 min$/ })
+    .waitFor();
+  // Nothing to open
+  expect(
+    await summary()
+      .getByRole("button", { name: /tracked/ })
+      .count(),
+  ).toBe(0);
   await tapAt(tab(copy.nav.projects));
   await page.waitForURL(E2E_URL + "/projects");
-  await total.filter({ hasText: tracked }).waitFor();
+  await summary().waitFor({ state: "detached" });
+}, 60_000);
+
+test("the time opens its spheres and tasks under the total; outside and Escape close them", async () => {
+  for (const size of [LANDSCAPE, PORTRAIT]) {
+    await open("/", size);
+    const total = summary().locator('button[data-slot="sum-total"]');
+    await total.waitFor();
+    const details = page.getByRole("dialog", { name: copy.largeScreen.time });
+    for (const close of [
+      () => page.keyboard.press("Escape"),
+      () => page.touchscreen.tap(size.width / 2, size.height - 200),
+    ]) {
+      await tapAt(total);
+      await details.getByText(copy.seed.spheres.home, { exact: true }).waitFor();
+      await page.waitForTimeout(300);
+      const [box, at] = [(await details.boundingBox())!, (await total.boundingBox())!];
+      expect(box.y).toBeGreaterThanOrEqual(at.y + at.height);
+      expect(Math.abs(box.x + box.width - at.x - at.width)).toBeLessThanOrEqual(1);
+      expect(box.x).toBeGreaterThanOrEqual(24);
+      await close();
+      await details.waitFor({ state: "detached" });
+    }
+  }
+}, 60_000);
+
+test("no title of a day reaches the photo, the mood starts at its top", async () => {
+  for (const size of [
+    LANDSCAPE,
+    { width: 1024, height: 768 },
+    { width: 1133, height: 660 },
+    PORTRAIT,
+  ]) {
+    await open("/", size);
+    await summary().waitFor();
+    for (let i = -4; i <= 4; i++) {
+      await page
+        .locator(`[data-slot="days"] [data-d="${addDays(today(), i)}"]`)
+        .evaluate((el: HTMLElement) => el.click());
+      const gap = await page.evaluate(() => {
+        const text = document.createRange();
+        text.selectNodeContents(document.querySelector('[data-main="today"] h1')!);
+        const date = document.querySelector('[data-slot="date-btn"]')!.getBoundingClientRect();
+        const photo = document.querySelector('[data-slot="sum-photo"]')!.getBoundingClientRect();
+        const end = Math.max(text.getBoundingClientRect().right, date.right);
+        return Math.max(photo.left - end, photo.top - date.bottom);
+      });
+      // The touch area of the date reaches 12 past its text
+      expect(gap).toBeGreaterThanOrEqual(12);
+      // Level with the top of the photo, with and without the line about the tasks
+      const [photo, state] = [
+        (await summary().locator('[data-slot="sum-photo"]').boundingBox())!,
+        (await summary().locator('[data-slot="sum-state"]').boundingBox())!,
+      ];
+      expect(Math.abs(state.y - photo.y)).toBeLessThanOrEqual(2);
+    }
+  }
 }, 60_000);
 
 test("an open summary of Projects stays beside the list, the panel keeps to the surface", async () => {
@@ -240,17 +308,23 @@ test("only the current part of today is marked", async () => {
   await marked.waitFor({ state: "detached" });
 }, 60_000);
 
-test("the timer and the way back to Now lie over the surface, never over the water", async () => {
+test("the timer and the way back to Now lie over the surface, never over the bar", async () => {
   // A low window leaves Timeline something to scroll
   await open("/", { width: 1133, height: 660 });
   await chooseMode(copy.today.groupModes.timeline);
+  await page
+    .locator('[data-slot="parts"], [data-slot="timeline"]')
+    .first()
+    .evaluate((el) => {
+      (el as HTMLElement).style.paddingBottom = "60vh";
+    });
   await page
     .locator('[data-slot="panel-scroll"]')
     .evaluate((el) => (el.scrollTop = el.scrollHeight));
   const way = page.locator('[data-slot="tl-now-pill"]');
   await way.waitFor();
   const surface = (await page.locator('[data-slot="panel"]').boundingBox())!;
-  const end = surface.y + surface.height;
+  const end = (await page.locator('[data-slot="navdock"]').boundingBox())!.y;
   const at = (await way.boundingBox())!;
   expect(Math.abs(at.x + at.width / 2 - (surface.x + surface.width / 2))).toBeLessThanOrEqual(1);
   expect(at.y + at.height).toBeLessThan(end);
@@ -276,7 +350,6 @@ test("Celestial Atlas keeps the phone column", async () => {
   await list().waitFor();
   await page.evaluate(() => (document.documentElement.dataset.skin = "atlas"));
   await list().waitFor({ state: "detached" });
-  expect(await water().count()).toBe(0);
   expect((await page.locator('[data-slot="app"]').boundingBox())!.width).toBe(440);
   await page.evaluate(() => (document.documentElement.dataset.skin = "frosted"));
   await list().waitFor();

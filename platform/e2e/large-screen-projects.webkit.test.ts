@@ -107,6 +107,20 @@ test("a row shows the line, the stages and the last active day; the columns stan
   }
 }, 60_000);
 
+test("while no shown project has stages there is no column for them", async () => {
+  const gone =
+    await db`update ursa.milestones set deleted_at = now() where deleted_at is null returning id`;
+  try {
+    await open();
+    await row("focus").waitFor();
+    expect(await values("first")).toEqual(["5 d ago"]);
+    expect(await values("focus")).toEqual([`${copy.today.title}\n${lastActive}`]);
+    expect(await loc('[data-slot="pov-head"]').allInnerTexts()).toEqual([lastActive]);
+  } finally {
+    await db`update ursa.milestones set deleted_at = null where id in ${db(gone.map((m) => m.id))}`;
+  }
+}, 60_000);
+
 test("the star puts a project among the others and does not open it", async () => {
   await open();
   const star = loc('[data-slot="pfocus-sec"] [data-slot="pfocus-wrap"]')

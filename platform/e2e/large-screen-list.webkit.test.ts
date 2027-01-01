@@ -16,7 +16,7 @@ const id = (key: string) => `e2e-list-${STAMP}-${key}`;
 const text = copy.largeScreen;
 /** One white pixel: the hardest photo for light words */
 const WHITE =
-  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==";
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC";
 
 type Card = {
   key: string;
@@ -161,12 +161,12 @@ test("with motion a chosen card glides to its place and arrives there", async ()
 
   await open(`/projects/${id("a")}`, LANDSCAPE);
   // The last card in view lies under the dissolving edge
-  const cut = await box("Dummy late");
+  const cut = await box("Dummy far");
   await app.page.touchscreen.tap(cut.x + 40, cut.y + 8);
-  await app.page.waitForURL(`${E2E_URL}/projects/${id("d")}`);
+  await app.page.waitForURL(`${E2E_URL}/projects/${id("f")}`);
   await app.page.waitForTimeout(1200);
   const shell = (await list().boundingBox())!;
-  const at = await box("Dummy late");
+  const at = await box("Dummy far");
   expect(at.y).toBeLessThan(cut.y);
   expect(at.y + at.height + 47).toBeLessThanOrEqual(shell.y + shell.height);
   await app.page.emulateMedia({ reducedMotion: "reduce" });

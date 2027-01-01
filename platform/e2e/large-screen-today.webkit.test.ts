@@ -89,11 +89,13 @@ test("All: tasks beside habits and notes; Tasks: the same rows over the full wid
   await open();
   const work = await box('[data-slot="day-cols"] > :first-child');
   const side = await box('[data-slot="day-cols"] > :last-child');
-  expect(Math.round(side.x - work.x - work.width)).toBe(24);
+  expect(Math.round(side.x - work.x - work.width)).toBe(16);
   expect(work.width / side.width).toBeCloseTo(1.5, 1);
-  expect((await box('[data-slot="day-habits"]')).x).toBe(side.x);
+  // Behind the line between the columns, one under the other
+  const habits = await box('[data-slot="day-habits"]');
+  expect(Math.round(habits.x - side.x)).toBe(17);
   const notes = await box('[data-slot="daylogs"]');
-  expect(notes.x).toBe(side.x);
+  expect(notes.x).toBe(habits.x);
   expect(await part("morning").locator("[data-habit]").count()).toBe(0);
   // The name of a part stands beside its first task, level with its title
   const title = (await row("one").locator('[data-slot="tt"]').boundingBox())!;

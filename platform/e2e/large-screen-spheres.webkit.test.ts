@@ -96,10 +96,13 @@ test("a row has the days of the shown week: active, quiet, still to come", async
 }, 60_000);
 
 test("a star opens its details beside the list, which keeps its place", async () => {
-  // A low window leaves the list something to scroll
+  // A low window and room under the list: something to scroll
   await open({ width: 1133, height: 660 });
   await settled();
   const scroll = loc('[data-slot="panel-scroll"]');
+  await loc('[data-slot="slist"]').evaluate((el) => {
+    (el as HTMLElement).style.paddingBottom = "20vh";
+  });
   const before = await box('[data-slot="compact-stars"]');
   await scroll.evaluate((el) => (el.scrollTop = 60));
   // The stars stay while the list goes under them

@@ -117,6 +117,8 @@ export function ProjectList({
     nowDay,
   });
   const stagesOf = (p: ProjectRow) => projectStageCount(p.id, milestones, nowDay);
+  // A column of dashes tells nothing
+  const withStages = [...inFocus, ...rest].some((p) => stagesOf(p).total > 0);
 
   const overview = (p: ProjectRow, focus: boolean) => {
     const { achieved, total } = stagesOf(p);
@@ -125,7 +127,7 @@ export function ProjectList({
         key={p.id}
         project={p}
         line={projectLine(p, tasks, nowDay)}
-        stages={total ? `${achieved} / ${total}` : "–"}
+        stages={withStages ? (total ? `${achieved} / ${total}` : "–") : null}
         active={lastActiveText(activity(p)) ?? "–"}
         onToggleStar={focus ? () => toggleFocus(p, year) : undefined}
       />
@@ -240,7 +242,7 @@ export function ProjectList({
             <>
               {large ? (
                 <div data-slot="pov-head" aria-hidden="true">
-                  <span>{OVERVIEW_COLUMNS.stages}</span>
+                  {withStages ? <span>{OVERVIEW_COLUMNS.stages}</span> : null}
                   <span>{OVERVIEW_COLUMNS.active}</span>
                 </div>
               ) : null}

@@ -109,8 +109,8 @@ export function ProjectOverviewRow({
 }: {
   project: ProjectRow;
   line: { text: string; late: boolean };
-  /** "1 / 4" */
-  stages: string;
+  /** "1 / 4"; null while no project has stages, and the column is absent */
+  stages: string | null;
   /** "Today", "2 d ago" */
   active: string;
   /** Only a card in focus carries the star */
@@ -127,7 +127,7 @@ export function ProjectOverviewRow({
         data-focus={focus ? "" : undefined}
         data-project-card
         data-id={project.id}
-        aria-label={`${labelOf(project)}. ${line.text}. ${stagesName}: ${stages}. ${activeName}: ${active}`}
+        aria-label={`${labelOf(project)}. ${line.text}. ${stages ? `${stagesName}: ${stages}. ` : ""}${activeName}: ${active}`}
         onClick={open}
       >
         {focus ? null : (
@@ -139,10 +139,12 @@ export function ProjectOverviewRow({
             {line.text}
           </span>
         </span>
-        <span data-slot="pov-value">
-          {stages}
-          {focus ? <small>{stagesName}</small> : null}
-        </span>
+        {stages ? (
+          <span data-slot="pov-value">
+            {stages}
+            {focus ? <small>{stagesName}</small> : null}
+          </span>
+        ) : null}
         <span data-slot="pov-value">
           {active}
           {focus ? <small>{activeName}</small> : null}

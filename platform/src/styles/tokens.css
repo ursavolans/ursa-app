@@ -2686,12 +2686,22 @@
     /* ── New tokens ── */
     --ls-side: var(--sp-8);
     --ls-gap: var(--sp-6);
-    --ls-top: 100px;
+    --ls-top: 172px;
     --ls-y: calc(env(safe-area-inset-top) + var(--ls-top));
-    --ls-water-h: clamp(148px, 20dvh, 184px);
-    --ls-foot: calc(var(--dock-h) + env(safe-area-inset-bottom) + var(--ls-water-h));
-    --ls-shelf-h: 72px;
+    /* The bottom bar, and the shelf of portrait on the foot of the surface */
+    --ls-foot: calc(var(--dock-h) + env(safe-area-inset-bottom));
+    --ls-shelf: 73px;
     --ls-shelf-card: 212px;
+    --ls-rule: rgba(214, 235, 255, 0.2);
+    /* Summary of the day in the header of Today; in portrait it has a line of its own */
+    --ls-sum-y: 98px;
+    --ls-sum-x: 24px;
+    --ls-sum-right: 24px;
+    --ls-sum-w: none;
+    --ls-sum-gap: var(--sp-9);
+    --ls-sum-cols: minmax(0, 1fr) 265px;
+    --ls-sum-pop-w: 306px;
+    --ls-sum-pop-h: 385px;
     /* Cards of the projects: the picture under a veil that is dark behind the words */
     --ls-card-h: 72px;
     --ls-card-gap: 7px;
@@ -2713,7 +2723,7 @@
     --ls-card-text-sh: 0 1px 4px rgba(10, 28, 52, 0.55);
     --ls-late: #ffdcad;
     --ls-list-fade: 47px;
-    --ls-strip-w: 440px;
+    --ls-strip-w: clamp(332px, 34vw, 440px);
     /* Calendar: its switch in the header, the months beside the preview of a day (484 of 790) */
     --ls-view-w: 300px;
     --ls-view-right: 160px;
@@ -2730,13 +2740,18 @@
     --ls-hp-day: 34px;
     /* Today: the name of a part beside its tasks, the card of the current part */
     --ls-part-r: 16px;
-    --ls-part-gap: 12px;
+    --ls-part-gap: 6px;
     --ls-part-name-w: 104px;
     --ls-part-name-y: 13px;
     --ls-part-name-mid: 21px;
     --ls-part-now: rgba(201, 230, 255, 0.09);
     --ls-part-now-light: rgba(239, 250, 255, 0.15);
     --ls-done-h: 48px;
+    --ls-trow-h: 54px;
+    --ls-trow-pad: 5px;
+    --ls-day-gap: 16px;
+    --ls-day-cols: minmax(0, 3fr) minmax(0, 2fr);
+    --ls-day-empty-y: 52px;
     /* Projects: icon, name, stages, last active day */
     --ls-pov-cols: 28px minmax(0, 1fr) 68px 90px;
     --ls-pov-h: 58px;
@@ -2769,16 +2784,14 @@
     --ls-next-bg: linear-gradient(112deg, rgba(113, 212, 206, 0.21), rgba(178, 216, 255, 0.09));
     --ls-next-edge: rgba(160, 244, 230, 0.33);
     --ls-lit: rgba(146, 237, 217, 0.33);
-    /* Where the working surface begins and how much is under it */
+    /* Where the working surface begins */
     --ls-work-x: 0px;
-    --ls-under: calc(var(--ls-foot) + var(--ls-shelf-h) + var(--ls-gap));
     /* The picture keeps the scale of a phone and stands at the right edge; the sky goes on to the left */
     --ls-art-w: max(640px, 100vw * 390 / 1280);
     --ls-lake: url("/art/frosted-landscape-wide.webp");
     --ls-horizon: 58dvh;
 
     /* Under the text, where the light of the sun or a big star lies behind it: veils, not panels */
-    --ls-water-veil: linear-gradient(90deg, rgba(38, 60, 90, 0.3), rgba(34, 54, 82, 0.72));
     --ls-strip-veil: radial-gradient(closest-side, rgba(34, 54, 82, 0.5) 10%, rgba(34, 54, 82, 0));
     --ls-sides: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
     --ls-panel-veil: linear-gradient(90deg, rgba(27, 48, 74, 0) 55%, rgba(27, 48, 74, 0.42));
@@ -2789,6 +2802,12 @@
     --title-y-today: 14px;
     --date-y: 60px;
     --strip-y: 20px;
+    --sum-photo: 62px;
+    --sum-photo-r: 18px;
+    --sum-mood-fs: 19px;
+    --sum-slot-h: 24px;
+    --sum-slot-gap: 0px;
+    --sum-state-flow: column nowrap;
   }
 
   /* One lake for every route has one sun, that of Today */
@@ -2801,9 +2820,10 @@
 
 @media (min-width: 744px) and (min-height: 600px) and (max-height: 711px) {
   :root:not([data-skin="atlas"]) {
-    --ls-top: 88px;
-    --ls-water-h: 112px;
     --strip-y: 12px;
+    --ls-trow-h: 48px;
+    --ls-trow-pad: 2px;
+    --ls-part-gap: 2px;
   }
 
   :root:not([data-skin="atlas"]):has(:is([data-main], [data-sec-page])) {
@@ -2820,8 +2840,28 @@
 
 @media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
   :root:not([data-skin="atlas"]) {
+    --ls-top: 100px;
+    --ls-shelf: 0px;
     --ls-list-w: calc((100vw - 2 * var(--ls-side) - var(--ls-gap)) * 0.3);
     --ls-work-x: calc(var(--ls-list-w) + var(--ls-gap));
-    --ls-under: var(--ls-foot);
+    --ls-sum-y: 16px;
+    --ls-sum-x: 246px;
+    --ls-sum-right: calc(var(--ls-strip-w) + 96px);
+    --ls-sum-w: 540px;
+    --ls-sum-gap: clamp(14px, 2.4vw, 36px);
+    --ls-sum-cols: minmax(0, 1.1fr) minmax(140px, 1fr);
+  }
+}
+@media (min-width: 1024px) and (min-height: 600px) and (max-height: 711px) and (orientation: landscape) {
+  :root:not([data-skin="atlas"]) {
+    --ls-top: 88px;
+  }
+}
+/* A narrow surface: the habits keep the room of their counters */
+@media (min-width: 744px) and (min-height: 600px) and (max-width: 1099px) {
+  :root:not([data-skin="atlas"]) {
+    --ls-day-cols: minmax(0, 1fr) 265px;
+    --ls-day-gap: 12px;
+    --sum-total-fs: 21px;
   }
 }
