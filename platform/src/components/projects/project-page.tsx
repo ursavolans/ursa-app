@@ -15,6 +15,7 @@ import {
   ProjectHabits,
   type ProjectSections,
   ProjectTaskRow,
+  ResultsSection,
   VisionSection,
 } from "~/components/projects/project-sections";
 import { ProjectStages } from "~/components/projects/project-stages";
@@ -168,6 +169,7 @@ export function ProjectPage(props: ProjectPageProps) {
           <div ref={setStagesAt} data-slot="stages-at" />
           <ProjectGoals projectId={project.id} />
           <VisionSection project={project} onVision={props.onVision} />
+          <ResultsSection project={project} onResults={props.onResults} />
           <PinnedSection {...props} />
           <ProjectHabits projectId={project.id} />
           <Line title="Links">

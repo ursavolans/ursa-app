@@ -3,7 +3,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
 import { copy } from "./support/copy";
-import { saveTask, signIn } from "./support/session";
+import { saved, saveTask, signIn } from "./support/session";
 
 const BASE = process.env.E2E_URL ?? "http://127.0.0.1:3000";
 const HOLD_MS = 500;
@@ -12,6 +12,7 @@ const LINK_URL = "https://example.org/pattern";
 const screen = copy.projects.screen;
 const links = copy.projects.links;
 
+const RESULTS = "Eight fictitious pots, and sow earlier next time";
 const SAVED_VISION = "Saved fictitious vision";
 
 let browser: Browser;
@@ -91,7 +92,7 @@ test("head, path, tabs and the Project tab; Back returns to the list", async () 
 }, 45_000);
 
 test("vision is edited in place: Escape drops, leaving the field saves", async () => {
-  const vision = page.locator('[data-slot="pj-vision"]');
+  const vision = page.locator('[data-slot="pj-text"]');
   const field = page.getByRole("textbox", { name: screen.visionField });
 
   await vision.click();
@@ -120,6 +121,35 @@ test("completed: no star, next step or buttons; the chip on the cover brings the
 
   await pickStatus("done", "active");
   await slot().waitFor();
+}, 45_000);
+
+test("results: written in an ended project, kept when it is brought back", async () => {
+  const add = page.getByRole("button", { name: screen.addResults, exact: true });
+  const field = page.getByRole("textbox", { name: screen.resultsField });
+  const text = page.locator('[data-slot="pj-text"]').filter({ hasText: RESULTS });
+  await slot().waitFor();
+  expect(await add.count()).toBe(0);
+
+  await pickStatus("active", "closed");
+  await add.tap();
+  await field.fill("Dropped fictitious results");
+  await field.press("Escape");
+  await add.tap();
+  expect(await field.inputValue()).toBe("");
+  await field.fill(RESULTS);
+  await saved(page, "results", () => field.blur());
+  await text.waitFor();
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  await text.waitFor();
+
+  await pickStatus("closed", "active");
+  await slot().waitFor();
+  await text.tap();
+  await field.fill("");
+  await saved(page, "results", () => field.blur());
+  await text.waitFor({ state: "detached" });
+  expect(await add.count()).toBe(0);
 }, 45_000);
 
 test("frozen: the chip tells it, the rest stays", async () => {

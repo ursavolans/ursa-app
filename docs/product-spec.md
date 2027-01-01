@@ -54,7 +54,7 @@
    - **Inbox:** quick triage sheet for tasks without a project that have no date or no sphere. Undated tasks of a project wait in the project.
    - **Timer** on tasks with a floating panel (elapsed time, pause/resume, stop, quick-complete).
 2. **Projects** — goal execution across years:
-   - Projects organized by year, spanning one or more spheres, with covers, vision, deadlines, **Next step**, tasks, habits, **Milestones** (independent of tasks), links (`obsidian://` and web), and a **History** by day of notes with photos, reached stages and finished work, with one note pinned to the project.
+   - Projects organized by year, spanning one or more spheres, with covers, vision, results of an ended project, deadlines, **Next step**, tasks, habits, **Milestones** (independent of tasks), links (`obsidian://` and web), and a **History** by day of notes with photos, reached stages and finished work, with one note pinned to the project.
    - **Goals of a year:** what the person wants, above the projects that lead there. A goal has a name, a "why", a year and spheres, but no deadline, next step or percentage; it leads to any number of projects, stays when one is made from it, and only the person decides that it is reached, goes on into the next year or is let go. Something without a year waits in the Idea catcher.
    - Pull-down dashboard contrasting time spent **on projects vs routine**, upcoming deadlines, projects awaiting a Next step, and annual summaries.
 3. **Spheres** — life balance and long-term perspective:
@@ -90,7 +90,7 @@ Live progress and priorities are tracked in the [Roadmap](https://github.com/use
 - **Live in production:** Today (all 5 modes including Timeline, day notes, Photo of the day, pull-down day summary, timer, Quick add, Inbox, gentle subscription renewal reminders), Projects (goals of a year, list, year strip, detail screen, milestones, notes + photos, pull-down dashboard), Spheres (list, detail screen, activity, pull-down Stars constellation), Menu (Habits manager and archive, Inbox, Idea catcher, Notes, Shopping, Subscriptions), Settings (themes, per-user data export/import, MCP agent management, and owner-managed Friends access by personal invite link + 6-digit email code), and encrypted off-server backups.
 - **Planned (tracked in Issues):**
   - **Goals:** wraps of a month and of a year (goals, completed projects and stages, time by sphere, photos of the day and a few words of one's own), `→ Goal` from the Idea catcher, goals on the sphere screen.
-  - **Today & Planning:** Weekly Review flow, subjective task rating, optional project retrospective.
+  - **Today & Planning:** Weekly Review flow, subjective task rating.
   - **Spheres:** shares of time and actions, weekly rhythm.
   - **Menu modules:** the Share sheet and the vault for the Idea catcher, Events & Trips, Medicine, Pets, Breathing.
   - **Integrations & Expansion:** Obsidian vault bridge, cross-links between items, per-user time zones, daytime appearances, and the large-screen layout in Celestial Atlas (Frosted Light: [design-spec.md §2.4](design-spec.md#24-large-screens)).

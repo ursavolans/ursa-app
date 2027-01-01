@@ -48,7 +48,7 @@ export function useSearchEntries(): SearchEntry[] {
         kind: "projects" as const,
         id: p.id,
         title: p.title,
-        text: p.vision,
+        text: [p.vision, p.results].filter(Boolean).join("\n"),
         past: isEndedStatus(p.status),
         day: dayOf(p.createdAt),
       })),

@@ -111,7 +111,7 @@ test("tasks, history, vision, note and links stand on one page; a narrow window 
   expect(work.width / side.width).toBeCloseTo(1.5, 1);
   for (const part of ['[data-slot="pj-history"]', '[data-slot="ph-list"]'])
     expect((await page().locator(part).boundingBox())!.width).toBeCloseTo(work.width, 0);
-  for (const part of ['[data-slot="pj-vision"]', "[data-pinned]", '[data-slot="pl-row"]'])
+  for (const part of ['[data-slot="pj-text"]', "[data-pinned]", '[data-slot="pl-row"]'])
     expect((await page().locator(part).boundingBox())!.x).toBeGreaterThanOrEqual(side.x);
   await inView(slot());
 
@@ -290,5 +290,6 @@ test("a new, a frozen and an ended project say what fits them", async () => {
   expect(await button(label.newTask).count()).toBe(0);
   expect(await button(label.firstTask).count()).toBe(0);
   expect(await button(words.milestones.addStagesButton).count()).toBe(0);
+  expect(await button(words.screen.addResults).count()).toBe(1);
   expect(app.errors).toEqual([]);
 }, 60_000);

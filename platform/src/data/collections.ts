@@ -133,6 +133,7 @@ const projectRecord = createInsertSchema(projects, {
   id: recordId,
   title: z.string().trim().min(1).max(80),
   vision: text.optional(),
+  results: text.optional(),
   icon: z.string().max(100).nullable().optional(),
   cover: z.string().max(COVER_MAX).nullable().optional(),
   year: z.number().int().nullable().optional(),

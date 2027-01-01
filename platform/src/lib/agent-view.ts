@@ -210,7 +210,7 @@ export function projectsView(data: AgentData) {
   return { projects: liveProjects(data.projects).map((p) => projectSummary(ix, p)) };
 }
 
-/** Full single project: vision, tasks, milestones, notes. null if missing. */
+/** Full single project: vision, results, tasks, milestones, notes. null if missing. */
 export function projectView(data: AgentData, id: string) {
   const ix = index(data);
   const p = liveProjects(data.projects).find((x) => x.id === id);
@@ -222,6 +222,7 @@ export function projectView(data: AgentData, id: string) {
   return {
     ...projectSummary(ix, p),
     vision: p.vision || undefined,
+    results: p.results || undefined,
     links: p.links.length ? p.links : undefined,
     nextStep: buckets.next ? ix.task(buckets.next) : undefined,
     planned: buckets.dated.map(ix.task),

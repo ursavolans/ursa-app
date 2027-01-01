@@ -1,0 +1,1 @@
+ALTER TABLE "ursa"."projects" ADD COLUMN "results" text DEFAULT '' NOT NULL;

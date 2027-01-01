@@ -88,6 +88,8 @@ export const projects = ursa.table(
     ...record,
     title: text().notNull(),
     vision: text().notNull().default(""),
+    // What came of the project, written once it has ended (#127).
+    results: text().notNull().default(""),
     icon: text(),
     // Compressed image (data URL) or external URL, matching prototype.
     cover: text(),
