@@ -141,6 +141,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 31 Dec | Day summary and photo of the day, both themes — “The mood and the energy have to be aligned with the upper edge of the photo”, and another way to choose a photo from the gallery instead of the frame in the middle of the screen, which the owner did not like in the end; then “Yes, roll it out” to the slot that takes the photo in place (owner, translated). See [Today](#today) and [Photo of the day](#photo-of-the-day). |
 | 31 Dec | Projects, both themes — “Отбивочка для целей” (owner, translated: a divider for the goals), with a line drawn above and below the row on a screenshot. The row `Goals` stands between two thin rules. See [Projects](#projects). |
 | 31 Dec | Today, both themes — “Мне нравится А, но в выпадающем списке не просто иконки, а названиями режимов”, then “давай а3” (owner, translated: I like A, but with the names of the modes in the drop-down list, not only icons; let's take A3; after mockups on the running interface). Four words under the handle take the place of the grouping icons and the filter; the groupings are a menu beside the first heading. See [Today](#today). |
+| 1 Jan 2027 | Timeline of Today, both themes — “Таки где переключатель режимов?”, then “Давай” (owner, translated: so where is the switch of modes; let’s do it) to the proposal to fix the button at the top right, directly under the tabs, with the thread scrolling under it and the rows dissolving before it. The button leaves the `Now` line. See [Today](#today). |
 
 ## How to read the tables
 
@@ -553,7 +554,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 
 **Tabs.** The row starts 38 below the panel top, 40 tall. Four words 15, spread evenly from x 20 to the right margin (owner, 31 Dec). A 1 px rule closes the row: F fades at both ends, A runs the full width. The rule lights up under the chosen word: F 1 px, 7 wider than the word on each side and fading at both ends, `#e6f4ff` with a glow 6; A 2 px of flat brass `#e8c68d` as wide as the word (owner, 31 Dec).
 
-**Menu of groupings.** The name of the current grouping 13/16 and after it, 4 apart, a chevron 12, at the right margin on the line of the first heading; touch area 44 tall. It opens the shared menu: icon 20 and name of each grouping, a check at the current one (owner, 31 Dec). In `Now / Later` the first heading is the one inside the card. In Timeline the button stands at the end of the `Now` line, which fades before it (proposed).
+**Menu of groupings.** The name of the current grouping 13/16 and after it, 4 apart, a chevron 12, at the right margin on the line of the first heading; touch area 44 tall. It opens the shared menu: icon 20 and name of each grouping, a check at the current one (owner, 31 Dec). In `Now / Later` the first heading is the one inside the card. In Timeline the button stays in view (owner, 1 Jan 2027): it stands at the right margin on the line of the first row, 16 below the rule of the tabs, and the thread scrolls under it. In that corner, 96 wide, the rows are fully dissolved down to 34 below the rule and whole again at 52; to the left the corner opens over 32 (proposed).
 
 **Labels**
 

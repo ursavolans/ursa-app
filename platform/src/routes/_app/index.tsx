@@ -234,7 +234,13 @@ function Today() {
               />
             )
           }
-          bar={<DayTabs value={filter} onChange={setFilter} />}
+          bar={
+            <>
+              <DayTabs value={filter} onChange={setFilter} />
+              {/* Timeline opens at "Now", far from its first row: the menu stays in view (#845) */}
+              {mode === "timeline" ? <div data-slot="tl-menu">{menu}</div> : null}
+            </>
+          }
         >
           <div ref={listRef} data-slot="day-list">
             <ListGate
@@ -245,7 +251,6 @@ function Today() {
                 <TodayTimeline
                   key={selected}
                   day={selected}
-                  menu={menu}
                   filter={filter}
                   tasks={board.tasks}
                   habits={board.habits}
