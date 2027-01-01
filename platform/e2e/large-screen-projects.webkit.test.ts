@@ -121,24 +121,61 @@ test("the star puts a project among the others and does not open it", async () =
   await db`update ursa.projects set focus_years = ${[YEAR]} where id = ${`${P}-focus`}`;
 }, 60_000);
 
+/** Presses a row where it has come to rest and holds it until it is lifted */
+async function hold(key: string) {
+  const top = async () => (await row(key).boundingBox())!.y;
+  for (let last = -1, now = await top(); last !== now; now = await top()) {
+    last = now;
+    await app.page.waitForTimeout(150);
+  }
+  const box = (await row(key).boundingBox())!;
+  const at = { x: box.x + 120, y: box.y + box.height / 2 };
+  await app.page.mouse.move(at.x, at.y);
+  await app.page.mouse.down();
+  await loc(`[data-slot="pfocus-wrap"].is-drag[data-id="${P}-${key}"]`).waitFor();
+  return at;
+}
+/** "first" stands above or below "second", on the screen and in the database */
+async function untilFirst(where: "above" | "below") {
+  const is = async () =>
+    (await order("first")) < (await order("second")) === (where === "above") &&
+    (await row("first").boundingBox())!.y < (await row("second").boundingBox())!.y ===
+      (where === "above");
+  for (let i = 0; i < 50 && !(await is()); i++) await Bun.sleep(100);
+  expect(await is()).toBe(true);
+}
+
 test("a held row changes its place", async () => {
   await open();
-  const from = (await row("first").boundingBox())!;
-  const to = (await row("second").boundingBox())!;
   const { mouse } = app.page;
-  await mouse.move(from.x + 120, from.y + from.height / 2);
-  await mouse.down();
-  await loc('[data-slot="pfocus-wrap"].is-drag').waitFor();
-  await mouse.move(from.x + 120, to.y + to.height / 2 + 4, { steps: 8 });
-  await app.page.waitForTimeout(100);
+  const at = await hold("first");
+  const under = (await row("second").boundingBox())!;
+  await mouse.move(at.x, under.y + under.height / 2 + 4, { steps: 8 });
   await mouse.up();
   await loc('[data-slot="pfocus-wrap"].is-drag').waitFor({ state: "detached" });
-  for (let i = 0; i < 50 && (await order("first")) < (await order("second")); i++)
-    await Bun.sleep(100);
-  expect(await order("first")).toBeGreaterThan(await order("second"));
-  expect((await row("first").boundingBox())!.y).toBeGreaterThan(
-    (await row("second").boundingBox())!.y,
+  await untilFirst("below");
+
+  // Released before a frame has shown the last movement: the place still counts
+  const from = await hold("first");
+  const over = (await row("second").boundingBox())!;
+  await row("first").evaluate(
+    (el, { x, y }) => {
+      for (const type of ["pointermove", "pointerup"])
+        el.dispatchEvent(
+          new PointerEvent(type, {
+            bubbles: true,
+            pointerType: "mouse",
+            pointerId: 1,
+            clientX: x,
+            clientY: y,
+          }),
+        );
+    },
+    { x: from.x, y: over.y + over.height / 2 - 4 },
   );
+  await mouse.move(1, 1);
+  await mouse.up();
+  await untilFirst("above");
 }, 60_000);
 
 test("Goals, the summary, a year ahead and a new project work as on the phone", async () => {
