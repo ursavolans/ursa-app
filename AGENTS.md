@@ -190,6 +190,7 @@ Apply this checklist to every visual, animated, or touch-interactive change, inc
 - **Any contributor may review and merge a pull request.** There is no dedicated reviewer. Prefer that the reviewer is not the author; if no one else is available, the author reviews the diff against the checklist below and records that in a comment.
 - What to check:
   - the task is done completely and nothing unrelated was changed;
+  - the change does not duplicate an existing component or function, adds no unused code, and has no clearly simpler equivalent. Duplication of a shared part is fixed before the merge; any other simplification does not hold up a correct pull request: a small one is made in the same branch, a larger one becomes a separate issue. Code the pull request does not touch and matters of taste are left alone;
   - sizes come only from design-system tokens; raw `px` values are limited to the `0px`, `1px` and `2px` exceptions (borders and focus outlines);
   - input fields are at least 16 px;
   - names do not start with `ad…` and do not contain `banner`;
