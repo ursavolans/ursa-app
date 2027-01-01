@@ -54,32 +54,33 @@ Look, labels and the screen after skipping: [First run](design-reference.md#firs
 
 The same application and the same data on an iPad and in a desktop browser. The phone layout does not change. Sizes, colors and materials: [Large screens](design-reference.md#large-screens). Task: [#525](../../../issues/525).
 
-Decided by the owner on 24 December ("Стоят на месте") and 30 December 2026 ("да, мне нравится", "Пока одна тема - фросте", "Ок, все подтверждаю", "Ручку убираем, остальное утверждаю"). Second pass: decided on 31 December 2026, given for the transfer on 1 January 2027 ("Проверяй, обновляй спеки и готовь к переносу"); the words of each decision stand in the [design reference](design-reference.md#decisions-after-the-approval). Task: [#844](../../../issues/844).
+Decided by the owner on 24 December ("Стоят на месте") and 30 December 2026 ("да, мне нравится", "Пока одна тема - фросте", "Ок, все подтверждаю", "Ручку убираем, остальное утверждаю"). Second pass: decided on 31 December 2026, given for the transfer on 1 January 2027 ("Проверяй, обновляй спеки и готовь к переносу"); the words of each decision stand in the [design reference](design-reference.md#decisions-after-the-approval). Task: [#844](../../../issues/844). Third pass, the header of Today and the height of the glass: decided on 1 January 2027, task [#859](../../../issues/859).
 
 **Layout**
 
 - **Landscape:** two columns, about 30 / 70. The left one is a constant list: Today, then the projects. The right one is the only working surface and shows what is chosen in the list: the day or a project. Every other screen of the application opens on the same surface.
-- **Portrait:** one wide working surface, and under it a constant shelf of cards: Today first, then the projects.
+- **Portrait:** one wide working surface, and on its foot a constant shelf of cards: Today first, then the projects.
 - **Columns never change their width or place**; only the content of the surface changes.
-- Tasks and projects come first and take about 80 % of the screen; spheres and the imprint of the day take the remaining 20 %.
-- The imprint of the day and the time by sphere lie on the water below the columns, without a panel. Every sphere has its name and minutes in text, so color is never the only sign. The list of spheres follows the [summary of the phone](#35-pull-down-dashboards-and-sheets).
+- The list and the surface have one height on every screen and with any content; their glass goes on behind the bottom bar. It has no handle there and is not dragged (owner, 1 January 2027).
 - A narrow window returns to the phone-width column of 440 px. The large layout needs a window of 744 × 600 px, two columns need 1024 px in landscape.
 
 **Today**
 
-- Today in the list or on the shelf shows how many tasks are left and which one is next.
+- Today in the list or on the shelf shows how many tasks are left and which one is next, `All done`, or that nothing is planned.
 - The tabs and the menu of modes are those of the phone ([§3.1](#31-parts-of-the-day-and-view-modes)); the tabs stand together at the left (proposed).
 - In Parts of the day `All` shows the tasks on the left and the habits with the day notes on the right; `Tasks` gives the tasks the full width. The other modes, `Habits` and `Notes` show the content of the phone.
 - Finished tasks of all parts fold into one line with their number and time; it opens in place, and a finished task can be returned from there. On a past day it is open from the start (owner, 1 January 2027). This does not apply to the other modes.
 - The current part of the day is marked softly.
 - The day strip stays on Today.
-- The panel has no summary handle, because the summary is already in view.
+- The summary of the day stands in the header, for the shown day: photo, mood, energy, facts and the time; the panel has no summary handle. The other screens do not show it (owner, 1 January 2027).
+- A tap on the time opens its spheres and tasks under it. Every sphere has its name and minutes in text, so color is never the only sign. The contents follow the [summary of the phone](#35-pull-down-dashboards-and-sheets).
+- The title of a task is shown whole.
 
 **List and Projects**
 
 - Projects in the list and on the shelf are cards with their picture. The line under a name is the next step, `Choose the next step`, or `Add a task` without open tasks. A passed deadline or one at most seven days away stands there instead (owner, 1 January 2027).
 - Today stays in place while the projects scroll. The open project is always in view.
-- On Projects the projects in focus and in progress are rows over the full width with their stages and the last active day; their pictures are left to the list. `Goals`, the shelves, the years and the summary work as on the phone.
+- On Projects the projects in focus and in progress are rows over the full width with their stages and the last active day; without stages in any of them that column is absent; their pictures are left to the list. `Goals`, the shelves, the years and the summary work as on the phone.
 
 **Project**
 
@@ -98,9 +99,8 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 
 **Calendar and the page of a habit**
 
-- The calendar opens on the surface in place of Today; its title and `Week | Month` take the place of the day strip. The list, the summary and the bottom bar stay in use: `Today` in the list closes the calendar, a project opens in its place.
+- The calendar opens on the surface in place of Today; its title and `Week | Month` take the place of the day strip. The list and the bottom bar stay in use: `Today` in the list closes the calendar, a project opens in its place.
 - In `Month` the preview of a day stands beside the months, in `Week` the seven days stand in two columns. A tap does what it does on the phone ([§3.3](#33-day-strip-and-calendar)).
-- The summary on the water keeps the day chosen on Today; the calendar tells about another day in its preview.
 - The page of a habit shows the year over the full width, and the month with its count side by side.
 
 **Same application**
