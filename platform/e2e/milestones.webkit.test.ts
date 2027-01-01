@@ -1,4 +1,5 @@
-// Stages of a project: one row that opens its list in place, and one stage as a form in a sheet (#861).
+// Stages of a project: one row that opens its list in place (#861), new names typed in the list (#870), and one
+// stage as a form in a sheet.
 // WebKit, iPhone 390×844; all records are fictitious.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Browser, type Locator, type Page, webkit } from "playwright";
@@ -70,18 +71,24 @@ async function save() {
   await button(copy.common.save).click();
   await gone();
 }
-async function addStage(title: string, from: string = words.newStageButton) {
-  await onPage(from).click();
-  await name().fill(title);
-  await save();
-}
+const field = () => page.getByLabel(words.typing, { exact: true });
+const typing = () => field().evaluate((el) => el === document.activeElement);
+const titles = () => rows().locator("b").allTextContents();
+const paste = (text: string) =>
+  field().evaluate((el, pasted) => {
+    const clipboardData = new DataTransfer();
+    clipboardData.setData("text/plain", pasted);
+    el.dispatchEvent(
+      new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }),
+    );
+  }, text);
 async function reload() {
   await page.reload();
   await page.waitForLoadState("networkidle");
   await touch(summary());
 }
 
-test("without stages + Add stages stands in the place of the row; new stages stand last", async () => {
+test("several stages are typed in a row, without a sheet and without losing the caret", async () => {
   await page.goto(BASE + "/projects");
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: copy.projects.addButton }).click();
@@ -91,34 +98,64 @@ test("without stages + Add stages stands in the place of the row; new stages sta
   await gone();
 
   await bigEnough(onPage(words.addStagesButton));
-  await onPage(words.addStagesButton).click();
-  expect(await button(copy.common.save).isDisabled()).toBe(true);
-  await name().fill("Dropped fictitious stage");
-  await button(copy.common.cancel).click();
-  await gone();
+  await touch(onPage(words.addStagesButton));
+  await field().waitFor();
+  expect(await typing()).toBe(true);
+  expect(await page.locator('[data-slot="sheet"]').count()).toBe(0);
+  // Left empty, or with Escape, it gives its place back
+  await field().fill("Dropped fictitious stage");
+  await page.keyboard.press("Escape");
+  await onPage(words.addStagesButton).waitFor();
   expect(await summary().count()).toBe(0);
 
-  await addStage(ALPHA, words.addStagesButton);
-  // Closed, the row only tells: it has no circle
+  await touch(onPage(words.addStagesButton));
+  await page.keyboard.type(ALPHA);
+  await saved(page, ALPHA, () => page.keyboard.press("Enter"));
   await summary().getByText(words.count(0, 1)).waitFor();
   expect(await current().textContent()).toBe(ALPHA);
-  expect(await page.getByRole("checkbox", { name: ALPHA }).count()).toBe(0);
-  expect(await rows().count()).toBe(0);
+  expect(await field().inputValue()).toBe("");
+  expect(await typing()).toBe(true);
 
-  await touch(summary());
-  expect(await summary().getAttribute("aria-expanded")).toBe("true");
-  expect(await page.locator('[data-slot="sheet"]').count()).toBe(0);
-  await onPage(words.newStageButton).click();
-  await name().fill(BETA);
-  await touch(button(words.makeCurrent));
-  await touch(button(words.clearCurrent));
-  await save();
-  await addStage(GAMMA);
+  await page.keyboard.type(BETA);
+  await touch(onPage(words.typingButton));
+  await row(BETA).waitFor();
+  expect(await typing()).toBe(true);
+  // The last name is kept by leaving the field
+  await page.keyboard.type(GAMMA);
+  await saved(page, GAMMA, () => field().blur());
+  await onPage(words.newStageButton).waitFor();
   await untilStates(["current", "ahead", "ahead"]);
-  await row(GAMMA).waitFor();
-  expect(await rows().locator("b").allTextContents()).toEqual([ALPHA, BETA, GAMMA]);
+  expect(await titles()).toEqual([ALPHA, BETA, GAMMA]);
+  await reload();
+  expect(await titles()).toEqual([ALPHA, BETA, GAMMA]);
+
+  // The circle is only in the open list
   await bigEnough(circle(BETA));
   await bigEnough(row(BETA).locator('[data-slot="stage-open"]'));
+  await touch(summary());
+  expect(await page.getByRole("checkbox", { name: ALPHA }).count()).toBe(0);
+  expect(await rows().count()).toBe(0);
+  await touch(summary());
+}, 60_000);
+
+test("a pasted list makes a stage of every line; Undo takes them back at once", async () => {
+  await touch(onPage(words.newStageButton));
+  // Two stages are written and taken back
+  let left = 4;
+  const written = new Promise<void>((ok) =>
+    page.on("response", (r) => {
+      if (r.request().method() === "POST" && --left === 0) ok();
+    }),
+  );
+  await paste("- Fictitious Delta\n- Fictitious Epsilon\n");
+  await page.getByText(words.pasted(2), { exact: true }).waitFor();
+  await row("Fictitious Epsilon").waitFor();
+  expect(await titles()).toEqual([ALPHA, BETA, GAMMA, "Fictitious Delta", "Fictitious Epsilon"]);
+  await touch(undo());
+  await row("Fictitious Epsilon").waitFor({ state: "detached" });
+  await written;
+  await reload();
+  expect(await titles()).toEqual([ALPHA, BETA, GAMMA]);
 }, 60_000);
 
 test("a circle finishes a stage at once and the next one becomes current; a second tap opens it again", async () => {
@@ -215,7 +252,7 @@ test("Cancel drops the draft; the arrows move the stage; delete asks first", asy
   await button(words.moveUp).click();
   await button(copy.common.cancel).click();
   await gone();
-  expect(await rows().locator("b").allTextContents()).toEqual([ALPHA, BETA, GAMMA]);
+  expect(await titles()).toEqual([ALPHA, BETA, GAMMA]);
 
   await edit(GAMMA);
   await sheet().getByText(words.position(3, 3)).waitFor();
@@ -228,7 +265,7 @@ test("Cancel drops the draft; the arrows move the stage; delete asks first", asy
     (title) => document.querySelector('[data-slot="stage-list"] b')?.textContent === title,
     GAMMA,
   );
-  expect(await rows().locator("b").allTextContents()).toEqual([GAMMA, ALPHA, BETA]);
+  expect(await titles()).toEqual([GAMMA, ALPHA, BETA]);
 
   await edit(BETA);
   await button(words.deleteButton).click();

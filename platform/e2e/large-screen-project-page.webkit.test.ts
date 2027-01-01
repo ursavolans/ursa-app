@@ -13,6 +13,7 @@ import {
   E2E_URL,
   openApp,
   saveTask,
+  saved,
   sheetSettled,
   taskForm,
 } from "./support/session";
@@ -277,6 +278,15 @@ test("a new, a frozen and an ended project say what fits them", async () => {
     expect(await button(name).count()).toBe(1);
   expect(await button(label.newTask).count()).toBe(0);
   expect((await button(label.firstTask).boundingBox())!.height).toBeGreaterThanOrEqual(52);
+
+  // The first stages are typed at the top of the right column; the caret stays for the next one (#870)
+  await button(words.milestones.addStagesButton).tap();
+  const field = page().getByLabel(words.milestones.typing, { exact: true });
+  await field.fill("Fictitious first stage");
+  await saved(app.page, "Fictitious first stage", () => field.press("Enter"));
+  await page().locator('[data-slot="stages-at"] [data-stage]').waitFor();
+  expect(await field.evaluate((el) => el === document.activeElement)).toBe(true);
+  expect(await field.inputValue()).toBe("");
 
   await open(FROZEN);
   await button(words.screen.statusButton(words.statuses.frozen)).waitFor();

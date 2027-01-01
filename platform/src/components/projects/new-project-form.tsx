@@ -14,6 +14,7 @@ import {
   PhotoPick,
   SphereChips,
 } from "~/components/projects/project-form-parts";
+import { StageInput } from "~/components/projects/stage-input";
 import { Button } from "~/components/ui/button";
 import { GrowText, Input } from "~/components/ui/field";
 import { LookCard } from "~/components/ui/look-card";
@@ -146,11 +147,6 @@ export function NewProjectForm({
   const close = () => {
     drafts.delete(key);
     onClose();
-  };
-
-  const addStage = () => {
-    const stage = form.stageDraft.trim();
-    if (stage) change((prev) => ({ stages: [...prev.stages, stage], stageDraft: "" }));
   };
 
   /** The link typed in the field, or null after saying why it cannot be one. */
@@ -339,25 +335,13 @@ export function NewProjectForm({
                   ))}
                 </ol>
               ) : null}
-              <div data-slot="pf-addrow">
-                <Input
-                  className="mb-0"
-                  aria-label="Add a stage"
-                  placeholder="Add a stage"
-                  autoComplete="off"
-                  maxLength={200}
-                  value={form.stageDraft}
-                  onChange={(e) => change({ stageDraft: e.target.value })}
-                  onKeyDown={(e) => {
-                    if (e.key !== "Enter") return;
-                    e.preventDefault();
-                    addStage();
-                  }}
-                />
-                <Button variant="ghost" disabled={!form.stageDraft.trim()} onClick={addStage}>
-                  Add
-                </Button>
-              </div>
+              <StageInput
+                value={form.stageDraft}
+                onText={(stageDraft) => change({ stageDraft })}
+                onTitles={(added) =>
+                  change((prev) => ({ stages: [...prev.stages, ...added], stageDraft: "" }))
+                }
+              />
             </div>
           ) : (
             <button
