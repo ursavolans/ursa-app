@@ -190,6 +190,79 @@ test("links: wrong address, add, remove with Undo", async () => {
   await tab(copy.projects.tabs.project).click();
 }, 60_000);
 
+test("main link under Vision, Make main link swaps former main link, and Cover picker chooses a drawing (#872, #874)", async () => {
+  // Open Project settings via "..."
+  await page.getByRole("button", { name: screen.moreButton, exact: true }).tap();
+  await page.getByRole("menuitem", { name: screen.projectSettings }).tap();
+  const sheet = page.locator('[data-slot="sheet"][data-state="open"]');
+  await sheet.waitFor();
+
+  // Cover row: Photo + 4 built-in drawings
+  const coverGroup = sheet.getByRole("group", { name: copy.projects.sheet.coverGroup });
+  expect(await coverGroup.locator('[data-slot="pf-covertile"]').count()).toBe(5);
+  const plate3 = coverGroup.getByRole("button", { name: copy.projects.sheet.builtInCover(3) });
+  await plate3.tap();
+  expect(await plate3.getAttribute("aria-pressed")).toBe("true");
+
+  // Link field under Vision: invalid link keeps sheet open with error
+  const linkField = sheet.getByLabel(copy.projects.sheet.linkField, { exact: true });
+  await linkField.fill("ftp://bad.example");
+  await sheet.getByRole("button", { name: copy.forms.save }).tap();
+  await sheet.getByText(links.error).waitFor();
+
+  // Valid main link saves together with plate 3
+  await linkField.fill("bookclub.example");
+  await saved(page, "bookclub.example", () =>
+    sheet.getByRole("button", { name: copy.forms.save }).tap(),
+  );
+  await sheet.waitFor({ state: "hidden" });
+
+  // Plate persisted and main link appears under Vision; Links count stays 1
+  expect(await page.locator('[data-slot="pj-cover"]').getAttribute("data-plate")).toBe("3");
+  const mainLink = page.locator('[data-slot="pj-main-link"]');
+  await mainLink.waitFor();
+  expect((await mainLink.textContent())?.trim()).toContain("bookclub.example");
+  expect(await mainLink.getAttribute("href")).toBe("https://bookclub.example/");
+  await tab(copy.projects.tabs.linksCount(1)).waitFor();
+
+  // Promote the saved seed link to main link: former main link returns to Links
+  await tab(copy.projects.tabs.linksCount(1)).tap();
+  await rows().first().waitFor();
+  const prevSavedHost = ((await rows().first().locator("small").textContent()) ?? "")
+    .replace("↗", "")
+    .trim();
+  await rows().first().getByRole("button", { name: links.edit }).tap();
+  await sheet.waitFor();
+  await saved(page, "bookclub.example", () =>
+    sheet.getByRole("button", { name: links.makeMain }).tap(),
+  );
+  await sheet.waitFor({ state: "hidden" });
+  await page.getByText(links.madeMainToast).waitFor();
+  // Former main link is now in Links
+  await rows().first().waitFor();
+  expect(await rows().first().textContent()).toContain("bookclub.example");
+
+  // Promoted link is now under Vision
+  await tab(copy.projects.tabs.project).tap();
+  expect((await mainLink.textContent())?.trim()).toContain(prevSavedHost);
+
+  // Undo restores the original main link and Links list, then clear main link for clean seed state
+  await saved(page, "bookclub.example", () =>
+    page.getByRole("button", { name: copy.projects.notes.undo }).tap(),
+  );
+  expect((await mainLink.textContent())?.trim()).toContain("bookclub.example");
+
+  await page.getByRole("button", { name: screen.moreButton, exact: true }).tap();
+  await page.getByRole("menuitem", { name: screen.projectSettings }).tap();
+  await sheet.waitFor();
+  await sheet.getByLabel(copy.projects.sheet.linkField, { exact: true }).fill("");
+  await saved(page, copy.seed.projects.garden, () =>
+    sheet.getByRole("button", { name: copy.forms.save }).tap(),
+  );
+  await sheet.waitFor({ state: "hidden" });
+  await mainLink.waitFor({ state: "detached" });
+}, 60_000);
+
 test("a task made here without a date joins Tasks; done, it goes to History", async () => {
   await page.getByRole("button", { name: screen.addTask }).click();
   await page.getByLabel(copy.taskSheet.titleField, { exact: true }).fill(DUMMY_TASK);

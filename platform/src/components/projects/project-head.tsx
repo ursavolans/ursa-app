@@ -1,9 +1,10 @@
-// Head of the project screen: the cover, or the plate of a project without a photo, with its status.
-// Target: docs/design-reference.md, "Project screen". Look: styles/project-screen.css.
+// Head of the project screen: the cover with its icon (#874), or the plate of a project without
+// a photo, with its status. Target: docs/design-reference.md, "Project screen".
+// Look: styles/project-screen.css.
 import { PickIcon } from "~/components/icons/icon";
 import type { PickIconName } from "~/components/icons/paths";
 import { ProjectStatusMenu } from "~/components/projects/project-status-menu";
-import { useCoverTone } from "~/components/projects/use-cover-tone";
+import { useCornerTone } from "~/components/projects/use-cover-tone";
 import type { ProjectRow } from "~/data/collections";
 import { plateOf } from "~/lib/project-plate";
 import { okCover, projectDeadlineText } from "~/lib/projects";
@@ -18,13 +19,18 @@ export function ProjectCover({
   onPlate: () => void;
 }) {
   const own = okCover(project.cover) ? project.cover : null;
-  const { failed } = useCoverTone(own);
+  const { light, busy, failed } = useCornerTone(own, "head");
   const photo = own && !failed ? own : null;
   const title = project.title.trim() || "Untitled";
   const deadline = projectDeadlineText(project);
 
   return (
-    <div data-slot="pj-cover" {...(photo ? {} : { "data-plate": plateOf(project.id) })}>
+    <div
+      data-slot="pj-cover"
+      {...(photo
+        ? { "data-photo-icon": light ? "light" : "dark", "data-photo-busy": busy ? "" : undefined }
+        : { "data-plate": plateOf(project.id, project.plate) })}
+    >
       {photo ? <img src={photo} alt="" /> : null}
       <button
         type="button"
@@ -32,9 +38,7 @@ export function ProjectCover({
         aria-label={photo ? "Open photo" : "Project settings"}
         onClick={() => (photo ? onPhoto(photo) : onPlate())}
       />
-      {photo ? null : (
-        <PickIcon name={(project.icon as PickIconName) || "star"} size={30} stroke={1.45} />
-      )}
+      <PickIcon name={(project.icon as PickIconName) || "star"} size={30} stroke={1.45} />
       <ProjectStatusMenu project={project} />
       <div data-slot="pj-cover-foot">
         <h1>{title}</h1>

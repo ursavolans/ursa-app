@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { HabitDaySheet, type HabitDayTarget } from "~/components/habits/habit-day-sheet";
 import { HabitWeekRow } from "~/components/habits/habit-week-row";
+import { Icon } from "~/components/icons/icon";
 import { LinkedText, NotePhoto } from "~/components/projects/note-photo";
 import { ProjectText } from "~/components/projects/project-text";
 import { TaskDay } from "~/components/projects/task-day";
@@ -13,6 +14,7 @@ import { useCollection } from "~/data/use-data";
 import { useTodayActions } from "~/data/use-today-board";
 import { type Day, today } from "~/lib/dates";
 import { habitOnDay, projectHabits, type HabitMarkRecord } from "~/lib/habits";
+import { linkSite } from "~/lib/links";
 import { notePhotoIds, type ProjectNote } from "~/lib/project-notes";
 import { isEndedStatus, statusOf } from "~/lib/projects";
 import { type BoardTask, cardDone, toBoardHabit } from "~/lib/today-board";
@@ -37,16 +39,34 @@ type TaskActions = {
   onTaskDay: (task: BoardTask, day: Day) => void;
 };
 
-/** Absent in an ended project without one. */
+/** Absent in an ended project without a vision or main link. Shows the main link under Vision (#872). */
 export function VisionSection({
   project,
   onVision,
 }: Pick<ProjectSections, "project" | "onVision">) {
-  if (isEndedStatus(statusOf(project)) && !project.vision.trim()) return null;
+  const ended = isEndedStatus(statusOf(project));
+  const hasVision = !!project.vision.trim();
+  const mainLink = project.link.trim();
+  if (ended && !hasVision && !mainLink) return null;
   return (
     <div>
       <h2 data-slot="pj-label">Vision</h2>
-      <ProjectText label="Vision" empty="+ Add vision" text={project.vision} onSave={onVision} />
+      {!ended || hasVision ? (
+        <ProjectText label="Vision" empty="+ Add vision" text={project.vision} onSave={onVision} />
+      ) : null}
+      {mainLink ? (
+        <a
+          data-slot="pj-main-link"
+          href={mainLink}
+          {...(mainLink.startsWith("obsidian:")
+            ? { rel: "noopener" }
+            : { target: "_blank", rel: "noopener noreferrer" })}
+        >
+          <Icon name="link" size={16} stroke={1.9} />
+          <span>{linkSite(mainLink)}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      ) : null}
     </div>
   );
 }

@@ -157,6 +157,8 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 1 Jan 2027 | Task sheet, both themes — “Вот это выглядит не как поле, которое надо заполнять, а как заголовок к полю ниже”, then “Делай а” (owner, translated: this does not look like a field to fill in but like a heading of the field below; do variant A). The title of a task stands in its own field, like the note and the names in the other forms. See [Task sheet](#task-sheet). |
 | 1 Jan 2027 | Large screens — “Мне нравится вариант Д”, then “да, убираем”, “строки”, “ок”, “да, без” (owner, translated: I like variant D; yes, we remove it; rows; ok; yes, without). The summary of the day moves into the header of Today and the other screens have none; the water at the bottom goes away; tasks stay rows, not cards; Today in the list keeps its next task; the mood and the energy in the header have no dashed frames. See [Header](#header). |
 | 1 Jan 2027 | Large screens — “вариант с растворением мне кажется не подходит к нашему дизайну, у нас нет растворяющихся стекол, но есть шторки, так что можно сделать по типу шторок, только не шторку”, then “Да” (owner, translated: the dissolving variant does not suit our design, we have no dissolving glass, but we do have sheets, so it can be made in the manner of the sheets, only not a sheet; yes). The glass keeps one height on every screen and its foot goes behind the bottom bar; it has no handle and is not dragged. In portrait the shelf of projects stands on the same glass. See [Geometry](#geometry). |
+| 1 Jan 2027 | Project main link, both themes and large screens — “Я в первую очередь искала куда добавить линк по проекту, а эти линки ощущаются как дополнительные линки по проекту”, then “Ок” (owner, translated: I was looking for where to add the project link first, and these feel like additional links; OK). `Project settings` and `New project` have a `Link` field under `Vision`; the project screen shows it under `Vision` as its host with `↗`; `Links` holds the other links and its sheet offers `Make main link`. See [Project screen](#project-screen), [Project links](#project-links) and [Project settings](#project-settings). |
+| 1 Jan 2027 | Project covers and icons, both themes — “Фото заменяет встроенную обложку ок, а то что иконку и информацию закрывает - не классно”; “Иконки в кружочке не нравятся, нравятся без, но надо чтоб на светлом фоне их было видно и на темном”, then “Да” (owner, translated: photo replacing the built-in cover is fine, hiding the icon and information is not; no circle around the icon, visible on light and dark backgrounds; yes). The icon stands over photos without a circle or corner darkening, adapting ink and halo to the cropped corner; card titles wrap to two lines with equal row height; project forms show a `Cover` row with `Photo` and the four drawings, defaulting new projects to an unused drawing of the year. See [Projects](#projects), [Plate of a project without a photo](#plate-of-a-project-without-a-photo), [New project](#new-project) and [Project settings](#project-settings). |
 
 ## How to read the tables
 
@@ -570,7 +572,7 @@ One page without tabs (owner, 31 Dec): the left column is the work and its histo
 | Right column | Geometry |
 | --- | --- |
 | Goals the project leads to | above the vision, the lines of the [project screen](#project-screen) (proposed) |
-| `Vision`, `Results` | 17/24, no card; a tap edits it |
+| `Vision`, `Results` | 17/24, no card; a tap edits it. The main link of the project stands directly under `Vision` when set (owner, 1 Jan 2027) |
 | `Pinned note` | card r 18, padding 12 / 14, 14/20 with its photo; `Edit` and `Open in history ›` |
 | `Habits` | rows of the project screen |
 | `Links` | section label with `+ Link` at the right edge, the rows of [Project links](#project-links) |
@@ -893,9 +895,9 @@ All projects of a year: the ones in focus as large covers, the active ones as ca
 | In focus | gallery at y 190; cards 328 × 174, gap 10, one card per swipe; the next one looks in from the right edge |
 | Cover of a focus card | 119 tall; body 55 (owner, 24 Dec) |
 | In progress | heading 16 below the gallery, cards 25 below the top of the heading; two columns, gap 10, card 170.5 × 160, cover 105 |
-| Card | r F 18 · A 10; body padding 8 / 10 / 9; title 15/19, F w500 ls −0.15 · A Literata w400; caption 12/16, 3 below. Both are one line with an ellipsis |
+| Card | r F 18 · A 10; body padding 8 / 10 / 9; title 15/19, F w500 ls −0.15 · A Literata w400, up to two lines then an ellipsis, cards in a row share one height (owner, 1 Jan 2027); caption 12/16, 3 below, one line with an ellipsis |
 | Star | 22 × 22, 8 from the corner of the cover, `✦` 11, accent color on `rgba(16,30,52,.54)`; focus cards only |
-| Cover without a photo | a [plate](#plate-of-a-project-without-a-photo) |
+| Cover | photo or [plate](#plate-of-a-project-without-a-photo); the project icon stands at 10 / 10 over both, adapting ink and halo to the cropped corner of a photo without a circle or darkening (owner, 1 Jan 2027) |
 | `+ New project` | row 44 tall, 6 below the cards, 14, accent color; not on a past year. See [Boards of the years](#boards-of-the-years) |
 | Shelves | directly below that row, on a past year 14 below the cards; 42 tall each, 1 px rules; arrow 13 in a 12 wide column, gap 9, name 14, count 13 at the right edge |
 | Open shelf | content 21 from the left; row 49 tall: name 13.5/18, caption 12/16 1 below; `Restore` or `Resume` 12.5, padding 4 × 8, r 10, progress color. Texts: [Shelves of a year](#shelves-of-a-year) |
@@ -1008,10 +1010,10 @@ Takes the place of the photo everywhere: on a card and at the head of the projec
 | Element | Geometry |
 | --- | --- |
 | Size, radius, frame | those of the photo it replaces |
-| Icon | the icon of the project, stroke 1.45, F `#ffffff` · A `#e8c68d`, shadow `0 1 5 rgba(14,28,50,.5)`; on a card 24 at 10 / 10, at the head 30 at 14 / 14 |
+| Icon | the icon of the project, stroke 1.45, F `#ffffff` · A `#e8c68d`, shadow `0 1 5 rgba(14,28,50,.5)`; on a card 24 at 10 / 10, at the head 30 at 14 / 14. Over a photo it stands in the same place and size without a circle or corner scrim: dark ink (`#102033` F · `#0f1c2c` A) with a light halo on a light corner, the plate ink with a dark halo on a dark corner, denser halo on busy corners (owner, 1 Jan 2027) |
 | Darkening | at the head only: from 34 % of the height down to `rgba(16,30,52,.58)` |
 | Crop | drawn on a field 351 × 132; a card shows the right part of it |
-| Choice | one of the four of the theme, taken from the identity of the project: looks random, never changes, the same on every device |
+| Choice | selectable in the `Cover` row of the project forms and stored by number (1–4) so it keeps its pair across themes; existing projects without a stored choice keep their id-derived drawing; new projects default to a drawing unused in the same year when one is free (owner, 1 Jan 2027) |
 | Drawing | code, not pictures; it does not move |
 
 | Frosted Light | Drawn as |
@@ -1339,7 +1341,7 @@ The `Project` tab holds, in this order: vision, results, pinned note, next step,
 | --- | --- |
 | Header | 62 tall, the panel starts at y 62; `‹ Projects` 14 at x 14; star 18 and `···` in 44 × 44 areas at x 288 and x 332 |
 | Panel padding | 16 / 20 / 40 |
-| Cover | the photo, 351 × 132 at y 78, r F 18 · A 10, the lower 70 % darkened; inset 14, title 24/26 on the left, `12 d left · 31 Dec` 12 on the right, attention color (owner, 24 Dec) |
+| Cover | the photo, 351 × 132 at y 78, r F 18 · A 10, the lower 70 % darkened; project icon 30 at 14 / 14 adapting to the cropped corner without a circle (owner, 1 Jan 2027); inset 14, title 24/26 on the left, `12 d left · 31 Dec` 12 on the right, attention color (owner, 24 Dec) |
 | Status | on the cover, 10 from its top and right edge: a chip 32 tall on dark glass, icon 15, text 13, arrow 12, touch area 44; see [Project status](#project-status) (owner, 1 Jan 2027) |
 | Without a photo | a [plate](#plate-of-a-project-without-a-photo) of the same size with the icon, same title and date (owner, 24 Dec) |
 | Title | F Manrope w300 · A Literata w400; white; one line, then an ellipsis (owner, 24 and 30 Dec) |
@@ -1361,6 +1363,7 @@ The `Project` tab holds, in this order: vision, results, pinned note, next step,
 | Section label | 11/16 w500 ls 1.6 caps, accent color; 16 above, 6 below |
 | Card | r F 18 · A 10; padding 12 × 14; list cards 0 × 14 |
 | Vision | plain text 15/21.5, no card; A: Literata italic with 2 px left brass bar `#e8c68d` and 12 px left padding (owner, 30 Dec) |
+| Main link | directly under the vision when set: link icon 16 in secondary text, host 14 in main text, `↗` in secondary text; absent when unset (owner, 1 Jan 2027) |
 | Results | under the vision and in its look; only in an ended project, or where they are already written (owner, 1 Jan 2027: the place; proposed: the look) |
 | Pinned note | 14/20; photo below it 110 tall, 10 between; `Edit` on the left and `Open in history ›` on the right, 13, accent color, 10 above |
 | Next step, task | 44 tall, checkbox 21 with a line 1.4, gap 11, text 15; 1 px rule between tasks |
@@ -1463,9 +1466,9 @@ The third tab of the [project screen](#project-screen): web addresses that belon
 | --- | --- |
 | Tab | `Links 3`; without links `Links` |
 | Website | `example.com ↗`, only the host |
-| Sheet | title `Link`, a new one `New link` (owner, 24 Dec); fields `Web address` and `Name`; placeholder `Optional — defaults to website`; `Remove link` in the attention color |
+| Sheet | title `Link`, a new one `New link` (owner, 24 Dec); fields `Web address` and `Name`; placeholder `Optional — defaults to website`; for a saved link `Make main link` in main text above `Remove link` in the attention color, separated by 1 px rules (owner, 1 Jan 2027) |
 | Error | `Enter an http:// or https:// address.` |
-| Toasts | `Link added`, `Link updated`, `Link removed` with `Undo` |
+| Toasts | `Link added`, `Link updated`, `Set as main link` with `Undo`, `Link removed` with `Undo` |
 | Empty | `No links yet` 16/21; `Save a pattern, video or reference for this project.` 14/20; button `+ Link` |
 
 - A tap on a row opens the website; `Edit` opens the sheet. The sheet has `Cancel` and `Save`, as every form.
@@ -1582,14 +1585,16 @@ The word of the status stands on the cover of the [project screen](#project-scre
 
 A sheet opened by `+ New project`. Only the name is needed; the rest can be added later.
 
-**Structure, top to bottom:** handle · `Cancel`, title, `Create` · cover and name · `Vision` · `Spheres` · `+ Add stages` · `Year` and `Status` · `Deadline & links`.
+**Structure, top to bottom:** handle · `Cancel`, title, `Create` · cover and name · `Cover` · `Vision` · `Link` · `Spheres` · `+ Add stages` · `Year` and `Status` · `Deadline & links`.
 
 | Element | Geometry |
 | --- | --- |
 | Header | as in the [task sheet](#task-sheet), without `···` |
-| Cover | 72 × 72, r F 16 · A 10, icon 26 on a [plate](#plate-of-a-project-without-a-photo) or the photo |
-| Name | field 264 × 44, 14 to the right of the cover; `Cover & icon` 14 under it, 34 tall, accent color |
+| Cover preview | 72 × 72, r F 16 · A 10, icon 26 centered over the [plate](#plate-of-a-project-without-a-photo) or the photo |
+| Icon, name | button 44 × 44 with an icon 20 and field 44 tall, gap 8, 14 to the right of the cover; tapping the cover or icon button opens the icon card |
+| `Cover` | five equal square tiles, gap 8, r F 14 · A 10: `Photo` (dashed when empty, thumbnail when set) and the four drawings of the theme; selected tile carries an outline (`rgba(242,249,255,.92)` F · `#e8c68d` A) (owner, 1 Jan 2027) |
 | `Vision` | field at least 68 tall, 16/23 |
+| `Link` | field 44 tall under `Vision` for the main link of the project, placeholder `https://…` (owner, 1 Jan 2027) |
 | `Spheres` | chips 34 tall, gap 8 |
 | `+ Add stages` | row 48 tall under a rule, 15, accent color |
 | `Year`, `Status` | two segmented controls side by side, 39 % and 61 % of the width, gap 10 |
@@ -1600,7 +1605,7 @@ A sheet opened by `+ New project`. Only the name is needed; the rest can be adde
 
 | Part | Content |
 | --- | --- |
-| Icon and cover | the card of the [habit form](#habit-form) under the name: twelve icons, `All icons ›`, then `Choose photo` 42 tall in place of the colors (owner, 24 Dec); with a photo `Replace photo` and `Remove` (owner, 24 Dec) |
+| Icon | the card of the [habit form](#habit-form) under the head: twelve icons and `All icons ›` |
 | Stages | numbered rows 44 tall with `×`; field `Add a stage` with a button `Add` 44 tall, which takes a pasted list as in [Stages](#stages). The new project opens with its first stage as current |
 | Deadline and links | field of the date with `×`; rows of links 44 tall with `×`; field `https://…` with `Add` |
 
@@ -1623,10 +1628,11 @@ A sheet opened by `···` → `Project settings`: the same fields for an existi
 
 | Element | Geometry |
 | --- | --- |
-| Cover | 92 × 92, r F 16 · A 10 |
+| Cover preview | 92 × 92, r F 16 · A 10, icon 26 centered over the photo or drawing |
 | Icon, name | button 44 × 44 with an icon 20 and field 192 × 44, gap 8, 14 to the right of the cover |
-| Under the name | `Change cover` 14 in accent color, `Remove` in secondary text, 34 tall; without a photo `Choose photo` (owner, 24 Dec) |
+| `Cover` | five equal square tiles under the head (`Photo` and the four built-in drawings, replacing `Choose photo`); tapping a drawing switches off any photo and keeps the chosen number across themes (owner, 1 Jan 2027) |
 | `Vision` | field at least 89 tall |
+| `Link` | field 44 tall under `Vision` for the main link of the project, placeholder `https://…` (owner, 1 Jan 2027) |
 | `Spheres` | as in a new project |
 | `Year`, `Status` | two fields 170 × 44 with an arrow, gap 10; each opens its list in place (owner, 24 Dec) |
 | `Also in 2025` | 12/16, caption color, under the year; only for a project of several years |

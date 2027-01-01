@@ -223,6 +223,7 @@ export function projectView(data: AgentData, id: string) {
     ...projectSummary(ix, p),
     vision: p.vision || undefined,
     results: p.results || undefined,
+    link: p.link || undefined,
     links: p.links.length ? p.links : undefined,
     nextStep: buckets.next ? ix.task(buckets.next) : undefined,
     planned: buckets.dated.map(ix.task),

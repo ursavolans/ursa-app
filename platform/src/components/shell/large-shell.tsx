@@ -133,7 +133,7 @@ function ProjectPictureCard({
     >
       <span
         data-slot="ls-card-picture"
-        data-plate={photo ? undefined : plateOf(project.id)}
+        data-plate={photo ? undefined : plateOf(project.id, project.plate)}
         style={photo ? { backgroundImage: `url("${project.cover}")` } : undefined}
         aria-hidden="true"
       />

@@ -4,7 +4,7 @@ import { useNavigate } from "@tanstack/react-router";
 import type { CSSProperties, ReactNode } from "react";
 import { Icon, PickIcon } from "~/components/icons/icon";
 import type { PickIconName } from "~/components/icons/paths";
-import { useCoverTone } from "~/components/projects/use-cover-tone";
+import { useCornerTone } from "~/components/projects/use-cover-tone";
 import type { ProjectRow } from "~/data/collections";
 import { plateOf } from "~/lib/project-plate";
 import {
@@ -24,23 +24,30 @@ function useOpen(project: ProjectRow) {
   return () => navigate({ to: "/projects/$projectId", params: { projectId: project.id } });
 }
 
-/** Photo of the project or, without one, its plate with the icon. */
+/** Photo of the project with its icon (#874) or, without one, its plate with the icon. */
 function Cover({ project }: { project: ProjectRow }) {
   const own = okCover(project.cover);
-  const { failed } = useCoverTone(own ? project.cover : null);
+  const { light, busy, failed } = useCornerTone(own ? project.cover : null, "card");
+  const icon = <PickIcon name={(project.icon as PickIconName) || "star"} size={24} stroke={1.45} />;
   if (own && !failed)
     return (
-      <span data-slot="pfocus-media">
-        <span
-          data-slot="pfocus-cover"
-          aria-hidden="true"
-          style={{ backgroundImage: `url("${project.cover}")` }}
-        />
+      <span
+        data-slot="pfocus-media"
+        data-photo-icon={light ? "light" : "dark"}
+        data-photo-busy={busy ? "" : undefined}
+        aria-hidden="true"
+      >
+        <span data-slot="pfocus-cover" style={{ backgroundImage: `url("${project.cover}")` }} />
+        {icon}
       </span>
     );
   return (
-    <span data-slot="pfocus-media" data-plate={plateOf(project.id)} aria-hidden="true">
-      <PickIcon name={(project.icon as PickIconName) || "star"} size={24} stroke={1.45} />
+    <span
+      data-slot="pfocus-media"
+      data-plate={plateOf(project.id, project.plate)}
+      aria-hidden="true"
+    >
+      {icon}
     </span>
   );
 }

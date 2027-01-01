@@ -297,6 +297,29 @@ test("a new, a frozen and an ended project say what fits them", async () => {
   expect(await button(words.milestones.addStagesButton).count()).toBe(1);
   expect(await button(label.newTask).count()).toBe(1);
 
+  // Main link appears under Vision on the large screen while Links keeps the other links (#872)
+  await app.page.getByRole("button", { name: words.screen.moreButton, exact: true }).tap();
+  await app.page.getByRole("menuitem", { name: words.screen.projectSettings }).tap();
+  const sheet = app.page.locator('[data-slot="sheet"][data-state="open"]');
+  await sheet.waitFor();
+  await sheet.getByLabel(words.sheet.linkField, { exact: true }).fill("garden.example");
+  await saved(app.page, "garden.example", () =>
+    sheet.getByRole("button", { name: copy.forms.save }).tap(),
+  );
+  await sheet.waitFor({ state: "hidden" });
+  const mainLink = page().locator('[data-slot="pj-main-link"]');
+  await mainLink.waitFor();
+  expect((await mainLink.textContent())?.trim()).toContain("garden.example");
+  await app.page.getByRole("button", { name: words.screen.moreButton, exact: true }).tap();
+  await app.page.getByRole("menuitem", { name: words.screen.projectSettings }).tap();
+  await sheet.waitFor();
+  await sheet.getByLabel(words.sheet.linkField, { exact: true }).fill("");
+  await saved(app.page, "Dummy course", () =>
+    sheet.getByRole("button", { name: copy.forms.save }).tap(),
+  );
+  await sheet.waitFor({ state: "hidden" });
+  await mainLink.waitFor({ state: "detached" });
+
   await open(ENDED);
   await button(words.screen.statusButton(words.statuses.done)).waitFor();
   expect(await button(label.newTask).count()).toBe(0);
