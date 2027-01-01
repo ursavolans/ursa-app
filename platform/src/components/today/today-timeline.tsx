@@ -1,6 +1,6 @@
 // Timeline of a day: one thread with what has happened above "Now" and what is open below it
 // (docs/design-reference.md, Today). The order of the rows is made in lib/timeline.ts.
-import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { type DayRowActions, EmptyDay } from "~/components/today/today-groups";
 import { Ring } from "~/components/today/task-row";
@@ -64,7 +64,6 @@ function useNowOut(nowRef: RefObject<HTMLElement | null>, live: boolean) {
 
 export function TodayTimeline({
   day,
-  menu,
   filter,
   tasks,
   habits,
@@ -75,8 +74,6 @@ export function TodayTimeline({
   ...on
 }: DayRowActions & {
   day: Day;
-  /** The menu of groupings: at the end of the "Now" line, on another day on the first line */
-  menu: ReactNode;
   filter: DayFilter;
   tasks: BoardTask[];
   habits: BoardHabit[];
@@ -157,7 +154,6 @@ export function TodayTimeline({
           </svg>
           <span>Now</span>
           <time>{r.time}</time>
-          {menu}
         </div>
       );
     if (r.kind === "note")
@@ -187,13 +183,12 @@ export function TodayTimeline({
   };
 
   if (!anytime.length && !rows.some((r) => r.kind !== "now"))
-    return <EmptyDay day={day} filter={filter} menu={menu} />;
+    return <EmptyDay day={day} filter={filter} />;
   const label = `${out === "above" ? "↑" : "↓"} Now · ${rows.find((r) => r.kind === "now")?.time}`;
   const screen =
     out && typeof document !== "undefined" && document.querySelector('[data-main="today"]');
   return (
     <div data-slot="timeline">
-      {rows.some((r) => r.kind === "now") ? null : menu}
       {rows.length ? (
         <div data-slot="tl-thread" data-on={anytime.length ? "" : undefined}>
           {rows.map(row)}

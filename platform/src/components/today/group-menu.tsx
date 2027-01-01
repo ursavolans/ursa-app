@@ -1,5 +1,5 @@
 // The five groupings of Today (#840): the name of the current one with a chevron at the right edge of
-// the first heading of the list, in Timeline at the end of the "Now" line. It opens a menu with the
+// the first heading of the list, in Timeline always under the tabs. It opens a menu with the
 // icon and the name of each. What the list shows is chosen above it (day-tabs.tsx).
 import { useRef } from "react";
 import { Icon } from "~/components/icons/icon";

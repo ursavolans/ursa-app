@@ -231,7 +231,16 @@ export function DayHabits({
   );
 }
 
-export function EmptyDay({ day, filter, menu }: { day: Day; filter: DayFilter; menu: ReactNode }) {
+export function EmptyDay({
+  day,
+  filter,
+  menu,
+}: {
+  day: Day;
+  filter: DayFilter;
+  /** Timeline has its own place for it */
+  menu?: ReactNode;
+}) {
   const { text, hint } = emptyDayText(filter, day, today());
   return (
     <div data-slot="day-empty">

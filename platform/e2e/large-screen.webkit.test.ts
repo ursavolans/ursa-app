@@ -254,7 +254,6 @@ test("the timer and the way back to Now lie over the surface, never over the wat
   const at = (await way.boundingBox())!;
   expect(Math.abs(at.x + at.width / 2 - (surface.x + surface.width / 2))).toBeLessThanOrEqual(1);
   expect(at.y + at.height).toBeLessThan(end);
-  // The menu of modes stands at the end of the "Now" line
   await way.tap();
   await way.waitFor({ state: "detached" });
   await chooseMode(copy.today.groupModes.parts);

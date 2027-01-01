@@ -34,7 +34,7 @@ test("one thread: done rows above Now, open rows below it, Any time after the th
   await tl.waitFor();
   expect(await page.locator('[data-slot="parts"]').count()).toBe(0);
   expect(await tl.locator('[data-slot="tl-thread"]').count()).toBe(1);
-  expect(await tl.locator('[data-slot="tl-now"]').innerText()).toMatch(/^Now\s+\d{2}:\d{2}\s/);
+  expect(await tl.locator('[data-slot="tl-now"]').innerText()).toMatch(/^Now\s+\d{2}:\d{2}$/);
 
   const y = async (text: string) => (await tl.getByText(text, { exact: true }).boundingBox())!.y;
   const now = (await tl.locator('[data-slot="tl-now"]').boundingBox())!.y;

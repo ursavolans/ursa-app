@@ -6,15 +6,18 @@
     position: relative;
     padding-left: calc(var(--tl-text) - var(--sp-8));
   }
-  /* The menu of groupings: at the end of the "Now" line, on another day on the first line */
-  [data-slot="timeline"] > [data-slot="group-menu"] {
-    position: absolute;
-    z-index: 1;
-    top: var(--sp-1);
-    right: 0;
+  /* The menu of groupings stays under the tabs while the thread scrolls (#845): it lies over the list,
+     on the line of the first row. The rows dissolve before it (main-screens.css). */
+  [data-slot="tl-menu"] {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    height: 0;
   }
-  [data-slot="tl-now"] > [data-slot="group-menu"] {
-    order: 1;
+  [data-slot="tl-menu"] > [data-slot="group-menu"] {
+    position: absolute;
+    top: calc(var(--list-top-today) + var(--sp-1));
+    right: var(--sp-8);
   }
   [data-slot="tl-thread"],
   [data-slot="tl-any"] {

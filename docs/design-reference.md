@@ -147,6 +147,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 31 Dec | Large screens, project — “Плюсу к варианту а”, then “Показывать пять открытых задач” (owner, translated: plus one for variant A; show five open tasks). Work and history on the left, what the project is for on the right. This replaces the phone order of the project and the vision beside the pinned note, decided on 30 December. |
 | 1 Jan 2027 | Large screens — the mockup of the second pass is given for the transfer into the application: “Проверяй, обновляй спеки и готовь к переносу” (owner, translated: check it, update the specs and prepare the transfer). Values marked `(proposed)` in [Large screens](#large-screens) differ from that mockup or are not decided and wait for the owner. |
 | 1 Jan 2027 | Large screens — “Да по всем пунктам” (owner, translated: yes to all points). A project in the list shows a deadline only when it has passed or is at most seven days away; the head of a project shows it always; finished tasks of a past day are open; no days in the rows of Spheres for a month; seven open tasks in a tall portrait window; `Add a task` for a project without open tasks. See [Large screens](#large-screens). |
+| 1 Jan 2027 | Timeline of Today, both themes — “Таки где переключатель режимов?”, then “Давай” (owner, translated: so where is the switch of modes; let’s do it) to the proposal to fix the button at the top right, directly under the tabs, with the thread scrolling under it and the rows dissolving before it. The button leaves the `Now` line. See [Today](#today). |
 
 ## How to read the tables
 
@@ -667,7 +668,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 
 **Tabs.** The row starts 38 below the panel top, 40 tall. Four words 15, spread evenly from x 20 to the right margin (owner, 31 Dec). A 1 px rule closes the row: F fades at both ends, A runs the full width. The rule lights up under the chosen word: F 1 px, 7 wider than the word on each side and fading at both ends, `#e6f4ff` with a glow 6; A 2 px of flat brass `#e8c68d` as wide as the word (owner, 31 Dec).
 
-**Menu of groupings.** The name of the current grouping 13/16 and after it, 4 apart, a chevron 12, at the right margin on the line of the first heading; touch area 44 tall. It opens the shared menu: icon 20 and name of each grouping, a check at the current one (owner, 31 Dec). In `Now / Later` the first heading is the one inside the card. In Timeline the button stands at the end of the `Now` line, which fades before it (proposed).
+**Menu of groupings.** The name of the current grouping 13/16 and after it, 4 apart, a chevron 12, at the right margin on the line of the first heading; touch area 44 tall. It opens the shared menu: icon 20 and name of each grouping, a check at the current one (owner, 31 Dec). In `Now / Later` the first heading is the one inside the card. In Timeline the button stays in view (owner, 1 Jan 2027): it stands at the right margin on the line of the first row, 16 below the rule of the tabs, and the thread scrolls under it. In that corner, 96 wide, the rows are fully dissolved down to 34 below the rule and whole again at 52; to the left the corner opens over 32 (proposed).
 
 **Labels**
 
