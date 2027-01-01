@@ -328,7 +328,6 @@ export function NewProjectForm({
                   achieved: null,
                   state: i === 0 ? "current" : "ahead",
                 }))}
-                onOpenDay={() => {}}
               />
               {titles.length ? (
                 <ol data-slot="pf-rows">

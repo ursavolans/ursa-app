@@ -148,7 +148,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 1 Jan 2027 | Large screens — the mockup of the second pass is given for the transfer into the application: “Проверяй, обновляй спеки и готовь к переносу” (owner, translated: check it, update the specs and prepare the transfer). Values marked `(proposed)` in [Large screens](#large-screens) differ from that mockup or are not decided and wait for the owner. |
 | 1 Jan 2027 | Large screens — “Да по всем пунктам” (owner, translated: yes to all points). A project in the list shows a deadline only when it has passed or is at most seven days away; the head of a project shows it always; finished tasks of a past day are open; no days in the rows of Spheres for a month; seven open tasks in a tall portrait window; `Add a task` for a project without open tasks. See [Large screens](#large-screens). |
 | 1 Jan 2027 | Timeline of Today, both themes — “Таки где переключатель режимов?”, then “Давай” (owner, translated: so where is the switch of modes; let’s do it) to the proposal to fix the button at the top right, directly under the tabs, with the thread scrolling under it and the rows dissolving before it. The button leaves the `Now` line. See [Today](#today). |
-| 1 Jan 2027 | Stages of a project, both themes — “Мильстоуны не отмечаются в проектах”, then “Да” (owner, translated: milestones do not get marked in projects; yes) to the proposal: the circle in the list finishes a stage with one tap and is saved at once with `Undo`, `Mark finished` and `Reopen stage` need no `Save`, the path under the cover stays as it is. The look does not change. A second “Да” (owner, translated: yes) to the question whether `Make current` is to be saved at once, without `Save`, as well. See [Stages](#stages) |
+| 1 Jan 2027 | Stages of a project, both themes — “Мильстоуны не отмечаются в проектах”, then “Да” (owner, translated: milestones do not get marked in projects; yes) to the proposal: the circle in the list finishes a stage with one tap and is saved at once with `Undo`, `Mark finished` and `Reopen stage` need no `Save`, the look does not change. A second “Да” (owner, translated: yes) to the question whether `Make current` is to be saved at once, without `Save`, as well. Then “Давай сделай так, потом посмотрим как сделать ux удобнее” (owner, translated: do it so, later we will look at how to make the UX more convenient) to the proposal that a tap on the path under the cover finishes an open stage as well. See [Stages](#stages) and [Project screen](#project-screen) |
 | 1 Jan 2027 | Frosted Light — “И еще в шторке проектов осталось шумное зерно на стекле” (owner, translated: noisy grain is also left on the glass of the projects panel). The project screen gets the quiet grain of the lists. See [Grain](#grain). |
 
 ## How to read the tables
@@ -1339,6 +1339,7 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 | Place | 14 below the head; equal columns over the full width |
 | Mark | circle 22; reached: F filled with progress color and glow 8, A flat warm brass `#e8c68d` (owner, 30 Dec), dark tick 12; current: ring 1 px of the progress color with a flat point 9; ahead: line 1 px `rgba(220,236,252,.28)` |
 | Line between marks | 1 px, 4 free on both sides; after a reached stage the progress color at 60 % |
+| Touch area | the whole column, 4 above the mark and below the name; 12 around the mark with marks only |
 | Names | 12/16, 5 below the mark; the current one w500 in main text, others in secondary text |
 | More than five stages, or names that do not fit | marks only; under them the name of the current or the tapped stage and its place, `Sleeves · 3 of 8` |
 | No stages | the path is absent, the button reads `+ Add stages` |
@@ -1384,7 +1385,7 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 | Star | in or out of focus, with `Undo` |
 | `···` | [Project settings](#project-settings), [Project status](#project-status), `Add to focus` or `Remove from focus`, `Remove from 2026` for a project that has other years too (label: owner, 24 Dec) |
 | Cover | opens the photo; a plate opens the project settings (owner, 24 Dec) |
-| Stage | a reached one: its day in [Project history](#project-history); another one: its name and state under the path. With marks only the first tap shows the name, a second one opens the day (owner, 24 Dec) |
+| Stage | a reached one: its day in [Project history](#project-history) (owner, 24 Dec); another one is finished today, saved at once with the toast `Body finished` and `Undo` (owner, 1 Jan 2027). With marks only the first tap shows the name and a second one acts; the stage whose name already stands there, such as the current one, acts at the first tap (proposed). In an ended project an open stage only shows its name and state |
 | Tab | switches in place, each tab keeps its scroll position |
 | Vision, `+ Add vision` | edits the text in place |
 | `Edit`, `Open in history ›` | the [project note](#project-note); the note in `History` |

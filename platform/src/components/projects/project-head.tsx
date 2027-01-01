@@ -4,11 +4,12 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Icon, PickIcon } from "~/components/icons/icon";
 import type { PickIconName } from "~/components/icons/paths";
 import { useCoverTone } from "~/components/projects/use-cover-tone";
+import { useStageMark } from "~/components/projects/use-stage-mark";
 import type { ProjectRow } from "~/data/collections";
 import { type Day } from "~/lib/dates";
 import { PATH_NAMES_MAX, type PathStage, stageCaption } from "~/lib/milestones";
 import { plateOf } from "~/lib/project-plate";
-import { okCover, projectDeadlineText } from "~/lib/projects";
+import { isEndedStatus, okCover, projectDeadlineText, statusOf } from "~/lib/projects";
 
 export function ProjectCover({
   project,
@@ -51,12 +52,30 @@ export function ProjectCover({
 
 const STATE_WORDS = { reached: "Finished", current: "Current", ahead: "Open" } as const;
 
-export function StagePath({
+/** The path on the project screen: a tap finishes an open stage (#856), except in an ended project. */
+export function ProjectPath({
+  project,
   path,
   onOpenDay,
 }: {
+  project: ProjectRow;
   path: PathStage[];
   onOpenDay: (day: Day) => void;
+}) {
+  const mark = useStageMark(project);
+  const ended = isEndedStatus(statusOf(project));
+  return <StagePath path={path} onOpenDay={onOpenDay} onFinish={ended ? undefined : mark} />;
+}
+
+export function StagePath({
+  path,
+  onOpenDay,
+  onFinish,
+}: {
+  path: PathStage[];
+  onOpenDay?: (day: Day) => void;
+  /** Absent: a tap on an open stage only names it */
+  onFinish?: (stage: PathStage) => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [tight, setTight] = useState(false);
@@ -89,10 +108,15 @@ export function StagePath({
       ? { name: picked.title, rest: STATE_WORDS[picked.state] }
       : null;
 
+  const named = picked ?? path.find((s) => s.state === "current");
   const tap = (stage: PathStage) => {
-    // With marks only the first tap names the stage, the second opens its day
-    if (stage.achieved && (!compact || tapped === stage.id)) return onOpenDay(stage.achieved);
-    setTapped(stage.id);
+    const act = stage.achieved ? onOpenDay : onFinish;
+    // With marks only a stage acts once its name stands under the path; the first tap brings it there
+    const ready = act && (!compact || named?.id === stage.id);
+    if (!ready || compact) setTapped(stage.id);
+    if (!ready) return;
+    if (stage.achieved) onOpenDay?.(stage.achieved);
+    else onFinish?.(stage);
   };
 
   return (

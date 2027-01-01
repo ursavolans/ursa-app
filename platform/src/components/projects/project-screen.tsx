@@ -8,7 +8,7 @@ import { Icon } from "~/components/icons/icon";
 import { PhotoViewer } from "~/components/projects/note-photo";
 import { useProjectActions } from "~/components/projects/project-actions";
 import { ProjectEdit, type ProjectEditTarget } from "~/components/projects/project-edit";
-import { ProjectCover, StagePath } from "~/components/projects/project-head";
+import { ProjectCover, ProjectPath } from "~/components/projects/project-head";
 import {
   type ProjectHistoryProps,
   ProjectHistoryTab,
@@ -369,7 +369,7 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
           ) : (
             <>
               <ProjectCover project={project} onPhoto={setViewer} onPlate={openSettings} />
-              <StagePath path={path} onOpenDay={openDay} />
+              <ProjectPath project={project} path={path} onOpenDay={openDay} />
               <div data-slot="pj-tabs-mark" data-nopath={path.length ? undefined : ""} />
               <div data-slot="pj-tabs" data-sticky={tab === "history" ? "" : undefined}>
                 <Segmented

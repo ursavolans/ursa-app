@@ -1,5 +1,5 @@
 // What is saved at once about a stage, with "Undo": finished or opened again (#850), shared by the circle
-// in the list "Stages" and the buttons of one stage; made current or not (#854), the buttons only.
+// in the list "Stages", the path of the project (#856) and the buttons of one stage; made current or not (#854), the buttons only.
 // Target: docs/design-reference.md, "Stages".
 import { toast } from "~/components/ui/toast";
 import type { ProjectRow } from "~/data/collections";
