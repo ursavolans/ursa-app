@@ -56,6 +56,7 @@ function rowToTimer(row: typeof timers.$inferSelect): TimerState {
     color: row.color,
     day: row.day as Day,
     leftMin: row.leftMin ?? undefined,
+    creditedMin: row.creditedMin,
     startedAt: row.startedAt,
     runningSince: row.runningSince,
     accMs: row.accMs,
@@ -158,14 +159,78 @@ export async function focusTimer(key: string, now = Date.now()): Promise<TimerPo
   });
 }
 
+/** With no explicit amount, credit only the missing part of the current goal. */
+async function recordHabitMinutes(
+  tx: Db,
+  userId: string,
+  state: TimerState,
+  stamp: Date,
+  toCredit?: number,
+) {
+  const [habit] = await tx
+    .select()
+    .from(habits)
+    .where(and(eq(habits.id, state.id), eq(habits.userId, userId)));
+  if (!habit) return { creditedMin: 0, leftMin: null };
+  const [current] = await tx
+    .select()
+    .from(habitMarks)
+    .where(and(eq(habitMarks.habitId, state.id), eq(habitMarks.day, state.day)))
+    .for("update");
+  const curVal = current && !current.deletedAt ? current.value : 0;
+  const plan = habitPlanOn(habit, state.day);
+  const minutes =
+    toCredit ??
+    (plan.kind === "time" && plan.dir === "build" ? Math.max(0, plan.goal - curVal) : 0);
+  if (!minutes || (toCredit === undefined && elapsedMs(state, stamp.getTime()) < minutes * 60_000))
+    return { creditedMin: 0, leftMin: minutes || null };
+  const patch = markPatch(plan, curVal + minutes);
+  const markId = current?.id ?? habitMarkId(state.id, state.day);
+  await tx
+    .insert(habitMarks)
+    .values({
+      id: markId,
+      habitId: state.id,
+      userId,
+      day: state.day,
+      value: patch.value,
+      slip: patch.slip,
+      createdAt: stamp,
+      updatedAt: stamp,
+      deletedAt: null,
+    })
+    .onConflictDoUpdate({
+      target: habitMarks.id,
+      set: { value: patch.value, slip: patch.slip, updatedAt: stamp, deletedAt: null },
+    });
+  return { creditedMin: minutes, leftMin: null };
+}
+
+/** Serialize threshold crossings with pauses and stops. A delayed request cannot affect a new session. */
+export async function creditHabitGoal(key: string, startedAt: number, at = Date.now()) {
+  const userId = currentUserId();
+  return appDb().transaction(async (tx) => {
+    const [row] = await tx.select().from(timers).where(ownTimer(userId, key)).for("update");
+    let credited = false;
+    if (row?.kind === "habit" && row.startedAt === startedAt && row.leftMin !== null) {
+      const state = rowToTimer(row);
+      const stamp = new Date(at);
+      const credit = await recordHabitMinutes(tx, userId, state, stamp);
+      credited = credit.creditedMin > 0;
+      await tx
+        .update(timers)
+        .set({ ...credit, updatedAt: stamp })
+        .where(ownTimer(userId, key));
+    }
+    return { credited, pool: poolFromSessions(await listTimers(tx, userId), null, at) };
+  });
+}
+
 /**
  * Atomically remove a timer and record its elapsed minutes to `time_entries` or `habit_marks`.
  * If another device already stopped it, returns `alreadyStopped: true` without logging again.
  */
-export async function stopTimer(
-  key: string,
-  opts?: { at?: number; habitGoalFinish?: boolean },
-): Promise<StopTimerResult> {
+export async function stopTimer(key: string, opts?: { at?: number }): Promise<StopTimerResult> {
   const userId = currentUserId();
   const at = opts?.at ?? Date.now();
   const stamp = new Date(at);
@@ -181,10 +246,7 @@ export async function stopTimer(
     }
 
     const state = rowToTimer(deleted);
-    const ms =
-      opts?.habitGoalFinish && state.kind === "habit" && state.leftMin !== undefined
-        ? Math.max(0, Math.round(state.leftMin * 60_000))
-        : elapsedMs(state, at);
+    const ms = elapsedMs(state, at);
     const minutes = minutesToRecord(ms);
 
     if (minutes > 0) {
@@ -228,37 +290,8 @@ export async function stopTimer(
             });
         }
       } else {
-        const [habit] = await tx
-          .select()
-          .from(habits)
-          .where(and(eq(habits.id, state.id), eq(habits.userId, userId)));
-        if (habit) {
-          const [current] = await tx
-            .select()
-            .from(habitMarks)
-            .where(and(eq(habitMarks.habitId, state.id), eq(habitMarks.day, state.day)))
-            .for("update");
-          const curVal = current && !current.deletedAt ? current.value : 0;
-          const patch = markPatch(habitPlanOn(habit, state.day), curVal + minutes);
-          const markId = current?.id ?? habitMarkId(state.id, state.day);
-          await tx
-            .insert(habitMarks)
-            .values({
-              id: markId,
-              habitId: state.id,
-              userId,
-              day: state.day,
-              value: patch.value,
-              slip: patch.slip,
-              createdAt: stamp,
-              updatedAt: stamp,
-              deletedAt: null,
-            })
-            .onConflictDoUpdate({
-              target: habitMarks.id,
-              set: { value: patch.value, slip: patch.slip, updatedAt: stamp, deletedAt: null },
-            });
-        }
+        const remaining = minutes - (state.creditedMin ?? 0);
+        if (remaining > 0) await recordHabitMinutes(tx, userId, state, stamp, remaining);
       }
     }
 

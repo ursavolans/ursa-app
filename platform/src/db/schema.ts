@@ -225,6 +225,8 @@ export const timers = ursa.table(
     day: day().notNull(),
     // Habit only: minutes remaining toward daily goal when started.
     leftMin: doublePrecision(),
+    // Part of this session already added to the habit mark at the goal.
+    creditedMin: doublePrecision().notNull().default(0),
     // First start timestamp (ms) for retroactive trim UI (#767).
     startedAt: bigint({ mode: "number" }).notNull(),
     // Current stretch start (ms); null when paused.

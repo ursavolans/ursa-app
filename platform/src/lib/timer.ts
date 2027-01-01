@@ -26,6 +26,8 @@ export type TimerItem = {
 };
 
 export type TimerState = TimerItem & {
+  /** Minutes from this session already included in the daily habit mark. */
+  creditedMin?: number;
   /** Wall-clock ms when this timer session was first started (#766). */
   startedAt?: number;
   /** Timestamp when the current segment started; null when paused */

@@ -10,6 +10,7 @@ import { type AuthSession, runWithSession } from "./auth-context";
 import { saveRecord } from "./records";
 import { wipeAll } from "./snapshot";
 import {
+  creditHabitGoal,
   focusTimer,
   importTimers,
   listTimerPool,
@@ -162,30 +163,49 @@ describe.skipIf(!hasDb)("server-synced timers (#766)", () => {
     expect(entry?.segments).toHaveLength(1);
   });
 
-  test("habit goal finish records remaining minutes atomically once", async () => {
-    const id = await makeHabit("walk", "Fictitious walk", 20);
-    const item = {
-      kind: "habit" as const,
-      id,
-      title: "Fictitious walk",
-      color: "#4CC38A",
-      day: DAY,
-      leftMin: 12,
-    };
+  test("goal credit survives two devices, pauses and a concurrent stop without double counting", async () => {
+    const id = await makeHabit("walk", "Fictitious walk", 10);
+    const item = { kind: "habit" as const, id, title: "Walk", color: "", day: DAY, leftMin: 10 };
+    const key = timerKey(item);
+    const minute = 60_000;
+    const start = 1_767_000_100_000;
+    const value = async () =>
+      (await appDb().select().from(habitMarks).where(eq(habitMarks.habitId, id)))[0]?.value;
+    await toggleTimer(item, start - 5 * minute);
+    await stopTimer(key, { at: start - minute });
+    expect(await value()).toBe(4);
+    await toggleTimer({ ...item, leftMin: 6 }, start);
+    expect((await creditHabitGoal(key, start, start + 6 * minute - 1)).credited).toBe(false);
+    expect(await value()).toBe(4);
+    const results = await Promise.all(
+      [1, 2].map(() => creditHabitGoal(key, start, start + 6 * minute)),
+    );
+    expect(results.filter((r) => r.credited)).toHaveLength(1);
+    expect(await value()).toBe(10);
+    for (const result of results)
+      expect(result.pool.sessions.find((s) => s.id === id)).toMatchObject({
+        creditedMin: 6,
+        runningSince: start,
+      });
+    await toggleTimer(item, start + 7 * minute);
+    await toggleTimer(item, start + 10 * minute);
+    const stops = await Promise.all([1, 2].map(() => stopTimer(key, { at: start + 14 * minute })));
+    expect(stops.map((r) => r.minutes).sort((a, b) => a - b)).toEqual([0, 11]);
+    expect(await value()).toBe(15);
+  });
+
+  test("late goal requests cannot credit a replacement timer and a direct stop keeps overtime", async () => {
+    const id = await makeHabit("late", "Fictitious ride", 10);
+    const item = { kind: "habit" as const, id, title: "Ride", color: "", day: DAY, leftMin: 10 };
+    const key = timerKey(item);
     const start = 1_767_000_100_000;
     await toggleTimer(item, start);
-
-    const [r1, r2] = await Promise.all([
-      stopTimer(timerKey(item), { at: start + 12 * 60_000, habitGoalFinish: true }),
-      stopTimer(timerKey(item), { at: start + 12 * 60_000, habitGoalFinish: true }),
-    ]);
-    expect([r1, r2].filter((r) => !r.alreadyStopped)).toHaveLength(1);
-
-    const [mark] = await appDb()
-      .select()
-      .from(habitMarks)
-      .where(and(eq(habitMarks.habitId, id), eq(habitMarks.day, DAY)));
-    expect(mark?.value).toBe(12);
+    await stopTimer(key, { at: start + 1000 });
+    await toggleTimer(item, start + 2000);
+    expect((await creditHabitGoal(key, start, start + 15 * 60_000)).credited).toBe(false);
+    await stopTimer(key, { at: start + 2000 + 15 * 60_000 });
+    const [mark] = await appDb().select().from(habitMarks).where(eq(habitMarks.habitId, id));
+    expect(mark?.value).toBe(15);
   });
 
   test("passive activity heartbeat advances within sleep gap and freezes across sleep gap", async () => {

@@ -5,6 +5,7 @@ import { recordId } from "~/data/collections";
 import { isDay } from "~/lib/dates";
 import { MAX_SEGMENTS } from "~/lib/parallel-time";
 import {
+  creditHabitGoal,
   focusTimer,
   importTimers,
   listTimerPool,
@@ -85,15 +86,13 @@ export const focusTimerFn = createServerFn({ method: "POST" })
 /** Stop a timer atomically and record its elapsed minutes to the task or habit. */
 export const stopTimerFn = createServerFn({ method: "POST" })
   .middleware([shortErrors])
-  .validator(
-    z
-      .object({
-        key: timerKeyInput,
-        habitGoalFinish: z.boolean().optional(),
-      })
-      .strict(),
-  )
-  .handler(({ data }) => stopTimer(data.key, { habitGoalFinish: data.habitGoalFinish }));
+  .validator(z.object({ key: timerKeyInput }).strict())
+  .handler(({ data }) => stopTimer(data.key));
+
+export const creditHabitGoalFn = createServerFn({ method: "POST" })
+  .middleware([shortErrors])
+  .validator(z.object({ key: timerKeyInput, startedAt: z.number().int().nonnegative() }).strict())
+  .handler(({ data }) => creditHabitGoal(data.key, data.startedAt));
 
 /** One-time migration of legacy browser-local timers to the server. */
 export const importTimersFn = createServerFn({ method: "POST" })

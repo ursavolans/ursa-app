@@ -8,14 +8,7 @@ import { Icon } from "~/components/icons/icon";
 import { Sheet } from "~/components/ui/sheet";
 import { useTimer, useTimerControls, useTimerPool, useTimerSync } from "~/data/use-timers";
 import { showToday } from "~/lib/show-today";
-import {
-  type TimerItem,
-  type TimerState,
-  clockText,
-  elapsedMs,
-  leftMs,
-  timerKey,
-} from "~/lib/timer";
+import { type TimerItem, type TimerState, clockText, elapsedMs, timerKey } from "~/lib/timer";
 
 export { useTimer, useTimerControls, useTimerPool };
 
@@ -34,12 +27,12 @@ function useNow(running: boolean, syncedAt?: number): number {
 
 // ── Row button ──
 
-/** Whole minutes on the clock of a task or habit; null when it has no timer. */
+/** Whole minutes not yet included in the saved amount; null when it has no timer. */
 export function useTimedMinutes(kind: TimerItem["kind"], id: string): number | null {
   const pool = useTimerPool();
   const s = pool.sessions.find((x) => x.kind === kind && x.id === id);
   const now = useNow(!!s && s.runningSince !== null, pool.syncedAt);
-  return s ? Math.floor(elapsedMs(s, now) / 60_000) : null;
+  return s ? Math.max(0, Math.floor(elapsedMs(s, now) / 60_000) - (s.creditedMin ?? 0)) : null;
 }
 
 /** Clock of one timer, ticking while it runs; `two` keeps two digits for the minutes: "00:42". */
@@ -100,19 +93,13 @@ export function TimerPill() {
   const pool = useTimerPool();
   const { sessions } = pool;
   const s = useTimer();
-  const { pauseResume, stop, complete, finish, focus } = useTimerControls();
+  const { pauseResume, stop, complete, focus } = useTimerControls();
   const navigate = useNavigate();
   const [choosing, setChoosing] = useState(false);
   const now = useNow(
     sessions.some((x) => x.runningSince !== null),
     pool.syncedAt,
   );
-
-  // Auto-finish any running habit timer in the pool that reached its daily goal.
-  const finishedHabit = sessions.find((x) => leftMs(x, now) === 0);
-  useEffect(() => {
-    if (finishedHabit) void finish(finishedHabit);
-  }, [finishedHabit, finish]);
 
   // Flag <html> for bottom spacing so toasts clear the panel (including on initial mount)
   useEffect(() => {

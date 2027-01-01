@@ -5,6 +5,7 @@ import { queryOptions, useQuery, useQueryClient, type QueryClient } from "@tanst
 import { useEffect, useRef } from "react";
 import { toast } from "~/components/ui/toast";
 import {
+  creditHabitGoalFn,
   focusTimerFn,
   importTimersFn,
   listTimersFn,
@@ -23,6 +24,7 @@ import {
   completeTimedTaskPatch,
   focusInPool,
   focusedTimer,
+  leftMs,
   parseTimerPool,
   removeFromPool,
   timerKey,
@@ -56,8 +58,6 @@ function enqueue<T>(work: () => Promise<T>): Promise<T> {
   mutationChain = run.catch(() => {});
   return run;
 }
-
-const finishingKeys = new Set<string>();
 
 function broadcastSync() {
   if (typeof BroadcastChannel === "undefined") return;
@@ -137,6 +137,67 @@ export function useTimerSync() {
   });
   const hasRunning = (q.data?.sessions ?? []).some((s) => s.runningSince !== null);
   const migrating = useRef(false);
+
+  // Re-arm from server time after a pause, a reload or a sync from another device.
+  useEffect(() => {
+    const pool = q.data;
+    if (!pool) return;
+    const pending: number[] = [];
+    for (const session of pool.sessions) {
+      const remaining = leftMs(session, pool.syncedAt ?? Date.now());
+      const startedAt = session.startedAt;
+      if (
+        remaining === null ||
+        startedAt === undefined ||
+        (session.runningSince === null && remaining > 0)
+      )
+        continue;
+      const key = timerKey(session);
+      pending.push(
+        window.setTimeout(() => {
+          void enqueue(async () => {
+            try {
+              await qc.cancelQueries({ queryKey: TIMERS_QUERY_KEY });
+              const result = await creditHabitGoalFn({ data: { key, startedAt } });
+              qc.setQueryData(TIMERS_QUERY_KEY, result.pool);
+              if (result.credited) {
+                broadcastSync();
+                notifyGoal(session);
+              }
+            } catch (e) {
+              // The next successful pool refresh retries a missed crossing.
+              console.error(e);
+            }
+          });
+        }, remaining),
+      );
+    }
+    return () => pending.forEach((id) => window.clearTimeout(id));
+  }, [qc, q.data]);
+
+  // A goal or stop observed by polling also changes the mark on this device.
+  const previous = useRef<TimerPool | undefined>(undefined);
+  useEffect(() => {
+    const pool = q.data;
+    if (!pool) return;
+    const before = previous.current;
+    previous.current = pool;
+    if (
+      before?.sessions.some(
+        (s) =>
+          s.kind === "habit" &&
+          !pool.sessions.some(
+            (next) =>
+              next.id === s.id &&
+              next.kind === s.kind &&
+              next.startedAt === s.startedAt &&
+              next.creditedMin === s.creditedMin,
+          ),
+      )
+    ) {
+      void qc.invalidateQueries({ queryKey: collectionQuery("habitMarks").queryKey });
+    }
+  }, [qc, q.data]);
 
   // Instant sync across tabs in the same browser and on window focus / app return (#766)
   useEffect(() => {
@@ -289,10 +350,7 @@ export function useTimerControls() {
       }
     });
 
-  const stopSession = async (
-    s: TimerState,
-    opts?: { quiet?: boolean; habitGoalFinish?: boolean },
-  ): Promise<StopOutcome> => {
+  const stopSession = async (s: TimerState, opts?: { quiet?: boolean }): Promise<StopOutcome> => {
     const key = timerKey(s);
     return enqueue(async () => {
       await qc.cancelQueries({ queryKey: TIMERS_QUERY_KEY });
@@ -300,7 +358,7 @@ export function useTimerControls() {
       qc.setQueryData<TimerPool>(TIMERS_QUERY_KEY, removeFromPool(prev, key));
       try {
         const res = await stopTimerFn({
-          data: { key, habitGoalFinish: opts?.habitGoalFinish },
+          data: { key },
         });
         qc.setQueryData(TIMERS_QUERY_KEY, res.pool);
         broadcastSync();
@@ -366,19 +424,6 @@ export function useTimerControls() {
     }
   };
 
-  /** Habit goal reached: record exact remaining minutes atomically once and notify. */
-  const finish = async (s: TimerState) => {
-    const key = timerKey(s);
-    if (finishingKeys.has(key)) return;
-    finishingKeys.add(key);
-    try {
-      const stopped = await stopSession(s, { quiet: true, habitGoalFinish: true });
-      if (stopped.ok && !stopped.alreadyStopped) notifyGoal(s);
-    } finally {
-      finishingKeys.delete(key);
-    }
-  };
-
   return {
     toggle,
     pauseResume,
@@ -386,6 +431,5 @@ export function useTimerControls() {
     stop,
     complete,
     stopForTask,
-    finish,
   };
 }
