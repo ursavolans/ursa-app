@@ -1,5 +1,5 @@
 /* Idea catcher (#625): the frame, the headings and the panel are those of Notes (secondary.css), the rows
-   those of Inbox (sheets.css), the sheet that of a note. Here is only what differs.
+   those of Inbox (sheets.css), the window of an idea that of a note. Here is only what differs.
    Target: docs/design-reference.md, "Idea catcher". No @layer: these rules win over the utilities. */
 [data-sec-page="ideas"] h1 {
   flex: 1;
@@ -41,34 +41,27 @@
   background: var(--ib-open-bg);
   box-shadow: var(--ib-open-sh);
 }
-/* The first line up to two rows, under it one row of the rest */
+/* The whole text (#866): the first line in the main ink, the rest under it as it was written */
 [data-slot="ib-title"] > [data-idea-text] {
   display: block;
   flex: 1;
   min-width: 0;
 }
-[data-idea-text] > b {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+[data-idea-text] > :is(b, small) {
+  display: block;
+  font-size: inherit;
   font-weight: inherit;
-  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 [data-idea-text] > small {
-  display: block;
-  overflow: hidden;
   margin-top: var(--sp-1);
-  font-size: var(--fs-ui);
   color: var(--ink2);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 [data-grown] [data-slot="ib-title"] > span {
   color: var(--ink2);
 }
 
-/* ── Sheet of an idea ── */
+/* ── Window of an idea ── */
 [data-slot="idea-caught"] {
   margin: var(--sp-6) 0 calc(-1 * var(--sp-3));
   font-size: var(--fs-body);

@@ -108,6 +108,7 @@
   --spacing-sheet: calc(var(--sheet-max-h) + var(--give));
   --spacing-sheet-task: calc(var(--sheet-task-max-h) + var(--give));
   --spacing-sheet-inbox: calc(var(--sheet-inbox-h) + var(--give));
+  --spacing-window: var(--window-w);
   --spacing-grab-w: var(--grab-w);
   --spacing-grab-h: var(--grab-h);
   --spacing-menu-w: var(--menu-w);

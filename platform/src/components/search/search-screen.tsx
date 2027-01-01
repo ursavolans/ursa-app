@@ -18,7 +18,7 @@ import { useGoBack } from "~/components/shell/use-go-back";
 import { ShoppingItemSheet } from "~/components/shopping/shopping-item-sheet";
 import { SubscriptionSheet } from "~/components/subscriptions/subscription-sheet";
 import type { DayLogTarget } from "~/components/today/day-logs";
-import { DayLogSheet, IdeaSheet, TaskSheet } from "~/components/today/entry-sheet";
+import { DayLogSheet, IdeaWindow, TaskSheet } from "~/components/today/entry-sheet";
 import type { TaskSheetTarget } from "~/components/today/task-sheet";
 import { Round } from "~/components/ui/button";
 import { Input } from "~/components/ui/field";
@@ -189,7 +189,7 @@ export function SearchScreen() {
       </div>
       <TaskSheet target={task} onOpenChange={(o) => !o && setTask(null)} />
       <DayLogSheet target={note} onOpenChange={(o) => !o && setNote(null)} />
-      <IdeaSheet
+      <IdeaWindow
         target={idea ? { mode: "edit", id: idea } : null}
         onOpenChange={(o) => !o && setIdea(null)}
       />

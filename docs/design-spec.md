@@ -26,7 +26,7 @@
 - **Top bar of Today:** the day title with the date line, the Settings gear, then the day strip; the tabs sit under the panel handle (§3.1). Settings opens from the gear in the Today header and from the gear in the Menu header (owner, 30 Dec).
 - **Global Search:** a quiet search button in the header of Menu opens one field over tasks, habits, projects, ideas, project notes and day notes; the other parts of Menu join it when they are built.
   - Every word must be found, in any order, in the name or in the text; case and accents do not matter. Search begins with two letters. Undated and completed tasks and archived habits are found too, cancelled and deleted ones are not.
-  - Results stand by section, current entries before completed ones. A task, a day note and an idea open their sheet over the results; a habit and a project open their page, a project note opens `History` of its project. `Back` returns to the same results. Look: [Search](design-reference.md#search).
+  - Results stand by section, current entries before completed ones. A task and a day note open their sheet over the results, an idea its window; a habit and a project open their page, a project note opens `History` of its project. `Back` returns to the same results. Look: [Search](design-reference.md#search).
 - **Project:** three tabs (`Project`, `History`, `Links`), with a `Notes only` filter inside `History`. A "lifetime" mode is deferred.
 - **Large screens** (iPad, desktop browser): a layout of their own in Frosted Light, see [Large screens](#24-large-screens). In Celestial Atlas a centered phone-width column floats over the full-viewport sky.
 
@@ -317,9 +317,9 @@ Only direct star and constellation taps start [tap ripples](design-reference.md#
 
 ### 6.3 Idea catcher
 
-- An idea is a text with the day it was caught. It is written with `Idea` of Quick add, which `+ Idea` beside the first heading opens too, and waits in the list by month; there is no state, tag, folder or counter to keep, and an idea never appears on Today by itself.
+- An idea is a text with the day it was caught. It is written with `Idea` of Quick add, which `+ Idea` beside the first heading opens too, and waits in the list by month; there is no state, tag, folder or counter to keep, and an idea never appears on Today by itself. The list shows the whole text, so nothing has to be opened to read it; the arrow beside an idea opens a small window for editing, not a sheet.
 - **`Remember this?`:** once a day the screen shows one idea older than a month with `→ Task`, `→ Project` and `Keep`. The choice is the same on every device and does not change during the day; any answer closes the block until tomorrow. A kept idea is not shown again for another month.
-- **Growing:** `→ Task` makes a task in Inbox at once and offers `Undo`; `→ Project` opens the form of a new project filled in with the text, and nothing changes before `Create`. The kind switch of the sheet turns an idea into a habit or a day note as well. An idea that has become something stands folded under `Grown`, and its row opens what it has become.
+- **Growing:** `→ Task` makes a task in Inbox at once and offers `Undo`; `→ Project` opens the form of a new project filled in with the text, and nothing changes before `Create`. The kind switch of the window turns an idea into a habit or a day note as well. An idea that has become something stands folded under `Grown`, and its row opens what it has become.
 - Saving from the iPhone Share sheet, links and pictures as parts of an idea, and handing ideas over to the vault are planned. Look and states: [Idea catcher](design-reference.md#idea-catcher).
 
 ### 6.4 Weekly Review, Settings, and Task Rating

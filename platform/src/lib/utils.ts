@@ -68,6 +68,7 @@ export const THEME_NAMES = {
     "step-min",
     "toast-px",
     "toast-py",
+    "window",
     "add-dot",
   ],
   radius: ["xs", "sm", "md", "card", "sheet", "ctl", "thumb", "menu", "pill", "grab"],

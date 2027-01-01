@@ -20,6 +20,8 @@ const OLD = addDays(now, -70);
 const OLD_TITLE = "Dummy map of every lake";
 const LONG = "Dummy reading corner";
 const REST = "Lamp and a low shelf";
+/** Longer than the title of a task may be */
+const OLD_REST = `${"One colour for each of them. ".repeat(8)}\n\nA list of the shores`;
 const GIFT = "Dummy gift: a pottery class";
 const SECOND = "Dummy second";
 let app: AppSession;
@@ -37,7 +39,7 @@ const clear = async () => {
 beforeAll(async () => {
   await clear();
   await db`insert into ursa.ideas (id, day, text) values
-    ('id-old', ${OLD}, ${`${OLD_TITLE}\nOne colour for each`}),
+    ('id-old', ${OLD}, ${`${OLD_TITLE}\n${OLD_REST}`}),
     ('id-long', ${addDays(now, -1)}, ${`${LONG}\n${REST}`}),
     ('id-gift', ${addDays(now, -2)}, ${GIFT})`;
   app = await openApp({
@@ -103,7 +105,59 @@ test("Menu opens the list; one old idea stands apart, Keep returns it to its mon
   expect(await again().count()).toBe(0);
 }, 45_000);
 
-test("a tap shows the whole idea; Save keeps a change, Cancel drops it", async () => {
+test("the list shows the whole text of an idea", async () => {
+  const text = row(OLD_TITLE).locator("[data-idea-text]");
+  const seen = await text.evaluate((el) => ({
+    rest: el.querySelector("small")?.textContent,
+    cut: [el, ...el.children].some(
+      (e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1,
+    ),
+  }));
+  expect(seen).toEqual({ rest: OLD_REST, cut: false });
+}, 45_000);
+
+test("the arrow opens a small window in the middle of the screen, above the keyboard when it is open", async () => {
+  const arrow = (await row(LONG).locator("i").boundingBox())!;
+  await page.touchscreen.tap(arrow.x + arrow.width / 2, arrow.y + arrow.height / 2);
+  await form().waitFor();
+  await sheetSettled(form());
+  const frame = page.locator("[data-window]");
+  const at = async () => (await frame.boundingBox())!;
+  const { x, y, width, height } = await at();
+  expect(x).toBeGreaterThanOrEqual(24);
+  expect(Math.abs(x + width / 2 - 195)).toBeLessThanOrEqual(1);
+  expect(Math.abs(y + height / 2 - 422)).toBeLessThanOrEqual(1);
+  // The keyboard does not open by itself
+  expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("DIV");
+
+  await page.evaluate(() => {
+    const root = document.documentElement;
+    root.dataset.kb = "";
+    root.style.setProperty("--kb", "336px");
+    root.style.setProperty("--vvh", "508px");
+  });
+  await sheetSettled(form());
+  const up = await at();
+  expect(up.y).toBeGreaterThanOrEqual(0);
+  expect(up.y + up.height).toBeLessThanOrEqual(508);
+  await page.evaluate(() => {
+    delete document.documentElement.dataset.kb;
+    document.documentElement.removeAttribute("style");
+  });
+  await sheetSettled(form());
+
+  // A tap outside keeps the text for the next opening, as in a sheet
+  const field = form().getByLabel(ideas.text, { exact: true });
+  await field.fill("Dummy unsaved text");
+  await page.touchscreen.tap(195, 40);
+  await closed();
+  await openIdea(LONG);
+  expect(await field.inputValue()).toBe("Dummy unsaved text");
+  await press(copy.common.cancel);
+  await closed();
+}, 45_000);
+
+test("Save keeps a change, Cancel drops it", async () => {
   const field = () => form().getByLabel(ideas.text, { exact: true });
   await openIdea(LONG);
   expect(await field().inputValue()).toBe(`${LONG}\n${REST}`);
@@ -114,7 +168,7 @@ test("a tap shows the whole idea; Save keeps a change, Cancel drops it", async (
   await field().fill(`${LONG}\n${REST}\nand a chair`);
   await press(copy.common.save);
   await closed();
-  await row(`${REST} and a chair`).waitFor();
+  await row(LONG).getByText("and a chair").waitFor();
 }, 45_000);
 
 test("→ Task saves the text on the screen to Inbox; Undo returns the idea; Grown leads to it", async () => {
@@ -154,20 +208,25 @@ test("→ Task saves the text on the screen to Inbox; Undo returns the idea; Gro
 test("→ Project fills in New project; Cancel leaves the idea, Create moves it to Grown", async () => {
   const project = page.getByRole("dialog").filter({ hasText: copy.projects.sheet.newTitle });
   const name = () => project.getByPlaceholder(copy.projects.sheet.titlePlaceholder);
+  const toProject = async () => {
+    await form().getByRole("button", { name: ideas.toProject, exact: true }).tap();
+    await name().waitFor();
+    // Both have "Cancel" while the window fades out
+    await page.locator("[data-window]").waitFor({ state: "detached" });
+    await sheetSettled(project);
+  };
   const onProject = async () => {
     await page.waitForURL(/\/projects\/.+/);
     await page.locator(`[data-slot="pj-cover"]`).waitFor();
     await page.waitForLoadState("networkidle");
   };
   await openIdea(GIFT);
-  await form().getByRole("button", { name: ideas.toProject, exact: true }).tap();
-  await name().waitFor();
+  await toProject();
   expect(await name().inputValue()).toBe(GIFT);
   await press(copy.common.cancel);
   await closed();
   await openIdea(GIFT);
-  await form().getByRole("button", { name: ideas.toProject, exact: true }).tap();
-  await name().waitFor();
+  await toProject();
   await saved(page, "id-gift", () => press("Create"));
   await onProject();
   await closed();

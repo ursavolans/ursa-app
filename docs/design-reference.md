@@ -151,6 +151,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 1 Jan 2027 | Stages of a project, both themes — “Мильстоуны не отмечаются в проектах”, then “Да” (owner, translated: milestones do not get marked in projects; yes) to the proposal: the circle in the list finishes a stage with one tap and is saved at once with `Undo`, `Mark finished` and `Reopen stage` need no `Save`, the look does not change. A second “Да” (owner, translated: yes) to the question whether `Make current` is to be saved at once, without `Save`, as well. See [Stages](#stages) |
 | 1 Jan 2027 | Stages and status of a project, both themes — “Галочка наконец ставится, но в остальном - очень неудобная юзабилити. И так же за статусом надо далеко лезть” (owner, translated: the tick finally works, but the rest is very inconvenient, and the status is far away as well). Then “1-а согласна” with the question what the checkbox in the closed row is for (owner, translated: I agree with 1-A), and to its second round “не слишком ли много шторок? … 2 да 3 пока да” (owner, translated: are there not too many sheets? 2 yes, 3 yes for now). One row under the cover replaces the path and opens the list in place, without a circle while it is closed; the next open stage becomes current by itself; the status is a word on the cover with a menu, `In progress` too, for now. This replaces the circles of the path, `Edit stages`, the sheet `Stages` and the sheet and card of the status. See [Stages](#stages) and [Project status](#project-status). |
 | 1 Jan 2027 | Results of a project, both themes — “Когда проект закрыт, нужно добавить возможность написать пару строк итогов - где-то под видением” (owner, translated: when a project is closed, there has to be a way to write a couple of lines of results, somewhere under the vision). See [Project screen](#project-screen). |
+| 1 Jan 2027 | Idea catcher, both themes — “избавиться от шторки на шторке. И сделать полную видимость заметки. И окно для редактирования не широкой”, then “видно всю идею, а окошко редактировать нужно тоже отдельно, но не шторкой” and “возле полной заметки оставить стрелочку которая открывает редактирование” (owner, translated: no sheet on a sheet, the note fully visible, the editing window not wide; the whole idea is seen, and the window to edit it is separate but not a sheet; an arrow beside the full note opens the editing). See [Idea catcher](#idea-catcher). |
 | 1 Jan 2027 | Frosted Light — “И еще в шторке проектов осталось шумное зерно на стекле” (owner, translated: noisy grain is also left on the glass of the projects panel). The project screen gets the quiet grain of the lists. See [Grain](#grain). |
 | 1 Jan 2027 | Large screens — “Мне нравится вариант Д”, then “да, убираем”, “строки”, “ок”, “да, без” (owner, translated: I like variant D; yes, we remove it; rows; ok; yes, without). The summary of the day moves into the header of Today and the other screens have none; the water at the bottom goes away; tasks stay rows, not cards; Today in the list keeps its next task; the mood and the energy in the header have no dashed frames. Drawn in a mockup first, then [Large screens](#large-screens) is rewritten: [#859](../../../issues/859). |
 
@@ -1790,7 +1791,7 @@ Opened by a tap on the title of a task anywhere, by `Edit` in Inbox, and by `+ A
 - **New task** (owner, 24 Dec). The same sheet with an empty title and the keyboard open, without `···` and `Time spent`. From a project the project and its spheres are already chosen and there is no date.
 - With the keyboard open the sheet stands on it and the edited line stays visible (owner, 24 Dec).
 
-**Task, habit, note or idea** (owner, 25 and 26 Dec). The title of the sheet of an existing task, habit, day note or idea is a switch; a new entry has a plain title. A tap opens the [small menu](#bottom-sheet-and-controls) under the title with `Task`, `Habit`, `Note`, `Idea`, the present kind marked. Another kind opens its own form in the same sheet, filled in with what both kinds have; the first kind chosen again brings its form back with its changes.
+**Task, habit, note or idea** (owner, 25 and 26 Dec). The title of the sheet of an existing task, habit, day note or idea is a switch; a new entry has a plain title. A tap opens the [small menu](#bottom-sheet-and-controls) under the title with `Task`, `Habit`, `Note`, `Idea`, the present kind marked. Another kind opens its own form in the same place, filled in with what both kinds have; the first kind chosen again brings its form back with its changes.
 
 | Place | Text |
 | --- | --- |
@@ -2086,7 +2087,7 @@ Everything that is not a task yet: an idea is written down in a second and waits
 | Search button | circle 44 × 44 at the right edge x 332, y 6; icon 21; the look of Back |
 | Heading of a month | name 19/24, year 14/20 beside it on the same baseline, gap 9; 24 above, 2 below |
 | `+ Idea` | on the line of the first heading at the right edge, 14, accent color, touch area 44 tall; without ideas 16 below the text in the middle (proposed) |
-| Idea | the first line 16/21, up to two rows; under it one row of the rest 13/17 in secondary text, cut with an ellipsis; chevron 19 at the right edge; at least 57 tall, rule 1 px between the ideas of a month |
+| Idea | the whole text 16/21 with its own line breaks (owner, 1 Jan 2027): the first line in main text, the rest 2 below it in secondary text (proposed); an arrow 19 at the right edge, in the middle of the height; at least 57 tall, rule 1 px between the ideas of a month |
 | `Remember this?` | heading as a month, with the day beside it; the idea is the open card of [Inbox](#inbox) with three buttons 44 tall, gap 6, text 13 |
 | `Grown · 3` | 44 tall under a rule, 15, secondary text, chevron 16; its rows in secondary text, on the right 13 what the idea has become |
 
@@ -2102,23 +2103,25 @@ Everything that is not a task yet: an idea is written down in a second and waits
 - **`→ Project`** opens [New project](#new-project) with the first line as the name and the rest as the vision; a first line longer than a name is cut after a word, and the vision keeps the whole text (proposed). `Cancel` there leaves the idea as it was.
 - An idea that has become something moves to `Grown`, and a tap on it opens what it has become. When that was deleted, the row opens the idea itself (proposed).
 
-**Sheet of an idea.** A tap on an idea opens it whole.
+**Window of an idea.** The arrow, or a tap anywhere on the idea, opens a small window in the middle of the screen where the text is edited; it is not a sheet (owner, 1 Jan 2027). The same window opens from [Search](#search).
 
 | Element | Geometry |
 | --- | --- |
+| Window | 342 wide, as tall as its content and at most up to 30 from the top and the bottom of the screen, then the body scrolls; radius, fill and scrim of a sheet, edge and shadow of the small menu, no handle; 8 above the header, 12 below the last row (proposed) |
 | Header | as in the [task sheet](#task-sheet): `Cancel`, the [switch of the kind](#task-sheet) `Idea`, `Save`; rule below |
 | `Caught 24 Dec` | 14, secondary text, 12 below the header; with the year when it is another one |
-| Text | field 350 wide, at least 119 tall, 8 below; 16/23, padding 12 × 13; grows by lines |
-| `→ Task`, `→ Project` | two in a row, 171 × 44, gap 8, 14 below the field; text 14.5 |
+| Text | field as wide as the window without its margins of 20, at least 119 tall, 8 below; 16/23, padding 12 × 13; grows by lines |
+| `→ Task`, `→ Project` | two equal buttons in a row, 44 tall, gap 8, 14 below the field; text 14.5 |
 | `Delete idea` | as `Delete note` in the [note editor](#note-editor) |
 
 - `→ Task` and `→ Project` take the text as it stands in the field. Nothing can be saved while the text is empty.
-- Toasts: `Idea updated`, `Idea deleted` with `Undo`, then `Restored` (proposed). A pull down keeps the changes as a draft, as in the task sheet.
-- The sheet opens without the keyboard.
+- Toasts: `Idea updated`, `Idea deleted` with `Undo`, then `Restored` (proposed). A tap outside closes the window and keeps the changes as a draft, as in the task sheet.
+- The window opens without the keyboard. With the keyboard it stands in the middle of the space left above it, 16 from the keyboard at the least (proposed).
+- Another kind chosen in the header opens its form in the same window (proposed).
 
-**Look.** Names of months are in the accent color, years and days in secondary text, ideas in main text. Background, panel and fades are those of the [notes](#notes), the sheet that of the note editor. In Celestial Atlas month headings and `Remember this?` stay clean without decorative `✦` glyphs; `Remember this?` sits on a flat matte `#18293d` card with a quiet slate frame (owner, 30 Dec).
+**Look.** Names of months are in the accent color, years and days in secondary text, ideas in main text. Background, panel and fades are those of the [notes](#notes). In Celestial Atlas month headings and `Remember this?` stay clean without decorative `✦` glyphs; `Remember this?` sits on a flat matte `#18293d` card with a quiet slate frame (owner, 30 Dec).
 
-**Motion.** `Grown` opens and closes in 180 ms; with Reduce Motion at once.
+**Motion.** `Grown` opens and closes in 180 ms; the window comes in 180 ms from 96 % of its size and fades out in 180 ms (proposed); with Reduce Motion at once.
 
 ### Shopping
 

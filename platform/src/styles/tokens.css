@@ -200,6 +200,11 @@
   --sheet-top: max(30px, env(safe-area-inset-top));
   --sheet-task-max-h: calc(100dvh + var(--screen-gap) - var(--sheet-top));
   --sheet-inbox-h: calc(100dvh + var(--screen-gap) - 98px);
+  /* Small window in the middle of the screen (proposed); with the keyboard open, in the middle above it */
+  --window-w: 342px;
+  --window-pt: 8px;
+  --window-bottom: var(--sheet-top);
+  --window-max-h: calc(100dvh - var(--sheet-top) - var(--window-bottom));
   /* Sheet: 26 px drag zone with a 42 x 4 handle, 44 px title row, 52 px form header */
   --grab-zone: 26px;
   --grab-w: 42px;
@@ -2253,6 +2258,8 @@
   --sheet-foot: 0px;
   --sheet-max-h: calc(var(--vvh) - var(--sheet-top));
   --sheet-task-max-h: calc(var(--vvh) - var(--sheet-top));
+  --window-bottom: calc(var(--kb) + var(--sp-7));
+  --window-max-h: calc(var(--vvh) - var(--sheet-top) - var(--sp-7));
 }
 
 /* iPhone, home-screen web app, sky under status-bar clock (#387): dvh and app window are shorter
