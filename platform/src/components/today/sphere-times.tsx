@@ -1,7 +1,9 @@
 // Time in the day summary: the total with a bar of light (Frosted Light) or in the engraved dial
 // (Celestial Atlas), then one list of rows. The rows are spheres; a tap on the total replaces them with
 // the tasks of the day, another tap returns them. A stage reached that day has its own last row.
-// CSS shows one of the two instruments. Arcs and folding: lib/day-summary.ts; styles: day-summary.css.
+// In the header of a large screen the rows, spheres and tasks together, open in a small window from the total
+// (DayTimesMenu, #859). CSS shows one of the two instruments. Arcs and folding: lib/day-summary.ts; styles: day-summary.css.
+import { Popover } from "radix-ui";
 import { type CSSProperties, type ReactNode, useId, useState } from "react";
 import { Icon } from "~/components/icons/icon";
 import { type DialPart, dialArcs, dialLegend } from "~/lib/day-summary";
@@ -46,20 +48,16 @@ function Total({
   );
 }
 
-export function DayTimes({
-  parts,
-  totalMinutes,
-  tasks,
-  parallelMinutes,
-  stages,
-}: {
+type DayTimesProps = {
   parts: DialPart[];
   totalMinutes: number;
   tasks: TaskDuration[];
   /** How long two or more tasks were timed together (#618) */
   parallelMinutes: number;
   stages: StageRow[];
-}) {
+};
+
+export function DayTimes({ parts, totalMinutes, tasks, parallelMinutes, stages }: DayTimesProps) {
   const [byTask, setByTask] = useState(false);
   const arcs = dialArcs(parts);
   const total = fmtHours(totalMinutes);
@@ -74,41 +72,122 @@ export function DayTimes({
         <Total slot="sum-total" open={byTask} onTap={tap}>
           <b data-empty={totalMinutes ? undefined : ""}>{total}</b> tracked
         </Total>
-        <div data-slot="sum-light" aria-hidden="true">
-          {arcs.length ? (
-            arcs.map((p) => <i key={p.id} style={{ ...tint(p.color), flexGrow: p.minutes }} />)
-          ) : (
-            <i data-empty="" />
-          )}
-        </div>
+        <Light arcs={arcs} />
         {tasks.length || arcs.length || stages.length ? (
           <ul data-slot="sum-rows">
             {byTask ? (
-              <>
-                {tasks.map((t) => (
-                  <li key={t.id} data-slot="sum-task">
-                    <span>{t.title}</span>
-                    <b>{fmtHours(t.minutes)}</b>
-                  </li>
-                ))}
-                {parallelMinutes > 0 ? (
-                  <li data-slot="sum-parallel">{fmtHours(parallelMinutes)} in parallel</li>
-                ) : null}
-              </>
+              <Tasks tasks={tasks} parallelMinutes={parallelMinutes} />
             ) : (
               <Spheres parts={parts} />
             )}
-            {stages.map((s) => (
-              <li key={s.id} data-slot="sum-stage">
-                <span>{s.title} finished</span>
-                {s.project ? <b>{s.project}</b> : null}
-              </li>
-            ))}
+            <Stages stages={stages} />
           </ul>
         ) : null}
       </div>
     </>
   );
+}
+
+/** The header of a large screen has one line for the time: its rows open from the total. */
+export function DayTimesMenu({
+  parts,
+  totalMinutes,
+  tasks,
+  parallelMinutes,
+  stages,
+}: DayTimesProps) {
+  const face = (
+    <>
+      <b data-empty={totalMinutes ? undefined : ""}>{fmtHours(totalMinutes)}</b> tracked
+    </>
+  );
+  return (
+    <div data-slot="sum-main">
+      {parts.length || tasks.length || stages.length ? (
+        <Popover.Root>
+          <Popover.Trigger data-slot="sum-total">
+            {face}
+            <Icon name="chevronDown" size={16} stroke={1.6} />
+          </Popover.Trigger>
+          <Popover.Portal>
+            <Popover.Content
+              aria-label="Time of the day"
+              align="end"
+              sideOffset={12}
+              collisionPadding={24}
+              data-slot="menu"
+              className="z-10 animate-menu-in rounded-menu px-sp-7 pb-sp-5 outline-none"
+            >
+              <div data-slot="sum-pop">
+                {parts.length ? (
+                  <>
+                    <h3>Time by sphere</h3>
+                    <ul data-slot="sum-rows">
+                      <Spheres parts={parts} />
+                    </ul>
+                  </>
+                ) : null}
+                {tasks.length ? (
+                  <>
+                    <h3>Tasks</h3>
+                    <ul data-slot="sum-rows">
+                      <Tasks tasks={tasks} parallelMinutes={parallelMinutes} />
+                    </ul>
+                  </>
+                ) : null}
+                {stages.length ? (
+                  <ul data-slot="sum-rows">
+                    <Stages stages={stages} />
+                  </ul>
+                ) : null}
+              </div>
+            </Popover.Content>
+          </Popover.Portal>
+        </Popover.Root>
+      ) : (
+        <div data-slot="sum-total">{face}</div>
+      )}
+      <Light arcs={dialArcs(parts)} />
+    </div>
+  );
+}
+
+/** Frosted Light: the spheres of the day as one bar. */
+function Light({ arcs }: { arcs: ReturnType<typeof dialArcs> }) {
+  return (
+    <div data-slot="sum-light" aria-hidden="true">
+      {arcs.length ? (
+        arcs.map((p) => <i key={p.id} style={{ ...tint(p.color), flexGrow: p.minutes }} />)
+      ) : (
+        <i data-empty="" />
+      )}
+    </div>
+  );
+}
+
+function Tasks({ tasks, parallelMinutes }: Pick<DayTimesProps, "tasks" | "parallelMinutes">) {
+  return (
+    <>
+      {tasks.map((t) => (
+        <li key={t.id} data-slot="sum-task">
+          <span>{t.title}</span>
+          <b>{fmtHours(t.minutes)}</b>
+        </li>
+      ))}
+      {parallelMinutes > 0 ? (
+        <li data-slot="sum-parallel">{fmtHours(parallelMinutes)} in parallel</li>
+      ) : null}
+    </>
+  );
+}
+
+function Stages({ stages }: { stages: StageRow[] }) {
+  return stages.map((s) => (
+    <li key={s.id} data-slot="sum-stage">
+      <span>{s.title} finished</span>
+      {s.project ? <b>{s.project}</b> : null}
+    </li>
+  ));
 }
 
 /** Spheres of the day: up to three rows, or the two largest and "N more spheres" that unfolds. */

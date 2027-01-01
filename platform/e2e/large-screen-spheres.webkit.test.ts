@@ -5,7 +5,13 @@ import postgres from "postgres";
 import { today, weekday } from "~/lib/dates";
 import { liveSpheres } from "~/lib/spheres";
 import { copy } from "./support/copy";
-import { type AppSession, DEFAULT_VIEWPORT, E2E_URL, openApp } from "./support/session";
+import {
+  type AppSession,
+  DEFAULT_VIEWPORT,
+  E2E_URL,
+  openApp,
+  untilLaidOut,
+} from "./support/session";
 
 const STAMP = Date.now().toString(36);
 const S = `e2e-sph-${STAMP}`;
@@ -30,6 +36,7 @@ async function open(size = LANDSCAPE) {
   await app.page.setViewportSize(size);
   await app.page.goto(`${E2E_URL}/spheres`);
   await app.page.waitForLoadState("networkidle");
+  await untilLaidOut(app.page);
 }
 
 beforeAll(async () => {
@@ -96,10 +103,13 @@ test("a row has the days of the shown week: active, quiet, still to come", async
 }, 60_000);
 
 test("a star opens its details beside the list, which keeps its place", async () => {
-  // A low window leaves the list something to scroll
+  // A low window and room under the list: something to scroll
   await open({ width: 1133, height: 660 });
   await settled();
   const scroll = loc('[data-slot="panel-scroll"]');
+  await loc('[data-slot="slist"]').evaluate((el) => {
+    (el as HTMLElement).style.paddingBottom = "20vh";
+  });
   const before = await box('[data-slot="compact-stars"]');
   await scroll.evaluate((el) => (el.scrollTop = 60));
   // The stars stay while the list goes under them

@@ -16,6 +16,7 @@ import {
   saved,
   sheetSettled,
   taskForm,
+  untilLaidOut,
 } from "./support/session";
 
 const STAMP = Date.now().toString(36);
@@ -61,6 +62,7 @@ async function open(id = LONG, size = LANDSCAPE) {
   await app.page.setViewportSize(size);
   await app.page.goto(`${E2E_URL}/projects/${id}`);
   await app.page.waitForLoadState("networkidle");
+  await untilLaidOut(app.page);
   await page().waitFor();
 }
 

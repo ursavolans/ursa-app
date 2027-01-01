@@ -182,6 +182,18 @@ function Today() {
     onHabitMark: (habit) => setHabitMark({ habit: habitRecord(habit), day: selected }),
   };
   const menu = <GroupMenu value={mode} onChange={setMode} />;
+  const summary = (
+    <DaySummary
+      day={selected}
+      tasks={board.tasks}
+      habits={board.habits}
+      habitMarks={board.habitMarksById}
+      projects={board.projects}
+      spheres={board.spheres}
+      inHeader={large}
+      onOpenPhoto={() => setPhotoDay(selected)}
+    />
+  );
   const openNote = (id: string) => setNoteSheet({ mode: "edit", id });
   // On a large screen the tasks of the parts of the day stand beside the habits and the notes (#844)
   const beside = large && mode === "parts" && (filter === "all" || filter === "tasks");
@@ -243,6 +255,7 @@ function Today() {
                 onOpenSettings={() => setSettingsOpen(true)}
               />
               <DayStrip selected={selected} motionNonce={motionNonce} onSelect={selectDay} />
+              {large ? summary : null}
             </>
           }
           air={<SkyAir screen="today" front={front} />}
@@ -253,20 +266,8 @@ function Today() {
             show: "Show day summary",
             hide: "Hide day summary",
           }}
-          // On a large screen the summary lies on the water (shell/large-shell.tsx)
-          summary={
-            large ? null : (
-              <DaySummary
-                day={selected}
-                tasks={board.tasks}
-                habits={board.habits}
-                habitMarks={board.habitMarksById}
-                projects={board.projects}
-                spheres={board.spheres}
-                onOpenPhoto={() => setPhotoDay(selected)}
-              />
-            )
-          }
+          // A large screen has the room to show it in the header (#859)
+          summary={large ? null : summary}
           bar={
             <>
               <DayTabs value={filter} onChange={setFilter} />
