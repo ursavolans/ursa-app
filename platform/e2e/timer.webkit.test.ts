@@ -8,6 +8,7 @@ import { timers } from "../src/db/schema";
 import { today } from "../src/lib/dates";
 import { fmtHours } from "../src/lib/format";
 import { copy } from "./support/copy";
+import { tapHandle, waitPanel } from "./support/pulldown";
 import { pickTab, signIn } from "./support/session";
 
 const KEY = "lifeapp.timer";
@@ -400,7 +401,7 @@ test("legacy localStorage timer migrates once to the server and does not resurre
   expect(await pill().count()).toBe(0);
 }, 40_000);
 
-test("time-based habit: reaching goal saves mark and shows toast", async () => {
+test("time-based habit: reaching goal saves the mark, keeps timing and saves overtime once", async () => {
   const walk = page.locator('[data-slot="twrap"]').filter({ hasText: copy.seed.habits.walk });
   await walk.getByRole("button", { name: copy.timer.startButton(copy.seed.habits.walk) }).click();
   await pill().waitFor();
@@ -418,7 +419,24 @@ test("time-based habit: reaching goal saves mark and shows toast", async () => {
   });
   await reload();
   await page.getByText(copy.timer.goalReachedToast(copy.seed.habits.walk)).waitFor();
-  await pill().waitFor({ state: "detached" });
   await walk.and(page.locator(".met")).waitFor();
+  expect(await pill().getAttribute("data-state")).toBe("running");
+  await walk.getByText(copy.habits.row.minutes(30, 30, "live"), { exact: true }).waitFor();
+  await setTime(35 * 60_000);
+  await walk.getByText(copy.habits.row.minutes(35, 30, "live"), { exact: true }).waitFor();
+  expect(await pill().locator('[data-slot="timer-clock"]').textContent()).toBe("35:00");
+  const stop = await pill().getByRole("button", { name: copy.timer.stopAndSave }).boundingBox();
+  if (!stop) throw new Error("Missing stop button");
+  await page.touchscreen.tap(stop.x + stop.width / 2, stop.y + stop.height / 2);
+  await pill().waitFor({ state: "detached" });
+  await walk.getByText(copy.habits.row.minutes(35, 30), { exact: true }).waitFor();
+  await reload();
+  await walk.getByText(copy.habits.row.minutes(35, 30), { exact: true }).waitFor();
+  await tapHandle(page, copy.summary.showButton);
+  await waitPanel(page, true);
+  await page.locator('button[data-slot="sum-total"]').tap();
+  const detail = page.locator('[data-slot="sum-task"]').filter({ hasText: copy.seed.habits.walk });
+  await detail.waitFor();
+  expect(await detail.locator("b").textContent()).toBe(fmtHours(35));
   expect(errors).toEqual([]);
 }, 40_000);

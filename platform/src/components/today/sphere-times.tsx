@@ -1,18 +1,18 @@
 // Time in the day summary: the total with a bar of light (Frosted Light) or in the engraved dial
 // (Celestial Atlas), then one list of rows. The rows are spheres; a tap on the total replaces them with
-// the tasks of the day, another tap returns them. A stage reached that day has its own last row.
+// the tasks and timed habits of the day, another tap returns them. A stage reached that day has its own last row.
 // In the header of a large screen the rows, spheres and tasks together, open in a small window from the total
 // (DayTimesMenu, #859). CSS shows one of the two instruments. Arcs and folding: lib/day-summary.ts; styles: day-summary.css.
 import { Popover } from "radix-ui";
 import { type CSSProperties, type ReactNode, useId, useState } from "react";
 import { Icon } from "~/components/icons/icon";
 import { type DialPart, dialArcs, dialLegend } from "~/lib/day-summary";
+import type { DayDuration } from "~/lib/today-board";
 import { fmtHours } from "~/lib/format";
 
 const C = 90; // Centre of the 180 × 180 view box
 const R = 65; // Radius of the time arcs
 
-export type TaskDuration = { id: string; title: string; minutes: number };
 export type StageRow = { id: string; title: string; project: string };
 
 const tint = (color: string) => ({ "--c": color }) as CSSProperties;
@@ -26,7 +26,7 @@ function arcPath(from: number, to: number): string {
   return `M${pt(from)}A${R} ${R} 0 ${to - from > 180 ? 1 : 0} 1 ${pt(to)}`;
 }
 
-/** The total answers a tap only when there are tasks to show. */
+/** The total answers a tap only when there are durations to show. */
 function Total({
   slot,
   open,
@@ -51,32 +51,38 @@ function Total({
 type DayTimesProps = {
   parts: DialPart[];
   totalMinutes: number;
-  tasks: TaskDuration[];
+  durations: DayDuration[];
   /** How long two or more tasks were timed together (#618) */
   parallelMinutes: number;
   stages: StageRow[];
 };
 
-export function DayTimes({ parts, totalMinutes, tasks, parallelMinutes, stages }: DayTimesProps) {
-  const [byTask, setByTask] = useState(false);
+export function DayTimes({
+  parts,
+  totalMinutes,
+  durations,
+  parallelMinutes,
+  stages,
+}: DayTimesProps) {
+  const [byItem, setByItem] = useState(false);
   const arcs = dialArcs(parts);
   const total = fmtHours(totalMinutes);
-  const tap = tasks.length ? () => setByTask((v) => !v) : null;
+  const tap = durations.length ? () => setByItem((v) => !v) : null;
 
   return (
     <>
-      <Total slot="sum-dial" open={byTask} onTap={tap} label={`${total} tracked`}>
+      <Total slot="sum-dial" open={byItem} onTap={tap} label={`${total} tracked`}>
         <Dial arcs={arcs} total={total} />
       </Total>
       <div data-slot="sum-main">
-        <Total slot="sum-total" open={byTask} onTap={tap}>
+        <Total slot="sum-total" open={byItem} onTap={tap}>
           <b data-empty={totalMinutes ? undefined : ""}>{total}</b> tracked
         </Total>
         <Light arcs={arcs} />
-        {tasks.length || arcs.length || stages.length ? (
+        {durations.length || arcs.length || stages.length ? (
           <ul data-slot="sum-rows">
-            {byTask ? (
-              <Tasks tasks={tasks} parallelMinutes={parallelMinutes} />
+            {byItem ? (
+              <Durations durations={durations} parallelMinutes={parallelMinutes} />
             ) : (
               <Spheres parts={parts} />
             )}
@@ -92,7 +98,7 @@ export function DayTimes({ parts, totalMinutes, tasks, parallelMinutes, stages }
 export function DayTimesMenu({
   parts,
   totalMinutes,
-  tasks,
+  durations,
   parallelMinutes,
   stages,
 }: DayTimesProps) {
@@ -103,7 +109,7 @@ export function DayTimesMenu({
   );
   return (
     <div data-slot="sum-main">
-      {parts.length || tasks.length || stages.length ? (
+      {parts.length || durations.length || stages.length ? (
         <Popover.Root>
           <Popover.Trigger data-slot="sum-total">
             {face}
@@ -127,11 +133,13 @@ export function DayTimesMenu({
                     </ul>
                   </>
                 ) : null}
-                {tasks.length ? (
+                {durations.length ? (
                   <>
-                    <h3>Tasks</h3>
+                    <h3>
+                      {durations.some((d) => d.kind === "habit") ? "Tasks and habits" : "Tasks"}
+                    </h3>
                     <ul data-slot="sum-rows">
-                      <Tasks tasks={tasks} parallelMinutes={parallelMinutes} />
+                      <Durations durations={durations} parallelMinutes={parallelMinutes} />
                     </ul>
                   </>
                 ) : null}
@@ -165,11 +173,14 @@ function Light({ arcs }: { arcs: ReturnType<typeof dialArcs> }) {
   );
 }
 
-function Tasks({ tasks, parallelMinutes }: Pick<DayTimesProps, "tasks" | "parallelMinutes">) {
+function Durations({
+  durations,
+  parallelMinutes,
+}: Pick<DayTimesProps, "durations" | "parallelMinutes">) {
   return (
     <>
-      {tasks.map((t) => (
-        <li key={t.id} data-slot="sum-task">
+      {durations.map((t) => (
+        <li key={t.kind + ":" + t.id} data-slot="sum-task">
           <span>{t.title}</span>
           <b>{fmtHours(t.minutes)}</b>
         </li>

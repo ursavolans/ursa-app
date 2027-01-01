@@ -337,7 +337,8 @@ export const copy = {
       clearMark: "Clear mark",
       less: "One less",
       more: "One more",
-      minutes: (value: number, goal: number) => `${value} / ${goal} min`,
+      minutes: (value: number, goal: number, mode: "saved" | "live" = "saved") =>
+        `${value} / ${goal}${mode === "live" ? "" : " min"}`,
     },
     list: {
       grouping: "Habit grouping",

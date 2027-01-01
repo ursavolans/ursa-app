@@ -471,7 +471,7 @@ The safe areas of the device are added at the top and at the bottom.
 | Mood, energy, facts | lines of 24 one under another, level with the top of the photo (owner, 31 Dec); mood 19. Empty `+ Mood` and `+ Energy` have no dashed frame (owner, 1 Jan 2027). The line `1 task` appears under them and moves nothing | the same |
 | Time | one line of 44 with the total, `tracked` and a chevron at its right end, under it the bar of light. Under 1100 wide the total is 21; `tracked` leaves when a long total has no room for it | the same |
 
-- **Details of the time:** a tap on the total opens the shared menu 12 under it, at its right edge and 24 inside the window: 306 wide, at most 385 tall, then it scrolls. Headings `Time by sphere` and `Tasks`, rows of the phone; the title of a task is shown whole. A tap outside, Escape or the total closes it. Without time and tasks there is no chevron and nothing opens.
+- **Details of the time:** a tap on the total opens the shared menu 12 under it, at its right edge and 24 inside the window: 306 wide, at most 385 tall, then it scrolls. Headings `Time by sphere` and `Tasks` (`Tasks and habits` when timed habits are included), rows of the phone; the title of a task is shown whole. A tap outside, Escape or the total closes it. Without time and tasks there is no chevron and nothing opens.
 - No title of a day (`Yesterday`, `Wednesday`) reaches the photo, and the photo does not cover the touch area of the date.
 - **Projects, Spheres, Menu:** the title in the same place, the controls at the right margin.
 - **Project and other screens with Back:** Back and the actions stand 8 above the surface, at its edges. On All habits Back, the title, the grouping and `+` share that line.
@@ -792,7 +792,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Stage reached that day | one more row: `Sleeves finished` and the project on the right (owner, 24 Dec) | same |
 
 - Up to three spheres are listed. From four: the two largest and `N more spheres`; a tap unfolds all of them and shows `Show fewer ⌃`.
-- A tap on the total replaces the spheres with the tasks of the day and their time, in the same rows without dots; the last row reads `5 min in parallel` when timers overlapped (owner, 24 Dec). Another tap returns the spheres.
+- A tap on the total replaces the spheres with the tasks and timed habits of the day and their time, in the same rows without dots; the last row reads `5 min in parallel` when timers overlapped (owner, 24 Dec). Another tap returns the spheres.
 - The panel moves down by one row for every added row: F 28, A 31.
 
 **Empty summary**

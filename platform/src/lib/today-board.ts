@@ -415,6 +415,8 @@ function orphanReason(
   return null;
 }
 
+export type DayDuration = { kind: "task" | "habit"; id: string; title: string; minutes: number };
+
 /** Day total: total minutes, breakdown by sphere, and muted orphan rows for off-list time (#118). */
 export function dayTotal(
   day: Day,
@@ -422,7 +424,13 @@ export function dayTotal(
   tasks: readonly BoardTask[],
   spheres: readonly BoardSphere[],
   projects: ReadonlyMap<string, BoardProject>,
-): { total: number; bySphere: SphereSpend[]; orphans: OrphanSpend[] } {
+  timedHabits: readonly {
+    id: string;
+    title: string;
+    minutes: number;
+    sphereIds: readonly string[];
+  }[] = [],
+) {
   const byId = new Map(tasks.map((t) => [t.id, t]));
   const live = new Map(spheres.filter((s) => !s.deletedAt && !s.archived).map((s) => [s.id, s]));
   const visible = new Set(tasksForDay(tasks, projects, day).map((t) => t.id));
@@ -430,10 +438,12 @@ export function dayTotal(
   let total = 0;
   const bySp = new Map<string, number>();
   const orphans: OrphanSpend[] = [];
+  const byTask = new Map<string, number>();
 
   for (const e of entries) {
     if (e.deletedAt || e.day !== day || e.minutes <= 0) continue;
     total += e.minutes;
+    byTask.set(e.taskId, (byTask.get(e.taskId) ?? 0) + e.minutes);
     const t = byId.get(e.taskId);
     if (t && visible.has(t.id)) {
       for (const sid of t.sphereIds) {
@@ -451,6 +461,22 @@ export function dayTotal(
     }
   }
 
+  const durations: DayDuration[] = [...byTask].map(([id, minutes]) => ({
+    kind: "task",
+    id,
+    title: byId.get(id)?.title || "Task",
+    minutes,
+  }));
+  let other = orphans.reduce((sum, o) => sum + o.minutes, 0);
+  for (const { id, title, minutes, sphereIds } of timedHabits) {
+    total += minutes;
+    durations.push({ kind: "habit", id, title: title || "Habit", minutes });
+    const targets = [...new Set(sphereIds)].filter((sid) => live.has(sid));
+    if (!targets.length) other += minutes;
+    for (const sid of targets) bySp.set(sid, (bySp.get(sid) ?? 0) + minutes / targets.length);
+  }
+  durations.sort((a, b) => b.minutes - a.minutes);
+
   const bySphere: SphereSpend[] = [...bySp.entries()]
     .sort((a, b) => b[1] - a[1])
     .map(([id, minutes]) => {
@@ -459,7 +485,7 @@ export function dayTotal(
     });
 
   orphans.sort((a, b) => b.minutes - a.minutes || a.title.localeCompare(b.title, "ru"));
-  return { total, bySphere, orphans };
+  return { total, bySphere, orphans, other, durations };
 }
 
 export { fmtMin };

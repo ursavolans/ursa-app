@@ -10,11 +10,12 @@ import {
   balanceShares,
   habitInBalance,
   NO_SPHERE,
+  timedHabitsOn,
   taskDoneDay,
   taskDoneDays,
 } from "./balance";
 import type { HabitMarkRecord } from "./habits";
-import type { TimeEntry } from "./today-board";
+import { dayTotal, type TimeEntry } from "./today-board";
 
 // Everything here is fictitious. Week 2026-12-07 (Mon) … 2026-12-13 (Sun); previous week 2026-11-30 … 2026-12-06.
 const MON = "2026-12-07";
@@ -366,4 +367,34 @@ describe("grown sphere", () => {
     expect(balanceGrown(MON, d)).toBeNull();
     expect(balanceGrown(MON, data())).toBeNull();
   });
+});
+
+test("day and sphere count the same uncapped habit once, without limits or counts", () => {
+  const d = data({
+    habits: [
+      habit("walk", { kind: "time", goal: 10 }),
+      habit("limit", { kind: "time", dir: "quit" }),
+      habit("water"),
+    ],
+    habitMarks: [
+      mark("walk", MON, 15),
+      mark("walk", TUE, 9),
+      mark("limit", MON, 2),
+      mark("water", MON, 3),
+    ],
+  });
+  const timed = timedHabitsOn(MON, d);
+  const day = dayTotal(
+    MON,
+    [],
+    [],
+    [{ id: "здоровье", title: "Health", color: "", order: 1, deletedAt: null }],
+    new Map(),
+    timed,
+  );
+  expect(day.total).toBe(15);
+  expect(day.durations).toEqual([{ id: "walk", kind: "habit", title: "walk", minutes: 15 }]);
+  expect(day.bySphere[0]?.minutes).toBe(15);
+  expect(shareOf(balanceShares(MON, MON, d), "здоровье")?.time).toBe(15);
+  expect(dayTotal(MON, [], [], [], new Map(), timed).other).toBe(15);
 });

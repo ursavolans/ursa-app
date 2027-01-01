@@ -107,7 +107,7 @@ export function HabitDayRow({
             color: habit.color,
             day,
             // A limit has nothing to reach, so the timer counts without an end
-            leftMin: limit ? undefined : Math.max(1, habit.goal - value),
+            leftMin: limit ? undefined : Math.max(0, habit.goal - value),
           }}
         />
       ) : (
