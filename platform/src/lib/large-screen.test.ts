@@ -46,9 +46,11 @@ test("a repeating task counts by the mark of the day", () => {
 });
 
 test("nothing left, and tasks of a frozen project", () => {
-  expect(todayCaption([], none, DAY)).toBe("All done");
+  expect(todayCaption([], none, DAY)).toBe("Nothing planned for this day.");
   const frozen = new Map([["p", { id: "p", title: "Later", status: "frozen", deletedAt: null }]]);
-  expect(todayCaption([task({ id: "a", projectId: "p" })], frozen, DAY)).toBe("All done");
+  expect(todayCaption([task({ id: "a", projectId: "p" })], frozen, DAY)).toBe(
+    "Nothing planned for this day.",
+  );
 });
 
 test("the current part of the day belongs to today, and the night to the evening before it", () => {

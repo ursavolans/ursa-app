@@ -2,6 +2,7 @@
 // parts are components/shell/large-shell.tsx. Behavior: docs/design-spec.md, 2.4.
 import type { ProjectRow } from "~/data/collections";
 import { clockTime, type Day, diffDays, today } from "./dates";
+import { emptyDayText } from "./day-filter";
 import { projectDeadlineText } from "./projects";
 import { type DashTask, nextTask } from "./projects-dash";
 import { partOfTime } from "./task-time";
@@ -25,13 +26,16 @@ export const OPEN_TASKS_TALL = 7;
 
 const nameOf = (title: string) => title.trim() || "Untitled";
 
-/** Second line of Today: "4 left · Water seedlings", in the order of the parts of the day. */
+/** Second line of Today: "4 left · Water seedlings", in the order of the parts of the day; a day without
+ *  tasks is not a finished one. */
 export function todayCaption(
   tasks: readonly BoardTask[],
   projects: ReadonlyMap<string, BoardProject>,
   day: Day,
 ): string {
-  const open = tasksForDay(tasks, projects, day).filter((t) => t.status !== "done");
+  const all = tasksForDay(tasks, projects, day);
+  if (!all.length) return emptyDayText("tasks", day, day).text;
+  const open = all.filter((t) => t.status !== "done");
   if (!open.length) return "All done";
   const next = prepareGroups("parts", open, day, [], projects).flatMap((g) => g.items)[0]!;
   return `${open.length} left · ${nameOf(next.title)}`;

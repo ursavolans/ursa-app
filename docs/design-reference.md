@@ -152,7 +152,8 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 1 Jan 2027 | Stages and status of a project, both themes — “Галочка наконец ставится, но в остальном - очень неудобная юзабилити. И так же за статусом надо далеко лезть” (owner, translated: the tick finally works, but the rest is very inconvenient, and the status is far away as well). Then “1-а согласна” with the question what the checkbox in the closed row is for (owner, translated: I agree with 1-A), and to its second round “не слишком ли много шторок? … 2 да 3 пока да” (owner, translated: are there not too many sheets? 2 yes, 3 yes for now). One row under the cover replaces the path and opens the list in place, without a circle while it is closed; the next open stage becomes current by itself; the status is a word on the cover with a menu, `In progress` too, for now. This replaces the circles of the path, `Edit stages`, the sheet `Stages` and the sheet and card of the status. See [Stages](#stages) and [Project status](#project-status). |
 | 1 Jan 2027 | Results of a project, both themes — “Когда проект закрыт, нужно добавить возможность написать пару строк итогов - где-то под видением” (owner, translated: when a project is closed, there has to be a way to write a couple of lines of results, somewhere under the vision). See [Project screen](#project-screen). |
 | 1 Jan 2027 | Frosted Light — “И еще в шторке проектов осталось шумное зерно на стекле” (owner, translated: noisy grain is also left on the glass of the projects panel). The project screen gets the quiet grain of the lists. See [Grain](#grain). |
-| 1 Jan 2027 | Large screens — “Мне нравится вариант Д”, then “да, убираем”, “строки”, “ок”, “да, без” (owner, translated: I like variant D; yes, we remove it; rows; ok; yes, without). The summary of the day moves into the header of Today and the other screens have none; the water at the bottom goes away; tasks stay rows, not cards; Today in the list keeps its next task; the mood and the energy in the header have no dashed frames. Drawn in a mockup first, then [Large screens](#large-screens) is rewritten: [#859](../../../issues/859). |
+| 1 Jan 2027 | Large screens — “Мне нравится вариант Д”, then “да, убираем”, “строки”, “ок”, “да, без” (owner, translated: I like variant D; yes, we remove it; rows; ok; yes, without). The summary of the day moves into the header of Today and the other screens have none; the water at the bottom goes away; tasks stay rows, not cards; Today in the list keeps its next task; the mood and the energy in the header have no dashed frames. See [Header](#header). |
+| 1 Jan 2027 | Large screens — “вариант с растворением мне кажется не подходит к нашему дизайну, у нас нет растворяющихся стекол, но есть шторки, так что можно сделать по типу шторок, только не шторку”, then “Да” (owner, translated: the dissolving variant does not suit our design, we have no dissolving glass, but we do have sheets, so it can be made in the manner of the sheets, only not a sheet; yes). The glass keeps one height on every screen and its foot goes behind the bottom bar; it has no handle and is not dragged. In portrait the shelf of projects stands on the same glass. See [Geometry](#geometry). |
 
 ## How to read the tables
 
@@ -414,9 +415,7 @@ Instruments of the summaries are described with their screens: bar of light and 
 
 An iPad and a desktop browser, Frosted Light only; Celestial Atlas has no drawing yet. Behavior and the open questions: [design-spec.md §2.4](design-spec.md#24-large-screens).
 
-Approved by the owner on 30 December 2026; the list, Today, Projects, a project and Spheres were redrawn in a second pass, given for the transfer on 1 January 2027.
-
-**Being redrawn:** the water, the header of Today and the height of the parts ([#859](../../../issues/859)). Until the new mockup is accepted, take no task that builds on them.
+Approved by the owner on 30 December 2026; the list, Today, Projects, a project and Spheres were redrawn in a second pass, given for the transfer on 1 January 2027. The header of Today, the height of the glass and the shelf follow the third pass, accepted on 1 January 2027.
 
 Everything this section does not name keeps its size, type, color and material from the phone: rows, habits, buttons, sheets, menus, the toast.
 
@@ -425,7 +424,7 @@ Everything this section does not name keeps its size, type, color and material f
 | Window | Layout |
 | --- | --- |
 | narrower than 744, or lower than 600 (a phone on its side) | the phone column of 440 (owner, 30 Dec) |
-| from 744, portrait, or narrower than 1024 | one surface, the shelf under it |
+| from 744, portrait, or narrower than 1024 | one surface, the shelf on its foot |
 | from 1024, landscape | the list on the left, the surface on the right |
 | lower than 712 | the same layout with lower parts, see the last column below |
 
@@ -433,38 +432,50 @@ An iPad window of any size follows the same rows: half of a landscape iPad (590)
 
 ### Geometry
 
-Four parts of the shell stand still on every route; only the content of the surface changes (owner, 24 Dec).
+The list, the surface and the bottom bar stand still on every route; only the content of the surface changes (owner, 24 Dec).
 
-| Part | Landscape | Portrait | Window lower than 712 |
+| Part | Landscape | Portrait | Landscape lower than 712 |
 | --- | --- | --- | --- |
 | Side margin | 20 | 20 | 20 |
-| Gap between parts | 12 | 12 | 12 |
-| List and surface begin | 100 | 100 | 88 |
-| List | 30 % of the width without margins and gap (owner, 30 Dec: about 30 / 70) | shelf, 72 tall | as landscape |
+| Gap between the list and the surface | 12 | – | 12 |
+| List and surface begin | 100 | the surface at 172, because the summary of the day has a line of its own; the same on every route | 88 |
+| List | 30 % of the width without margins and gap (owner, 30 Dec: about 30 / 70) | shelf, 73 tall with its hairline, on the foot of the surface | as landscape |
 | Surface | the rest | full width without margins | as landscape |
-| Water | 20 % of the height, 148 to 184 (owner, 30 Dec: about 20 %) | the same | 112 |
 | Bottom bar | 64, full width | 64 | 54 on every route |
+
+The glass of the list and of the surface has one height on every route and with any content. Its foot goes behind the bottom bar; only the upper corners are round and it does not fade out (owner, 1 Jan 2027).
 
 Checked frames, left–right × top–bottom:
 
-| Window | List | Surface | Water | Bottom bar |
-| --- | --- | --- | --- | --- |
-| 1180 × 820 | 20–358 × 100–592 | 370–1160 × 100–592 | 592–756 | 756–820 |
-| 820 × 1180 | 20–800 × 860–932 | 20–800 × 100–848 | 932–1116 | 1116–1180 |
-| 1440 × 900 | 20–436 × 100–656 | 448–1420 × 100–656 | 656–836 | 836–900 |
-| 1133 × 660 | 20–344 × 88–494 | 356–1113 × 88–494 | 494–606 | 606–660 |
+| Window | List | Surface, as far as it is seen | Bottom bar |
+| --- | --- | --- | --- |
+| 1180 × 820 | 20–358 × 100–756 | 370–1160 × 100–756 | 756–820 |
+| 820 × 1180 | 20–800 × 1043–1116 | 20–800 × 172–1116, its content to 1043 | 1116–1180 |
+| 1440 × 900 | 20–436 × 100–836 | 448–1420 × 100–836 | 836–900 |
+| 1133 × 660 | 20–344 × 88–606 | 356–1113 × 88–606 | 606–660 |
 
 The safe areas of the device are added at the top and at the bottom.
 
 ### Header
 
-- **Today:** title at y 14, date with its chevron at y 60, both 24 from the left edge, over the list. The Settings gear stands at the right margin, in the place it has on Menu (owner, 30 Dec). The day strip is 440 wide, y 20 (12 in a low window), 12 to the left of the gear, with a soft dark veil behind it.
+- **Today:** title at y 14, date with its chevron at y 60, both 24 from the left edge, over the list. The Settings gear stands at the right margin, in the place it has on Menu (owner, 30 Dec). The day strip is 34 % of the window wide, 332 to 440, y 20 (12 in a low window), 12 to the left of the gear, with a soft dark veil behind it.
+- **Summary of the day, Today only** (owner, 1 Jan 2027, variant D): photo with mood, energy and facts, then the time. It is about the shown day. Contents, states and taps are those of the [summary of Today](#today), without its heading.
+
+| Part of the summary | Landscape | Portrait |
+| --- | --- | --- |
+| Place | y 16, from x 246 to 96 before the day strip, at most 540 wide; two columns 1.1 / 1 | a line of its own at y 98 between the margins of 24; the time is 265 wide at the right |
+| Photo | 62, r 18 | the same |
+| Mood, energy, facts | lines of 24 one under another, level with the top of the photo (owner, 31 Dec); mood 19. Empty `+ Mood` and `+ Energy` have no dashed frame (owner, 1 Jan 2027). The line `1 task` appears under them and moves nothing | the same |
+| Time | one line of 44 with the total, `tracked` and a chevron at its right end, under it the bar of light. Under 1100 wide the total is 21; `tracked` leaves when a long total has no room for it | the same |
+
+- **Details of the time:** a tap on the total opens the shared menu 12 under it, at its right edge and 24 inside the window: 306 wide, at most 385 tall, then it scrolls. Headings `Time by sphere` and `Tasks`, rows of the phone; the title of a task is shown whole. A tap outside, Escape or the total closes it. Without time and tasks there is no chevron and nothing opens.
+- No title of a day (`Yesterday`, `Wednesday`) reaches the photo, and the photo does not cover the touch area of the date.
 - **Projects, Spheres, Menu:** the title in the same place, the controls at the right margin.
 - **Project and other screens with Back:** Back and the actions stand 8 above the surface, at its edges. On All habits Back, the title, the grouping and `+` share that line.
 
 ### List and shelf
 
-- **Today** comes first: icon 40, title, one quiet line `4 left · Water seedlings`, the number of open tasks of today and the next one (owner, 30 Dec). With none left: `All done`. Chosen, it is a card; otherwise it has no fill.
+- **Today** comes first: icon 40, title, one quiet line `4 left · Water seedlings`, the number of open tasks of today and the next one (owner, 30 Dec). With none left: `All done`; on a day without tasks: `Nothing planned for this day.` (proposed). Chosen, it is a card; otherwise it has no fill.
 - **Projects** follow as cards with their picture (owner, 31 Dec), in the order of the Projects screen: in focus, then in progress. Finished and frozen projects are not in the list; when one is open, no card is chosen.
 
 | Card of a project | Landscape | Shelf |
@@ -480,16 +491,16 @@ The safe areas of the device are added at the top and at the bottom.
 
 - **Line under the name:** `Next · Water seedlings`; without a next step `Choose the next step`; without open tasks `Add a task` (owner, 1 Jan 2027). A deadline that has passed or is at most seven days away takes its place, in the words of the [project screen](#project-screen); a passed one in `#ffdcad`. A later deadline does not hide the next step (owner, 1 Jan 2027).
 - **Landscape:** Today stands still and only the projects scroll under it. While there is more below, the lower 47 dissolve; at the end of the list nothing does. The open project is scrolled into view.
-- **Shelf:** Today and the projects scroll sideways together and dissolve at the right; the card of the open project comes to the middle.
+- **Shelf:** stands on the glass of the surface behind a hairline `rgba(214,235,255,.2)`, without a panel of its own (owner, 1 Jan 2027). Nothing of the surface scrolls under it. Today and the projects scroll sideways together and dissolve at the right; the card of the open project comes to the middle.
 
 ### Surface
 
-- **Panel:** the glass of the phone with all four corners rounded. It ends at the water, not under the bottom bar.
+- **Panel:** the glass of the phone with its upper corners round. Like the panel of the phone it goes on behind the bottom bar, but it is not dragged.
 - **Veil at the right edge:** from 55 % of the width `rgba(27,48,74,0)` to `.42`, so that times and dates stay readable over the sun.
-- **Handle of the summary:** Projects only. The summary of Today already lies on the water (owner, 30 Dec), the one of Spheres stands beside the list (owner, 31 Dec).
+- **Handle of the summary:** Projects only. The summary of Today stands in its header (owner, 1 Jan 2027), the one of Spheres stands beside the list (owner, 31 Dec).
 - **Text and touch:** a button that is only text keeps its text on the edge of its column; the touch area of 44 grows outward from it (proposed).
-- **Open summary of Projects:** opens inside the surface, beside the list; the panel goes down to the water, and the lower corners stay round (owner, 30 Dec).
-- **Timer:** its panel lies over the lower end of the surface and never covers the water (owner, 30 Dec).
+- **Open summary of Projects:** opens inside the surface, beside the list; the panel goes down behind the bottom bar, in portrait behind the shelf.
+- **Timer:** its panel lies over the lower end of the surface and never covers the bottom bar or the shelf.
 - **Menu:** its tiles stand on the same surface; padding 20.
 
 ### Today on the surface
@@ -499,15 +510,16 @@ The safe areas of the device are added at the top and at the bottom.
 
 | Part | Geometry |
 | --- | --- |
-| Columns of `All` | tasks and habits, about 60 / 40 (436 and 290 at 1180), gap 24; the same in portrait |
-| Part of the day | padding 6 / 8, r 16, 12 between parts, 24 in a portrait window from 960 tall; an empty part is absent |
+| Columns of `All` | tasks and habits 3 : 2, under 1100 wide the habits keep 265; 16 (12), a hairline, 16 (12) between them |
+| Part of the day | padding 6 / 8, r 16, 6 between parts, 2 in a low window, 24 in a portrait window from 960 tall; an empty part is absent |
 | Name of the part | in a column of 104 at the left, 11/16 caps, level with the title of the first task; the menu of the modes stands under the first name |
 | Current part | card with the fill `rgba(201,230,255,.09)` and a top light `rgba(239,250,255,.15)`; its name takes the full ink and a dot of 4 (owner, 30 Dec: softly) |
-| Task | the row of the phone; the time and the timer stand in one column at the right edge |
+| Task | the row of the phone, not a card (owner, 1 Jan 2027), at least 54 tall, 48 in a low window; the title is shown whole, in as many lines as it needs; the time and the timer stand in one column at the right edge |
 | Finished tasks | one line under the last part, 48 tall: `✓ 2 done`, at the right the time they took and a chevron (owner, 31 Dec) |
 | `From Inbox ›` | under the finished tasks, 44 tall |
 | `Habits` | the first heading of the right column, rows of the phone |
-| `Day notes` | 12 under the habits, `+ Note` at the right edge |
+| `Day notes` | 12 under the habits, above them the hairline; `+ Note` at the right edge |
+| No tasks | the words of the phone at the left edge of the column; the habits stay beside them |
 
 - **Finished tasks** of all parts share that line. A tap opens them under it as ordinary done rows and brings them into view (proposed); a tap on a check returns the task to its part. On a past day the line is open from the start (owner, 1 Jan 2027).
 - **`Habits` and `Notes`:** the content of the phone; parts of the day in two columns.
@@ -520,7 +532,7 @@ The safe areas of the device are added at the top and at the bottom.
 | `In focus` | one card over the full width for each project, 65 tall, r 16, padding 10 / 12: name, under it the line of the project, at the right the columns, the star 22 at the right edge |
 | `Goals` | the row of the phone between its two rules, 16 under the last card |
 | `In progress · 2026` | rows 58 tall (owner, 31 Dec: rows): icon 19, name, the line of the project; no picture, because the list beside it already shows it |
-| Columns | `Stages` 68 wide (`1 / 4`, without stages `–`) and `Last active` 90 wide (`Today`, `2 d ago`), named once above the rows; in `In focus` they stand at the same x (proposed) and carry their name under the value |
+| Columns | `Stages` 68 wide (`1 / 4`, without stages `–`; the column is absent while no shown project has stages) and `Last active` 90 wide (`Today`, `2 d ago`), named once above the rows; in `In focus` they stand at the same x (proposed) and carry their name under the value |
 | Line of a project | the one of its card in the list |
 
 - `+ New project`, the shelves, the boards of other years, the filter and the summary behind the handle keep the content of the phone. A long press still picks up a row to reorder it.
@@ -593,7 +605,7 @@ One page without tabs (owner, 31 Dec): the left column is the work and its histo
 
 ### Calendar on the surface
 
-Drawn and approved on 30 December 2026. It takes the place of Today on the surface: the list with `Today` chosen, the water, the landscape and the bottom bar stay in view and in use. Texts, states of a day and taps are those of the [Calendar](#calendar) of the phone.
+Drawn and approved on 30 December 2026. It takes the place of Today on the surface: the list with `Today` chosen, the landscape and the bottom bar stay in view and in use. Texts, states of a day and taps are those of the [Calendar](#calendar) of the phone.
 
 | Part | Geometry |
 | --- | --- |
@@ -608,7 +620,6 @@ Drawn and approved on 30 December 2026. It takes the place of Today on the surfa
 | Week with its arrows | 6 below the top of the surface and 6 from its sides |
 | Cards of the week | two columns, Monday to Thursday and Friday to Sunday; gap 8 between the cards, 12 between the columns, padding 20 |
 
-- The water keeps the day chosen on Today, not the one in the preview.
 - An ordinary week fits a landscape iPad without scrolling; in a low window it scrolls.
 - **Motion:** no slide. The panel stays and its content appears in 250 ms, with Reduce Motion at once.
 
@@ -626,13 +637,6 @@ Drawn and approved on 30 December 2026. Texts, states and the sheet of a day are
 
 - No row of the list is chosen, `Menu` is active in the bottom bar. A month of six weeks fits a landscape iPad; in a low window the surface scrolls.
 
-### Water
-
-- No panel (owner, 30 Dec). Three columns: photo with mood, energy and facts; the total with its bar of light; the spheres. Shares 1.2 / .8 / 1.4, gap 32.
-- Contents, labels and taps are those of the [summary of Today](#today). All spheres of a full day scroll inside the column; the water does not grow.
-- **Veil:** from `rgba(38,60,90,.3)` at the left to `rgba(34,54,82,.72)` at the right, dissolving over the upper third.
-- It shows today on every route, and the shown day on Today.
-
 ### Landscape
 
 - One lake for every route. The picture of Today keeps the scale of the phone, stands at the right edge, and its sky continues to the left. Artwork width: 390 / 1280 of the window, at least 640.
@@ -644,7 +648,7 @@ Full width; the four sections and `+` stand in the middle within 440.
 
 ### Motion
 
-- Choosing a row or a card replaces the content of the surface; the list, the water and the landscape do not move.
+- Choosing a row or a card replaces the content of the surface; the list and the landscape do not move.
 - **Reduce Motion:** the content changes without a transition.
 
 ## Complete screens

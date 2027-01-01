@@ -4,7 +4,7 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import postgres from "postgres";
 import { addDays, today } from "~/lib/dates";
 import { copy } from "./support/copy";
-import { type AppSession, E2E_URL, openApp, setMode } from "./support/session";
+import { type AppSession, E2E_URL, openApp, setMode, untilLaidOut } from "./support/session";
 
 const STAMP = Date.now().toString(36);
 const T = `e2e-day-${STAMP}`;
@@ -50,6 +50,7 @@ async function open(size = { width: 1180, height: 820 }) {
   await app.page.setViewportSize(size);
   await app.page.goto(E2E_URL);
   await app.page.waitForLoadState("networkidle");
+  await untilLaidOut(app.page);
   await loc('[data-slot="day-cols"]').waitFor();
 }
 /** Holds a row and carries it to a point with the mouse */
@@ -89,11 +90,13 @@ test("All: tasks beside habits and notes; Tasks: the same rows over the full wid
   await open();
   const work = await box('[data-slot="day-cols"] > :first-child');
   const side = await box('[data-slot="day-cols"] > :last-child');
-  expect(Math.round(side.x - work.x - work.width)).toBe(24);
+  expect(Math.round(side.x - work.x - work.width)).toBe(16);
   expect(work.width / side.width).toBeCloseTo(1.5, 1);
-  expect((await box('[data-slot="day-habits"]')).x).toBe(side.x);
+  // Behind the line between the columns, one under the other
+  const habits = await box('[data-slot="day-habits"]');
+  expect(Math.round(habits.x - side.x)).toBe(17);
   const notes = await box('[data-slot="daylogs"]');
-  expect(notes.x).toBe(side.x);
+  expect(notes.x).toBe(habits.x);
   expect(await part("morning").locator("[data-habit]").count()).toBe(0);
   // The name of a part stands beside its first task, level with its title
   const title = (await row("one").locator('[data-slot="tt"]').boundingBox())!;
