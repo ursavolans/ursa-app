@@ -1,11 +1,11 @@
-// One stage: name, current, finished and its date, place in the path. "Mark finished" and "Reopen stage"
-// of a saved stage are saved at once (#850), "Delete stage" asks and acts at once; the rest is a draft
-// until "Save".
+// One stage: name, current, finished and its date, place in the path. The buttons of a saved stage
+// ("Mark finished", "Reopen stage", #850; "Make current", "Clear current", #854) are saved at once,
+// "Delete stage" asks and acts at once; the rest is a draft until "Save".
 import { SaveErrorStrip } from "~/components/ui/state";
 import { useSheetSave } from "~/components/ui/use-sheet-save";
 import { useRef, useState } from "react";
 import { Icon } from "~/components/icons/icon";
-import { useStageMark } from "~/components/projects/use-stage-mark";
+import { useStageCurrent, useStageMark } from "~/components/projects/use-stage-mark";
 import { MonthPicker } from "~/components/today/month-picker";
 import { Button } from "~/components/ui/button";
 import { confirm } from "~/components/ui/confirm";
@@ -25,7 +25,7 @@ type FormDraft = {
   title: string;
   /** Place in the list, from 0 */
   index: number;
-  /** Absent: as the project has it */
+  /** Of a new stage only: a saved one is made current at once */
   current?: boolean;
   /** The chosen day of a finished stage; absent: as the stage has it */
   achieved?: Day;
@@ -56,9 +56,9 @@ export function StageForm({
   const [draft, setDraft] = useState<FormDraft>(
     () => drafts.get(key) ?? { title: stage?.title ?? "", index: stage ? stored : list.length },
   );
-  // Whether a saved stage is finished is never a draft: the list can change it as well
+  // Whether a saved stage is finished or current is never a draft
   const achieved = stage && !stage.achieved ? null : (draft.achieved ?? stage?.achieved ?? null);
-  const current = !achieved && (draft.current ?? (!!stage && project.currentStageId === stage.id));
+  const current = !achieved && (stage ? project.currentStageId === stage.id : !!draft.current);
   const change = (patch: Partial<FormDraft>) =>
     setDraft((prev) => {
       const next = { ...prev, ...patch };
@@ -75,10 +75,10 @@ export function StageForm({
   const toggle = () => {
     if (!stage) change({ achieved: achieved ? undefined : today(), current: undefined });
     else if (!mark(stage)) return;
-    else if (draft.achieved || draft.current !== undefined)
-      change({ achieved: undefined, current: undefined });
+    else if (draft.achieved) change({ achieved: undefined });
     setCalendar(false);
   };
+  const choose = useStageCurrent(project);
 
   const done = () => {
     drafts.delete(key);
@@ -166,7 +166,10 @@ export function StageForm({
               </>
             ) : (
               <>
-                <Button variant="ghost" onClick={() => change({ current: !current })}>
+                <Button
+                  variant="ghost"
+                  onClick={() => (stage ? choose(stage) : change({ current: !current }))}
+                >
                   {current ? "Clear current" : "Make current"}
                 </Button>
                 <Button variant="ghost" onClick={toggle}>
