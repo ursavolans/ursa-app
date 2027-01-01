@@ -18,15 +18,17 @@
       --main-top: var(--ls-top);
       --bar: calc(var(--under-dock, var(--ls-foot)) + var(--ls-shelf));
     }
-    /* The track of the panel is as wide as the surface: an open summary stays beside the list. The header is
-       fixed, so the track does not cut it */
-    [data-slot="pull-track"] {
+    /* The track keeps the whole width, as on a phone: the header stands inside it, over the list as well,
+       and Safari on an iPad cuts everything at the edge of a scroll area, also what is fixed (#875). Only the
+       panel and what belongs to its summary keep to the surface */
+    [data-slot="pull-track"] > [data-slot="panel"] {
+      margin: 0 var(--ls-side) 0 calc(var(--ls-side) + var(--ls-work-x));
+    }
+    [data-slot="pull-still"]
+      > :is([data-slot="pull-air"], [data-slot="pull-veil"], [data-slot="summary-box"]) {
       left: calc(var(--ls-side) + var(--ls-work-x));
       right: var(--ls-side);
-    }
-    [data-slot="pull-still"] > [data-slot="sky"] {
-      position: fixed;
-      top: env(safe-area-inset-top);
+      width: auto;
     }
     /* What stands behind the panel ends at its top edge */
     [data-slot="pull-clip"] {

@@ -271,19 +271,45 @@ test("an open summary of Projects stays beside the list, the panel keeps to the 
     const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
     return {
       summary: box('[data-slot="summary-box"]'),
-      track: box('[data-slot="pull-track"]'),
       title: box("[data-main] h1").left,
     };
   });
   expect(Math.round(at.summary.left)).toBe(370);
   expect(Math.round(at.summary.right)).toBe(1160);
-  // The header is not cut by the track: the title stands over the list
+  // The title stands over the list
   expect(at.title).toBe(24);
   expect(
     await page.evaluate(() =>
       document.elementFromPoint(100, 130)?.closest('[data-slot="ls-list"]'),
     ),
   ).not.toBeNull();
+}, 60_000);
+
+// Safari on an iPad cuts also what is fixed at the edge of a scroll area; the browsers of these tests do not,
+// so the places are compared instead of the picture (#875)
+test("no scroll area cuts the header", async () => {
+  for (const size of [LANDSCAPE, PORTRAIT, { width: 1133, height: 660 }])
+    for (const path of ["/", "/projects", "/spheres"]) {
+      await open(path, size);
+      const cut = await page.locator('[data-main] [data-slot="sky"]').evaluate((sky) => {
+        const out: string[] = [];
+        // The strip of the days holds other weeks beside the shown one, so only its own box counts
+        const marks = [...sky.querySelectorAll("h1, h1 ~ *, [data-slot]")].filter(
+          (el) => !el.parentElement!.closest('[data-slot="days"]'),
+        );
+        for (const el of marks) {
+          const box = el.getBoundingClientRect();
+          for (let up = sky.parentElement; up; up = up.parentElement) {
+            if (getComputedStyle(up).overflowX === "visible") continue;
+            const edge = up.getBoundingClientRect();
+            if (box.left < edge.left - 1 || box.right > edge.right + 1)
+              out.push(`${el.getAttribute("data-slot") ?? el.tagName} by ${up.dataset.slot}`);
+          }
+        }
+        return out;
+      });
+      expect([path, size.width, cut]).toEqual([path, size.width, []]);
+    }
 }, 60_000);
 
 test("one menu holds the five modes and marks the chosen one", async () => {
