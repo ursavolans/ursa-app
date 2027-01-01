@@ -150,6 +150,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 1 Jan 2027 | Timeline of Today, both themes — “Таки где переключатель режимов?”, then “Давай” (owner, translated: so where is the switch of modes; let’s do it) to the proposal to fix the button at the top right, directly under the tabs, with the thread scrolling under it and the rows dissolving before it. The button leaves the `Now` line. See [Today](#today). |
 | 1 Jan 2027 | Stages of a project, both themes — “Мильстоуны не отмечаются в проектах”, then “Да” (owner, translated: milestones do not get marked in projects; yes) to the proposal: the circle in the list finishes a stage with one tap and is saved at once with `Undo`, `Mark finished` and `Reopen stage` need no `Save`, the path under the cover stays as it is. The look does not change. A second “Да” (owner, translated: yes) to the question whether `Make current` is to be saved at once, without `Save`, as well. See [Stages](#stages) |
 | 1 Jan 2027 | Frosted Light — “И еще в шторке проектов осталось шумное зерно на стекле” (owner, translated: noisy grain is also left on the glass of the projects panel). The project screen gets the quiet grain of the lists. See [Grain](#grain). |
+| 1 Jan 2027 | Large screens — “Мне нравится вариант Д”, then “да, убираем”, “строки”, “ок”, “да, без” (owner, translated: I like variant D; yes, we remove it; rows; ok; yes, without). The summary of the day moves into the header of Today and the other screens have none; the water at the bottom goes away; tasks stay rows, not cards; Today in the list keeps its next task; the mood and the energy in the header have no dashed frames. Drawn in a mockup first, then [Large screens](#large-screens) is rewritten: [#859](../../../issues/859). |
 
 ## How to read the tables
 
@@ -412,6 +413,8 @@ Instruments of the summaries are described with their screens: bar of light and 
 An iPad and a desktop browser, Frosted Light only; Celestial Atlas has no drawing yet. Behavior and the open questions: [design-spec.md §2.4](design-spec.md#24-large-screens).
 
 Approved by the owner on 30 December 2026; the list, Today, Projects, a project and Spheres were redrawn in a second pass, given for the transfer on 1 January 2027.
+
+**Being redrawn:** the water, the header of Today and the height of the parts ([#859](../../../issues/859)). Until the new mockup is accepted, take no task that builds on them.
 
 Everything this section does not name keeps its size, type, color and material from the phone: rows, habits, buttons, sheets, menus, the toast.
 
