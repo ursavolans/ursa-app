@@ -28,7 +28,7 @@ afterAll(async () => {
 
 const list = () => page.getByRole("navigation", { name: copy.largeScreen.list });
 const water = () => page.locator('[data-slot="ls-water"]');
-const row = (title: string) => list().locator('[data-slot="prow"]').filter({ hasText: title });
+const row = (title: string) => list().getByRole("link").filter({ hasText: title });
 const tab = (name: string) =>
   page.getByRole("navigation", { name: copy.nav.label }).getByRole("link", { name });
 
@@ -66,12 +66,17 @@ async function open(path: string, size: { width: number; height: number }) {
   await page.waitForLoadState("networkidle");
 }
 
-test("a phone has no list, no water and does not load them", async () => {
+test("a phone has no list, no water and no page of a project, and does not load them", async () => {
   await open("/", DEFAULT_VIEWPORT);
   expect(await list().count()).toBe(0);
   expect(await water().count()).toBe(0);
   expect(await page.locator('[data-slot="summary-grip"]').count()).toBe(1);
-  expect(asked.filter((url) => url.includes("large-shell"))).toEqual([]);
+  await page.getByRole("link", { name: copy.nav.projects }).tap();
+  await page.locator("[data-project-card]").first().tap();
+  await page.waitForURL(/\/projects\/.+/);
+  await page.getByRole("button", { name: copy.projects.tabs.history }).waitFor();
+  await page.waitForLoadState("networkidle");
+  expect(asked.filter((url) => /large-shell|project-page/.test(url))).toEqual([]);
 });
 
 test("landscape and portrait: the four parts stand on the same place on every route", async () => {
@@ -128,7 +133,6 @@ test("the list opens Today and projects, the landscape does not change", async (
   const today_ = row(copy.today.title);
   await today_.getByText(copy.largeScreen.left).waitFor();
   expect(await today_.getAttribute("aria-current")).toBe("page");
-  expect(await row(garden).textContent()).toContain(copy.largeScreen.next);
 
   // Beside the panels: sky above the waterline, lake under it
   const edge = { x: 0, y: 110, width: 16, height: 470 };
@@ -183,8 +187,8 @@ test("the water shows the day of Today, elsewhere today; Today has no handle", a
   await total.filter({ hasText: tracked }).waitFor();
 }, 60_000);
 
-test("an open summary of Spheres stays beside the list, the panel keeps to the surface", async () => {
-  await open("/spheres", LANDSCAPE);
+test("an open summary of Projects stays beside the list, the panel keeps to the surface", async () => {
+  await open("/projects", LANDSCAPE);
   await page.locator('[data-slot="summary-grip"]').tap();
   await page.locator('[data-slot="summary-box"][data-open]').waitFor();
   await page.waitForTimeout(500);

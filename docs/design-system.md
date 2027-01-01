@@ -28,14 +28,14 @@ Purpose: nothing drifts from screen to screen, and a change of appearance ("make
 | `src/styles/pulldown.css` | How the panel of these screens moves: the native scroll area with its two places, what stands still behind it (header, light, veil, summary already opaque), what fades on the way |
 | `src/styles/day-summary.css`, `projects-list.css`, `projects-dash.css`, `spheres-skin.css` | Contents of the main screens: the day summary, the list and the summary of Projects, the list and the summary of Spheres |
 | `src/styles/rows.css`, `timeline.css` | Rows of tasks and habits with the parts of the day; the Timeline mode |
-| `src/styles/large-screen.css` | Large screens of Frosted Light: the frame around the routes (list or shelf, working surface, water). Loaded last; one media query, equal to `LARGE_SCREEN` in `src/lib/large-screen.ts` |
+| `src/styles/large-screen.css` | Large screens of Frosted Light: the frame around the routes (list or shelf, working surface, water) and what stands on the surface differently from the phone (Today, Projects, a project, Spheres, Calendar, the page of a habit). Loaded last; one media query, equal to `LARGE_SCREEN` in `src/lib/large-screen.ts` |
 | `src/styles/ideas.css` | Idea catcher over the frame of the notes and the rows of Inbox; the sheet of an idea |
 | `src/styles/sheets.css`, `timer.css` | Contents of the task sheet, the repeat settings, Inbox and Quick add; the floating timer panel and the list of timers |
 | `src/styles/secondary.css`, `calendar.css` | Frame of the secondary screens: sky, round buttons, title, panel with a list that scrolls inside it (Calendar, Notes, All habits, habit page, project screen, sphere screen, Agents, Data & backups); month calendar |
 | `src/styles/habits.css`, `habit-page.css` | All habits, the habit form and the sheet of a day; the habit page |
 | `src/styles/menu.css`, `settings.css`, `settings-pages.css`, `auth.css` | Menu on the sky; Settings sheet; Agents, Data & backups, and common states; Sign in and Agent access |
 | `src/styles/motion.css`, `sky-art.css` | Shared micro-interactions, the picture behind the screens |
-| `src/styles/project-screen.css`, `project-sheets.css` | The project screen with its three tabs and note sheet; project forms, stages, status, and year rollover |
+| `src/styles/project-screen.css`, `project-sheets.css` | The project screen with its three tabs and note sheet (its one page on a large screen is in `large-screen.css`); project forms, stages, status, and year rollover |
 | `src/styles/sphere-screen.css`, `sphere-sheets.css` | Sphere screen tabs and activity maps; sphere menu, sphere form, and first run |
 | `src/lib/utils.ts` | `cn(…)` joins classes and knows our token utilities |
 | `src/lib/skin.ts` | Theme entry point: `frosted` (default) and `atlas`, plus per-device Moving light preference; legacy stored values (A–D) resolve to `frosted` |

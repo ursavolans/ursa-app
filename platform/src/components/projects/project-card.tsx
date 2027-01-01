@@ -19,9 +19,9 @@ const nameOf = (project: ProjectRow) => project.title || "Untitled";
 const labelOf = (project: ProjectRow) =>
   `${nameOf(project)}, ${PROJECT_STATUSES[statusOf(project)].t.toLowerCase()}`;
 
-function useOpen(project: ProjectRow, replace = false) {
+function useOpen(project: ProjectRow) {
   const navigate = useNavigate();
-  return () => navigate({ to: "/projects/$projectId", params: { projectId: project.id }, replace });
+  return () => navigate({ to: "/projects/$projectId", params: { projectId: project.id } });
 }
 
 /** Photo of the project or, without one, its plate with the icon. */
@@ -96,6 +96,65 @@ export function ProjectCard({
   );
 }
 
+/**
+ * A project on a large screen (#844): its line, its stages and its last active day. Its picture stands in
+ * the list beside it. In focus the columns carry their names, in progress they are named above the rows.
+ */
+export function ProjectOverviewRow({
+  project,
+  line,
+  stages,
+  active,
+  onToggleStar,
+}: {
+  project: ProjectRow;
+  line: { text: string; late: boolean };
+  /** "1 / 4" */
+  stages: string;
+  /** "Today", "2 d ago" */
+  active: string;
+  /** Only a card in focus carries the star */
+  onToggleStar?: () => void;
+}) {
+  const open = useOpen(project);
+  const focus = onToggleStar !== undefined;
+  const { stages: stagesName, active: activeName } = OVERVIEW_COLUMNS;
+  return (
+    <div data-slot="pfocus-wrap" data-id={project.id}>
+      <button
+        type="button"
+        data-slot="pov"
+        data-focus={focus ? "" : undefined}
+        data-project-card
+        data-id={project.id}
+        aria-label={`${labelOf(project)}. ${line.text}. ${stagesName}: ${stages}. ${activeName}: ${active}`}
+        onClick={open}
+      >
+        {focus ? null : (
+          <PickIcon name={(project.icon as PickIconName) || "star"} size={19} stroke={1.5} />
+        )}
+        <span data-slot="pov-main">
+          <b data-slot="pfocus-title">{nameOf(project)}</b>
+          <span data-slot="pfocus-ctx" data-late={line.late ? "" : undefined}>
+            {line.text}
+          </span>
+        </span>
+        <span data-slot="pov-value">
+          {stages}
+          {focus ? <small>{stagesName}</small> : null}
+        </span>
+        <span data-slot="pov-value">
+          {active}
+          {focus ? <small>{activeName}</small> : null}
+        </span>
+      </button>
+      {onToggleStar ? <Star on onToggle={onToggleStar} /> : null}
+    </div>
+  );
+}
+
+export const OVERVIEW_COLUMNS = { stages: "Stages", active: "Last active" };
+
 export function ProjectListRow({
   project,
   color,
@@ -104,7 +163,6 @@ export function ProjectListRow({
   onToggleStar,
   onRemove,
   removeLabel,
-  list,
 }: {
   project: ProjectRow;
   /** Color of the main sphere */
@@ -116,10 +174,8 @@ export function ProjectListRow({
   onToggleStar?: () => void;
   onRemove?: () => void;
   removeLabel?: string;
-  /** Row of the constant list of a large screen: whether its project is open, and how it is opened */
-  list?: { current: boolean; replace: boolean };
 }) {
-  const open = useOpen(project, list?.replace);
+  const open = useOpen(project);
   return (
     <div data-slot="prow-wrap" style={{ "--p-c": color } as CSSProperties}>
       <button
@@ -128,7 +184,6 @@ export function ProjectListRow({
         data-project-card
         data-id={project.id}
         aria-label={labelOf(project)}
-        aria-current={list?.current ? "page" : undefined}
         onClick={open}
       >
         <span data-slot="prow-icon" data-tint={onToggleStar ? "" : undefined} aria-hidden="true">

@@ -2696,6 +2696,27 @@
     --ls-foot: calc(var(--dock-h) + env(safe-area-inset-bottom) + var(--ls-water-h));
     --ls-shelf-h: 72px;
     --ls-shelf-card: 212px;
+    /* Cards of the projects: the picture under a veil that is dark behind the words */
+    --ls-card-h: 72px;
+    --ls-card-gap: 7px;
+    --ls-card-icon-x: 14px;
+    --ls-card-text-x: 46px;
+    --ls-card-veil: linear-gradient(
+      92deg,
+      rgba(16, 42, 73, 0.93),
+      rgba(24, 53, 81, 0.66) 65%,
+      rgba(10, 28, 52, 0.15)
+    );
+    /* A photo can be white where a long name ends */
+    --ls-card-veil-photo: linear-gradient(
+      92deg,
+      rgba(16, 42, 73, 0.93),
+      rgba(24, 53, 81, 0.76) 65%,
+      rgba(10, 28, 52, 0.55)
+    );
+    --ls-card-text-sh: 0 1px 4px rgba(10, 28, 52, 0.55);
+    --ls-late: #ffdcad;
+    --ls-list-fade: 47px;
     --ls-strip-w: 440px;
     /* Calendar: its switch in the header, the months beside the preview of a day (484 of 790) */
     --ls-view-w: 300px;
@@ -2711,6 +2732,47 @@
     );
     /* Page of a habit: circles of the month */
     --ls-hp-day: 34px;
+    /* Today: the name of a part beside its tasks, the card of the current part */
+    --ls-part-r: 16px;
+    --ls-part-gap: 12px;
+    --ls-part-name-w: 104px;
+    --ls-part-name-y: 13px;
+    --ls-part-name-mid: 21px;
+    --ls-part-now: rgba(201, 230, 255, 0.09);
+    --ls-part-now-light: rgba(239, 250, 255, 0.15);
+    --ls-done-h: 48px;
+    /* Projects: icon, name, stages, last active day */
+    --ls-pov-cols: 28px minmax(0, 1fr) 68px 90px;
+    --ls-pov-h: 58px;
+    --ls-pov-focus-h: 65px;
+    /* Spheres: the list beside the stars; seven days in a row, 14 apart */
+    --ls-sph-row-h: 47px;
+    --ls-sph-icon: 32px;
+    --ls-sph-gap: 7px;
+    --ls-sph-day: 7px;
+    --ls-sph-step: 14px;
+    --ls-sph-days: calc(var(--ls-sph-step) * 7);
+    --ls-sph-day-size: 10px;
+    --ls-sph-day-off: rgba(204, 227, 255, 0.21);
+    --ls-sph-day-next: rgba(204, 227, 255, 0.4);
+    --ls-sph-stars-w: 425px;
+    --ls-sph-label-y: 26px;
+    /* Page of a project: the work beside what the project is for (433 and 289 of 750 at 1180) */
+    --ls-pj-cols: minmax(0, 3fr) minmax(0, 2fr);
+    --ls-pj-gap: 28px;
+    --ls-pj-head-h: 72px;
+    --ls-pj-title: clamp(23px, (100vw - 2 * var(--ls-side) - var(--ls-work-x)) * 0.0355, 31px);
+    --ls-pj-rule: rgba(213, 238, 255, 0.16);
+    --ls-pj-cover-h: 88px;
+    --ls-pj-vision: 17px;
+    --ls-pj-row-h: 46px;
+    --ls-pj-first-h: 52px;
+    --ls-pj-date-w: 90px;
+    --ls-next-r: 16px;
+    --ls-next-ink: #a7f3e5;
+    --ls-next-bg: linear-gradient(112deg, rgba(113, 212, 206, 0.21), rgba(178, 216, 255, 0.09));
+    --ls-next-edge: rgba(160, 244, 230, 0.33);
+    --ls-lit: rgba(146, 237, 217, 0.33);
     /* Where the working surface begins and how much is under it */
     --ls-work-x: 0px;
     --ls-under: calc(var(--ls-foot) + var(--ls-shelf-h) + var(--ls-gap));
@@ -2751,6 +2813,12 @@
   :root:not([data-skin="atlas"]):has(:is([data-main], [data-sec-page])) {
     --dock-h: 54px;
     --dock-btn: 37px;
+  }
+}
+
+@media (min-width: 744px) and (min-height: 960px) and (orientation: portrait) {
+  :root:not([data-skin="atlas"]) {
+    --ls-part-gap: 24px;
   }
 }
 

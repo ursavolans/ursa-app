@@ -1,134 +1,39 @@
 // "Project" tab: status card, vision, pinned note, next step, tasks, habits, two buttons.
 // Target: docs/design-reference.md, "Project screen". Look: styles/project-screen.css.
-import { useState } from "react";
 import { ProjectGoals } from "~/components/goals/project-goals";
-import { Icon } from "~/components/icons/icon";
-import { HabitDaySheet, type HabitDayTarget } from "~/components/habits/habit-day-sheet";
-import { HabitWeekRow } from "~/components/habits/habit-week-row";
-import { LinkedText, NotePhoto } from "~/components/projects/note-photo";
-import { ProjectVision } from "~/components/projects/project-vision";
-import { TaskDay } from "~/components/projects/task-day";
-import { useLargeScreen } from "~/components/shell/use-large-screen";
-import { TaskRow } from "~/components/today/task-row";
+import {
+  PinnedSection,
+  ProjectHabits,
+  type ProjectSections,
+  ProjectStatusCard,
+  ProjectTaskRow,
+  VisionSection,
+} from "~/components/projects/project-sections";
 import { Button } from "~/components/ui/button";
-import type { ProjectRow } from "~/data/collections";
-import { useCollection } from "~/data/use-data";
-import { useTodayActions } from "~/data/use-today-board";
-import { type Day, dayOf, today } from "~/lib/dates";
-import { dayMonth } from "~/lib/format";
-import { habitOnDay, projectHabits, type HabitMarkRecord } from "~/lib/habits";
-import { notePhotoIds, type ProjectNote } from "~/lib/project-notes";
-import { isEndedStatus, PROJECT_STATUSES, statusOf } from "~/lib/projects";
-import { type BoardTask, cardDone, toBoardHabit } from "~/lib/today-board";
+import { isEndedStatus, statusOf } from "~/lib/projects";
+import type { BoardTask } from "~/lib/today-board";
 
-export function ProjectTab({
-  project,
-  pinned,
-  next,
-  tasks,
-  hasStages,
-  onRestore,
-  onVision,
-  onEditNote,
-  onOpenInHistory,
-  onPhoto,
-  onTask,
-  onToggleTask,
-  onTaskDay,
-  onStages,
-  onNewTask,
-}: {
-  project: ProjectRow;
-  pinned: ProjectNote | null;
-  next: BoardTask | null;
-  tasks: BoardTask[];
-  hasStages: boolean;
-  onRestore: () => void;
-  onVision: (text: string) => void;
-  onEditNote: (note: ProjectNote) => void;
-  onOpenInHistory: (note: ProjectNote) => void;
-  onPhoto: (src: string) => void;
-  onTask: (task: BoardTask) => void;
-  onToggleTask: (task: BoardTask) => void;
-  onTaskDay: (task: BoardTask, day: Day) => void;
-  onStages: () => void;
-  onNewTask: () => void;
-}) {
-  const large = useLargeScreen();
-  const now = today();
+export function ProjectTab(props: ProjectSections) {
+  const { project, next, tasks, hasStages, onStages, onNewTask } = props;
   const status = statusOf(project);
   const ended = isEndedStatus(status);
-  const meta = PROJECT_STATUSES[status];
-  const closed = project.closedAt ? dayMonth(dayOf(project.closedAt)) : "";
-  const photo = pinned ? notePhotoIds(pinned)[0] : undefined;
-
   const row = (task: BoardTask) => (
-    <TaskRow
+    <ProjectTaskRow
       key={task.id}
-      task={{ ...task, note: "" }}
-      minutes={0}
-      caption={{ name: "", part: "", color: "" }}
-      end={
-        large && !cardDone(task) ? (
-          <TaskDay
-            day={task.date as Day | null}
-            now={now}
-            // Today hides the tasks of a project that is not in progress
-            toToday={status === "active" && !task.repeat && task.date !== now}
-            onDay={(day) => onTaskDay(task, day)}
-            onSeries={task.repeat ? () => onTask(task) : undefined}
-          />
-        ) : null
-      }
-      dragOpen={task.status === "open"}
-      onToggleDone={() => onToggleTask(task)}
-      onOpen={() => onTask(task)}
+      task={task}
+      active={status === "active"}
+      onTask={props.onTask}
+      onToggleTask={props.onToggleTask}
+      onTaskDay={props.onTaskDay}
     />
   );
 
   return (
     <div data-slot="pj-tab">
-      {status === "active" ? null : (
-        <div data-slot="pj-status" data-status={status}>
-          <Icon name={meta.icon} size={17} stroke={1.9} />
-          <span>{[meta.t, closed].filter(Boolean).join(" · ")}</span>
-          <button type="button" onClick={onRestore}>
-            {status === "frozen" ? "Resume" : "Restore"}
-          </button>
-        </div>
-      )}
-
+      <ProjectStatusCard project={project} onRestore={props.onRestore} />
       <ProjectGoals projectId={project.id} />
-
-      {/* Side by side on a large screen */}
-      <div data-slot="pj-about">
-        {ended && !project.vision.trim() ? null : (
-          <div>
-            <h2 data-slot="pj-label">Vision</h2>
-            <ProjectVision key={project.id} text={project.vision} onSave={onVision} />
-          </div>
-        )}
-
-        {pinned ? (
-          <div>
-            <h2 data-slot="pj-label">Pinned note</h2>
-            <div data-slot="pj-card" data-pinned="">
-              <p>
-                <LinkedText text={pinned.text} />
-              </p>
-              {photo ? <NotePhoto key={photo} photoId={photo} onView={onPhoto} /> : null}
-              <div data-slot="pj-acts">
-                <button type="button" onClick={() => onEditNote(pinned)}>
-                  Edit
-                </button>
-                <button type="button" onClick={() => onOpenInHistory(pinned)}>
-                  Open in history ›
-                </button>
-              </div>
-            </div>
-          </div>
-        ) : null}
-      </div>
+      <VisionSection project={project} onVision={props.onVision} />
+      <PinnedSection {...props} />
 
       {ended ? null : (
         <>
@@ -159,39 +64,5 @@ export function ProjectTab({
         </div>
       )}
     </div>
-  );
-}
-
-/** Habits of the project: the check of today and the seven days. On a day off the check is quiet. */
-function ProjectHabits({ projectId }: { projectId: string }) {
-  const habitsQ = useCollection("habits");
-  const marksQ = useCollection("habitMarks");
-  const nowDay: Day = today();
-  const actions = useTodayActions(nowDay);
-  const [target, setTarget] = useState<HabitDayTarget>(null);
-
-  const rows: HabitMarkRecord[] = marksQ.data ?? [];
-  const marks = new Map(rows.map((m) => [m.id, m]));
-  const habits = projectHabits(habitsQ.data ?? [], projectId).map((h) => ({
-    ...toBoardHabit(h, nowDay),
-    off: !habitOnDay(h, nowDay, rows),
-  }));
-  if (!habits.length) return null;
-
-  return (
-    <>
-      <h2 data-slot="pj-label">Habits</h2>
-      <div data-slot="pj-habits" data-list="">
-        {habits.map((h) => (
-          <HabitWeekRow key={h.id} habit={h} day={nowDay} marks={marks} onAmount={setTarget} />
-        ))}
-      </div>
-      <HabitDaySheet
-        target={target}
-        marks={marks}
-        onSave={actions.setMark}
-        onOpenChange={(o) => !o && setTarget(null)}
-      />
-    </>
   );
 }

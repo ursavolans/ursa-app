@@ -32,10 +32,13 @@ type Spot = { from: string | null; to: HTMLElement | null; index: number; others
 export function useTaskDrag({
   boxRef,
   enabled,
+  sideways = false,
   onDrop,
 }: {
   boxRef: RefObject<HTMLElement | null>;
   enabled: boolean;
+  /** Now and Later stand side by side on a large screen */
+  sideways?: boolean;
   onDrop: (result: TaskDropResult) => void;
 }) {
   const spot = useRef<Spot>({ from: null, to: null, index: 0, others: [] });
@@ -47,6 +50,7 @@ export function useTaskDrag({
     boxRef,
     enabled,
     plan: {
+      sideways,
       row: '[data-slot="twrap"]',
       controls: NOT_A_HANDLE,
       scroller: '[data-slot="panel-scroll"]',
@@ -56,13 +60,14 @@ export function useTaskDrag({
         boxRef.current?.setAttribute("data-dragging", "");
         row.classList.add("is-drag");
       },
-      move: (row, dy) => {
-        row.style.transform = `translate3d(0,${dy}px,0) scale(1.02)`;
+      move: (row, dy, dx, x) => {
+        row.style.transform = `translate3d(${sideways ? dx : 0}px,${dy}px,0) scale(1.02)`;
         const r = row.getBoundingClientRect();
         const cy = r.top + r.height / 2;
         const parts = partsOf();
         const near = parts.filter((p) => {
           const b = p.getBoundingClientRect();
+          if (sideways) return x >= b.left - 20 && x <= b.right + 20;
           return cy >= b.top - 20 && cy <= b.bottom + 20;
         });
         const to = near.at(-1);

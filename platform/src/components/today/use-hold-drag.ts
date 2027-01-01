@@ -23,13 +23,17 @@ export type DragPlan = {
   /** Selector of the scrolling box around the list */
   scroller: string;
   lift: (row: HTMLElement) => void;
-  /** Once a frame: how far the row is from where it was lifted */
-  move: (row: HTMLElement, dy: number) => void;
+  /** Once a frame: how far the row is from where it was lifted, and where the pointer is */
+  move: (row: HTMLElement, dy: number, dx: number, x: number) => void;
   drop: (row: HTMLElement) => void;
+  /** The lists stand side by side: the grip also drags to a side */
+  sideways?: boolean;
 };
 
 type Drag = {
   row: HTMLElement;
+  x0: number;
+  x: number;
   y0: number;
   /** current pointer position (clientY) */
   y: number;
@@ -80,7 +84,7 @@ export function useHoldDrag({
     const paint = () => {
       if (!drag) return;
       drag.raf = 0;
-      planRef.current.move(drag.row, drag.dy);
+      planRef.current.move(drag.row, drag.dy, drag.x - drag.x0, drag.x);
     };
 
     /** Keep the row aligned under finger: pointer delta plus list scroll delta. */
@@ -114,14 +118,14 @@ export function useHoldDrag({
       d.auto = requestAnimationFrame(autoScroll);
     };
 
-    const startDrag = (y: number, row: HTMLElement) => {
+    const startDrag = (x: number, y: number, row: HTMLElement) => {
       const scroller = row.closest<HTMLElement>(planRef.current.scroller);
       // Parts without rows may appear now; the row itself stays under the finger
       const top = row.getBoundingClientRect().top;
       planRef.current.lift(row);
       const shift = row.getBoundingClientRect().top - top;
       const s0 = scroller?.scrollTop ?? 0;
-      drag = { row, y0: y + shift, y, dy: 0, raf: 0, scroller, s0, auto: 0, autoT: 0 };
+      drag = { row, x0: x, x, y0: y + shift, y, dy: 0, raf: 0, scroller, s0, auto: 0, autoT: 0 };
       if (mousePointerId != null && captureEl) {
         try {
           captureEl.setPointerCapture(mousePointerId);
@@ -133,8 +137,9 @@ export function useHoldDrag({
       paint();
     };
 
-    const moveDrag = (y: number) => {
+    const moveDrag = (x: number, y: number) => {
       if (!drag) return;
+      drag.x = x;
       drag.y = y;
       follow(drag);
       if (!drag.raf) drag.raf = requestAnimationFrame(paint);
@@ -155,7 +160,7 @@ export function useHoldDrag({
     };
 
     const lift = (wrap: HTMLElement) => {
-      startDrag(sy, wrap);
+      startDrag(sx, sy, wrap);
       armed = true;
       suppressClick = true;
       try {
@@ -179,8 +184,9 @@ export function useHoldDrag({
       }, HOLD_MS);
     };
     /** The grip moved: the row goes with it at once. */
-    const pullGrip = (y: number) => {
-      if (!grip || armed || Math.abs(y - sy) < GRIP_SLOP) return;
+    const pullGrip = (x: number, y: number) => {
+      const far = Math.max(Math.abs(y - sy), planRef.current.sideways ? Math.abs(x - sx) : 0);
+      if (!grip || armed || far < GRIP_SLOP) return;
       const wrap = grip;
       grip = null;
       lift(wrap);
@@ -215,10 +221,10 @@ export function useHoldDrag({
     };
     const onTouchMove = (e: TouchEvent) => {
       const t = e.touches[0]!;
-      pullGrip(t.clientY);
+      pullGrip(t.clientX, t.clientY);
       if (armed) {
         e.preventDefault();
-        moveDrag(t.clientY);
+        moveDrag(t.clientX, t.clientY);
         return;
       }
       if (timer && e.defaultPrevented) return cancelTimer();
@@ -239,9 +245,9 @@ export function useHoldDrag({
     };
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      pullGrip(e.clientY);
+      pullGrip(e.clientX, e.clientY);
       if (armed) {
-        moveDrag(e.clientY);
+        moveDrag(e.clientX, e.clientY);
         return;
       }
       if (

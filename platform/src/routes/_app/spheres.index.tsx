@@ -4,6 +4,7 @@ import { ListGate } from "~/components/cloud-notice";
 import { GlassEdge } from "~/components/shell/glass-edge";
 import { Pulldown } from "~/components/shell/pulldown";
 import { SkyAir, SkyArt } from "~/components/shell/sky-art";
+import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { FirstRun, NoSpheres } from "~/components/spheres/first-run";
 import { SphereDash } from "~/components/spheres/sphere-dash";
 import { SphereForm, type SphereFormTarget } from "~/components/spheres/sphere-form";
@@ -17,6 +18,7 @@ import { periodContaining } from "~/lib/sphere-wheel";
 import { liveSpheres } from "~/lib/spheres";
 
 // Spheres: the list, the Stars summary behind it and the first-run choice.
+// On a large screen the stars stand beside the list and the panel has no handle (#844).
 // Without any sphere the panel holds the first run or, once that was answered, a quiet state.
 export const Route = createFileRoute("/_app/spheres/")({
   staticData: { view: "spheres" },
@@ -63,12 +65,28 @@ function Spheres() {
   const [choosing, setChoosing] = useState(false);
   const front = useRef<HTMLCanvasElement>(null);
   const navigate = useNavigate();
+  const large = useLargeScreen();
   // Without spheres there is nothing to show for a period: only the title stays
   const has = liveSpheres(spheres).length > 0;
   if (has && choosing) setChoosing(false);
   // Nothing is shown in place of the list until both answers are there
   const empty = isSuccess && settingsQ.isSuccess && !has;
   const answered = !!settingsQ.data?.find((x) => x.id === "main" && !x.deletedAt)?.spheresSetup;
+
+  const stars = (
+    <SphereDash rows={sky.rows} kind={sky.kind} from={sky.range.from} to={sky.range.to} />
+  );
+  const list = (
+    <SphereList
+      spheres={spheres}
+      projects={projects}
+      onOpen={(id) => void navigate({ to: "/spheres/$sphereId", params: { sphereId: id } })}
+      onEdit={(id) => setEdit({ id })}
+      onNew={() => setEdit("new")}
+      beside={large}
+      week={large && sky.kind === "week" ? { from: sky.range.from, rows: sky.rows } : undefined}
+    />
+  );
 
   return (
     <section aria-label="Spheres" data-main="spheres">
@@ -105,21 +123,25 @@ function Spheres() {
           show: "Show sphere stars",
           hide: "Hide sphere stars",
         }}
-        summary={
-          has ? (
-            <SphereDash rows={sky.rows} kind={sky.kind} from={sky.range.from} to={sky.range.to} />
-          ) : null
-        }
+        summary={has && !large ? stars : null}
       >
         <ListGate colls={["spheres", "settings"]} what="spheres">
           {has ? (
-            <SphereList
-              spheres={spheres}
-              projects={projects}
-              onOpen={(id) => void navigate({ to: "/spheres/$sphereId", params: { sphereId: id } })}
-              onEdit={(id) => setEdit({ id })}
-              onNew={() => setEdit("new")}
-            />
+            large ? (
+              <div data-slot="sphere-cols">
+                {list}
+                <aside data-slot="balance" aria-labelledby="balance-title">
+                  <div data-slot="balance-view">
+                    <h2 id="balance-title" data-slot="part-name">
+                      Light &amp; balance
+                    </h2>
+                    {stars}
+                  </div>
+                </aside>
+              </div>
+            ) : (
+              list
+            )
           ) : !empty ? null : answered && !choosing ? (
             <NoSpheres onChoose={() => setChoosing(true)} />
           ) : (

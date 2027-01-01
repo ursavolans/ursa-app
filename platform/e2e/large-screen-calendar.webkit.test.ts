@@ -47,7 +47,7 @@ const card = (day: string) => cal().locator(`[data-slot="day"][data-d="${day}"]`
 const row = (title: string) =>
   page
     .getByRole("navigation", { name: copy.largeScreen.list })
-    .locator('[data-slot="prow"]')
+    .getByRole("link")
     .filter({ hasText: title });
 const view = (name: string) =>
   page.locator('[data-slot="cal-view"]').getByRole("button", { name, exact: true });

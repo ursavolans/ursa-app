@@ -76,6 +76,8 @@ export async function openApp(options: OpenAppOptions = {}): Promise<AppSession>
   const page = await context.newPage();
   const errors: string[] = [];
   page.on("pageerror", (error) => {
+    // WebKit's words for a request cut off by the next page load: not an error of the screen
+    if (error.message.includes("due to access control checks")) return;
     errors.push(error.message);
     onPageError?.(error.message);
   });

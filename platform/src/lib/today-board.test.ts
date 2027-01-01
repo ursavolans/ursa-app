@@ -5,6 +5,7 @@ import {
   cardDone,
   isNow,
   listCard,
+  openAndFinished,
   prepareGroups,
   rowCaption,
   tasksForDay,
@@ -307,5 +308,45 @@ describe("series card in Project and Inbox (#334)", () => {
     const over = { ...series, status: "done" };
     expect(listCard(over, day)).toBe(over);
     expect(cardDone(over)).toBe(true);
+  });
+});
+
+describe("open and finished tasks of a day", () => {
+  const rows = (tasks: BoardTask[], on = day) =>
+    openAndFinished(
+      tasksForDay(tasks, projectMap, on),
+      new Map([
+        ["a", 25],
+        ["c", 40],
+        ["d", 10],
+      ]),
+    );
+
+  test("finished tasks of all parts stand together in the order of the day, with their time", () => {
+    const found = rows([
+      task({ id: "a", status: "done", dayPart: "evening" }),
+      task({ id: "b", dayPart: "day" }),
+      task({ id: "c", status: "done", order: 2 }),
+      task({ id: "d", status: "done", order: 1 }),
+      task({ id: "e", status: "done", date: "2026-12-07" }),
+    ]);
+    expect(found.open.map((t) => t.id)).toEqual(["b"]);
+    expect(found.finished.map((t) => t.id)).toEqual(["d", "c", "a"]);
+    expect(found.minutes).toBe(75);
+  });
+
+  test("on a past day a repeating task is finished only where it was marked", () => {
+    const daily = {
+      repeat: { unit: "day", every: 1 },
+      date: "2026-12-01",
+      repeatDone: ["2026-12-05"],
+    } as Partial<BoardTask>;
+    const tasks = [
+      task({ id: "r", ...daily }),
+      task({ id: "x", status: "done", date: "2026-12-05" }),
+    ];
+    expect(rows(tasks, "2026-12-05").finished.map((t) => t.id)).toEqual(["r", "x"]);
+    expect(rows(tasks, "2026-12-06").open.map((t) => t.id)).toEqual(["r"]);
+    expect(rows([]).minutes).toBe(0);
   });
 });

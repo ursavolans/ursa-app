@@ -117,10 +117,14 @@ export function useLongPressReorder({
 
     const endDrag = () => {
       if (!drag || !card) return;
-      const { idx, to, raf } = drag;
+      // The last move may not have been painted yet: the place it reached must not be lost
+      if (drag.raf) {
+        cancelAnimationFrame(drag.raf);
+        paint();
+      }
+      const { idx, to } = drag;
       const list = cards();
       const ids = list.map((c) => c.dataset.id!).filter(Boolean);
-      if (raf) cancelAnimationFrame(raf);
       const [moved] = ids.splice(idx, 1);
       if (moved) ids.splice(to, 0, moved);
       list.forEach((c) => {

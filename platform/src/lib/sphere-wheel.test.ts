@@ -13,6 +13,7 @@ import {
   starVeil,
   activeDaysLabel,
   activityBands,
+  weekMarks,
   wheelRows,
   pearlPoints,
   pearlHit,
@@ -45,6 +46,21 @@ describe("sphere wheel", () => {
   test("active days of the week, in calendar order", () => {
     const rows = wheelRows(spheres, "2026-12-07", "2026-12-13", data);
     expect(rows.map((r) => r.active)).toEqual([["2026-12-08", "2026-12-09"], ["2026-12-09"]]);
+  });
+
+  test("days of a week on its Wednesday: active on Monday, quiet until now, the rest still to come", () => {
+    const now = dayOf(new Date("2026-12-09T14:00:00+02:00"));
+    const week = { ...data, today: now, tasks: [{ ...data.tasks[0]!, date: "2026-12-07" }] };
+    const [row] = wheelRows(spheres, "2026-12-07", "2026-12-13", { ...week, timeEntries: [] });
+    expect(weekMarks(row!, "2026-12-07", now)).toEqual([
+      "active",
+      "quiet",
+      "quiet",
+      "ahead",
+      "ahead",
+      "ahead",
+      "ahead",
+    ]);
   });
 
   test("distance means active days: none rests near the centre, every day reaches the ring", () => {

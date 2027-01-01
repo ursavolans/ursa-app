@@ -2,7 +2,7 @@
 // Celestial Atlas keeps the phone column until its large screen is drawn. The server does not know the
 // window: it renders the phone, styles/large-screen.css already lays that out on the surface.
 import { useSyncExternalStore } from "react";
-import { LARGE_SCREEN } from "~/lib/large-screen";
+import { LARGE_SCREEN, TALL_SCREEN } from "~/lib/large-screen";
 
 export const isLargeScreen = () =>
   matchMedia(LARGE_SCREEN).matches && document.documentElement.dataset.skin !== "atlas";
@@ -19,3 +19,17 @@ function onChange(run: () => void) {
 }
 
 export const useLargeScreen = () => useSyncExternalStore(onChange, isLargeScreen, () => false);
+
+function onTall(run: () => void) {
+  const query = matchMedia(TALL_SCREEN);
+  query.addEventListener("change", run);
+  return () => query.removeEventListener("change", run);
+}
+
+/** A tall portrait window, which shows more tasks of a project before "Show N more". */
+export const useTallScreen = () =>
+  useSyncExternalStore(
+    onTall,
+    () => matchMedia(TALL_SCREEN).matches,
+    () => false,
+  );

@@ -1,5 +1,6 @@
 // "History" of a project: notes, finished stages and work by day, newest first.
 // Target: docs/design-reference.md, "Project history". Look: styles/project-screen.css.
+import type { ReactNode } from "react";
 import { Icon } from "~/components/icons/icon";
 import { LinkedText, NotePhoto } from "~/components/projects/note-photo";
 import { Button } from "~/components/ui/button";
@@ -8,22 +9,7 @@ import { dayMonthYear, fmtHours } from "~/lib/format";
 import { historyWorkLine, type HistoryDay } from "~/lib/project-history";
 import { notePhotoIds, type ProjectNote } from "~/lib/project-notes";
 
-export function ProjectHistoryTab({
-  days,
-  waiting,
-  failed,
-  notesOnly,
-  openDays,
-  pinnedId,
-  onLatest,
-  onNotesOnly,
-  onToggleDay,
-  onNew,
-  onEdit,
-  onPin,
-  onTask,
-  onPhoto,
-}: {
+export type ProjectHistoryProps = {
   /** Already narrowed to the chosen view */
   days: HistoryDay[];
   /** The notes are still on their way */
@@ -40,11 +26,17 @@ export function ProjectHistoryTab({
   onPin: (note: ProjectNote) => void;
   onTask: (taskId: string, day: Day) => void;
   onPhoto: (src: string) => void;
-}) {
-  const empty = !days.length && !waiting && !failed;
+};
+
+/** Nothing is there, and nothing is on its way */
+export const historyEmpty = ({ days, waiting, failed }: ProjectHistoryProps) =>
+  !days.length && !waiting && !failed;
+
+export function ProjectHistoryTab(props: ProjectHistoryProps) {
+  const { notesOnly, onLatest, onNotesOnly, onNew } = props;
   return (
     <>
-      {empty && !notesOnly ? null : (
+      {historyEmpty(props) && !notesOnly ? null : (
         <div data-slot="ph-line">
           <button type="button" onClick={onLatest}>
             Latest ↑
@@ -54,9 +46,9 @@ export function ProjectHistoryTab({
           </button>
         </div>
       )}
-      <div data-slot="ph-list" data-empty={empty ? "" : undefined}>
-        {failed ? <p data-slot="ph-error">Could not load notes</p> : null}
-        {empty ? (
+      <HistoryDays
+        {...props}
+        none={
           <div data-slot="pj-empty">
             <p>Nothing here yet</p>
             <small>Notes, finished tasks and stages of this project are kept here by day.</small>
@@ -64,67 +56,95 @@ export function ProjectHistoryTab({
               + Note
             </Button>
           </div>
-        ) : null}
-        {days.map((d) => (
-          <section key={d.day} data-slot="ph-day" data-day={d.day}>
-            <h2>{dayMonthYear(d.day)}</h2>
-            {d.notes.map((note) => {
-              const ids = notePhotoIds(note);
-              const pinned = note.id === pinnedId;
-              return (
-                <article key={note.id} data-slot="ph-note" data-note-id={note.id}>
+        }
+      />
+    </>
+  );
+}
+
+/** The days themselves. With `onPinned` the pinned note is a line that leads to its card. */
+export function HistoryDays({
+  none,
+  onPinned,
+  ...props
+}: ProjectHistoryProps & { none: ReactNode; onPinned?: () => void }) {
+  const { days, failed, openDays, pinnedId, onToggleDay, onEdit, onPin, onTask, onPhoto } = props;
+  const empty = historyEmpty(props);
+  return (
+    <div data-slot="ph-list" data-empty={empty ? "" : undefined}>
+      {failed ? <p data-slot="ph-error">Could not load notes</p> : null}
+      {empty ? none : null}
+      {days.map((d) => (
+        <section key={d.day} data-slot="ph-day" data-day={d.day}>
+          <h2>{dayMonthYear(d.day)}</h2>
+          {d.notes.map((note) => {
+            const ids = notePhotoIds(note);
+            const pinned = note.id === pinnedId;
+            const short = pinned && onPinned;
+            return (
+              <article
+                key={note.id}
+                data-slot="ph-note"
+                data-note-id={note.id}
+                data-short={short ? "" : undefined}
+              >
+                {short ? (
+                  <button type="button" data-slot="ph-pinned" onClick={onPinned}>
+                    Pinned note ↗
+                  </button>
+                ) : (
                   <p>
                     <LinkedText text={note.text} />
                   </p>
-                  {ids.length ? (
-                    <div data-slot="ph-photos" data-one={ids.length === 1 ? "" : undefined}>
-                      {ids.map((id) => (
-                        <NotePhoto key={id} photoId={id} onView={onPhoto} />
-                      ))}
-                    </div>
-                  ) : null}
-                  <div data-slot="pj-acts">
-                    <button type="button" onClick={() => onEdit(note)}>
-                      Edit
-                    </button>
-                    <button type="button" onClick={() => onPin(note)}>
-                      {pinned ? "Unpin" : "Pin to project"}
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-            {d.stages.map((s) => (
-              <p key={s.id} data-slot="ph-stage">
-                <i aria-hidden="true" />
-                {s.title} finished
-              </p>
-            ))}
-            {d.tasks.length ? (
-              <div data-slot="ph-work" data-open={openDays.has(d.day) ? "" : undefined}>
-                <button
-                  type="button"
-                  aria-expanded={openDays.has(d.day)}
-                  onClick={() => onToggleDay(d.day)}
-                >
-                  <Icon name="chevronDown" size={12} stroke={1.9} />
-                  {historyWorkLine(d.tasks)}
-                </button>
-                <div data-slot="ph-fold" inert={!openDays.has(d.day)}>
-                  <div>
-                    {d.tasks.map((t) => (
-                      <button key={t.id} type="button" onClick={() => onTask(t.id, d.day)}>
-                        <span>{t.title.trim() || "Untitled"}</span>
-                        {t.minutes ? <small>{fmtHours(t.minutes)}</small> : null}
-                      </button>
+                )}
+                {ids.length && !short ? (
+                  <div data-slot="ph-photos" data-one={ids.length === 1 ? "" : undefined}>
+                    {ids.map((id) => (
+                      <NotePhoto key={id} photoId={id} onView={onPhoto} />
                     ))}
                   </div>
+                ) : null}
+                <div data-slot="pj-acts">
+                  <button type="button" onClick={() => onEdit(note)}>
+                    Edit
+                  </button>
+                  <button type="button" onClick={() => onPin(note)}>
+                    {pinned ? "Unpin" : "Pin to project"}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+          {d.stages.map((s) => (
+            <p key={s.id} data-slot="ph-stage">
+              <i aria-hidden="true" />
+              {s.title} finished
+            </p>
+          ))}
+          {d.tasks.length ? (
+            <div data-slot="ph-work" data-open={openDays.has(d.day) ? "" : undefined}>
+              <button
+                type="button"
+                aria-expanded={openDays.has(d.day)}
+                onClick={() => onToggleDay(d.day)}
+              >
+                <Icon name="chevronDown" size={12} stroke={1.9} />
+                {historyWorkLine(d.tasks)}
+              </button>
+              <div data-slot="ph-fold" inert={!openDays.has(d.day)}>
+                <div>
+                  {d.tasks.map((t) => (
+                    <button key={t.id} type="button" onClick={() => onTask(t.id, d.day)}>
+                      <span>{t.title.trim() || "Untitled"}</span>
+                      {t.minutes ? <small>{fmtHours(t.minutes)}</small> : null}
+                    </button>
+                  ))}
                 </div>
               </div>
-            ) : null}
-          </section>
-        ))}
-      </div>
-    </>
+            </div>
+          ) : null}
+        </section>
+      ))}
+    </div>
   );
 }

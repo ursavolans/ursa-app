@@ -1,11 +1,19 @@
 // Projects of a year: focus gallery, active cards, one line of actions and the shelves. A year ahead lists
-// rows instead of cards, the filter of the summary shows only the projects that wait.
+// rows instead of cards, the filter of the summary shows only the projects that wait. On a large screen the
+// cards are rows with their columns, because the list beside them already shows the pictures.
 import { useQuery } from "@tanstack/react-query";
 import { type ReactNode, useCallback, useRef } from "react";
 import { useProjectActions } from "~/components/projects/project-actions";
-import { ProjectCard, ProjectListRow, ProjectShelfRow } from "~/components/projects/project-card";
+import {
+  OVERVIEW_COLUMNS,
+  ProjectCard,
+  ProjectListRow,
+  ProjectOverviewRow,
+  ProjectShelfRow,
+} from "~/components/projects/project-card";
 import { useProjectStatus } from "~/components/projects/project-status-sheet";
 import { useKeptScroll, useKeptState } from "~/components/shell/use-kept";
+import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { useLongPressReorder } from "~/components/spheres/use-long-press-reorder";
 import { Button } from "~/components/ui/button";
 import type { ProjectRow, Row } from "~/data/collections";
@@ -13,12 +21,14 @@ import { timeRangeQuery } from "~/data/sphere-activity";
 import { useCollection, useRecords } from "~/data/use-data";
 import { useProjectMinutes } from "~/data/use-project-time";
 import { addDays, timeOf, today } from "~/lib/dates";
+import { projectLine } from "~/lib/large-screen";
 import {
   PROJECT_SHELVES,
   type ProjectShelfKey,
   activeProjects,
   continuedFrom,
   currentYear,
+  lastActiveText,
   liveProjects,
   mainSphere,
   projectCaption,
@@ -63,6 +73,7 @@ export function ProjectList({
   const { save } = useRecords("projects");
   const { toggleFocus, removeFromYear } = useProjectActions();
   const setStatus = useProjectStatus();
+  const large = useLargeScreen();
   const tasks = useCollection("tasks").data ?? [];
   const milestones = useCollection("milestones").data ?? [];
   const notes = useCollection("projectNotes").data ?? [];
@@ -107,7 +118,20 @@ export function ProjectList({
   });
   const stagesOf = (p: ProjectRow) => projectStageCount(p.id, milestones, nowDay);
 
-  const card = (p: ProjectRow, focus: boolean) => (
+  const overview = (p: ProjectRow, focus: boolean) => {
+    const { achieved, total } = stagesOf(p);
+    return (
+      <ProjectOverviewRow
+        key={p.id}
+        project={p}
+        line={projectLine(p, tasks, nowDay)}
+        stages={total ? `${achieved} / ${total}` : "–"}
+        active={lastActiveText(activity(p)) ?? "–"}
+        onToggleStar={focus ? () => toggleFocus(p, year) : undefined}
+      />
+    );
+  };
+  const phoneCard = (p: ProjectRow, focus: boolean) => (
     <ProjectCard
       key={p.id}
       project={p}
@@ -120,6 +144,7 @@ export function ProjectList({
       onToggleStar={focus ? () => toggleFocus(p, year) : undefined}
     />
   );
+  const card = large ? overview : phoneCard;
   const color = (p: ProjectRow) => sphereOf(p)?.color || FALLBACK_COLOR;
 
   if (waiting) {
@@ -169,7 +194,11 @@ export function ProjectList({
     <div ref={place} data-slot="projects-list">
       {inFocus.length ? (
         <Section title="In focus" count={inFocus.length} slot="pfocus-sec">
-          <div ref={galleryPlace} data-slot="pfocus" data-strip="">
+          <div
+            ref={galleryPlace}
+            data-slot={large ? "pov-list" : "pfocus"}
+            data-strip={large ? undefined : ""}
+          >
             {inFocus.map((p) => card(p, true))}
           </div>
         </Section>
@@ -208,9 +237,17 @@ export function ProjectList({
       {!ahead && (rest.length || (!past && !inFocus.length)) ? (
         <Section title={`In progress · ${year}`} count={rest.length} slot="pactive-sec">
           {rest.length ? (
-            <div ref={listRef} data-slot="pfocus">
-              {rest.map((p) => card(p, false))}
-            </div>
+            <>
+              {large ? (
+                <div data-slot="pov-head" aria-hidden="true">
+                  <span>{OVERVIEW_COLUMNS.stages}</span>
+                  <span>{OVERVIEW_COLUMNS.active}</span>
+                </div>
+              ) : null}
+              <div ref={listRef} data-slot={large ? "pov-list" : "pfocus"}>
+                {rest.map((p) => card(p, false))}
+              </div>
+            </>
           ) : (
             <p data-slot="pempty">No active projects this year.</p>
           )}

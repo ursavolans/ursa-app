@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { currentPart, LARGE_SCREEN, nextStepCaption, todayCaption } from "./large-screen";
+import { currentPart, LARGE_SCREEN, projectLine, todayCaption, openAndDone } from "./large-screen";
 import type { BoardProject, BoardTask } from "./today-board";
 
 const DAY = "2026-12-30";
@@ -62,12 +62,47 @@ test("the current part of the day belongs to today, and the night to the evening
   expect(at("2026-12-31T12:00:00Z")).toBeNull();
 });
 
-test("a project names its next step or asks for one", () => {
+const project = { id: "p", nextTaskId: null, deadline: null, status: "active" } as const;
+
+test("a project names its next step or asks for what is missing", () => {
   const tasks = [
     task({ id: "a", title: "Water seedlings", projectId: "p" }),
     task({ id: "b", projectId: "p", status: "done" }),
   ];
-  expect(nextStepCaption({ id: "p", nextTaskId: "a" }, tasks)).toBe("Next · Water seedlings");
-  expect(nextStepCaption({ id: "p", nextTaskId: "b" }, tasks)).toBe("Choose the next step");
-  expect(nextStepCaption({ id: "p", nextTaskId: null }, tasks)).toBe("Choose the next step");
+  const line = (nextTaskId: string | null, rows = tasks) =>
+    projectLine({ ...project, nextTaskId }, rows, DAY).text;
+  expect(line("a")).toBe("Next · Water seedlings");
+  expect(line("b")).toBe("Choose the next step");
+  expect(line(null)).toBe("Choose the next step");
+  // Finished, removed and other projects' tasks are not open tasks of this one
+  const gone = task({ id: "c", projectId: "p", deletedAt: "2026-12-29T10:00:00Z" });
+  expect(line(null, [tasks[1]!, gone, task({ id: "d", projectId: "q" })])).toBe("Add a task");
+});
+
+test("a deadline takes the place of the next step when it has passed or is a week away", () => {
+  const tasks = [task({ id: "a", title: "Water seedlings", projectId: "p" })];
+  const line = (deadline: string) =>
+    projectLine({ ...project, nextTaskId: "a", deadline }, tasks, "2027-01-10");
+  expect(line("2027-01-09")).toEqual({ text: "Was due 9 Jan", late: true });
+  expect(line("2027-01-10")).toEqual({ text: "Due today", late: false });
+  expect(line("2027-01-15")).toEqual({ text: "5 d left · 15 Jan", late: false });
+  expect(line("2027-01-17")).toEqual({ text: "7 d left · 17 Jan", late: false });
+  expect(line("2027-01-18")).toEqual({ text: "Next · Water seedlings", late: false });
+  expect(line("2027-03-01")).toEqual({ text: "Next · Water seedlings", late: false });
+});
+
+test("a finished next step stands among the finished tasks, and nothing takes its place", () => {
+  const rows = [
+    task({ id: "a" }),
+    task({ id: "b", status: "done" }),
+    task({ id: "c" }),
+    task({ id: "d", status: "done" }),
+  ];
+  const ids = (next: BoardTask | null) => {
+    const found = openAndDone(next, rows);
+    return [found.next?.id ?? null, found.open.map((t) => t.id), found.done.map((t) => t.id)];
+  };
+  expect(ids(task({ id: "n" }))).toEqual(["n", ["a", "c"], ["b", "d"]]);
+  expect(ids(task({ id: "n", status: "done" }))).toEqual([null, ["a", "c"], ["n", "b", "d"]]);
+  expect(ids(null)).toEqual([null, ["a", "c"], ["b", "d"]]);
 });

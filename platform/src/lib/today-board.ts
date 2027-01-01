@@ -311,6 +311,26 @@ export function prepareGroups(
   }));
 }
 
+/**
+ * Tasks of a day on a large screen: the open ones, and the finished ones of all parts of the day in
+ * their order, with the time they took (docs/design-spec.md, 2.4).
+ */
+export function openAndFinished<T extends BoardTask>(
+  tasks: readonly T[],
+  minutesByTask: ReadonlyMap<string, number>,
+): { open: T[]; finished: T[]; minutes: number } {
+  const place = (t: T) => PART_KEYS.indexOf(partOf(t));
+  const inPart = byOrder(ORDER_KEY.parts);
+  const finished = tasks
+    .filter((t) => cardDone(t))
+    .sort((a, b) => place(a) - place(b) || inPart(a, b));
+  return {
+    open: tasks.filter((t) => !cardDone(t)),
+    finished,
+    minutes: finished.reduce((sum, t) => sum + (minutesByTask.get(t.id) ?? 0), 0),
+  };
+}
+
 /** What stands under the title of a task: a dot of color, a name, the time or the part of the day. */
 export type RowCaption = { color: string | null; name: string; part: string };
 

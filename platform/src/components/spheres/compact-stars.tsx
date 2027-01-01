@@ -626,9 +626,9 @@ export function CompactStars(props: Props) {
     const nextWarmth = rows.map((r) => (feelings.get(r.id) || 0) / 10);
     const nextEmpty = rows.map((r) => +(feelings.get(r.id) === 0));
     const pickedIdx = picked ? rows.indexOf(picked) : -1;
-    const isOpen = !!rootRef.current
-      ?.closest('[data-slot="summary-box"]')
-      ?.hasAttribute("data-open");
+    // On a large screen the stars stand beside the list, outside a summary, and are always in view
+    const box = rootRef.current?.closest('[data-slot="summary-box"]');
+    const isOpen = !box || box.hasAttribute("data-open");
 
     if (rowIdsKey !== sim.rowIdsKey) {
       sim.running.clear();
@@ -734,10 +734,9 @@ export function CompactStars(props: Props) {
   // Observe summary open/close and clean up rAF on unmount.
   useEffect(() => {
     const box = rootRef.current?.closest('[data-slot="summary-box"]');
-    if (!box) return;
     const observer = new MutationObserver(() => {
       const sim = simRef.current!;
-      if (!box.hasAttribute("data-open")) {
+      if (box && !box.hasAttribute("data-open")) {
         releaseWater();
         clearGhost();
         sim.running.delete("map");
@@ -754,7 +753,7 @@ export function CompactStars(props: Props) {
         paint();
       }
     });
-    observer.observe(box, { attributes: true, attributeFilter: ["data-open"] });
+    if (box) observer.observe(box, { attributes: true, attributeFilter: ["data-open"] });
     return () => {
       observer.disconnect();
       const sim = simRef.current;

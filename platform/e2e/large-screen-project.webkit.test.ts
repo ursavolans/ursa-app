@@ -1,5 +1,5 @@
-// A project on a large screen (#525): vision beside the pinned note, the day of a task, "→ Today" and
-// Undo, with real touches. Own fictitious records are removed at the end.
+// Tasks of a project on a large screen (#525, #844): the day of a task, "→ Today" and Undo, with real
+// touches. The page itself: large-screen-project-page.webkit.test.ts. Own fictitious records are removed at the end.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import postgres from "postgres";
 import { addDays, today } from "~/lib/dates";
@@ -35,7 +35,9 @@ async function until(id: string, date: string | null) {
 }
 
 const row = (title: string) =>
-  app.page.locator('[data-slot="pj-tab"] [data-slot="twrap"]').filter({ hasText: title });
+  app.page
+    .locator(':is([data-slot="pj-tab"], [data-slot="pj-page"]) [data-slot="twrap"]')
+    .filter({ hasText: title });
 const day = (title: string, name: string) =>
   row(title).getByRole("button", { name: label.day(name), exact: true });
 const toToday = (title: string) =>
@@ -83,18 +85,6 @@ test("a phone has neither the day nor → Today, and the note stands under the v
   const vision = (await app.page.locator('[data-slot="pj-vision"]').boundingBox())!;
   const note = (await app.page.locator("[data-pinned]").boundingBox())!;
   expect(note.y).toBeGreaterThan(vision.y + vision.height);
-}, 60_000);
-
-test("vision and the pinned note stand side by side, the next step is in view", async () => {
-  await open();
-  const vision = (await app.page.locator('[data-slot="pj-vision"]').boundingBox())!;
-  const note = (await app.page.locator("[data-pinned]").boundingBox())!;
-  const panel = (await app.page.locator('[data-slot="sec-panel"]').boundingBox())!;
-  const next = (await row(TASKS.next.title).boundingBox())!;
-  expect(Math.abs(vision.y - note.y)).toBeLessThanOrEqual(1);
-  expect(Math.round(note.x - (vision.x + vision.width))).toBe(20);
-  expect(Math.abs(note.width - vision.width)).toBeLessThanOrEqual(1);
-  expect(next.y + next.height).toBeLessThan(panel.y + panel.height);
 }, 60_000);
 
 test("→ Today puts the task on today; Undo takes the date away again", async () => {

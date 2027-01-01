@@ -21,6 +21,16 @@ export function wheelRows(
   return spheres.map((s) => ({ ...s, active: balanceActiveDays(s.id, from, to, data) }));
 }
 
+export type WeekMark = "active" | "quiet" | "ahead";
+
+/** The days of the shown week of one sphere, Monday first: the same active days that move its star. */
+export function weekMarks(row: WheelRow, from: Day, nowDay: Day = today()): WeekMark[] {
+  return Array.from({ length: 7 }, (_, i) => {
+    const day = addDays(from, i);
+    return row.active.includes(day) ? "active" : day > nowDay ? "ahead" : "quiet";
+  });
+}
+
 export function activeDaysLabel(days: number): string {
   if (days === 0) return "No days logged";
   return days === 1 ? "1 active day" : `${days} active days`;
