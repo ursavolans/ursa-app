@@ -1,9 +1,11 @@
-// One stage: name, current, finished and its date, place in the path. All of it is a draft until
-// "Save"; "Delete stage" asks and acts at once.
+// One stage: name, current, finished and its date, place in the path. "Mark finished" and "Reopen stage"
+// of a saved stage are saved at once (#850), "Delete stage" asks and acts at once; the rest is a draft
+// until "Save".
 import { SaveErrorStrip } from "~/components/ui/state";
 import { useSheetSave } from "~/components/ui/use-sheet-save";
 import { useRef, useState } from "react";
 import { Icon } from "~/components/icons/icon";
+import { useStageMark } from "~/components/projects/use-stage-mark";
 import { MonthPicker } from "~/components/today/month-picker";
 import { Button } from "~/components/ui/button";
 import { confirm } from "~/components/ui/confirm";
@@ -13,14 +15,24 @@ import { useSheetGrow } from "~/components/ui/sheet-motion";
 import type { ProjectRow } from "~/data/collections";
 import { useRecords } from "~/data/use-data";
 import { monthGrid } from "~/lib/calendar";
-import { monthOf, today } from "~/lib/dates";
+import { type Day, monthOf, today } from "~/lib/dates";
 import { draftStore } from "~/lib/drafts";
 import { dayMonthYear } from "~/lib/format";
 import { newId } from "~/lib/id";
-import { type Milestone, type StageDraft, sortMilestones, stageSave } from "~/lib/milestones";
+import { type Milestone, sortMilestones, stageSave } from "~/lib/milestones";
+
+type FormDraft = {
+  title: string;
+  /** Place in the list, from 0 */
+  index: number;
+  /** Absent: as the project has it */
+  current?: boolean;
+  /** The chosen day of a finished stage; absent: as the stage has it */
+  achieved?: Day;
+};
 
 /** Changes left by a pull down or a tap outside; restored when the stage is opened again. */
-const drafts = draftStore<StageDraft>("stage");
+const drafts = draftStore<FormDraft>("stage-form");
 
 export function StageForm({
   project,
@@ -41,16 +53,13 @@ export function StageForm({
   const stored = list.findIndex((m) => m.id === id);
   const stage = list[stored];
   const total = stage ? list.length : list.length + 1;
-  const [draft, setDraft] = useState<StageDraft>(
-    () =>
-      drafts.get(key) ?? {
-        title: stage?.title ?? "",
-        achieved: stage?.achieved ?? null,
-        current: !!stage && !stage.achieved && project.currentStageId === stage.id,
-        index: stage ? stored : list.length,
-      },
+  const [draft, setDraft] = useState<FormDraft>(
+    () => drafts.get(key) ?? { title: stage?.title ?? "", index: stage ? stored : list.length },
   );
-  const change = (patch: Partial<StageDraft>) =>
+  // Whether a saved stage is finished is never a draft: the list can change it as well
+  const achieved = stage && !stage.achieved ? null : (draft.achieved ?? stage?.achieved ?? null);
+  const current = !achieved && (draft.current ?? (!!stage && project.currentStageId === stage.id));
+  const change = (patch: Partial<FormDraft>) =>
     setDraft((prev) => {
       const next = { ...prev, ...patch };
       drafts.set(key, next);
@@ -60,7 +69,16 @@ export function StageForm({
   const [calendar, setCalendar] = useState(false);
   const [weeks, setWeeks] = useState(0);
   const body = useRef<HTMLDivElement>(null);
-  useSheetGrow(body, [!!draft.achieved, calendar && weeks].join());
+  useSheetGrow(body, [!!achieved, calendar && weeks].join());
+
+  const mark = useStageMark(project);
+  const toggle = () => {
+    if (!stage) change({ achieved: achieved ? undefined : today(), current: undefined });
+    else if (!mark(stage)) return;
+    else if (draft.achieved || draft.current !== undefined)
+      change({ achieved: undefined, current: undefined });
+    setCalendar(false);
+  };
 
   const done = () => {
     drafts.delete(key);
@@ -72,7 +90,12 @@ export function StageForm({
   const submit = async () => {
     if (!draft.title.trim()) return;
     const stageId = stage?.id ?? madeId;
-    const write = stageSave(rows, project, stageId, { ...draft, index });
+    const write = stageSave(rows, project, stageId, {
+      title: draft.title,
+      achieved,
+      current,
+      index,
+    });
     const patch = { ...write.stage, projectId: project.id };
     if (!(await sheetSave.run(() => milestones.saveAsync(patch, { silent: true })))) return;
     for (const other of write.others) milestones.save(other);
@@ -123,7 +146,7 @@ export function StageForm({
             />
           </Field>
           <div data-slot="stage-acts">
-            {draft.achieved ? (
+            {achieved ? (
               <>
                 <button
                   type="button"
@@ -131,43 +154,34 @@ export function StageForm({
                   aria-label="Finished date"
                   aria-expanded={calendar}
                   onClick={() => {
-                    setWeeks(monthGrid(monthOf(draft.achieved!)).rows);
+                    setWeeks(monthGrid(monthOf(achieved)).rows);
                     setCalendar((v) => !v);
                   }}
                 >
-                  {dayMonthYear(draft.achieved)}
+                  {dayMonthYear(achieved)}
                 </button>
-                <Button
-                  variant="ghost"
-                  onClick={() => {
-                    change({ achieved: null });
-                    setCalendar(false);
-                  }}
-                >
+                <Button variant="ghost" onClick={toggle}>
                   Reopen stage
                 </Button>
               </>
             ) : (
               <>
-                <Button variant="ghost" onClick={() => change({ current: !draft.current })}>
-                  {draft.current ? "Clear current" : "Make current"}
+                <Button variant="ghost" onClick={() => change({ current: !current })}>
+                  {current ? "Clear current" : "Make current"}
                 </Button>
-                <Button
-                  variant="ghost"
-                  onClick={() => change({ achieved: today(), current: false })}
-                >
+                <Button variant="ghost" onClick={toggle}>
                   Mark finished
                 </Button>
               </>
             )}
           </div>
-          {draft.achieved && calendar ? (
+          {achieved && calendar ? (
             <MonthPicker
-              value={draft.achieved}
-              start={draft.achieved}
+              value={achieved}
+              start={achieved}
               max={today()}
-              onPick={(achieved) => {
-                change({ achieved });
+              onPick={(day) => {
+                change({ achieved: day });
                 setCalendar(false);
               }}
               onRows={setWeeks}

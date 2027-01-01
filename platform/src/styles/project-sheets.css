@@ -41,12 +41,25 @@
   font-weight: 400;
   color: var(--ink2);
 }
-[data-slot="stage-list"] > button[data-stage] {
+[data-slot="stage-row"] {
   display: flex;
+  min-height: var(--stage-row-h);
+}
+/* The circle and the name share the row without a gap between their touch areas */
+[data-slot="stage-check"] {
+  display: grid;
+  flex: none;
+  place-items: center start;
+  width: calc(var(--sp-5) + var(--pj-mark) + var(--sp-6));
+  margin-left: calc(-1 * var(--sp-5));
+  padding-left: var(--sp-5);
+}
+[data-slot="stage-open"] {
+  display: flex;
+  flex: 1;
   align-items: center;
   gap: var(--sp-6);
-  width: 100%;
-  min-height: var(--stage-row-h);
+  min-width: 0;
   padding: var(--sp-5) 0;
   text-align: left;
 }

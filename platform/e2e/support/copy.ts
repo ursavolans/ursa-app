@@ -606,6 +606,9 @@ export const copy = {
       deleteTitle: "Delete stage?",
       current: "Current",
       open: "Open",
+      finished: (title: string) => `${title} finished`,
+      reopened: (title: string) => `${title} reopened`,
+      undo: "Undo",
       finishedPattern: /^Finished · \d{1,2} \w{3} \d{4}$/,
     },
     status: {
