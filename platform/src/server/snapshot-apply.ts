@@ -273,6 +273,7 @@ export async function applyPlan(
       id: record.id,
       title,
       vision: str(record.vision) ?? "",
+      results: str(record.results) ?? "",
       icon: str(record.icon),
       cover: str(record.cover),
       year: intIn(record.year, 1, 9999),

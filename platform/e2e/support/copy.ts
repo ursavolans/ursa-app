@@ -539,6 +539,8 @@ export const copy = {
       removeFromFocus: "Remove from focus",
       addVision: "+ Add vision",
       visionField: "Vision",
+      addResults: "+ Add results",
+      resultsField: "Results",
     },
     tabs: {
       project: "Project",

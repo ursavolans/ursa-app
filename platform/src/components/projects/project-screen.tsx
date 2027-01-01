@@ -263,6 +263,9 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
     onVision: (vision) => {
       if (online()) projects.save({ id: projectId, vision });
     },
+    onResults: (results) => {
+      if (online()) projects.save({ id: projectId, results });
+    },
     onEditNote: (note) => setNoteSheet({ note }),
     onOpenInHistory: (note) =>
       places.openInHistory(`[data-slot="ph-note"][data-note-id="${note.id}"]`, true),

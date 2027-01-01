@@ -169,6 +169,13 @@
       "when": 1798665810267,
       "tag": "0023_graceful_grandmaster",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798818269508,
+      "tag": "0024_small_kinsey_walden",
+      "breakpoints": true
     }
   ]
 }

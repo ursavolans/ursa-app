@@ -1,4 +1,4 @@
-// "Project" tab: goals, vision, pinned note, next step, tasks, habits, "+ Add task".
+// "Project" tab: goals, vision, results, pinned note, next step, tasks, habits, "+ Add task".
 // Target: docs/design-reference.md, "Project screen". Look: styles/project-screen.css.
 import { ProjectGoals } from "~/components/goals/project-goals";
 import {
@@ -6,6 +6,7 @@ import {
   ProjectHabits,
   type ProjectSections,
   ProjectTaskRow,
+  ResultsSection,
   VisionSection,
 } from "~/components/projects/project-sections";
 import { Button } from "~/components/ui/button";
@@ -31,6 +32,7 @@ export function ProjectTab(props: ProjectSections) {
     <div data-slot="pj-tab">
       <ProjectGoals projectId={project.id} />
       <VisionSection project={project} onVision={props.onVision} />
+      <ResultsSection project={project} onResults={props.onResults} />
       <PinnedSection {...props} />
 
       {ended ? null : (

@@ -37,6 +37,7 @@ function project(id: string, extra: Record<string, unknown> = {}) {
     id,
     title: id,
     vision: "",
+    results: "",
     cover: "data:image/png;base64,SECRETPICTURE",
     year: 2026,
     deadline: null,
@@ -193,6 +194,9 @@ describe("what the agent sees", () => {
     expect(view.milestones.map((m) => m.title)).toEqual(["посадить"]);
     expect(view.notes).toMatchObject([{ date: "2026-12-09", text: "взошло", hasPhoto: true }]);
     expect(JSON.stringify(view)).not.toContain("SECRETPICTURE");
+    expect(view.results).toBeUndefined();
+    const projects = data.projects.map((p) => ({ ...p, results: "восемь" }));
+    expect(projectView({ ...data, projects }, "сад")!.results).toBe("восемь");
     // The pinned note and the current stage are marked (#658).
     const picked = projectView(
       {

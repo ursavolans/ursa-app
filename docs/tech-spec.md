@@ -59,7 +59,7 @@ Ursa Life runs in `platform/` as a full-stack web application deployed on a sing
 | Table | Role |
 | --- | --- |
 | `spheres` | Life spheres (title, description, vision, color, icon, order, archived) |
-| `projects`, `project_spheres` | Annual projects with cover, vision, deadline, status, `next_step`, `links` (jsonb), Obsidian note link, the stage chosen as current and the pinned note (`current_stage_id`, `pinned_note_id`: one of each or none; a deleted record or a finished stage does not count, and without a choice the first open stage is current); many-to-many ordered sphere links |
+| `projects`, `project_spheres` | Annual projects with cover, vision, results, deadline, status, `next_step`, `links` (jsonb), Obsidian note link, the stage chosen as current and the pinned note (`current_stage_id`, `pinned_note_id`: one of each or none; a deleted record or a finished stage does not count, and without a choice the first open stage is current); many-to-many ordered sphere links |
 | `milestones` | Independent project checkpoints (`reached` date or null); not linked to tasks |
 | `tasks`, `task_spheres` | Flat tasks with day part, optional `time` (`HH:MM`), status, optional rating, carry-over tracking, per-grouping orders, `now_day`, and repeat rules; many-to-many sphere links |
 | `time_entries` | One row per task per day (minutes); written by the Hours and Minutes fields of the task sheet and by the live floating timer, which also records its running stretches (`segments`) so parallel tasks count once in the day total |

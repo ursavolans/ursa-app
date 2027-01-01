@@ -1,10 +1,10 @@
-// Sections of a project: vision, pinned note, a task with its day, habits. The phone lays
+// Sections of a project: vision, results, pinned note, a task with its day, habits. The phone lays
 // them out in project-tab.tsx, a large screen in project-page.tsx. Look: styles/project-screen.css.
 import { useState } from "react";
 import { HabitDaySheet, type HabitDayTarget } from "~/components/habits/habit-day-sheet";
 import { HabitWeekRow } from "~/components/habits/habit-week-row";
 import { LinkedText, NotePhoto } from "~/components/projects/note-photo";
-import { ProjectVision } from "~/components/projects/project-vision";
+import { ProjectText } from "~/components/projects/project-text";
 import { TaskDay } from "~/components/projects/task-day";
 import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { TaskRow } from "~/components/today/task-row";
@@ -24,6 +24,7 @@ export type ProjectSections = {
   next: BoardTask | null;
   tasks: BoardTask[];
   onVision: (text: string) => void;
+  onResults: (text: string) => void;
   onEditNote: (note: ProjectNote) => void;
   onOpenInHistory: (note: ProjectNote) => void;
   onPhoto: (src: string) => void;
@@ -45,7 +46,27 @@ export function VisionSection({
   return (
     <div>
       <h2 data-slot="pj-label">Vision</h2>
-      <ProjectVision key={project.id} text={project.vision} onSave={onVision} />
+      <ProjectText label="Vision" empty="+ Add vision" text={project.vision} onSave={onVision} />
+    </div>
+  );
+}
+
+/** What came of an ended project (#127). Once written, it also stays when the project is brought back. */
+export function ResultsSection({
+  project,
+  onResults,
+}: Pick<ProjectSections, "project" | "onResults">) {
+  if (!isEndedStatus(statusOf(project)) && !project.results.trim()) return null;
+  return (
+    <div>
+      <h2 data-slot="pj-label">Results</h2>
+      <ProjectText
+        label="Results"
+        empty="+ Add results"
+        hint="What came of it, what you learned"
+        text={project.results}
+        onSave={onResults}
+      />
     </div>
   );
 }

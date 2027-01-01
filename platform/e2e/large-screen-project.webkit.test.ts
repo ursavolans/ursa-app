@@ -82,7 +82,7 @@ afterAll(async () => {
 test("a phone has neither the day nor → Today, and the note stands under the vision", async () => {
   await open(DEFAULT_VIEWPORT);
   expect(await app.page.locator('[data-slot="task-day"]').count()).toBe(0);
-  const vision = (await app.page.locator('[data-slot="pj-vision"]').boundingBox())!;
+  const vision = (await app.page.locator('[data-slot="pj-text"]').boundingBox())!;
   const note = (await app.page.locator("[data-pinned]").boundingBox())!;
   expect(note.y).toBeGreaterThan(vision.y + vision.height);
 }, 60_000);
