@@ -162,18 +162,24 @@ test("a task is carried to another part of the day, and from Later to Now beside
   await untilSaved("two", "now", today());
 }, 60_000);
 
-test("Habits stand in two columns; the other modes show the list of the phone", async () => {
+test("Habits stand beside the first habit; the other modes show the list of the phone", async () => {
   await app.page.setViewportSize({ width: 1180, height: 820 });
   await setMode(app.page, groupModes.parts);
   await tab(filters.habits).tap();
   await loc('[data-slot="habits-end"]').waitFor();
-  const parts = loc('[data-slot="part"]:not([data-empty])');
-  const [first, second] = [
-    (await parts.nth(0).boundingBox())!,
-    (await parts.nth(1).boundingBox())!,
-  ];
-  expect(Math.abs(first.y - second.y)).toBeLessThanOrEqual(1);
-  expect(second.x).toBeGreaterThan(first.x + first.width);
+  const first = loc('[data-slot="parts"] [data-habit]').first();
+  const side = loc('[data-slot="habit-side"]');
+  await side.waitFor();
+  expect(await side.getAttribute("data-id")).toBe(await first.getAttribute("data-id"));
+  const row = (await first.boundingBox())!;
+  expect((await side.boundingBox())!.x).toBeGreaterThan(row.x + row.width);
+  const icon = await box('[data-slot="habit-title"] [data-slot="habit-tile"]');
+  expect((await box('[data-slot="habit-title"] h2')).x).toBeGreaterThan(icon.x + icon.width);
+  await setMode(app.page, groupModes.now);
+  const later = await box('[data-slot="part"][data-g="later"]');
+  const now = await box('[data-slot="part"][data-g="now"]');
+  expect(later.y).toBeGreaterThanOrEqual(now.y + now.height);
+  expect(later.x + later.width).toBeLessThan((await side.boundingBox())!.x);
   await tab(filters.all).tap();
   for (const mode of [groupModes.projects, groupModes.spheres, groupModes.timeline]) {
     await setMode(app.page, mode);

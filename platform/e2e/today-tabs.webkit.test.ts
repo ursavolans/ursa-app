@@ -105,10 +105,14 @@ test("the menu names the five groupings; its button stands on the line of the fi
 }, 60_000);
 
 test("after a choice with the keyboard the focus stands on the new button", async () => {
+  const focusedItem = (name: string) =>
+    page.getByRole("menuitemradio", { name, exact: true }).and(page.locator(":focus"));
   await menu().focus();
   await page.keyboard.press("Enter");
-  await page.getByRole("menuitemradio").first().waitFor();
+  await focusedItem(groupModes.parts).waitFor();
   await page.keyboard.press("End");
+  // Radix moves focus asynchronously. Enter must reach Timeline, not the previous item.
+  await focusedItem(groupModes.timeline).waitFor();
   await page.keyboard.press("Enter");
   await page.locator('[data-slot="tl-menu"] [data-slot="group-menu"]:focus').waitFor();
   await setMode(page, groupModes.parts);

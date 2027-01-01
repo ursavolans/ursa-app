@@ -2,6 +2,8 @@
 // day" a held row moves (use-habit-drag). HabitRow is also a row of the habits of a sphere.
 // Target: docs/design-reference.md, "All habits". Look: styles/habits.css.
 import { useRef } from "react";
+import { HabitPair, shownHabit } from "~/components/habits/habit-view";
+import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { HabitMenu } from "~/components/habits/habit-menu";
 import { HabitTile, habitTint } from "~/components/habits/habit-tile";
 import { useHabitDrag } from "~/components/habits/use-habit-drag";
@@ -44,6 +46,7 @@ export function HabitList({
   spheres,
   mode,
   canMove,
+  initialId,
   onOpen,
   onEdit,
   onNew,
@@ -55,13 +58,20 @@ export function HabitList({
   spheres: readonly HabitSphereLite[];
   mode: HabitListGroupMode;
   canMove: boolean;
+  /** The habit shown beside the list, on a large screen (#878) */
+  initialId?: string;
   onOpen: (habit: HabitRecord) => void;
   onEdit: (habit: HabitRecord) => void;
   onNew: (idea?: HabitIdea) => void;
   onMove: (moves: HabitMove[]) => void;
   onRestore: (habit: HabitRecord) => void;
 }) {
-  const [archiveOpen, setArchiveOpen] = useKeptState("archive", false);
+  const large = useLargeScreen();
+  const [chosen, choose] = useKeptState<string | null>("habit", initialId ?? null);
+  const [archiveOpen, setArchiveOpen] = useKeptState(
+    "archive",
+    large && habits.some((h) => h.id === initialId && h.archived),
+  );
   const boxRef = useRef<HTMLDivElement>(null);
   const place = useKeptScroll();
   const { active, archived } = habitListGroups(habits);
@@ -74,8 +84,18 @@ export function HabitList({
 
   const sections = byPart ? groupHabitsByPart(active) : groupHabitsBySphere(active, spheres);
 
+  const chosenId = large
+    ? shownHabit(
+        [
+          ...sections.flatMap((section) => section.items.map((item) => item.habit.id)),
+          ...(archiveOpen ? archived.map((h) => h.id) : []),
+        ],
+        chosen,
+      )
+    : null;
+  const open = (habit: HabitRecord) => (large ? choose(habit.id) : onOpen(habit));
   return (
-    <>
+    <HabitPair id={chosenId}>
       {active.length ? (
         <div ref={boxRef} data-slot="habit-list">
           <i ref={place} data-slot="habit-gap" aria-hidden="true" />
@@ -101,7 +121,8 @@ export function HabitList({
                       : habitPlanText(habit)
                   }
                   marks={marks}
-                  onOpen={() => onOpen(habit)}
+                  chosen={habit.id === chosenId}
+                  onOpen={() => open(habit)}
                   onEdit={() => onEdit(habit)}
                 />
               ))}
@@ -136,7 +157,8 @@ export function HabitList({
                   plan={[habitArchivedText(habit), habitGoalText(habit)]
                     .filter(Boolean)
                     .join(" · ")}
-                  onOpen={() => onOpen(habit)}
+                  chosen={habit.id === chosenId}
+                  onOpen={() => open(habit)}
                   onRestore={() => onRestore(habit)}
                 />
               ))}
@@ -144,7 +166,7 @@ export function HabitList({
           </div>
         </section>
       ) : null}
-    </>
+    </HabitPair>
   );
 }
 
@@ -153,6 +175,7 @@ export function HabitRow({
   habit,
   plan,
   marks,
+  chosen,
   onOpen,
   onEdit,
   onRestore,
@@ -160,6 +183,8 @@ export function HabitRow({
   habit: HabitRecord;
   plan: string;
   marks?: Marks;
+  /** Shown beside the list */
+  chosen?: boolean;
   onOpen: () => void;
   onEdit?: () => void;
   onRestore?: () => void;
@@ -170,6 +195,7 @@ export function HabitRow({
       data-slot="habit-row"
       data-id={habit.id}
       data-ended={onRestore ? "" : undefined}
+      aria-current={chosen ? "true" : undefined}
       data-tint=""
       style={habitTint(habit.color)}
     >

@@ -1,4 +1,4 @@
-// Calendar and the page of a habit on a large screen (#525): both stand on the working surface, the list
+// Calendar on a large screen (#525): it stands on the working surface, the list
 // and the bottom bar stay in use. Real touches; own fictitious records are removed at the end.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import type { Locator, Page } from "playwright";
@@ -19,7 +19,6 @@ const LANDSCAPE = { width: 1180, height: 820 };
 const PORTRAIT = { width: 820, height: 1180 };
 const LOW = { width: 1133, height: 660 };
 const NARROW = { width: 744, height: 1000 };
-const HABIT = "/habits/seed-habit-water";
 
 const STAMP = `e2e-week-${Date.now().toString(36)}`;
 /** A week before all records of other tests: only own tasks stand in it, three on every day */
@@ -213,29 +212,3 @@ test("a window that becomes narrow turns the open calendar into that of the phon
   await tapAt(page.locator('[data-slot="cal-close"]'));
   await closed();
 }, 60_000);
-
-test("the page of a habit: name above the surface, wide year, month beside its count", async () => {
-  for (const size of [PORTRAIT, NARROW, LANDSCAPE]) {
-    await page.setViewportSize(size);
-    await page.goto(E2E_URL + HABIT);
-    await page.waitForLoadState("networkidle");
-    await page.locator('[data-slot="hmonth"]').waitFor();
-    const panel = await boxOf(page.locator('[data-slot="sec-panel"]'));
-    const back = await boxOf(page.getByRole("button", { name: copy.common.back, exact: true }));
-    const more = await boxOf(page.getByRole("button", { name: copy.common.more, exact: true }));
-    const title = await boxOf(page.locator('[data-slot="habit-title"]'));
-    expect(title.bottom).toBeLessThan(panel.top);
-    expect(title.left).toBeGreaterThan(back.right);
-    expect(title.right).toBeLessThan(more.left);
-    const year = await boxOf(page.locator('[data-slot="hyear"]'));
-    expect(Math.round(year.width)).toBe(Math.round(panel.width - 40));
-    const head = await boxOf(page.locator('[data-slot="hmonth-head"]'));
-    const month = await boxOf(page.locator('[data-slot="hmonth"]'));
-    expect(head.right).toBeLessThan(month.left);
-    expect(head.top).toBeGreaterThan(year.bottom);
-    expect(await overflow(page.locator('[data-slot="sec-scroll"]'))).toBeLessThanOrEqual(0);
-  }
-  await tapAt(page.locator('[data-slot="hmonth"] button[data-today]'));
-  await page.locator('[data-slot="hday"]').waitFor();
-  expect(app.errors).toEqual([]);
-}, 90_000);

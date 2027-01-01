@@ -22,7 +22,7 @@ import { HabitDaySheet, type HabitDayTarget } from "~/components/habits/habit-da
 import { ListGate } from "~/components/cloud-notice";
 import { SkyAir, SkyArt } from "~/components/shell/sky-art";
 import { GlassPlants } from "~/components/shell/sky-life";
-import { useKeptEntry } from "~/components/shell/use-kept";
+import { useKeptEntry, useKeptState } from "~/components/shell/use-kept";
 import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { SettingsSheet } from "~/components/settings/settings-sheet";
 import { TodayHeader } from "~/components/today/today-header";
@@ -150,10 +150,16 @@ function Today() {
   }, [ready, selected, asked, filter, setFilter]);
 
   const openEdit = (task: BoardTask) => setSheet({ mode: "edit", taskId: task.id, day: selected });
-  // Tapping a habit opens its detail page (11.4); settings are under "…".
+  const [chosenHabit, chooseHabit] = useKeptState<string | null>("habit", null);
   const navigate = useNavigate();
-  const openHabit = (habit: BoardHabit) =>
+  const openHabit = (habit: BoardHabit) => {
+    if (large && mode !== "timeline") {
+      chooseHabit(habit.id);
+      if (filter !== "habits") setFilter("habits");
+      return;
+    }
     void navigate({ to: "/habits/$habitId", params: { habitId: habit.id } });
+  };
 
   const onDrop = useCallback(
     (result: TaskDropResult) => {
@@ -197,6 +203,10 @@ function Today() {
   const openNote = (id: string) => setNoteSheet({ mode: "edit", id });
   // On a large screen the tasks of the parts of the day stand beside the habits and the notes (#844)
   const beside = large && mode === "parts" && (filter === "all" || filter === "tasks");
+  const habitsEnd =
+    ready && filter === "habits" ? (
+      <HabitsEnd onNew={() => setHabitSheet({ mode: "new", day: now })} />
+    ) : null;
   const groups = (
     <TodayGroups
       day={selected}
@@ -204,6 +214,7 @@ function Today() {
       menu={menu}
       filter={beside ? "tasks" : filter}
       fold={beside}
+      chosenId={chosenHabit}
       tasks={board.tasks}
       habits={board.habits}
       habitMarks={board.habitMarksById}
@@ -214,7 +225,9 @@ function Today() {
       onNow={actions.setNow}
       onDrop={onDrop}
       {...rows}
-    />
+    >
+      {habitsEnd}
+    </TodayGroups>
   );
   const due =
     filter === "all" ? (
@@ -321,9 +334,7 @@ function Today() {
                   {groups}
                 </>
               )}
-              {ready && filter === "habits" ? (
-                <HabitsEnd onNew={() => setHabitSheet({ mode: "new", day: now })} />
-              ) : null}
+              {mode === "timeline" ? habitsEnd : null}
               {ready && !beside && (filter === "all" || filter === "tasks") ? fromInbox : null}
               {ready && !beside && mode !== "timeline" && (filter === "all" || filter === "notes")
                 ? notes

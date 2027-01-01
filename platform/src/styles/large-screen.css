@@ -405,15 +405,15 @@
       padding: 0 var(--sp-4);
     }
 
-    /* Habits alone: the parts of the day in two columns */
-    [data-slot="parts"][data-mode="parts"][data-filter="habits"]:not(:has([data-slot="day-empty"])),
-    [data-slot="parts"][data-mode="now"]:not(:has([data-slot="day-empty"])) {
+    [data-slot="parts"][data-mode="now"]:not([data-filter="habits"]):not(
+        :has([data-slot="day-empty"])
+      ) {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
       gap: var(--part-gap) var(--sp-10);
     }
-    [data-slot="parts"]:is([data-mode="now"], [data-filter="habits"][data-mode="parts"])
+    [data-slot="parts"][data-mode="now"]:not([data-filter="habits"])
       > [data-slot="part"][data-slot] {
       margin-top: 0;
     }
@@ -997,64 +997,47 @@
       padding: var(--sp-7) var(--sp-8) var(--sp-4);
     }
 
-    /* ── Page of a habit: its name in the line of Back, the year over the full width, the month under it ── */
-    [data-sec-page="habit"] {
-      --hp-day: var(--ls-hp-day);
-      --hp-text-top: var(--sp-1);
-      display: block;
-      padding-bottom: 0;
-    }
-    [data-sec-page="habit"] > [data-slot="sec-panel"] {
-      position: absolute;
-    }
-    [data-slot="habit-title"] {
-      position: absolute;
-      right: calc(var(--ls-side) + var(--btn-l) + var(--sp-7));
-      bottom: calc(100% - var(--ls-top) + var(--sp-3));
-      left: calc(var(--ls-side) + var(--ls-work-x) + var(--btn-l) + var(--sp-6));
-      padding: 0;
-    }
-    [data-slot="habit-title"] h1 {
-      -webkit-line-clamp: 1;
-    }
-    [data-slot="habit-title"] p > span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    [data-sec-page="habit"] [data-slot="sec-scroll"] {
-      --sec-top: var(--sp-8);
-      --sec-bottom: var(--sp-6);
+    /* The chosen habit stays in reach as the list moves. */
+    [data-slot="habit-pair"] {
       display: grid;
-      /* Notice without a connection, year, head of the month with its initials, month */
-      grid-template-rows: auto auto auto 1fr;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      column-gap: var(--sp-10);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-10);
+      align-items: start;
     }
-    [data-sec-page="habit"] [data-slot="sec-scroll"] > * {
-      grid-column: 1 / -1;
+    [data-slot="habit-pair"] > div {
+      min-width: 0;
     }
-    [data-sec-page="habit"] [data-slot="hyear"] {
-      grid-row: 2;
+    [data-slot="habit-pair"] :is([data-slot="habit-row"], [data-slot="twrap"]) {
+      padding-inline: var(--sp-4);
     }
-    [data-sec-page="habit"] [data-slot="hmonth-head"] {
-      grid-area: 3 / 1 / span 2;
-      align-self: start;
-      margin: var(--sp-6) 0 0;
+    [data-slot="habit-pair"]
+      :is([data-slot="habit-row"], [data-slot="twrap"])[aria-current="true"] {
+      border-radius: var(--ls-part-r);
+      background: var(--ls-part-now);
+      box-shadow: inset 0 1px var(--ls-part-now-light);
     }
-    [data-sec-page="habit"] [data-slot="hweek"] {
-      grid-area: 4 / 1;
-      margin-top: var(--btn-l);
+    [data-slot="habit-side"] {
+      --hp-day: var(--ls-hp-day);
+      position: sticky;
+      top: 0;
+      min-width: 0;
+      padding-left: var(--sp-8);
+      border-left: 1px solid var(--ls-rule);
     }
-    [data-sec-page="habit"] [data-slot="hmonth-week"] {
-      grid-area: 3 / 2;
-      margin-top: var(--hp-month-top);
+    [data-slot="habit-side-head"] {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
-    [data-sec-page="habit"] [data-slot="hmonth"] {
-      grid-area: 4 / 2;
-      align-self: start;
+    [data-slot="habit-side-head"] [data-slot="habit-title"] {
+      flex: 1;
+      min-width: 0;
+      padding: 0 0 var(--sp-5);
     }
-    [data-slot="hmonth"] > button > span {
+    [data-slot="habit-side"] [data-slot="hmonth-head"] {
+      margin-right: 0;
+    }
+    [data-slot="habit-side"] [data-slot="hmonth"] > button > span {
       font-size: var(--fs-ui);
     }
 

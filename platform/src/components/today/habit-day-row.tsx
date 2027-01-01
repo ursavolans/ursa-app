@@ -13,6 +13,7 @@ import { cn } from "~/lib/utils";
 
 export function HabitDayRow({
   habit,
+  chosen,
   day,
   marks,
   end,
@@ -22,6 +23,7 @@ export function HabitDayRow({
   onOpenMark,
 }: {
   habit: BoardHabit;
+  chosen?: boolean;
   day: Day;
   marks: ReadonlyMap<string, HabitMarkRecord>;
   /** Stands at the right edge in place of the timer button */
@@ -54,6 +56,7 @@ export function HabitDayRow({
     <div
       data-slot="twrap"
       data-habit={kind}
+      aria-current={chosen ? "true" : undefined}
       data-id={habit.id}
       className={cn(met && "met")}
       style={{ ["--hc" as string]: habit.color }}
