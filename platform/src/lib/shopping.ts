@@ -86,6 +86,16 @@ const BULLET_RE = /^(?:[-*+•–—]|\d+[.)])\s+/;
 const CHECKBOX_RE = /^\[( |x|X)\]\s+/;
 const UNICODE_BOX_RE = /^(?:☐|□|▫️|☑|✅|✓|✔)\s+/;
 
+/** One line of a pasted list without its bullet, number and checkbox. */
+export function listLine(line: string): { text: string; checked: boolean } {
+  const text = line.trim().replace(BULLET_RE, "").trim();
+  const box = text.match(CHECKBOX_RE) ?? text.match(UNICODE_BOX_RE);
+  return {
+    text: (box ? text.slice(box[0].length) : text).replace(/\s+/g, " ").trim(),
+    checked: !!box && /^(?:\[[xX]|[☑✅✓✔])/.test(box[0]),
+  };
+}
+
 /**
  * Parse pasted text (such as a Markdown list from an AI chat) into Buy now items.
  * Recognizes Markdown headings (`#`, `##`, `###`), standalone bold headers (`**Produce**`),
@@ -123,18 +133,8 @@ export function parseMarkdownShoppingList(raw: string): ParsedShoppingLine[] {
       }
     }
 
-    let text = line.replace(BULLET_RE, "").trim();
-    let checked = false;
-    const cb = text.match(CHECKBOX_RE);
-    if (cb) {
-      checked = cb[1]!.toLowerCase() === "x";
-      text = text.slice(cb[0].length).trim();
-    } else if (UNICODE_BOX_RE.test(text)) {
-      checked = /^[☑✅✓✔]/.test(text);
-      text = text.replace(UNICODE_BOX_RE, "").trim();
-    }
-
-    const title = text.replace(/\s+/g, " ").trim().slice(0, TITLE_MAX);
+    const { text, checked } = listLine(line);
+    const title = text.slice(0, TITLE_MAX);
     if (!title) continue;
     out.push({ title, section, checked });
   }

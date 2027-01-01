@@ -150,6 +150,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 1 Jan 2027 | Timeline of Today, both themes — “Таки где переключатель режимов?”, then “Давай” (owner, translated: so where is the switch of modes; let’s do it) to the proposal to fix the button at the top right, directly under the tabs, with the thread scrolling under it and the rows dissolving before it. The button leaves the `Now` line. See [Today](#today). |
 | 1 Jan 2027 | Stages of a project, both themes — “Мильстоуны не отмечаются в проектах”, then “Да” (owner, translated: milestones do not get marked in projects; yes) to the proposal: the circle in the list finishes a stage with one tap and is saved at once with `Undo`, `Mark finished` and `Reopen stage` need no `Save`, the look does not change. A second “Да” (owner, translated: yes) to the question whether `Make current` is to be saved at once, without `Save`, as well. See [Stages](#stages) |
 | 1 Jan 2027 | Stages and status of a project, both themes — “Галочка наконец ставится, но в остальном - очень неудобная юзабилити. И так же за статусом надо далеко лезть” (owner, translated: the tick finally works, but the rest is very inconvenient, and the status is far away as well). Then “1-а согласна” with the question what the checkbox in the closed row is for (owner, translated: I agree with 1-A), and to its second round “не слишком ли много шторок? … 2 да 3 пока да” (owner, translated: are there not too many sheets? 2 yes, 3 yes for now). One row under the cover replaces the path and opens the list in place, without a circle while it is closed; the next open stage becomes current by itself; the status is a word on the cover with a menu, `In progress` too, for now. This replaces the circles of the path, `Edit stages`, the sheet `Stages` and the sheet and card of the status. See [Stages](#stages) and [Project status](#project-status). |
+| 1 Jan 2027 | New stages, both themes — “Как добавить сразу несколько стадий?”, then “И задаче со стейджами тоже да” (owner, translated: how do I add several stages at once; yes to the one with the stages too) to the proposal: names are typed one after another in the list itself, without a sheet, and a pasted list makes a stage of every line. See [Stages](#stages). |
 | 1 Jan 2027 | Results of a project, both themes — “Когда проект закрыт, нужно добавить возможность написать пару строк итогов - где-то под видением” (owner, translated: when a project is closed, there has to be a way to write a couple of lines of results, somewhere under the vision). See [Project screen](#project-screen). |
 | 1 Jan 2027 | Frosted Light — “И еще в шторке проектов осталось шумное зерно на стекле” (owner, translated: noisy grain is also left on the glass of the projects panel). The project screen gets the quiet grain of the lists. See [Grain](#grain). |
 | 1 Jan 2027 | Large screens — “Мне нравится вариант Д”, then “да, убираем”, “строки”, “ок”, “да, без” (owner, translated: I like variant D; yes, we remove it; rows; ok; yes, without). The summary of the day moves into the header of Today and the other screens have none; the water at the bottom goes away; tasks stay rows, not cards; Today in the list keeps its next task; the mood and the energy in the header have no dashed frames. See [Header](#header). |
@@ -1517,7 +1518,8 @@ The stages of a project in one row between the cover and the tabs (owner, 1 Jan 
 | --- | --- |
 | Row | at least 48 tall, 1 px rule; mark 22, gap 12; name 15, as many lines as it needs; at the right the date or `Current` 12 in secondary text and an arrow 14 |
 | Mark | finished: filled with the progress color, dark tick 12; current: ring of the progress color; open: ring 1 px; touch area up to the name, as tall as the row |
-| `+ New stage` | row 48 tall under a rule, 14, accent color |
+| `+ New stage` | row 48 tall under a rule, 14, accent color; a tap puts the field for new names in its place |
+| Field for new names | as in [New project](#new-project): field `Add a stage` 44 tall, gap 8, button `Add` 44 tall; 10 above and below (proposed). Without stages it stands alone in the card of the row |
 | `Complete project` | the same row under `+ New stage`, only when all stages are finished |
 
 **One stage**
@@ -1537,15 +1539,17 @@ The stages of a project in one row between the cover and the tabs (owner, 1 Jan 
 | --- | --- |
 | Name in the row | all finished: `All finished`; an ended project with open stages: `Not all finished` (proposed) |
 | Date | `1 Jan`, in another year `28 Dec 2026` |
-| Title of one stage | `Stage 2`, a new one `New stage` |
+| Title of one stage | `Stage 2` |
+| Toast after a pasted list | `3 stages added` with `Undo` (proposed) |
 | Actions | `Make current`; `Mark finished`; for a finished stage `Reopen stage` |
 | Place | `Position 2 of 8` |
 | Question | `Delete stage?`, the name of the stage 15/21, buttons `Cancel` and `Delete stage` |
 
 - A tap on the mark finishes the stage today, a tap on a finished one opens it again; the rest of the row opens the form. Both are saved at once, with a toast `Body finished` or `Body reopened` and `Undo`, which also makes the stage current again if it was chosen (owner, 1 Jan 2027).
 - The first open stage is current, unless another one is chosen with `Make current`; the choice holds until that stage is finished (owner, 1 Jan 2027).
-- `Mark finished` and `Reopen stage` of a saved stage leave the form open. `Make current` is saved at once as well, with a toast `Body is current` (wording proposed) and `Undo`. The name, the place and the date wait for `Save`, and so does everything in a new stage, whose `Make current` can be taken back with `Clear current` (owner, 1 Jan 2027).
-- A new stage stands last. The list stays open while the tabs change and after a stage is closed.
+- `Mark finished` and `Reopen stage` of a saved stage leave the form open. `Make current` is saved at once as well, with a toast `Body is current` (wording proposed) and `Undo`. The name, the place and the date wait for `Save` (owner, 1 Jan 2027).
+- **New stages** are typed in a row: `+ New stage` or `+ Add stages` opens the field with the keyboard, Enter or `Add` saves the name at once as the last stage, and the field is empty for the next one, the keyboard still open. A pasted list makes a stage of every line, without its bullets, numbers and checkboxes. Leaving the field saves the name in it and closes it; Escape drops the name (owner, 1 Jan 2027; proposed: leaving and Escape).
+- The list stays open while the tabs change and after a stage is closed.
 - `Mark finished` takes today; the date can be changed by a tap on it (owner, 24 Dec). A finished stage that is made current is opened again (owner, 24 Dec).
 - The arrows move the stage by one place in the list.
 - In an ended project the stages can only be looked at: no current stage, no `+ New stage`, the marks do not act, and the name of a finished stage opens its day in [Project history](#project-history).
@@ -1595,7 +1599,7 @@ A sheet opened by `+ New project`. Only the name is needed; the rest can be adde
 | Part | Content |
 | --- | --- |
 | Icon and cover | the card of the [habit form](#habit-form) under the name: twelve icons, `All icons ›`, then `Choose photo` 42 tall in place of the colors (owner, 24 Dec); with a photo `Replace photo` and `Remove` (owner, 24 Dec) |
-| Stages | numbered rows 44 tall with `×`; field `Add a stage` with a button `Add` 44 tall. The new project opens with its first stage as current |
+| Stages | numbered rows 44 tall with `×`; field `Add a stage` with a button `Add` 44 tall, which takes a pasted list as in [Stages](#stages). The new project opens with its first stage as current |
 | Deadline and links | field of the date with `×`; rows of links 44 tall with `×`; field `https://…` with `Add` |
 
 | Place | Text |
