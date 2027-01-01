@@ -68,7 +68,7 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 
 - Today in the list or on the shelf shows how many tasks are left and which one is next, `All done`, or that nothing is planned.
 - The tabs and the menu of modes are those of the phone ([§3.1](#31-parts-of-the-day-and-view-modes)); the tabs stand together at the left (proposed).
-- In Parts of the day `All` shows the tasks on the left and the habits with the day notes on the right; `Tasks` gives the tasks the full width. The other modes, `Habits` and `Notes` show the content of the phone.
+- In Parts of the day `All` shows the tasks on the left and the habits with the day notes on the right; `Tasks` gives the tasks the full width. The other modes and `Notes` keep their phone content except for the habit selection below.
 - Finished tasks of all parts fold into one line with their number and time; it opens in place, and a finished task can be returned from there. On a past day it is open from the start (owner, 1 January 2027). This does not apply to the other modes.
 - The current part of the day is marked softly.
 - The day strip stays on Today.
@@ -97,11 +97,13 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 - The list and `Light & balance` stand side by side; the summary is always in view and has no handle.
 - A row shows the days of the shown week: active, quiet, still to come. For a month the days are left to `Light & balance` (owner, 1 January 2027).
 
-**Calendar and the page of a habit**
+**Calendar and habits**
 
 - The calendar opens on the surface in place of Today; its title and `Week | Month` take the place of the day strip. The list and the bottom bar stay in use: `Today` in the list closes the calendar, a project opens in its place.
 - In `Month` the preview of a day stands beside the months, in `Week` the seven days stand in two columns. A tap does what it does on the phone ([§3.3](#33-day-strip-and-calendar)).
-- The page of a habit shows the year over the full width, and the month with its count side by side.
+- Outside Timeline, tapping a habit name in `All` opens `Habits` with that habit selected. In `Habits` a tap updates the adjacent calendar in place. Marks, steppers and timers retain their own actions. Timeline keeps its chronological layout.
+- All habits keeps its grouping and archive beside the same calendar. A habit opened from search, a sphere, a project, an idea or Timeline opens here with that habit selected.
+- Show the first habit in list order when there is no available selection. Keep the choice on Back without adding history entries for row taps. When no habits are scheduled, show the ordinary empty list alone. The month opens the usual day sheet.
 
 **Same application**
 
@@ -295,7 +297,7 @@ Only direct star and constellation taps start [tap ripples](design-reference.md#
 - **Habit form:** one sheet for a new and an existing habit: icon and name, tracking and goal, days, part of day, spheres, project, and a live `In Today` row. Look and behavior: [Habit form](design-reference.md#habit-form).
 - **All habits:** `Part of day` sets the order of Today, `Spheres` lists a shared habit under each of its spheres with `Also in …`; the choice is kept on the device. A habit is edited straight from the list; the archive is collapsed at the end and offers `Restore`. No streaks. Look and states: [All habits](design-reference.md#all-habits).
 - **On Today:** borderless row with seven day dots under the name (no card border, no streaks). Yes/no is checked on the left; count has a compact paired `− | +` stepper on the right with a step of 1, and a tap on the value enters an exact amount; time starts its timer on the right.
-- **Habit page:** a year map for looking only, a month calendar for past days, and one line about the current week; no streaks, no percentages. Everything about the page is in [Habit page](design-reference.md#habit-page).
+- **Habit page:** a read-only year map with faint outlines for future days, a month calendar for past days, and one line about the current week; no streaks, no percentages. Everything about the page is in [Habit page](design-reference.md#habit-page).
 
 ### 6.2 Menu & Life Modules
 
