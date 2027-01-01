@@ -2,6 +2,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
 import { addDays, today } from "../src/lib/dates";
+import { redChannel } from "./support/pixels";
 import { copy } from "./support/copy";
 import { habitForm, newHabit, saveHabit, sheetSettled, showToday, signIn } from "./support/session";
 
@@ -65,6 +66,22 @@ test("a tap on a habit on Today opens its page; a new habit starts today", async
   await habitPage().getByText(copy.habits.plans.everyMorning).waitFor();
   expect(await monthText()).toBe(P.startsToday);
   expect(await page.locator('[data-slot="hyear"] h2 span').textContent()).toBe("");
+  const future = page.locator('[data-slot="hyear-map"] i[data-state="future"]');
+  if (await future.count()) {
+    const cell = future.first();
+    const box = (await cell.boundingBox())!;
+    const clip = {
+      x: Math.floor(box.x),
+      y: Math.floor(box.y),
+      width: Math.ceil(box.width) + 1,
+      height: Math.ceil(box.height) + 1,
+    };
+    const lit = await redChannel(page, clip);
+    await cell.evaluate((el) => (el.style.boxShadow = "none"));
+    const plain = await redChannel(page, clip);
+    await cell.evaluate((el) => el.style.removeProperty("box-shadow"));
+    expect(lit.some((red, i) => red > plain[i]! + 10)).toBe(true);
+  }
   expect(await page.locator('[data-slot="hweek"]').count()).toBe(0);
   for (const name of [P.previous, P.next]) {
     expect(await page.getByRole("button", { name, exact: true }).isDisabled()).toBe(true);

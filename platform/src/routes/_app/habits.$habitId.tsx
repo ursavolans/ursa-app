@@ -1,5 +1,7 @@
-// Habit detail page /habits/<id> (11.4, #6): streak, "N of M days", heat map; modeled after the project screen.
+// A habit from elsewhere opens beside All habits on large screens and on its own page on phones.
 import { createFileRoute } from "@tanstack/react-router";
+import { Habits } from "~/components/habits/habits-screen";
+import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { HabitPage } from "~/components/habits/habit-page";
 import { collectionQuery } from "~/data/use-data";
 
@@ -17,5 +19,9 @@ export const Route = createFileRoute("/_app/habits/$habitId")({
 
 function HabitRoute() {
   const { habitId } = Route.useParams();
-  return <HabitPage habitId={habitId} />;
+  return useLargeScreen() ? (
+    <Habits key={habitId} initialId={habitId} />
+  ) : (
+    <HabitPage habitId={habitId} />
+  );
 }

@@ -154,6 +154,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 1 Jan 2027 | Frosted Light — “И еще в шторке проектов осталось шумное зерно на стекле” (owner, translated: noisy grain is also left on the glass of the projects panel). The project screen gets the quiet grain of the lists. See [Grain](#grain). |
 | 1 Jan 2027 | Large screens — “Мне нравится вариант Д”, then “да, убираем”, “строки”, “ок”, “да, без” (owner, translated: I like variant D; yes, we remove it; rows; ok; yes, without). The summary of the day moves into the header of Today and the other screens have none; the water at the bottom goes away; tasks stay rows, not cards; Today in the list keeps its next task; the mood and the energy in the header have no dashed frames. See [Header](#header). |
 | 1 Jan 2027 | Large screens — “вариант с растворением мне кажется не подходит к нашему дизайну, у нас нет растворяющихся стекол, но есть шторки, так что можно сделать по типу шторок, только не шторку”, then “Да” (owner, translated: the dissolving variant does not suit our design, we have no dissolving glass, but we do have sheets, so it can be made in the manner of the sheets, only not a sheet; yes). The glass keeps one height on every screen and its foot goes behind the bottom bar; it has no handle and is not dragged. In portrait the shelf of projects stands on the same glass. See [Geometry](#geometry). |
+| 1 Jan 2027 | Habits — “Мне кажется календарь и привычки можно обьединить на одном экране, просто от тыца на привычку показываются ее данные”, then “На все да, если что - поправим” (owner, translated as combining the list and calendar on a large screen and selecting a habit by tapping it). Future days on the year map have a faint outline in both themes. |
 
 ## How to read the tables
 
@@ -522,7 +523,7 @@ The safe areas of the device are added at the top and at the bottom.
 | No tasks | the words of the phone at the left edge of the column; the habits stay beside them |
 
 - **Finished tasks** of all parts share that line. A tap opens them under it as ordinary done rows and brings them into view (proposed); a tap on a check returns the task to its part. On a past day the line is open from the start (owner, 1 Jan 2027).
-- **`Habits` and `Notes`:** the content of the phone; parts of the day in two columns.
+- **`Habits`** pairs the list with the [chosen habit](#habits-beside-the-list) outside Timeline. **`Notes`** keeps the phone list.
 - **By project, By sphere, Now and Later, Timeline:** the content of the phone. Now and Later stand in two columns that scroll together with the surface (proposed). `↓ Now` of Timeline stands in the middle of the surface.
 
 ### Projects on the surface
@@ -623,19 +624,11 @@ Drawn and approved on 30 December 2026. It takes the place of Today on the surfa
 - An ordinary week fits a landscape iPad without scrolling; in a low window it scrolls.
 - **Motion:** no slide. The panel stays and its content appears in 250 ms, with Reduce Motion at once.
 
-### Page of a habit on the surface
+### Habits beside the list
 
-Drawn and approved on 30 December 2026. Texts, states and the sheet of a day are those of the [Habit page](#habit-page) of the phone.
+In Today’s `Habits` tab and in All habits, the list occupies the left half and the selected habit the right half. The separator uses the hairline of Today’s `All`. Light the chosen row with the current part of day material. Keep the row controls in place.
 
-| Part | Geometry |
-| --- | --- |
-| Header | Back, 12, tile 46, name and caption, `···` at the right edge, all in one line above the surface; the name and the caption take one line each and end with an ellipsis |
-| Year map | the full width of the surface, padding 20; its cells grow with it (12.7 at 1180) |
-| Under the year | two columns 1 : 2 with a gap of 32 |
-| Left column | name of the month, `N of M days` and the arrows; under them the week line |
-| Right column | weekday initials and the month; circle 34, number 13, the pitch of the weeks stays 46 |
-
-- No row of the list is chosen, `Menu` is active in the bottom bar. A month of six weeks fits a landscape iPad; in a low window the surface scrolls.
+The right column starts with the tile, name, caption and `···`. The [Habit page](#habit-page) supplies the year map, month with arrows, week line and day sheet. The month circles are 34 and the numbers 13. Keep the detail visible as a long list scrolls. A short window allows the entire calendar to scroll into view. Without a habit the list uses the whole width.
 
 ### Landscape
 
@@ -2336,7 +2329,7 @@ A sheet for a new habit and for an existing one, opened by `+` and by `Edit habi
 
 ### Habit page
 
-Opened from a habit in `All habits`, on Today, or on a sphere. Shows how the habit is kept over the year and the month. No streaks, no percentages, no red.
+On a phone, open the page from `All habits`, Today or a sphere. On large screens the same details appear [beside the list](#habits-beside-the-list). Shows how the habit is kept over the year and the month. No streaks, no percentages, no red.
 
 **Structure, top to bottom:** Back and `···` · icon, name, caption · year map (for looking only) · month calendar with arrows · one line about the current week.
 
@@ -2387,7 +2380,7 @@ On other widths the year cells and the day columns stretch; circles, text and ga
 | Part of the goal | neutral circle filled from below to the share of the goal at 50 % of the color | mix of the color and the neutral cell, always the same strength, 35 % of the color |
 | Nothing done | neutral circle | neutral cell |
 | Today | as above plus the ring | cell with a 1 px outline |
-| Future | empty circle with a 1 px line | nothing |
+| Future | empty circle with a 1 px line | faint outline in the future circle color, no fill |
 | Not planned, or before the start | number without a circle, caption color, no tap (owner, 24 Dec) | neutral cell at 38 % (owner, 24 Dec) |
 | `At most`, today | filled from below by the used part of the limit (owner, 24 Dec) | neutral cell |
 

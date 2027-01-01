@@ -22,7 +22,7 @@
   [data-slot="habit-title"] > div {
     min-width: 0;
   }
-  [data-slot="habit-title"] h1 {
+  [data-slot="habit-title"] :is(h1, h2) {
     display: -webkit-box;
     overflow: hidden;
     margin: 0 0 calc(-1 * var(--sp-1));
@@ -90,6 +90,7 @@
     opacity: 0.38;
   }
   [data-slot="hyear-map"] > i[data-state="future"] {
+    box-shadow: inset 0 0 0 1px var(--hp-ahead);
     background: none;
   }
   [data-slot="hyear-map"] > i[data-today] {

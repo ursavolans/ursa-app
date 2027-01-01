@@ -1,6 +1,7 @@
 // The list of a day in four groupings: parts of the day, projects, spheres, Now and Later
 // (docs/design-reference.md, Today). A part without rows appears only while a row is dragged.
 import { type ReactNode, useRef } from "react";
+import { HabitPair, shownHabit } from "~/components/habits/habit-view";
 import { Icon } from "~/components/icons/icon";
 import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { DoneFold } from "~/components/today/done-fold";
@@ -45,6 +46,8 @@ export function TodayGroups({
   menu,
   filter = "all",
   fold = false,
+  chosenId,
+  children,
   tasks,
   habits,
   habitMarks,
@@ -63,6 +66,8 @@ export function TodayGroups({
   filter?: DayFilter;
   /** Finished tasks stand in one line under the parts of the day, on a large screen (#844) */
   fold?: boolean;
+  chosenId?: string | null;
+  children?: ReactNode;
   tasks: BoardTask[];
   habits: BoardHabit[];
   habitMarks: ReadonlyMap<string, HabitMarkRecord>;
@@ -75,7 +80,12 @@ export function TodayGroups({
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const large = useLargeScreen();
-  useTaskDrag({ boxRef, enabled: dragEnabled, sideways: large && mode === "now", onDrop });
+  useTaskDrag({
+    boxRef,
+    enabled: dragEnabled,
+    sideways: large && mode === "now" && filter !== "habits",
+    onDrop,
+  });
 
   // On a large screen the current part of the day is marked (docs/design-spec.md, 2.4)
   const marksPart = large && mode === "parts";
@@ -116,11 +126,20 @@ export function TodayGroups({
     );
   };
 
+  const groups = items.length ? prepareGroups(mode, items, day, spheres, projects) : [];
+  const shown =
+    large && filter === "habits"
+      ? shownHabit(
+          groups.flatMap((g) => g.items.map((i) => i.id)),
+          chosenId,
+        )
+      : null;
   const row = (item: BoardItem) =>
     isBoardHabit(item) ? (
       <HabitDayRow
         key={item.id}
         habit={item}
+        chosen={shown === item.id}
         day={day}
         marks={habitMarks}
         end={end(item)}
@@ -141,12 +160,11 @@ export function TodayGroups({
       />
     );
 
-  const groups = items.length ? prepareGroups(mode, items, day, spheres, projects) : [];
   // "Now" stands also without rows
   const first = groups.find((g) => g.items.length || g.key === "now");
 
   return (
-    <>
+    <HabitPair id={shown}>
       <div
         ref={boxRef}
         data-slot="parts"
@@ -195,7 +213,8 @@ export function TodayGroups({
           {finished.map(row)}
         </DoneFold>
       ) : null}
-    </>
+      {children}
+    </HabitPair>
   );
 }
 
