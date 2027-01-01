@@ -68,6 +68,10 @@ test("a tap on a habit on Today opens its page; a new habit starts today", async
   expect(await page.locator('[data-slot="hyear"] h2 span').textContent()).toBe("");
   const future = page.locator('[data-slot="hyear-map"] i[data-state="future"]');
   if (await future.count()) {
+    // The panel slides and fades in. Measure the tiny cell only once both shots will line up.
+    await habitPage()
+      .locator('[data-slot="sec-panel"]')
+      .evaluate((panel) => Promise.all(panel.getAnimations().map((a) => a.finished)));
     const cell = future.first();
     const box = (await cell.boundingBox())!;
     const clip = {
