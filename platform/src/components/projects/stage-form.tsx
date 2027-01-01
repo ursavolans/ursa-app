@@ -1,5 +1,5 @@
 // One stage: name, current, finished and its date, place in the path. The buttons of a saved stage
-// ("Mark finished", "Reopen stage", #850; "Make current", "Clear current", #854) are saved at once,
+// ("Mark finished", "Reopen stage", #850; "Make current", #854) are saved at once,
 // "Delete stage" asks and acts at once; the rest is a draft until "Save".
 import { SaveErrorStrip } from "~/components/ui/state";
 import { useSheetSave } from "~/components/ui/use-sheet-save";
@@ -13,13 +13,13 @@ import { Field, Input } from "~/components/ui/field";
 import { FormHead, SheetBody } from "~/components/ui/sheet";
 import { useSheetGrow } from "~/components/ui/sheet-motion";
 import type { ProjectRow } from "~/data/collections";
-import { useRecords } from "~/data/use-data";
+import { useCollection, useRecords } from "~/data/use-data";
 import { monthGrid } from "~/lib/calendar";
 import { type Day, monthOf, today } from "~/lib/dates";
 import { draftStore } from "~/lib/drafts";
 import { dayMonthYear } from "~/lib/format";
 import { newId } from "~/lib/id";
-import { type Milestone, sortMilestones, stageSave } from "~/lib/milestones";
+import { type PathStage, stageSave } from "~/lib/milestones";
 
 type FormDraft = {
   title: string;
@@ -36,20 +36,22 @@ const drafts = draftStore<FormDraft>("stage-form");
 
 export function StageForm({
   project,
-  rows,
+  path: list,
   id,
   onDone,
+  onOpenDay,
 }: {
   project: ProjectRow;
-  rows: Milestone[];
+  path: PathStage[];
   /** null: a new stage */
   id: string | null;
   onDone: () => void;
+  onOpenDay: (day: Day) => void;
 }) {
+  const rows = useCollection("milestones").data ?? [];
   const milestones = useRecords("milestones");
   const projects = useRecords("projects");
   const key = id ?? `new:${project.id}`;
-  const list = sortMilestones(rows, project.id);
   const stored = list.findIndex((m) => m.id === id);
   const stage = list[stored];
   const total = stage ? list.length : list.length + 1;
@@ -58,7 +60,7 @@ export function StageForm({
   );
   // Whether a saved stage is finished or current is never a draft
   const achieved = stage && !stage.achieved ? null : (draft.achieved ?? stage?.achieved ?? null);
-  const current = !achieved && (stage ? project.currentStageId === stage.id : !!draft.current);
+  const current = !achieved && (stage ? stage.state === "current" : !!draft.current);
   const change = (patch: Partial<FormDraft>) =>
     setDraft((prev) => {
       const next = { ...prev, ...patch };
@@ -93,7 +95,8 @@ export function StageForm({
     const write = stageSave(rows, project, stageId, {
       title: draft.title,
       achieved,
-      current,
+      // The first open stage is current without being chosen
+      current: stage ? project.currentStageId === stage.id : current,
       index,
     });
     const patch = { ...write.stage, projectId: project.id };
@@ -166,12 +169,14 @@ export function StageForm({
               </>
             ) : (
               <>
-                <Button
-                  variant="ghost"
-                  onClick={() => (stage ? choose(stage) : change({ current: !current }))}
-                >
-                  {current ? "Clear current" : "Make current"}
-                </Button>
+                {stage && current ? null : (
+                  <Button
+                    variant="ghost"
+                    onClick={() => (stage ? choose(stage) : change({ current: !current }))}
+                  >
+                    {current ? "Clear current" : "Make current"}
+                  </Button>
+                )}
                 <Button variant="ghost" onClick={toggle}>
                   Mark finished
                 </Button>
@@ -211,6 +216,18 @@ export function StageForm({
               <Icon name="arrowDown" size={18} stroke={1.8} />
             </Button>
           </div>
+          {stage?.achieved ? (
+            <button
+              type="button"
+              data-slot="stage-day"
+              onClick={() => {
+                onDone();
+                onOpenDay(stage.achieved!);
+              }}
+            >
+              Open in history ›
+            </button>
+          ) : null}
           {stage ? (
             <button type="button" data-slot="stage-delete" onClick={() => void onDelete()}>
               Delete stage

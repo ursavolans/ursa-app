@@ -35,7 +35,7 @@ Purpose: nothing drifts from screen to screen, and a change of appearance ("make
 | `src/styles/habits.css`, `habit-page.css` | All habits, the habit form and the sheet of a day; the habit page |
 | `src/styles/menu.css`, `settings.css`, `settings-pages.css`, `auth.css` | Menu on the sky; Settings sheet; Agents, Data & backups, and common states; Sign in and Agent access |
 | `src/styles/motion.css`, `sky-art.css` | Shared micro-interactions, the picture behind the screens |
-| `src/styles/project-screen.css`, `project-sheets.css` | The project screen with its three tabs and note sheet (its one page on a large screen is in `large-screen.css`); project forms, stages, status, and year rollover |
+| `src/styles/project-screen.css`, `project-stages.css`, `project-sheets.css` | The project screen with its three tabs and note sheet (its one page on a large screen is in `large-screen.css`); its stages; project forms, the form of a stage, and year rollover |
 | `src/styles/sphere-screen.css`, `sphere-sheets.css` | Sphere screen tabs and activity maps; sphere menu, sphere form, and first run |
 | `src/lib/utils.ts` | `cn(…)` joins classes and knows our token utilities |
 | `src/lib/skin.ts` | Theme entry point: `frosted` (default) and `atlas`, plus per-device Moving light preference; legacy stored values (A–D) resolve to `frosted` |
@@ -175,7 +175,7 @@ Specialized geometry tokens kept in `tokens.css` so no raw pixel numbers appear 
 | — | `--sphere-chip-dot` | 10 px | sphere chip dot |
 | — | `--pj-*` | cover 132, row of a link 67 px | project screen (`src/styles/project-screen.css`) |
 | — | `--pf-*` | cover 72, in the settings 92 px | New project and Project settings (`src/styles/project-sheets.css`) |
-| — | `--stage-row-h`, `--status-row-h`, `--roll-*` | rows 64, 67, 65 px | Stages, Project status and `Continue into YYYY` (`project-sheets.css`) |
+| — | `--roll-*` | row 65 px | `Continue into YYYY` (`project-sheets.css`) |
 | — | `--pearl-*`, `--water-*` | handle 48, hit 44, disc 32, toggle 36 px; see `tokens.css` | Compact Stars in both themes (`src/styles/spheres-skin.css`, `compact-stars.tsx`) |
 
 ## Active Themes — Wave 1

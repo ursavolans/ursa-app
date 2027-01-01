@@ -1,0 +1,143 @@
+/* Stages of a project in one row that opens in place (#861), and the marks of "Continue into".
+   Target: docs/design-reference.md, "Stages". No @layer: the rules refine shared parts. */
+[data-slot="pj-stages"] {
+  margin-top: var(--pj-inset);
+}
+[data-slot="stages-row"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-4) var(--sp-6);
+  align-items: center;
+  width: 100%;
+  padding: var(--sp-5) var(--pj-inset) var(--sp-6);
+  text-align: left;
+}
+[data-slot="stages-row"] small {
+  display: block;
+  font-size: var(--fs-small);
+  line-height: var(--sp-7);
+  color: var(--ink2);
+}
+[data-slot="stages-row"] b {
+  display: block;
+  overflow: hidden;
+  font-size: var(--fs-act);
+  font-weight: 500;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-slot="stages-row"] > svg {
+  color: var(--ink2);
+}
+[data-slot="stages-row"][aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+[data-slot="stages-bar"] {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: clamp(1px, 1%, var(--sp-2));
+}
+[data-slot="stages-bar"] i {
+  flex: 1;
+  height: var(--pj-bar-h);
+  border-radius: var(--pj-bar-h);
+  background: var(--pj-line-off);
+}
+[data-slot="stages-bar"] [data-state="reached"] {
+  background: var(--pj-mark-bg);
+}
+[data-slot="stages-bar"] [data-state="current"] {
+  background: color-mix(in srgb, var(--pj-mark-bg) 45%, transparent);
+}
+
+/* ── The list ───────────────────────────────────────────────────────────── */
+[data-slot="stage-list"] {
+  padding: 0 var(--pj-inset);
+}
+[data-slot="stage-list"] > * {
+  position: relative;
+}
+[data-slot="stage-list"] > *::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--divider-h);
+  background: var(--frost-divider-grad);
+}
+[data-slot="stage-row"] {
+  display: flex;
+  min-height: var(--pf-row-h);
+}
+/* The circle and the name share the row without a gap between their touch areas */
+[data-slot="stage-check"] {
+  display: grid;
+  flex: none;
+  place-items: center start;
+  width: calc(var(--pj-inset) + var(--pj-mark) + var(--sp-6));
+  margin-left: calc(-1 * var(--pj-inset));
+  padding-left: var(--pj-inset);
+}
+[data-slot="stage-open"] {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--sp-5);
+  min-width: 0;
+  padding: var(--sp-4) 0;
+  text-align: left;
+}
+[data-slot="stage-open"] b {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-act);
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+[data-slot="stage-open"] small {
+  flex: none;
+  font-size: var(--fs-small);
+  color: var(--ink2);
+}
+[data-slot="stage-open"] svg {
+  flex: none;
+  color: var(--ink3);
+}
+:is([data-slot="stage-check"], [data-slot="roll-row"]) i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--pj-mark);
+  height: var(--pj-mark);
+  border: 1px solid var(--pj-line-off);
+  border-radius: 50%;
+}
+[data-slot="stage-row"][data-state="reached"] i,
+[data-slot="roll-row"][aria-checked="true"] i {
+  border-color: var(--pj-mark-edge);
+  background: var(--pj-mark-bg) border-box;
+  box-shadow: var(--pj-mark-glow);
+  color: var(--pj-tick);
+}
+[data-slot="stage-row"][data-state="current"] i {
+  border-color: var(--goal);
+}
+[data-slot="stage-new"],
+[data-slot="stage-complete"] {
+  display: block;
+  width: 100%;
+  min-height: var(--pf-row-h);
+  font-size: var(--fs-body);
+  text-align: left;
+  color: var(--accent);
+}
+/* Without stages: in the place of the row */
+:not([data-slot="stage-list"]) > [data-slot="stage-new"] {
+  width: auto;
+  min-height: var(--btn-l);
+  margin-top: var(--sp-3);
+}
+[data-slot="stage-new"] + [data-slot="pj-tabs-mark"] {
+  height: var(--sp-2);
+}

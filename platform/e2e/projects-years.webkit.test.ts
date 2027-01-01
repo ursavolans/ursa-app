@@ -92,7 +92,7 @@ test("settings move only the latest year; the project screen toggles this year's
   expect(moved?.focus_years).toEqual([CY - 1, CY + 1]);
 }, 30_000);
 
-test("New project: stages typed under + Add stages become the Path", async () => {
+test("New project: stages typed under + Add stages become the stages of the project", async () => {
   const { page } = app;
   await goProjects();
   await page.getByRole("button", { name: copy.projects.addButton }).click();

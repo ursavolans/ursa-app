@@ -62,7 +62,7 @@
   mask-image: var(--pj-fade-end);
 }
 
-/* ── Cover and path ─────────────────────────────────────────────────────── */
+/* ── Cover and status ─────────────────────────────────────────────────────── */
 [data-slot="pj-cover"] {
   position: relative;
   height: var(--pj-cover-h);
@@ -134,96 +134,31 @@
 [data-slot="pj-deadline"][data-overdue] {
   color: var(--ink2);
 }
-[data-slot="pj-path"] {
-  margin-top: var(--pj-inset);
-}
-[data-slot="pj-marks"] {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-}
-/* The touch area is taller than the mark and its name */
-[data-slot="pj-marks"] button {
+/* The status stands on the cover; its touch area is as tall as a button */
+[data-slot="pj-status"] {
   position: relative;
-  min-width: 0;
-  margin-block: calc(-1 * var(--sp-2));
-  padding: var(--sp-2) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: var(--btn-s);
+  font-size: var(--fs-ui);
+  white-space: nowrap;
 }
-[data-slot="pj-marks"] button + button::before {
+[data-slot="pj-status"]::after {
   content: "";
   position: absolute;
-  top: calc(var(--sp-2) + (var(--pj-mark) - 1px) / 2);
-  right: calc(50% + var(--pj-mark) / 2 + var(--sp-2));
-  left: calc(-50% + var(--pj-mark) / 2 + var(--sp-2));
-  height: 1px;
-  background: var(--pj-line-off);
+  inset: calc((var(--btn-s) - var(--btn-l)) / 2) calc(-1 * var(--sp-3));
 }
-[data-slot="pj-marks"] button[data-state="reached"] + button::before {
-  background: color-mix(in srgb, var(--goal) 60%, transparent);
-}
-[data-slot="pj-marks"] i {
-  display: grid;
-  place-items: center;
-  width: var(--pj-mark);
-  height: var(--pj-mark);
-  margin: 0 auto;
-  border: 1px solid var(--pj-line-off);
-  border-radius: 50%;
-}
-[data-slot="pj-marks"] [data-state="reached"] i {
-  border-color: var(--pj-mark-edge);
-  background: var(--pj-mark-bg) border-box;
-  box-shadow: var(--pj-mark-glow);
-  color: var(--pj-tick);
-}
-[data-slot="pj-marks"] [data-state="current"] i {
-  border-color: var(--goal);
-}
-[data-slot="pj-marks"] [data-state="current"] i::after {
-  content: "";
-  width: var(--pj-point);
-  height: var(--pj-point);
-  border-radius: 50%;
-  background: var(--pj-point-bg);
-  box-shadow: var(--pj-point-sh);
-}
-[data-slot="pj-marks"] span {
-  display: block;
-  margin-top: var(--pj-name-gap);
-  overflow: hidden;
-  font-size: var(--fs-small);
-  line-height: var(--sp-7);
-  white-space: nowrap;
-  color: var(--ink2);
-}
-[data-slot="pj-marks"] [data-state="current"] span {
-  font-weight: 500;
-  color: var(--ink);
-}
-/* Marks only: the names stay in the layout to be measured, the touch area grows instead */
-[data-compact] [data-slot="pj-marks"] button {
-  margin-block: calc(-1 * var(--sp-6));
-  padding-block: var(--sp-6);
-}
-[data-compact] [data-slot="pj-marks"] button + button::before {
-  top: calc(var(--sp-6) + (var(--pj-mark) - 1px) / 2);
-}
-[data-compact] [data-slot="pj-marks"] span {
-  height: 0;
-  margin: 0;
-  visibility: hidden;
-}
-[data-slot="pj-caption"] {
-  margin: var(--sp-4) 0 0;
-  overflow: hidden;
-  font-size: var(--fs-small);
-  line-height: var(--sp-7);
-  text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-[data-slot="pj-caption"] span {
-  color: var(--ink2);
+[data-slot="pj-cover"] [data-slot="pj-status"] {
+  position: absolute;
+  z-index: 3;
+  top: var(--sp-5);
+  right: var(--sp-5);
+  padding: 0 var(--sp-5);
+  border: 1px solid var(--pj-status-edge);
+  border-radius: var(--btn-s);
+  background: var(--pj-status-bg);
+  color: var(--pj-title-ink);
 }
 
 /* ── Tabs ───────────────────────────────────────────────────────────────── */
@@ -254,40 +189,14 @@
 }
 
 /* ── Project tab ────────────────────────────────────────────────────────── */
-[data-slot="pj-status"] {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-5);
-  height: var(--btn-l);
-  margin-top: var(--pj-inset);
-  padding: 0 var(--pj-inset);
-}
-[data-slot="pj-status"],
 [data-slot="pj-card"],
+[data-slot="pj-stages"],
+[data-slot="stages-at"] > [data-slot="stage-list"],
 [data-sec-page="project"] [data-list] {
   border: var(--frame-w) solid var(--card-edge);
   border-radius: var(--r-card);
   background: var(--card-fill);
   box-shadow: var(--card-sh);
-}
-[data-slot="pj-status"] svg {
-  flex: none;
-  color: var(--ink2);
-}
-[data-slot="pj-status"][data-status="done"] svg {
-  color: var(--goal);
-}
-[data-slot="pj-status"][data-status="closed"] svg {
-  color: var(--accent);
-}
-[data-slot="pj-status"] span {
-  flex: 1;
-  font-size: var(--fs-body);
-}
-[data-slot="pj-status"] button {
-  height: var(--btn-l);
-  font-size: var(--fs-ui);
-  color: var(--goal);
 }
 [data-slot="pj-label"] {
   margin: var(--sp-7) 0 var(--sp-3);
@@ -443,8 +352,6 @@
 }
 [data-slot="pj-foot"] {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--sp-5);
   margin-top: var(--pj-inset);
 }
 

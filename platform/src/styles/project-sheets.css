@@ -1,11 +1,9 @@
-/* Sheets of a project in both themes: Stages, Project status, New project, Project settings and
+/* Sheets of a project in both themes: one stage, New project, Project settings and
    "Continue into". Target: docs/design-reference.md. No @layer: the rules refine shared parts. */
 
 /* Rule above a row */
 :is(
-  [data-slot="stage-list"] > * + *,
   [data-slot="stage-delete"],
-  [data-slot="pst-list"] > * + *,
   [data-slot="pf-addstages"],
   [data-slot="pf-rows"] > li + li,
   [data-slot="pf-more"],
@@ -16,9 +14,7 @@
   position: relative;
 }
 :is(
-  [data-slot="stage-list"] > * + *,
   [data-slot="stage-delete"],
-  [data-slot="pst-list"] > * + *,
   [data-slot="pf-addstages"],
   [data-slot="pf-rows"] > li + li,
   [data-slot="pf-more"],
@@ -33,95 +29,7 @@
   background: var(--frost-divider-grad);
 }
 
-/* ── Stages ─────────────────────────────────────────────────────────────── */
-[data-slot="stage-count"] {
-  margin-left: var(--sp-5);
-  font-family: var(--font);
-  font-size: var(--fs-body);
-  font-weight: 400;
-  color: var(--ink2);
-}
-[data-slot="stage-row"] {
-  display: flex;
-  min-height: var(--stage-row-h);
-}
-/* The circle and the name share the row without a gap between their touch areas */
-[data-slot="stage-check"] {
-  display: grid;
-  flex: none;
-  place-items: center start;
-  width: calc(var(--sp-5) + var(--pj-mark) + var(--sp-6));
-  margin-left: calc(-1 * var(--sp-5));
-  padding-left: var(--sp-5);
-}
-[data-slot="stage-open"] {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: var(--sp-6);
-  min-width: 0;
-  padding: var(--sp-5) 0;
-  text-align: left;
-}
-:is([data-slot="stage-list"], [data-slot="roll-group"]) i {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--pj-mark);
-  height: var(--pj-mark);
-  border: 1px solid var(--pj-line-off);
-  border-radius: 50%;
-}
-[data-slot="stage-list"] [data-state="reached"] i,
-[data-slot="roll-row"][aria-checked="true"] i {
-  border-color: var(--goal);
-  background: var(--goal);
-  box-shadow: var(--pj-mark-glow);
-  color: var(--pj-tick);
-}
-[data-slot="stage-list"] [data-state="current"] i {
-  border-color: var(--goal);
-}
-[data-slot="stage-list"] [data-state="current"] i::after {
-  content: "";
-  width: var(--pj-point);
-  height: var(--pj-point);
-  border-radius: 50%;
-  background: var(--goal);
-}
-[data-slot="stage-list"] button > span {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-[data-slot="stage-list"] b {
-  display: block;
-  font-size: var(--fs-input);
-  font-weight: 400;
-  line-height: 1.40625;
-}
-[data-slot="stage-list"] small {
-  display: block;
-  margin-top: var(--sp-1);
-  font-size: var(--fs-ui);
-  line-height: 1.385;
-  color: var(--ink2);
-}
-[data-slot="stage-list"] :is([data-state="reached"], [data-state="current"]) small {
-  color: var(--goal);
-}
-[data-slot="stage-list"] button > svg {
-  flex: none;
-  color: var(--ink3);
-}
-[data-slot="stage-new"] {
-  width: 100%;
-  height: var(--pf-row-h);
-  font-size: var(--fs-act);
-  text-align: left;
-  color: var(--accent);
-}
-
+/* ── Stage ──────────────────────────────────────────────────────────────── */
 [data-slot="stage-form"] {
   padding-top: var(--sp-6);
 }
@@ -130,6 +38,9 @@
   grid-template-columns: 1fr 1fr;
   gap: var(--sp-5);
   margin-top: var(--sp-5);
+}
+[data-slot="stage-acts"]:has(> :only-child) {
+  grid-template-columns: 1fr;
 }
 [data-slot="stage-acts"]:has([data-slot="stage-date"]) {
   grid-template-columns: auto 1fr;
@@ -157,6 +68,11 @@
   width: var(--btn-l);
   padding: 0;
 }
+[data-slot="stage-day"] {
+  height: var(--btn-l);
+  font-size: var(--fs-body);
+  color: var(--accent);
+}
 [data-slot="stage-delete"],
 [data-slot="pf-delete"] {
   display: block;
@@ -166,53 +82,6 @@
   font-size: var(--fs-body);
   text-align: center;
   color: var(--warn);
-}
-
-/* ── Project status ─────────────────────────────────────────────────────── */
-[data-slot="pst-hint"] {
-  margin: 0 0 var(--sp-3);
-  font-size: var(--fs-ui);
-  line-height: 1.4616;
-  color: var(--ink3);
-}
-[data-slot="pst-list"] > button {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-6);
-  width: 100%;
-  min-height: var(--status-row-h);
-  padding: var(--sp-3) var(--sp-1);
-  text-align: left;
-}
-[data-slot="pst-list"] svg {
-  flex: none;
-  color: var(--ink2);
-}
-[data-slot="pst-list"] [data-status="done"] > svg:first-child {
-  color: var(--goal);
-}
-[data-slot="pst-list"] [data-status="closed"] > svg:first-child {
-  color: var(--accent);
-}
-[data-slot="pst-list"] svg[data-tick] {
-  color: var(--goal);
-}
-[data-slot="pst-list"] span {
-  flex: 1;
-  min-width: 0;
-}
-[data-slot="pst-list"] b {
-  display: block;
-  font-size: var(--fs-act);
-  font-weight: 400;
-  line-height: 1.4667;
-}
-[data-slot="pst-list"] small {
-  display: block;
-  margin-top: 1px;
-  font-size: var(--fs-ui);
-  line-height: 1.4616;
-  color: var(--ink2);
 }
 
 /* ── New project, Project settings ──────────────────────────────────────── */
@@ -363,9 +232,6 @@
   font-size: var(--fs-act);
   text-align: left;
   color: var(--accent);
-}
-[data-slot="pf"] [data-slot="pj-path"] {
-  margin: 0 0 var(--sp-4);
 }
 [data-slot="pf-rows"] {
   margin: 0;

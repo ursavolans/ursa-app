@@ -37,7 +37,7 @@ const label = copy.largeScreen;
 const words = copy.projects;
 
 const page = () => app.page.locator('[data-slot="pj-page"]');
-const button = (name: string) => page().getByRole("button", { name, exact: true });
+const button = (name: string | RegExp) => page().getByRole("button", { name, exact: true });
 const slot = () => page().locator('[data-list][data-slot="pjslot"]');
 const openRows = () => page().locator('[data-slot="pj-tasks"] [data-slot="twrap"]');
 const row = (name: string) => page().locator('[data-slot="twrap"]').filter({ hasText: name });
@@ -125,8 +125,8 @@ test("tasks, history, vision, note and links stand on one page; a narrow window 
 
 test("the head tells the deadline, and the cover opens from it", async () => {
   await open();
-  const line = page().locator('[data-slot="pj-name"] p');
-  expect(await line.textContent()).toMatch(/^40 d left · /);
+  const deadline = page().locator('[data-slot="pj-name"] [data-slot="pj-deadline"]');
+  expect(await deadline.textContent()).toMatch(/^40 d left · /);
   await button(label.viewCover).tap();
   await app.page.getByRole("dialog", { name: words.notes.photoDialog }).waitFor();
   await app.page.keyboard.press("Escape");
@@ -213,6 +213,15 @@ test("a task held and dragged to the heading becomes the next step", async () =>
   await db`update ursa.projects set next_task_id = ${`${P}-t0`} where id = ${LONG}`;
 }, 60_000);
 
+/** The day of the finished stage, from its form */
+async function stageDay() {
+  await page().locator('[data-stage][data-state="reached"] [data-slot="stage-open"]').first().tap();
+  await app.page
+    .locator('[data-slot="sheet"][data-state="open"]')
+    .getByRole("button", { name: words.milestones.openInHistory, exact: true })
+    .tap();
+}
+
 test("the pinned note is told once, and the jumps stay on the page", async () => {
   await open();
   const pinned = page().locator(`[data-note-id="${P}-n0"]`);
@@ -229,9 +238,20 @@ test("the pinned note is told once, and the jumps stay on the page", async () =>
   await button(words.history.openInHistory).tap();
   await inView(pinned);
 
+  // The open list moves only the right column
+  const gap = () =>
+    page().evaluate((el) => {
+      const top = (slot: string) =>
+        el.querySelector(`[data-slot="${slot}"]`)!.getBoundingClientRect().top;
+      return top("pj-work") - top("pj-name");
+    });
+  const before = await gap();
+  await page().locator('[data-slot="stages-row"]').tap();
+  await page().locator('[data-slot="stages-at"] [data-stage]').first().waitFor();
+  expect(await gap()).toBe(before);
   // A day with a stage only is not among the notes: the whole history returns
   await scroll.evaluate((el) => (el.scrollTop = 0));
-  await page().locator('[data-slot="pj-marks"] button').first().tap();
+  await stageDay();
   const day = page().locator(`[data-slot="ph-day"][data-day="${STAGE_DAY}"]`);
   await day.waitFor();
   await inView(day);
@@ -239,7 +259,7 @@ test("the pinned note is told once, and the jumps stay on the page", async () =>
   await app.page.emulateMedia({ reducedMotion: "reduce" });
   await day.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
   await scroll.evaluate((el) => (el.scrollTop = 0));
-  await page().locator('[data-slot="pj-marks"] button').first().tap();
+  await stageDay();
   await inView(day);
   expect(await lit(day)).toBe(0);
   await app.page.emulateMedia({ reducedMotion: null });
@@ -259,15 +279,16 @@ test("a new, a frozen and an ended project say what fits them", async () => {
   expect((await button(label.firstTask).boundingBox())!.height).toBeGreaterThanOrEqual(52);
 
   await open(FROZEN);
-  await button(words.screen.resume).waitFor();
+  await button(words.screen.statusButton(words.statuses.frozen)).waitFor();
   expect(await page().locator('[data-slot="pj-cover"]').count()).toBe(1);
   expect(await page().locator("[data-next]").count()).toBe(0);
-  expect(await button(words.milestones.addStagesButton).count()).toBe(0);
+  expect(await button(words.milestones.addStagesButton).count()).toBe(1);
   expect(await button(label.newTask).count()).toBe(1);
 
   await open(ENDED);
-  await button(words.screen.restore).waitFor();
+  await button(words.screen.statusButton(words.statuses.done)).waitFor();
   expect(await button(label.newTask).count()).toBe(0);
   expect(await button(label.firstTask).count()).toBe(0);
+  expect(await button(words.milestones.addStagesButton).count()).toBe(0);
   expect(app.errors).toEqual([]);
 }, 60_000);

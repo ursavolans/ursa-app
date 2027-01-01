@@ -3,7 +3,7 @@
 // Target: docs/design-reference.md, "Project on the surface". Look: styles/large-screen.css.
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ProjectGoals } from "~/components/goals/project-goals";
-import { ProjectCover, ProjectPath } from "~/components/projects/project-head";
+import { ProjectCover } from "~/components/projects/project-head";
 import {
   HistoryDays,
   historyEmpty,
@@ -14,10 +14,11 @@ import {
   PinnedSection,
   ProjectHabits,
   type ProjectSections,
-  ProjectStatusCard,
   ProjectTaskRow,
   VisionSection,
 } from "~/components/projects/project-sections";
+import { ProjectStages } from "~/components/projects/project-stages";
+import { ProjectStatusMenu } from "~/components/projects/project-status-menu";
 import { LIT_JUMP, LIT_NEW, showEntry } from "~/components/projects/show-entry";
 import { useCoverTone } from "~/components/projects/use-cover-tone";
 import { useTallScreen } from "~/components/shell/use-large-screen";
@@ -56,6 +57,7 @@ export function ProjectPage(props: ProjectPageProps) {
   const { next, open, done } = openAndDone(props.next, props.tasks);
   const page = useRef<HTMLDivElement>(null);
   const [all, setAll] = useState(false);
+  const [stagesAt, setStagesAt] = useState<HTMLDivElement | null>(null);
   const limit = useTallScreen() ? OPEN_TASKS_TALL : OPEN_TASKS;
   const more = open.length - limit;
   const pinnedCard = '[data-slot="pj-card"][data-pinned]';
@@ -84,8 +86,7 @@ export function ProjectPage(props: ProjectPageProps) {
 
   return (
     <div ref={page} data-slot="pj-page">
-      <Head {...props} />
-      <ProjectStatusCard project={project} onRestore={props.onRestore} />
+      <Head {...props} stagesAt={stagesAt} />
       <div data-slot="pj-cols">
         <div data-slot="pj-work">
           {fresh || next || (status === "active" && open.length) ? (
@@ -164,6 +165,7 @@ export function ProjectPage(props: ProjectPageProps) {
         </div>
 
         <div data-slot="pj-side">
+          <div ref={setStagesAt} data-slot="stages-at" />
           <ProjectGoals projectId={project.id} />
           <VisionSection project={project} onVision={props.onVision} />
           <PinnedSection {...props} />
@@ -186,16 +188,15 @@ export function ProjectPage(props: ProjectPageProps) {
   );
 }
 
-/** The name, or the cover of a project that is not in progress, and the path of the stages. */
+/** The name, or the cover of a project that is not in progress, and its stages. */
 function Head({
   project,
   path,
-  hasStages,
+  stagesAt,
   onPhoto,
   onPlate,
   onOpenDay,
-  onStages,
-}: ProjectPageProps) {
+}: ProjectPageProps & { stagesAt: HTMLElement | null }) {
   const status = statusOf(project);
   const own = okCover(project.cover) ? project.cover : null;
   const { failed } = useCoverTone(own);
@@ -206,32 +207,24 @@ function Head({
       {status === "active" ? (
         <div data-slot="pj-name">
           <h1>{project.title.trim() || "Untitled"}</h1>
-          {deadline || photo ? (
-            <p>
-              {deadline ? (
-                <span data-slot="pj-deadline" data-overdue={deadline.overdue ? "" : undefined}>
-                  {deadline.text}
-                </span>
-              ) : null}
-              {photo ? (
-                <button type="button" onClick={() => onPhoto(photo)}>
-                  View cover
-                </button>
-              ) : null}
-            </p>
-          ) : null}
+          <p>
+            <ProjectStatusMenu project={project} />
+            {deadline ? (
+              <span data-slot="pj-deadline" data-overdue={deadline.overdue ? "" : undefined}>
+                {deadline.text}
+              </span>
+            ) : null}
+            {photo ? (
+              <button type="button" onClick={() => onPhoto(photo)}>
+                View cover
+              </button>
+            ) : null}
+          </p>
         </div>
       ) : (
         <ProjectCover project={project} onPhoto={onPhoto} onPlate={onPlate} />
       )}
-      <div data-slot="pj-stages">
-        <ProjectPath project={project} path={path} onOpenDay={onOpenDay} />
-        {status === "active" || (status === "frozen" && hasStages) ? (
-          <button type="button" onClick={onStages}>
-            {hasStages ? "Edit stages" : "+ Add stages"}
-          </button>
-        ) : null}
-      </div>
+      <ProjectStages project={project} path={path} listAt={stagesAt} onOpenDay={onOpenDay} />
     </header>
   );
 }

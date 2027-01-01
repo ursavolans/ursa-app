@@ -198,7 +198,7 @@ On a large screen a project SHALL show its tasks, history, vision, pinned note, 
 
 #### Scenario: A frozen project
 - **WHEN** a frozen project is opened
-- **THEN** its cover and the card of its status with `Resume` stand first
+- **THEN** its cover with the status `Frozen` stands first
 
 ### Requirement: The head tells the deadline
 On a large screen the head of a project in progress SHALL show its deadline under the name and offer `View cover` when it has a photo. Source: `docs/design-spec.md` 2.4.
@@ -255,7 +255,7 @@ On a large screen the history of a project SHALL name the pinned note and lead t
 - **THEN** the history shows the text of the pinned note
 
 ### Requirement: Links into the history stay on the page
-On a large screen `Open in history` and a reached stage SHALL scroll to their entry on the same page and mark it for a moment. With Reduce Motion the entry is shown without the mark. Source: `docs/design-spec.md` 2.4.
+On a large screen `Open in history` of a note and of a finished stage SHALL scroll to their entry on the same page and mark it for a moment. With Reduce Motion the entry is shown without the mark. Source: `docs/design-spec.md` 2.4.
 
 #### Scenario: From the pinned note
 - **GIVEN** `Notes only` is chosen or not
@@ -263,7 +263,7 @@ On a large screen `Open in history` and a reached stage SHALL scroll to their en
 - **THEN** the entry of that note is in view
 
 #### Scenario: From a stage
-- **WHEN** a reached stage is tapped on the path
+- **WHEN** `Open in history ›` is tapped in the form of a finished stage
 - **THEN** the day it was reached is in view
 
 ### Requirement: Tasks stand beside habits
@@ -326,3 +326,11 @@ On a large screen a row of the list of spheres SHALL show the seven days of the 
 #### Scenario: A month
 - **WHEN** the period is switched to its month
 - **THEN** the rows show no days of the week
+
+### Requirement: The open stages keep the head in place
+On a large screen the list of the stages SHALL open at the top of the right column and SHALL NOT move the name of the project or the left column. Source: `docs/design-spec.md` 2.4.
+
+#### Scenario: Open and closed
+- **GIVEN** a project with stages on a landscape iPad
+- **WHEN** the row of the stages is tapped
+- **THEN** the list stands under the head in the right column, and `Tasks` stays at its place

@@ -14,7 +14,6 @@ import {
   PhotoPick,
   SphereChips,
 } from "~/components/projects/project-form-parts";
-import { StagePath } from "~/components/projects/project-head";
 import { Button } from "~/components/ui/button";
 import { GrowText, Input } from "~/components/ui/field";
 import { LookCard } from "~/components/ui/look-card";
@@ -321,14 +320,6 @@ export function NewProjectForm({
           {form.stagesOpen ? (
             <div role="group" aria-label="Stages">
               <FormLabel>Stages</FormLabel>
-              <StagePath
-                path={titles.map((title, i) => ({
-                  id: String(i),
-                  title,
-                  achieved: null,
-                  state: i === 0 ? "current" : "ahead",
-                }))}
-              />
               {titles.length ? (
                 <ol data-slot="pf-rows">
                   {titles.map((stage, i) => (
