@@ -20,6 +20,7 @@ const OLD = addDays(now, -70);
 const OLD_TITLE = "Dummy map of every lake";
 const LONG = "Dummy reading corner";
 const REST = "Lamp and a low shelf";
+const CHAIR = "and a chair";
 /** Longer than the title of a task may be */
 const OLD_REST = `${"One colour for each of them. ".repeat(8)}\n\nA list of the shores`;
 const GIFT = "Dummy gift: a pottery class";
@@ -165,10 +166,10 @@ test("Save keeps a change, Cancel drops it", async () => {
   await press(copy.common.cancel);
   await closed();
   await openIdea(LONG);
-  await field().fill(`${LONG}\n${REST}\nand a chair`);
+  await field().fill(`${LONG}\n${REST}\n${CHAIR}`);
   await press(copy.common.save);
   await closed();
-  await row(LONG).getByText("and a chair").waitFor();
+  await row(LONG).getByText(CHAIR).waitFor();
 }, 45_000);
 
 test("→ Task saves the text on the screen to Inbox; Undo returns the idea; Grown leads to it", async () => {
