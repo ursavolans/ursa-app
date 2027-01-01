@@ -107,8 +107,10 @@ test("the menu names the five groupings; its button stands on the line of the fi
 test("after a choice with the keyboard the focus stands on the new button", async () => {
   await menu().focus();
   await page.keyboard.press("Enter");
-  await page.getByRole("menuitemradio").first().waitFor();
+  // A key pressed before the menu has the focus would be lost
+  await page.locator('[role="menuitemradio"]:focus').waitFor();
   await page.keyboard.press("End");
+  await page.locator('[role="menuitemradio"]:last-child:focus').waitFor();
   await page.keyboard.press("Enter");
   await page.locator('[data-slot="tl-menu"] [data-slot="group-menu"]:focus').waitFor();
   await setMode(page, groupModes.parts);

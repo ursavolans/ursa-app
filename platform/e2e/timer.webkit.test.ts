@@ -81,6 +81,9 @@ async function setTime(ms: number) {
 }
 
 const pill = () => page.locator('[data-slot="timer-pill"]');
+/** Every tap waits for the answer to the one before it, so the panel can change a moment later */
+const pillIn = (state: "running" | "paused") =>
+  page.locator(`[data-slot="timer-pill"][data-state="${state}"]`);
 const callRow = () =>
   page.locator('[data-slot="twrap"]').filter({ hasText: copy.seed.tasks.callFriend });
 
@@ -162,11 +165,11 @@ test("pause and stop; under 5 seconds is not recorded", async () => {
   // The timer has been running since the first test: start its time from zero (#717)
   await setTime(0);
   await pill().getByRole("button", { name: copy.timer.resume }).click();
-  expect(await pill().getAttribute("data-state")).toBe("running");
+  await pillIn("running").waitFor();
   await pill().getByRole("button", { name: copy.timer.pause }).click();
-  expect(await pill().getAttribute("data-state")).toBe("paused");
+  await pillIn("paused").waitFor();
   await pill().getByRole("button", { name: copy.timer.resume }).click();
-  expect(await pill().getAttribute("data-state")).toBe("running");
+  await pillIn("running").waitFor();
   await pill().getByRole("button", { name: copy.timer.stopAndSave }).click();
   await pill().waitFor({ state: "detached" });
   await page.getByText(copy.timer.tooShortToast).waitFor();
