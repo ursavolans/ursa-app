@@ -149,6 +149,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 1 Jan 2027 | Large screens — “Да по всем пунктам” (owner, translated: yes to all points). A project in the list shows a deadline only when it has passed or is at most seven days away; the head of a project shows it always; finished tasks of a past day are open; no days in the rows of Spheres for a month; seven open tasks in a tall portrait window; `Add a task` for a project without open tasks. See [Large screens](#large-screens). |
 | 1 Jan 2027 | Timeline of Today, both themes — “Таки где переключатель режимов?”, then “Давай” (owner, translated: so where is the switch of modes; let’s do it) to the proposal to fix the button at the top right, directly under the tabs, with the thread scrolling under it and the rows dissolving before it. The button leaves the `Now` line. See [Today](#today). |
 | 1 Jan 2027 | Stages of a project, both themes — “Мильстоуны не отмечаются в проектах”, then “Да” (owner, translated: milestones do not get marked in projects; yes) to the proposal: the circle in the list finishes a stage with one tap and is saved at once with `Undo`, `Mark finished` and `Reopen stage` need no `Save`, the path under the cover stays as it is. The look does not change. See [Stages](#stages) |
+| 1 Jan 2027 | Frosted Light — “И еще в шторке проектов осталось шумное зерно на стекле” (owner, translated: noisy grain is also left on the glass of the projects panel). The project screen gets the quiet grain of the lists. See [Grain](#grain). |
 
 ## How to read the tables
 
@@ -317,10 +318,8 @@ A still texture of equal numbers of black and white specks. It never moves with 
 
 | Theme | Today | Other screens |
 | --- | --- | --- |
-| Frosted Light | above the bottom bar, including the text, at 28 % strength (owner, 27 Dec); speck .67 px, source opacity 0–5.1 %, 2.5 % on average | on the panel, bottom sheet and bottom bar; speck .67 px (owner, 25 Dec; drawn 1), opacity 0–3.5 %, 1.8 % on average; tile 120 × 120 |
+| Frosted Light | above the bottom bar, including the text, at 28 % strength (owner, 27 Dec); speck .67 px, source opacity 0–5.1 %, 2.5 % on average | on every panel, bottom sheet and the bottom bar, at 24 % strength (owner, 26 Dec for lists and sheets, 1 Jan 2027 for the glass of a project; the other panels and the bar follow as one grain, proposed); speck .67 px (owner, 25 Dec; drawn 1), source opacity 0–3.5 %, 1.8 % on average; tile 120 × 120 |
 | Celestial Atlas | none: clean matte paper (owner, 31 Dec) | none |
-
-Frosted Light list panels on Projects and Spheres and bottom sheets on every screen use the 120 × 120 texture at 24 % strength (owner, 26 Dec).
 
 ### Frosted Light: mist glass
 

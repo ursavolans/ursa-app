@@ -131,7 +131,7 @@ Specialized geometry tokens kept in `tokens.css` so no raw pixel numbers appear 
 | `px-field-px`, `bg-field` | `--field-*` | 13 px | input field |
 | — | `--btn-pri*`, `--btn-sec*`, `--btn-glint`, `--danger*` | token-defined | materials of the buttons |
 | — | `--card-fill`, `--card-edge`, `--card-sh` | token-defined | material of a card on the panel |
-| — | `--grain` | 120 × 120 px tile | Frosted Light only (`none` in Celestial Atlas): still grain of the panel, sheets and the bottom bar (`public/art/grain.png`, 180 px drawn at 120: a speck is .67 px); Today in Frosted Light uses `--today-grain` (`grain-fine.png`) above the dock, attenuated by `--today-grain-strength` |
+| — | `--grain` | 120 × 120 px tile | Frosted Light only (`none` in Celestial Atlas): still grain of every panel, sheets and the bottom bar, at 24 % strength (`public/art/grain.png`, 180 px drawn at 120: a speck is .67 px); Today in Frosted Light uses `--today-grain` (`grain-fine.png`) above the dock, attenuated by `--today-grain-strength` |
 | — | `--az`, `--wl-source`, `--wl-haze`, `--wl-cast` | .68; Projects, Spheres, Menu and sign-in .05 | the one light of a screen in Frosted Light and what follows from it: x of the light, direction of a haze, sideways offset of a shadow. A new shadow or haze takes its direction from them, never a number (`tokens.test.ts` checks this) |
 | — | `--sheet-blur`, `--tile-blur` | 36, 2 px · Atlas none | native backdrop filter: dense matte sheets, clear Menu tiles |
 | — | `--sheet-fill`, `--frost-sheet-fill` | token-defined | glass of a bottom sheet over its blur; the denser fill for cards that have no blur |
