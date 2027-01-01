@@ -3,7 +3,7 @@
 // Target: docs/design-reference.md, "Project on the surface". Look: styles/large-screen.css.
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ProjectGoals } from "~/components/goals/project-goals";
-import { ProjectCover, StagePath } from "~/components/projects/project-head";
+import { ProjectCover, ProjectPath } from "~/components/projects/project-head";
 import {
   HistoryDays,
   historyEmpty,
@@ -225,7 +225,7 @@ function Head({
         <ProjectCover project={project} onPhoto={onPhoto} onPlate={onPlate} />
       )}
       <div data-slot="pj-stages">
-        <StagePath path={path} onOpenDay={onOpenDay} />
+        <ProjectPath project={project} path={path} onOpenDay={onOpenDay} />
         {status === "active" || (status === "frozen" && hasStages) ? (
           <button type="button" onClick={onStages}>
             {hasStages ? "Edit stages" : "+ Add stages"}

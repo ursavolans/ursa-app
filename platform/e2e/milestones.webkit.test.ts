@@ -74,13 +74,23 @@ async function closeSheet() {
   await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
 }
 
-test("new stages stand last; Save needs a name; rows keep their size", async () => {
+async function newProject(title: string) {
   await page.goto(BASE + "/projects");
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: copy.projects.addButton }).click();
-  await page.getByPlaceholder(copy.projects.sheet.titlePlaceholder).fill(PROJECT);
+  await page.getByPlaceholder(copy.projects.sheet.titlePlaceholder).fill(title);
   await page.getByRole("button", { name: copy.projects.sheet.create }).click();
-  await page.getByRole("heading", { level: 1, name: PROJECT, exact: true }).waitFor();
+  await page.getByRole("heading", { level: 1, name: title, exact: true }).waitFor();
+}
+
+async function bigEnough(el: Locator) {
+  const box = (await el.boundingBox())!;
+  expect(box.width).toBeGreaterThanOrEqual(44);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+}
+
+test("new stages stand last; Save needs a name; rows keep their size", async () => {
+  await newProject(PROJECT);
 
   await page.getByRole("button", { name: words.addStagesButton }).click();
   await sheet().getByRole("heading", { level: 3, name: words.sectionTitle }).waitFor();
@@ -287,4 +297,75 @@ test("delete asks first; a reached stage opens its day; many stages leave only m
   expect(await page.locator('[data-slot="ph-stage"]').count()).toBe(0);
   await reached.click();
   await page.locator('[data-slot="ph-stage"]').waitFor();
+}, 60_000);
+
+test("with marks only a stage is finished once its name is shown; an ended project finishes none", async () => {
+  const caption = page.locator('[data-slot="pj-caption"]');
+  const reached = () => states().then((all) => all.filter((s) => s === "reached").length);
+  const extra = (i: number) => `Extra fictitious stage ${i}`;
+  await page
+    .getByRole("group", { name: copy.projects.screen.showGroup })
+    .getByRole("button", { name: copy.projects.tabs.project, exact: true })
+    .click();
+  await marks().first().scrollIntoViewIfNeeded();
+  // GAMMA, ALPHA and four more; ALPHA is finished
+  await bigEnough(marks().nth(2));
+  await touch(marks().nth(2));
+  await caption.getByText(extra(1)).waitFor();
+  expect(await reached()).toBe(1);
+  await saved(page, "achieved", () => touch(marks().nth(2)));
+  await untilStates(["ahead", "reached", "reached", "ahead", "ahead", "ahead"]);
+  await caption.getByText(extra(1)).waitFor();
+
+  // The name of the current stage is there already
+  await page.getByRole("button", { name: words.editStagesButton, exact: true }).click();
+  await row(extra(2)).click();
+  await saved(page, "currentStageId", () => touch(button(words.makeCurrent)));
+  await button(copy.common.cancel).click();
+  await listShown();
+  await closeSheet();
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  await caption.getByText(extra(2)).waitFor();
+  await saved(page, "achieved", () => touch(marks().nth(3)));
+  await untilStates(["ahead", "reached", "reached", "reached", "ahead", "ahead"]);
+
+  await page.getByRole("button", { name: copy.projects.screen.moreButton, exact: true }).click();
+  await page.getByRole("menuitem", { name: copy.projects.screen.projectStatus }).click();
+  await sheet().locator('[data-status="done"]').click();
+  await page.getByRole("button", { name: words.editStagesButton }).waitFor({ state: "detached" });
+  await touch(marks().nth(4));
+  await caption.getByText(extra(3)).waitFor();
+  await touch(marks().nth(4));
+  expect(await reached()).toBe(3);
+}, 60_000);
+
+test("with names a tap on the path finishes an open stage at once; Undo opens it again", async () => {
+  const caption = page.locator('[data-slot="pj-caption"]');
+  await newProject("Fictitious project of short stages");
+  await page.getByRole("button", { name: words.addStagesButton }).click();
+  for (const title of ["Alpha", "Beta", "Gamma"]) await addStage(title);
+  await closeSheet();
+  expect(await page.locator('[data-slot="pj-path"][data-compact]').count()).toBe(0);
+  await bigEnough(marks().nth(1));
+
+  await saved(page, "achieved", () => touch(marks().nth(1)));
+  await untilStates(["ahead", "reached", "ahead"]);
+  await page.getByText(words.finished("Beta"), { exact: true }).waitFor();
+  expect(await caption.count()).toBe(0);
+  await saved(page, "achieved", () => touch(undo()));
+  await untilStates(["ahead", "ahead", "ahead"]);
+
+  await saved(page, "achieved", () => touch(marks().nth(2)));
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  expect(await states()).toEqual(["ahead", "ahead", "reached"]);
+  await page.getByRole("button", { name: words.editStagesButton, exact: true }).click();
+  await row("Gamma").getByText(words.finishedPattern).waitFor();
+  await closeSheet();
+
+  // A finished stage opens its day, as before
+  await touch(marks().nth(2));
+  await page.locator('[data-slot="ph-stage"]').waitFor();
+  expect(await states()).toEqual(["ahead", "ahead", "reached"]);
 }, 60_000);
