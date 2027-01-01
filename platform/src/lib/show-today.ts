@@ -23,18 +23,10 @@ export function forgetWantedRow() {
 }
 
 let shownDay: string | null = null;
-const shownRuns = new Set<() => void>();
 
-/** The day that Today shows now, for Quick add in the bottom bar (#706) and for the summary on the water
- *  of a large screen (#525); null when Today is closed. */
+/** The day that Today shows now, for Quick add in the bottom bar (#706); null when Today is closed. */
 export function setShownDay(day: string | null) {
   shownDay = day;
-  for (const run of shownRuns) run();
-}
-
-export function onShownDay(run: () => void): () => void {
-  shownRuns.add(run);
-  return () => shownRuns.delete(run);
 }
 
 export const peekShownDay = (): string | null => shownDay;

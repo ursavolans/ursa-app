@@ -1,11 +1,12 @@
-// Day summary behind the panel of Today (#537, #589): photo of the day, mood and energy with a quiet line
-// of facts, time by sphere (bar of light or dial), rows of spheres, a stage reached that day.
+// Day summary behind the panel of Today, on a large screen in its header (#537, #589, #859): photo of the
+// day, mood and energy with a quiet line of facts, time by sphere (bar of light or dial), rows of spheres,
+// a stage reached that day.
 // Time and rows: sphere-times.tsx. Styles: day-summary.css.
 import { useMemo, useState } from "react";
 import { Icon } from "~/components/icons/icon";
 import { DayPhotoSlot } from "./day-photo-slot";
 import { DayStateSheet } from "./day-state-sheet";
-import { DayTimes, type StageRow, type TaskDuration } from "./sphere-times";
+import { DayTimes, DayTimesMenu, type StageRow, type TaskDuration } from "./sphere-times";
 import { useBalanceData } from "~/data/sphere-activity";
 import { useCollection } from "~/data/use-data";
 import { parallelMinutes } from "~/lib/parallel-time";
@@ -29,6 +30,7 @@ export function DaySummary({
   habitMarks,
   projects,
   spheres,
+  inHeader = false,
   onOpenPhoto,
 }: {
   day: Day;
@@ -37,6 +39,8 @@ export function DaySummary({
   habitMarks?: Map<string, HabitMarkRecord>;
   projects: Map<string, BoardProject>;
   spheres: BoardSphere[];
+  /** In the header of a large screen: the rows of the time open from the total */
+  inHeader?: boolean;
   onOpenPhoto?: () => void;
 }) {
   // The whole week, so moving between its days shows the time at once
@@ -118,6 +122,8 @@ export function DaySummary({
     [milestones, projects, day],
   );
 
+  const Times = inHeader ? DayTimesMenu : DayTimes;
+
   return (
     <>
       <section data-slot="day-summary" aria-label="Day summary">
@@ -156,7 +162,7 @@ export function DaySummary({
             {facts ? <span data-slot="sum-facts">{facts}</span> : null}
           </button>
         </div>
-        <DayTimes
+        <Times
           key={day}
           parts={parts}
           totalMinutes={uniqueTotalMinutes}

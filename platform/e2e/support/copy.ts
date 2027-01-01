@@ -775,7 +775,7 @@ export const copy = {
   },
   largeScreen: {
     list: "Today and projects",
-    summary: "Day summary",
+    time: "Time of the day",
     left: "left · ",
     next: "Next · ",
     chooseNext: "Choose the next step",

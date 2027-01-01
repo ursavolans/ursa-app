@@ -7,6 +7,7 @@ import {
   type Page,
   webkit,
 } from "playwright";
+import { LARGE_SCREEN } from "~/lib/large-screen";
 import { copy } from "./copy";
 
 export const E2E_URL = process.env.E2E_URL ?? "http://127.0.0.1:3000";
@@ -318,6 +319,18 @@ export async function setMode(page: Page, name: string): Promise<void> {
     await chosen.waitFor({ timeout: 1000 }).catch(() => {});
   }
   await item.waitFor({ state: "detached" });
+}
+
+/**
+ * The server renders the phone. In a large window the page is ready once the large layout has replaced it and
+ * its own file is loaded: a check before that sees the phone, and leaving the page cuts the file off.
+ */
+export async function untilLaidOut(page: Page): Promise<void> {
+  const large = await page.evaluate(
+    (query) => matchMedia(query).matches && document.documentElement.dataset.skin !== "atlas",
+    LARGE_SCREEN,
+  );
+  if (large) await page.locator('[data-slot="ls-list"]').waitFor();
 }
 
 /** Chooses what the list of Today shows, in the row under the panel handle. */
