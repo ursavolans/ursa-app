@@ -3,6 +3,7 @@ import {
   dayDateLine,
   dayLabel,
   dayLabelLong,
+  dayMonthThisYear,
   fmtMin,
   fmtNum,
   fmtRecentTime,
@@ -71,4 +72,9 @@ describe("labels match prototype", () => {
     expect(fmtRecentTime(null, now)).toBe("");
     expect(fmtRecentTime("bad", now)).toBe("");
   });
+});
+
+test("dayMonthThisYear adds the year only to another one", () => {
+  expect(dayMonthThisYear("2027-03-05", "2027-11-27")).toBe("5 Mar");
+  expect(dayMonthThisYear("2026-12-31", "2027-01-01")).toBe("31 Dec 2026");
 });

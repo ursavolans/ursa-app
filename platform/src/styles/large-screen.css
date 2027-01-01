@@ -490,23 +490,16 @@
       height: var(--ls-pj-cover-h);
       margin: 0;
     }
-    [data-slot="pj-stages"] {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: var(--sp-6);
+    [data-slot="pj-top"] > :is([data-slot="pj-stages"], [data-slot="stage-new"]) {
       min-width: 0;
+      margin-top: 0;
     }
-    [data-slot="pj-stages"] [data-slot="pj-path"] {
-      flex: 1;
-      min-width: 0;
-      margin: 0;
+    /* The open list heads the right column: the name and "Next step" keep their places */
+    [data-slot="stages-at"] > [data-slot="stage-list"] {
+      margin-block: var(--sp-5);
     }
-    [data-slot="pj-stages"] > button {
-      flex: none;
-      min-height: var(--btn-l);
-      font-size: var(--fs-body);
-      color: var(--accent);
+    [data-slot="stages-at"] > [data-slot="stage-list"] > :first-child::before {
+      content: none;
     }
     [data-slot="pj-cols"] {
       display: grid;
@@ -583,7 +576,7 @@
     }
 
     /* What the project is for: the first heading stands in the line of "Next step" */
-    [data-slot="pj-side"] > div:first-child > h2 {
+    [data-slot="pj-side"] > [data-slot="stages-at"] + div > h2 {
       margin: 0;
       line-height: var(--btn-l);
     }

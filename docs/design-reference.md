@@ -148,7 +148,8 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 1 Jan 2027 | Large screens — the mockup of the second pass is given for the transfer into the application: “Проверяй, обновляй спеки и готовь к переносу” (owner, translated: check it, update the specs and prepare the transfer). Values marked `(proposed)` in [Large screens](#large-screens) differ from that mockup or are not decided and wait for the owner. |
 | 1 Jan 2027 | Large screens — “Да по всем пунктам” (owner, translated: yes to all points). A project in the list shows a deadline only when it has passed or is at most seven days away; the head of a project shows it always; finished tasks of a past day are open; no days in the rows of Spheres for a month; seven open tasks in a tall portrait window; `Add a task` for a project without open tasks. See [Large screens](#large-screens). |
 | 1 Jan 2027 | Timeline of Today, both themes — “Таки где переключатель режимов?”, then “Давай” (owner, translated: so where is the switch of modes; let’s do it) to the proposal to fix the button at the top right, directly under the tabs, with the thread scrolling under it and the rows dissolving before it. The button leaves the `Now` line. See [Today](#today). |
-| 1 Jan 2027 | Stages of a project, both themes — “Мильстоуны не отмечаются в проектах”, then “Да” (owner, translated: milestones do not get marked in projects; yes) to the proposal: the circle in the list finishes a stage with one tap and is saved at once with `Undo`, `Mark finished` and `Reopen stage` need no `Save`, the look does not change. A second “Да” (owner, translated: yes) to the question whether `Make current` is to be saved at once, without `Save`, as well. Then “Давай сделай так, потом посмотрим как сделать ux удобнее” (owner, translated: do it so, later we will look at how to make the UX more convenient) to the proposal that a tap on the path under the cover finishes an open stage as well. See [Stages](#stages) and [Project screen](#project-screen) |
+| 1 Jan 2027 | Stages of a project, both themes — “Мильстоуны не отмечаются в проектах”, then “Да” (owner, translated: milestones do not get marked in projects; yes) to the proposal: the circle in the list finishes a stage with one tap and is saved at once with `Undo`, `Mark finished` and `Reopen stage` need no `Save`, the look does not change. A second “Да” (owner, translated: yes) to the question whether `Make current` is to be saved at once, without `Save`, as well. See [Stages](#stages) |
+| 1 Jan 2027 | Stages and status of a project, both themes — “Галочка наконец ставится, но в остальном - очень неудобная юзабилити. И так же за статусом надо далеко лезть” (owner, translated: the tick finally works, but the rest is very inconvenient, and the status is far away as well). Then “1-а согласна” with the question what the checkbox in the closed row is for (owner, translated: I agree with 1-A), and to its second round “не слишком ли много шторок? … 2 да 3 пока да” (owner, translated: are there not too many sheets? 2 yes, 3 yes for now). One row under the cover replaces the path and opens the list in place, without a circle while it is closed; the next open stage becomes current by itself; the status is a word on the cover with a menu, `In progress` too, for now. This replaces the circles of the path, `Edit stages`, the sheet `Stages` and the sheet and card of the status. See [Stages](#stages) and [Project status](#project-status). |
 | 1 Jan 2027 | Frosted Light — “И еще в шторке проектов осталось шумное зерно на стекле” (owner, translated: noisy grain is also left on the glass of the projects panel). The project screen gets the quiet grain of the lists. See [Grain](#grain). |
 | 1 Jan 2027 | Large screens — “Мне нравится вариант Д”, then “да, убираем”, “строки”, “ок”, “да, без” (owner, translated: I like variant D; yes, we remove it; rows; ok; yes, without). The summary of the day moves into the header of Today and the other screens have none; the water at the bottom goes away; tasks stay rows, not cards; Today in the list keeps its next task; the mood and the energy in the header have no dashed frames. See [Header](#header). |
 | 1 Jan 2027 | Large screens — “вариант с растворением мне кажется не подходит к нашему дизайну, у нас нет растворяющихся стекол, но есть шторки, так что можно сделать по типу шторок, только не шторку”, then “Да” (owner, translated: the dissolving variant does not suit our design, we have no dissolving glass, but we do have sheets, so it can be made in the manner of the sheets, only not a sheet; yes). The glass keeps one height on every screen and its foot goes behind the bottom bar; it has no handle and is not dragged. In portrait the shelf of projects stands on the same glass. See [Geometry](#geometry). |
@@ -545,9 +546,8 @@ One page without tabs (owner, 31 Dec): the left column is the work and its histo
 | --- | --- |
 | Place | padding 20 of the surface, the head at least 14 above and below its content, a hairline under it |
 | Name | F Manrope w300, 23 to 31 with the width of the surface, two lines at most; as wide as the left column |
-| Line under the name | 13: the deadline in the words of the [project screen](#project-screen), and `View cover` for a project with a photo, in the accent color; without both the line is absent (owner, 1 Jan 2027: the deadline; proposed: `View cover` here) |
-| Path of the stages | from the left edge of the right column to `Edit stages`; names or marks only by the rule of the [project screen](#project-screen) |
-| `Edit stages`, `+ Add stages` | at the right edge, 14, accent color, in the line of the path, also without stages |
+| Line under the name | 13: the status with its menu, as on the cover of the phone but without a background (proposed), the deadline in the words of the [project screen](#project-screen), and `View cover` for a project with a photo, in the accent color (owner, 1 Jan 2027: the deadline; proposed: `View cover` here) |
+| Stages | the row of [Stages](#stages) as wide as the right column, or `+ Add stages` in its place. Its list opens as a card at the top of the right column, so the name and `Next step` keep their places (proposed) |
 | Cover | not in the head of a project in progress; its picture stands in the list |
 
 **Columns:** about 60 / 40, gap 28 (433 and 289 at 1180). Both scroll with the surface.
@@ -585,7 +585,7 @@ One page without tabs (owner, 31 Dec): the left column is the work and its histo
 | New project | `+ Add a task` in the card of the next step, at least 52 tall; `+ Add vision`, `+ Link`, `+ Note`, `+ Add stages` in their places |
 | No next step, but open tasks | `Choose the next step ⌄` in the heading, no empty card |
 | The next step is the only open task | no card of tasks and no count, `+ Add task` stays |
-| Frozen or ended | the cover or the plate of the phone as wide as the left column, the path beside it (proposed: a frozen project without stages offers no `+ Add stages`), then the card of its status. No `Next step` heading without a next step (proposed). An ended project has no `Edit stages`, `Change ⌄` and `+ Add task` |
+| Frozen or ended | the cover or the plate of the phone as wide as the left column, the stages beside it. No `Next step` heading without a next step (proposed). An ended project has no `+ New stage`, `Change ⌄` and `+ Add task` |
 
 ### Spheres on the surface
 
@@ -995,7 +995,7 @@ Headings and rows are those of [Projects](#projects): the row of a future year w
 
 **Structure, top to bottom:** handle · `Cancel`, `New goal` or `Goal`, `Save` · `What do you want?` · `Why` · `Year` · `Spheres` · `Projects`: linked ones, `→ Project` and `Link existing` in two equal columns · `Outcome` · `Delete goal`. The last two are absent for a new goal.
 
-On the `Project` tab of a project its goal is a card of the theme under the status card: flag 17, name 14 w500, `Goal · 2027` 12, `›`.
+On the `Project` tab of a project its goal is a card of the theme above the vision: flag 17, name 14 w500, `Goal · 2027` 12, `›`.
 
 #### Plate of a project without a photo
 
@@ -1325,9 +1325,9 @@ The Spheres screen while there are no spheres: choosing the first ones. Nothing 
 
 One project: what it is for, where it stands, what comes next. Contents, order and labels come from the layout, the look from the theme mockup, which draws the cover, the tabs, the cards and the controls.
 
-**Structure, top to bottom:** Back, focus star and `···` · cover with the title · path of the stages · tabs with one action beside them · the content of the tab · bottom bar with `Projects` active.
+**Structure, top to bottom:** Back, focus star and `···` · cover with the title and the status · row of the stages · tabs with one action beside them · the content of the tab · bottom bar with `Projects` active.
 
-The `Project` tab holds, in this order: vision, pinned note, next step, tasks, habits, two buttons. An ended or frozen project shows a card with its status above the vision, see [Project status](#project-status). The other two tabs are [Project history](#project-history) and [Project links](#project-links).
+The `Project` tab holds, in this order: vision, pinned note, next step, tasks, habits, `+ Add task`. The other two tabs are [Project history](#project-history) and [Project links](#project-links).
 
 **Head**
 
@@ -1336,26 +1336,17 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 | Header | 62 tall, the panel starts at y 62; `‹ Projects` 14 at x 14; star 18 and `···` in 44 × 44 areas at x 288 and x 332 |
 | Panel padding | 16 / 20 / 40 |
 | Cover | the photo, 351 × 132 at y 78, r F 18 · A 10, the lower 70 % darkened; inset 14, title 24/26 on the left, `12 d left · 31 Dec` 12 on the right, attention color (owner, 24 Dec) |
+| Status | on the cover, 10 from its top and right edge: a chip 32 tall on dark glass, icon 15, text 13, arrow 12, touch area 44; see [Project status](#project-status) (owner, 1 Jan 2027) |
 | Without a photo | a [plate](#plate-of-a-project-without-a-photo) of the same size with the icon, same title and date (owner, 24 Dec) |
 | Title | F Manrope w300 · A Literata w400; white; one line, then an ellipsis (owner, 24 and 30 Dec) |
 
-**Path of the stages**
-
-| Element | Geometry |
-| --- | --- |
-| Place | 14 below the head; equal columns over the full width |
-| Mark | circle 22; reached: F filled with progress color and glow 8, A flat warm brass `#e8c68d` (owner, 30 Dec), dark tick 12; current: ring 1 px of the progress color with a flat point 9; ahead: line 1 px `rgba(220,236,252,.28)` |
-| Line between marks | 1 px, 4 free on both sides; after a reached stage the progress color at 60 % |
-| Touch area | the whole column, 4 above the mark and below the name; 12 around the mark with marks only |
-| Names | 12/16, 5 below the mark; the current one w500 in main text, others in secondary text |
-| More than five stages, or names that do not fit | marks only; under them the name of the current or the tapped stage and its place, `Sleeves · 3 of 8` |
-| No stages | the path is absent, the button reads `+ Add stages` |
+**Stages.** One row 14 below the cover, see [Stages](#stages).
 
 **Tabs**
 
 | Element | Frosted Light | Celestial Atlas |
 | --- | --- | --- |
-| Control | 12 below the path, 38 tall, padding 3, r 14, thumb r 12; text 13, chosen w500 `#ffffff` | 40 tall, r 10, thumb r 8, chosen `#21354c` with `#f5ede0` text and subtle 1 px `rgba(232,198,141,.32)` rim (owner, 30 Dec) |
+| Control | 12 below the stages, 38 tall, padding 3, r 14, thumb r 12; text 13, chosen w500 `#ffffff` | 40 tall, r 10, thumb r 8, chosen `#21354c` with `#f5ede0` text and subtle 1 px `rgba(232,198,141,.32)` rim (owner, 30 Dec) |
 | Labels | `Project`, `History`, `Links 2`; without links `Links` | same |
 | Action beside it | 12 to the right, 14, accent color, 44 tall touch area: `+ Note`, on `Links` `+ Link` | same |
 
@@ -1369,7 +1360,7 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 | Pinned note | 14/20; photo below it 110 tall, 10 between; `Edit` on the left and `Open in history ›` on the right, 13, accent color, 10 above |
 | Next step, task | 44 tall, checkbox 21 with a line 1.4, gap 11, text 15; 1 px rule between tasks |
 | Habit | the same row with the check of the habit on the left and its seven days on the right |
-| Buttons | 14 below the last card, two of 44 tall, gap 10, 14.5 w500: `Edit stages` secondary, `+ Add task` primary |
+| Button | 14 below the last card, full width, 44 tall, 14.5 w500: `+ Add task`, primary |
 
 **States**
 
@@ -1382,7 +1373,6 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 | Overdue | `Was due 3 Dec` in secondary text |
 | In focus | star filled with the accent color; otherwise outline |
 | Task done | as on [Today](#today); it moves to `History` (owner, 24 Dec) |
-| Ended or frozen project | card 44 tall: status icon 17, status with its date 14, on the right `Restore` or `Resume` 13 in the progress color; see [Project status](#project-status) |
 
 **Taps**
 
@@ -1390,13 +1380,13 @@ The `Project` tab holds, in this order: vision, pinned note, next step, tasks, h
 | --- | --- |
 | Back | the previous screen, at the same place |
 | Star | in or out of focus, with `Undo` |
-| `···` | [Project settings](#project-settings), [Project status](#project-status), `Add to focus` or `Remove from focus`, `Remove from 2026` for a project that has other years too (label: owner, 24 Dec) |
+| `···` | [Project settings](#project-settings), `Add to focus` or `Remove from focus`, `Remove from 2026` for a project that has other years too (label: owner, 24 Dec) |
 | Cover | opens the photo; a plate opens the project settings (owner, 24 Dec) |
-| Stage | a reached one: its day in [Project history](#project-history) (owner, 24 Dec); another one is finished today, saved at once with the toast `Body finished` and `Undo` (owner, 1 Jan 2027). With marks only the first tap shows the name and a second one acts; the stage whose name already stands there, such as the current one, acts at the first tap (proposed). In an ended project an open stage only shows its name and state |
+| Status | the menu of [Project status](#project-status) |
+| Row of the stages | opens and closes the list in place, see [Stages](#stages) |
 | Tab | switches in place, each tab keeps its scroll position |
 | Vision, `+ Add vision` | edits the text in place |
 | `Edit`, `Open in history ›` | the [project note](#project-note); the note in `History` |
-| `Edit stages`, `+ Add stages` | the sheet [Stages](#stages) |
 | Row | the task sheet or the habit page |
 
 **Motion.** Opens like every secondary screen. The thumb of the tabs follows [Motion](#motion); the content changes at once. Materials: column of secondary screens in [Materials](#materials).
@@ -1407,7 +1397,7 @@ The second tab of the [project screen](#project-screen): notes, stages and finis
 
 **Structure, top to bottom:** line `Latest ↑` and `Notes only` · days. A day holds its date, then the note with its photos and actions, the stage finished that day, and one line about the work.
 
-**Reading.** The tab starts as the rest of the project screen, with the head and the path above it. While the list scrolls, the head and the path leave with it; the tabs and the line stay under the header of the screen, and the title of the project appears in that header. Scrolling back to the top returns the head (owner, 24 Dec; joins the two layouts).
+**Reading.** The tab starts as the rest of the project screen, with the head and the stages above it. While the list scrolls, the head and the stages leave with it; the tabs and the line stay under the header of the screen, and the title of the project appears in that header. Scrolling back to the top returns the head (owner, 24 Dec; joins the two layouts).
 
 | Element | Geometry |
 | --- | --- |
@@ -1444,7 +1434,7 @@ The second tab of the [project screen](#project-screen): notes, stages and finis
 | `Pin to project` | the note takes the place of the pinned one; there is only one. Toast `Pinned to project` with `Undo` (owner, 24 Dec) |
 | Photo | opens over the whole screen |
 | Line of work | opens and closes in place; closed at first |
-| A reached stage in the path | this tab at the day of the stage, with `Notes only` switched off |
+| `Open in history ›` of a finished stage; its name in an ended project | this tab at the day of the stage, with `Notes only` switched off |
 | Task in the open line of work | the task sheet (owner, 24 Dec) |
 
 - A total of the whole project is not shown here; the time stands with its days (owner, 24 Dec).
@@ -1505,16 +1495,27 @@ A sheet for one note of a project, opened by `+ Note` and by `Edit`. Different f
 
 ### Stages
 
-Sheets for the stages of a project, opened by `Edit stages` and `+ Add stages`. A stage is a checkpoint with a name; tasks are not tied to it. This is the only place where stages are edited.
+The stages of a project in one row between the cover and the tabs (owner, 1 Jan 2027). The row opens the list in place; only the form of one stage is a sheet. A stage is a checkpoint with a name; tasks are not tied to it. This is the only place where stages are edited.
+
+**Row**
+
+| Element | Geometry |
+| --- | --- |
+| Card | the card of the theme over the full width, padding 10 × 14 × 12; the whole row is one touch area and only opens or closes the list, it has no circle |
+| Count | `Stages · 2 of 5`, 12/16, secondary text |
+| Name | the current stage, 15 w500, one line, then an ellipsis |
+| Arrow | 16 at the right edge, turned up while the list is open |
+| Bar | 8 below the name, 3 tall, one segment per stage: finished in the progress color, current at 45 % of it, ahead `rgba(220,236,252,.28)` |
+| No stages | `+ Add stages` 14 in the accent color in the place of the row, 44 tall |
 
 **List**
 
 | Element | Geometry |
 | --- | --- |
-| Title | 22, the count `3 of 8` 14 beside it in secondary text; close button 32 |
-| Row | 64 tall, 1 px rule; mark 22, gap 12; name 16/22.5; state 13/18, 2 below; chevron at the right edge |
-| Mark | finished: filled with the progress color, dark tick 12; current: ring with a point 9; open: ring 1 px; touch area 44 wide, as tall as the row |
-| `+ New stage` | row 48 tall under a rule, 15, accent color |
+| Row | at least 48 tall, 1 px rule; mark 22, gap 12; name 15, as many lines as it needs; at the right the date or `Current` 12 in secondary text and an arrow 14 |
+| Mark | finished: filled with the progress color, dark tick 12; current: ring of the progress color; open: ring 1 px; touch area up to the name, as tall as the row |
+| `+ New stage` | row 48 tall under a rule, 14, accent color |
+| `Complete project` | the same row under `+ New stage`, only when all stages are finished |
 
 **One stage**
 
@@ -1522,51 +1523,51 @@ Sheets for the stages of a project, opened by `Edit stages` and `+ Add stages`. 
 | --- | --- |
 | Header | `Cancel`, title, `Save`, as in the [task sheet](#task-sheet) |
 | `Name` | field 44 tall |
-| Actions | two secondary buttons 44 tall, gap 10, 10 below the field; a finished stage has its date 14 on the left and one button |
+| Actions | two secondary buttons 44 tall, gap 10, 10 below the field; the current stage has one button, a finished stage its date 14 on the left and one button |
 | Place | row 44 tall: text 14, on the right two buttons 44 × 44, gap 6, arrows 18; the one that cannot be used at 34 % |
+| `Open in history ›` | 14, row 44 tall, only for a finished stage |
 | `Delete stage` | 14, attention color, row 44 tall |
 
 **Labels**
 
 | Place | Text |
 | --- | --- |
-| State | `Finished · 2 Dec 2026`, `Current`, `Open` |
+| Name in the row | all finished: `All finished`; an ended project with open stages: `Not all finished` (proposed) |
+| Date | `1 Jan`, in another year `28 Dec 2026` |
 | Title of one stage | `Stage 2`, a new one `New stage` |
-| Actions | `Make current` or `Clear current`; `Mark finished`; for a finished stage `Reopen stage` |
+| Actions | `Make current`; `Mark finished`; for a finished stage `Reopen stage` |
 | Place | `Position 2 of 8` |
 | Question | `Delete stage?`, the name of the stage 15/21, buttons `Cancel` and `Delete stage` |
 
-- A tap on the mark finishes the stage today, a tap on a finished one opens it again; the rest of the row opens the stage. Both are saved at once, with a toast `Body finished` or `Body reopened` and `Undo`, which also makes the stage current again if it was (owner, 1 Jan 2027).
-- `Mark finished` and `Reopen stage` of a saved stage do the same and leave the stage open. `Make current` and `Clear current` are saved at once as well, with a toast `Body is current` or `Body is no longer current` (wording proposed) and `Undo`, which returns the stage that was current before. The name, the place and the date wait for `Save`, and so does everything in a new stage (owner, 1 Jan 2027).
-- A new stage stands last. The list grows with the number of stages and scrolls under its title; after a stage is closed it stays at the same place.
-- `Mark finished` takes today; the date can be changed by a tap on it (owner, 24 Dec). Finishing the current stage does not choose the next one: until then the path has no current stage and the caption says `No current stage`.
-- One stage is current or none. A finished stage that is made current is opened again (owner, 24 Dec).
-- The arrows move the stage by one place in the list and in the path.
-- The path of the project is not repeated in the sheet (owner, 24 Dec).
+- A tap on the mark finishes the stage today, a tap on a finished one opens it again; the rest of the row opens the form. Both are saved at once, with a toast `Body finished` or `Body reopened` and `Undo`, which also makes the stage current again if it was chosen (owner, 1 Jan 2027).
+- The first open stage is current, unless another one is chosen with `Make current`; the choice holds until that stage is finished (owner, 1 Jan 2027).
+- `Mark finished` and `Reopen stage` of a saved stage leave the form open. `Make current` is saved at once as well, with a toast `Body is current` (wording proposed) and `Undo`. The name, the place and the date wait for `Save`, and so does everything in a new stage, whose `Make current` can be taken back with `Clear current` (owner, 1 Jan 2027).
+- A new stage stands last. The list stays open while the tabs change and after a stage is closed.
+- `Mark finished` takes today; the date can be changed by a tap on it (owner, 24 Dec). A finished stage that is made current is opened again (owner, 24 Dec).
+- The arrows move the stage by one place in the list.
+- In an ended project the stages can only be looked at: no current stage, no `+ New stage`, the marks do not act, and the name of a finished stage opens its day in [Project history](#project-history).
 
 ### Project status
 
-A sheet opened by `···` → `Project status`. A tap on a status saves it and closes the sheet; there is no `Save`.
+The word of the status stands on the cover of the [project screen](#project-screen) and opens a menu (owner, 1 Jan 2027). A tap on a status saves it and closes the menu.
 
 | Element | Geometry |
 | --- | --- |
-| Title | the name of the project, 22; close button 32 |
-| Hint | 13/19, caption color, 6 above the list |
-| Option | 67 tall, 1 px rule; icon 19, gap 12; name 15/22; description 13/19, 1 below; tick 17 in the progress color on the current one |
+| Word | icon, name and an arrow down; an ended project with its day, `Completed · 1 Jan` |
+| Option | icon 19, name 15, description 13 below it; tick at the right of the current one |
 
 | Status | Icon | Description |
 | --- | --- | --- |
-| `In progress` | point in a ring, secondary text | `Active project on your 2026 list` |
-| `Frozen` | snow star, secondary text | `Paused for now, easy to resume later` |
-| `Completed` | tick in a ring, progress color | `Finished, stays in your 2026 record` |
-| `Closed` | half-filled ring, accent color | `Ended unfinished, without calling it failed` |
-| `Cancelled` | crossed ring, secondary text | `Dropped, history and notes stay in the archive` |
+| `In progress` | point in a ring, secondary text | `On your 2026 list` |
+| `Frozen` | snow star, secondary text | `Paused, easy to resume` |
+| `Completed` | tick in a ring, progress color | `Stays in your 2026 record` |
+| `Closed` | half-filled ring, accent color | `Ended unfinished` |
+| `Cancelled` | crossed ring, secondary text | `Dropped, notes are kept` |
 
-- Hint: `History, notes and tasks are always kept. Ending a project hides its deadline.`
 - Toast with the name and the new status, `Balcony herb garden: Marked completed`, with `Undo`.
 - The word for a project and its shelf is `Completed`, for a stage `finished`.
 
-**Ended project.** The project screen of a completed, closed or cancelled project keeps its head, path and tabs. Above the vision stands a card 44 tall: status icon 17, `Completed · 3 Nov` 14, on the right `Restore` 13 in the progress color. The star, the next step, the tasks still open and the two buttons at the end are absent; vision, notes, links and history stay readable. Notes, photos and links can still be added (owner, 24 Dec). A frozen project has the same card with `Frozen · 28 Nov` and `Resume`, and everything else stays (owner, 24 Dec).
+**Ended project.** The project screen of a completed, closed or cancelled project keeps its head, stages and tabs. The star, the deadline, the next step, the tasks still open and `+ Add task` are absent; vision, notes, links and history stay readable. Notes, photos and links can still be added (owner, 24 Dec). In a frozen project everything stays (owner, 24 Dec). The menu of the status brings both back (owner, 1 Jan 2027).
 
 ### New project
 
@@ -1591,7 +1592,7 @@ A sheet opened by `+ New project`. Only the name is needed; the rest can be adde
 | Part | Content |
 | --- | --- |
 | Icon and cover | the card of the [habit form](#habit-form) under the name: twelve icons, `All icons ›`, then `Choose photo` 42 tall in place of the colors (owner, 24 Dec); with a photo `Replace photo` and `Remove` (owner, 24 Dec) |
-| Stages | the path as on the project screen; numbered rows 44 tall with `×`; field `Add a stage` with a button `Add` 44 tall. The new project opens with its first stage as current |
+| Stages | numbered rows 44 tall with `×`; field `Add a stage` with a button `Add` 44 tall. The new project opens with its first stage as current |
 | Deadline and links | field of the date with `×`; rows of links 44 tall with `×`; field `https://…` with `Add` |
 
 | Place | Text |

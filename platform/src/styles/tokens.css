@@ -308,15 +308,14 @@
   --pj-foot-y: 11px;
   --pj-title-ink: #ffffff;
   --pj-mark: 22px;
-  --pj-point: 9px;
-  --pj-name-gap: 5px;
+  --pj-bar-h: 3px;
+  --pj-status-bg: rgba(22, 38, 62, 0.7);
+  --pj-status-edge: rgba(220, 236, 252, 0.28);
   --pj-line-off: rgba(220, 236, 252, 0.28);
   --pj-tick: #162436;
   --pj-mark-bg: var(--goal);
   --pj-mark-edge: var(--goal);
   --pj-mark-glow: 0 0 8px rgba(156, 238, 226, 0.45);
-  --pj-point-bg: var(--goal);
-  --pj-point-sh: none;
   --pj-check: 21px;
   --pj-check-w: 1.4px;
   --pj-pinned-photo: 110px;
@@ -890,9 +889,7 @@
   --actions-gap: 18px;
   --empty-year-y: 26px;
 
-  /* Sheets of a project: stages, status, forms, "Continue into" */
-  --stage-row-h: 64px;
-  --status-row-h: 67px;
+  /* Sheets of a project: forms, "Continue into" */
   --roll-row-h: 65px;
   --roll-gap: 11px;
   --roll-btn-h: 46px;
@@ -2065,10 +2062,10 @@
   --strip-dot-bg: rgba(232, 198, 141, 0.78);
   --strip-dot-sh: none;
   --pj-mark-bg: #e8c68d;
+  --pj-status-bg: rgba(13, 24, 38, 0.72);
+  --pj-status-edge: rgba(232, 198, 141, 0.32);
   --pj-mark-edge: transparent;
   --pj-mark-glow: none;
-  --pj-point-bg: #e8c68d;
-  --pj-point-sh: none;
   --sec-sky: linear-gradient(180deg, #0b1624, #122132 50%, #0b1624);
   --sec-pool: linear-gradient(transparent, transparent);
   --sec-panel: linear-gradient(180deg, #132234 0%, #0f1c2c 100%);

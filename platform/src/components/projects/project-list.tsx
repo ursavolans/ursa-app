@@ -11,7 +11,7 @@ import {
   ProjectOverviewRow,
   ProjectShelfRow,
 } from "~/components/projects/project-card";
-import { useProjectStatus } from "~/components/projects/project-status-sheet";
+import { useProjectStatus } from "~/components/projects/project-status-menu";
 import { useKeptScroll, useKeptState } from "~/components/shell/use-kept";
 import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { useLongPressReorder } from "~/components/spheres/use-long-press-reorder";

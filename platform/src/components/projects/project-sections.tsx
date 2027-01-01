@@ -1,9 +1,8 @@
-// Sections of a project: status card, vision, pinned note, a task with its day, habits. The phone lays
+// Sections of a project: vision, pinned note, a task with its day, habits. The phone lays
 // them out in project-tab.tsx, a large screen in project-page.tsx. Look: styles/project-screen.css.
 import { useState } from "react";
 import { HabitDaySheet, type HabitDayTarget } from "~/components/habits/habit-day-sheet";
 import { HabitWeekRow } from "~/components/habits/habit-week-row";
-import { Icon } from "~/components/icons/icon";
 import { LinkedText, NotePhoto } from "~/components/projects/note-photo";
 import { ProjectVision } from "~/components/projects/project-vision";
 import { TaskDay } from "~/components/projects/task-day";
@@ -12,11 +11,10 @@ import { TaskRow } from "~/components/today/task-row";
 import type { ProjectRow } from "~/data/collections";
 import { useCollection } from "~/data/use-data";
 import { useTodayActions } from "~/data/use-today-board";
-import { type Day, dayOf, today } from "~/lib/dates";
-import { dayMonth } from "~/lib/format";
+import { type Day, today } from "~/lib/dates";
 import { habitOnDay, projectHabits, type HabitMarkRecord } from "~/lib/habits";
 import { notePhotoIds, type ProjectNote } from "~/lib/project-notes";
-import { isEndedStatus, PROJECT_STATUSES, statusOf } from "~/lib/projects";
+import { isEndedStatus, statusOf } from "~/lib/projects";
 import { type BoardTask, cardDone, toBoardHabit } from "~/lib/today-board";
 
 /** What both arrangements of a project show and answer. */
@@ -25,13 +23,10 @@ export type ProjectSections = {
   pinned: ProjectNote | null;
   next: BoardTask | null;
   tasks: BoardTask[];
-  hasStages: boolean;
-  onRestore: () => void;
   onVision: (text: string) => void;
   onEditNote: (note: ProjectNote) => void;
   onOpenInHistory: (note: ProjectNote) => void;
   onPhoto: (src: string) => void;
-  onStages: () => void;
   onNewTask: () => void;
 } & TaskActions;
 
@@ -40,26 +35,6 @@ type TaskActions = {
   onToggleTask: (task: BoardTask) => void;
   onTaskDay: (task: BoardTask, day: Day) => void;
 };
-
-/** The status of a project that is not in progress. */
-export function ProjectStatusCard({
-  project,
-  onRestore,
-}: Pick<ProjectSections, "project" | "onRestore">) {
-  const status = statusOf(project);
-  if (status === "active") return null;
-  const meta = PROJECT_STATUSES[status];
-  const closed = project.closedAt ? dayMonth(dayOf(project.closedAt)) : "";
-  return (
-    <div data-slot="pj-status" data-status={status}>
-      <Icon name={meta.icon} size={17} stroke={1.9} />
-      <span>{[meta.t, closed].filter(Boolean).join(" · ")}</span>
-      <button type="button" onClick={onRestore}>
-        {status === "frozen" ? "Resume" : "Restore"}
-      </button>
-    </div>
-  );
-}
 
 /** Absent in an ended project without one. */
 export function VisionSection({
