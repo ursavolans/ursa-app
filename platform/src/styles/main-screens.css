@@ -59,7 +59,6 @@ html:has([data-main]) {
   --main-grain: var(--grain);
 }
 :root:not([data-skin="atlas"]) [data-main]:is([data-main="projects"], [data-main="spheres"]) {
-  --main-grain: var(--quiet-grain, var(--grain));
   --main-blur: var(--lists-blur);
 }
 :root:not([data-skin="atlas"]) [data-main] [data-slot="glass-edge"] {

@@ -280,9 +280,20 @@
   --menu-edge: transparent;
   --menu-sh: 0 14px 34px rgba(4, 12, 24, 0.5), inset 0 1px rgba(246, 252, 255, 0.16);
   --menu-veil: rgba(5, 14, 25, 0.5);
-  /* Still grain: black and white specks of .67 px, 0-3.5 %, 1.8 % on average. The picture is 180 px and
-     is drawn at 120 px: at its own size one speck is a block of 3 x 3 dots on a phone */
+  /* Still grain of every glass surface but Today: black and white specks of .67 px, at 24 % of the
+     strength of the picture. The picture is 180 px and is drawn at 120 px: at its own size one speck is a
+     block of 3 x 3 dots on a phone */
   --grain: url("/art/grain.png") 0 0 / 120px;
+  @supports (
+    background-image: -webkit-cross-fade(url(""), linear-gradient(transparent, transparent), 0.76)
+  ) {
+    --grain: -webkit-cross-fade(
+        url("/art/grain.png"),
+        linear-gradient(transparent, transparent),
+        0.76
+      )
+      0 0/120px;
+  }
   --add-dot: 19px;
   /* Project screen (#658): header, cover, path of the stages, history, links, project note */
   --pj-panel-y: 62px;
@@ -359,17 +370,6 @@
   --reflection-opacity: 0.74;
   --lists-blur: blur(16px) saturate(1.25);
   --lists-edge-opacity: 0.6;
-  --quiet-grain: var(--grain);
-  @supports (
-    background-image: -webkit-cross-fade(url(""), linear-gradient(transparent, transparent), 0.76)
-  ) {
-    --quiet-grain: -webkit-cross-fade(
-        url("/art/grain.png"),
-        linear-gradient(transparent, transparent),
-        0.76
-      )
-      0 0/120px;
-  }
   --wl-beam-blur: blur(16px);
   --wl-pool-bg:
     radial-gradient(
@@ -2509,10 +2509,6 @@
       rgba(164, 227, 249, 0.06),
       transparent
     );
-}
-
-:root:not([data-skin="atlas"]) {
-  --sheet-grain: var(--quiet-grain);
 }
 
 /* Compact Stars */

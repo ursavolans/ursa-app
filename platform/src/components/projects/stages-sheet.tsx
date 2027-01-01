@@ -1,5 +1,6 @@
 // Sheet "Stages": the list of the stages of a project, and one stage as a form. The only place where
-// stages are edited. The circle of a row finishes its stage at once (#850), the rest opens the form. Target: docs/design-reference.md, "Stages". Look: styles/project-sheets.css.
+// stages are edited. The circle of a row finishes its stage at once (#850), the rest opens the form.
+// Target: docs/design-reference.md, "Stages". Look: styles/project-sheets.css.
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "~/components/icons/icon";
 import { StageForm } from "~/components/projects/stage-form";

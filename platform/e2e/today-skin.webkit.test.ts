@@ -362,6 +362,47 @@ test("Today grain is attenuated over the whole view (#730)", async () => {
   }
 });
 
+test("one quiet grain on the glass of lists, of a project, of other screens and of the bar", async () => {
+  // The material alone, over an even ground
+  const bare = `[data-slot="panel"], [data-slot="sec-panel"], [data-slot="navdock"] {
+      --main-panel: linear-gradient(gray, gray); --sec-panel: linear-gradient(gray, gray);
+      --dock-bg: gray; }
+    :is([data-slot="panel"], [data-slot="sec-panel"], [data-slot="navdock"]) > *,
+    :is([data-slot="panel"], [data-slot="sec-panel"])::before,
+    :is([data-slot="panel"], [data-slot="sec-panel"])::after { visibility: hidden !important; }`;
+  const contrast = async (y: number, height: number) => {
+    const values = await redChannel(page, { x: 40, y, width: 120, height });
+    const mean = values.reduce((sum, v) => sum + v, 0) / values.length;
+    return values.reduce((sum, v) => sum + Math.abs(v - mean), 0) / values.length;
+  };
+  await page.goto(E2E_URL + "/projects");
+  await page.waitForLoadState("networkidle");
+  const project = await page.locator('a[href^="/projects/"]').first().getAttribute("href");
+  for (const path of ["/projects", project!, "/habits"]) {
+    await page.goto(E2E_URL + path);
+    await page.waitForLoadState("networkidle");
+    await page.addStyleTag({ content: bare });
+    const areas = [
+      [600, 60],
+      [800, 30],
+    ] as const;
+    const quiet = [];
+    for (const [y, height] of areas) quiet.push(await contrast(y, height));
+    await page.addStyleTag({
+      content: `:root, [data-main] {
+        --grain: url("/art/grain.png") 0 0 / 120px !important; --main-grain: var(--grain) !important; }`,
+    });
+    for (const [i, [y, height]] of areas.entries())
+      expect({ path, y, quiet: quiet[i]! < (await contrast(y, height)) * 0.5 }).toEqual({
+        path,
+        y,
+        quiet: true,
+      });
+  }
+  await page.goto(E2E_URL + "/");
+  await page.waitForLoadState("networkidle");
+});
+
 test("no shade lies under the day strip (owner, 26 Dec, #701)", async () => {
   const layers = await page
     .locator('[data-slot="pull-air"]')
