@@ -4,8 +4,8 @@
 // A day of the month is a card with its photo (month-day.tsx, #770). A tap shows the day in the preview
 // at the bottom (day-preview.tsx), a second one opens it on Today; "Today" selects today and stays;
 // "Close" changes nothing.
-// On a large screen (#525) it takes the place of Today on the surface, without a slide; the list, the
-// water and the bottom bar stay in use beside it (styles/large-screen.css).
+// On a large screen (#525) it takes the place of Today on the surface, without a slide; the list
+// and the bottom bar stay in use beside it (styles/large-screen.css).
 // Months form one vertical list opening on the month of the selected day: whole years, each under its
 // own heading (#776). Days render as you scroll: distant months keep an empty placeholder
 // of the same height, so the list never jumps.

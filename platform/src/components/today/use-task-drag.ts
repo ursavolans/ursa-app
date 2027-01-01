@@ -70,7 +70,12 @@ export function useTaskDrag({
           if (sideways) return x >= b.left - 20 && x <= b.right + 20;
           return cy >= b.top - 20 && cy <= b.bottom + 20;
         });
-        const to = near.at(-1);
+        // The part under the row; the margins of 20 count only between the parts
+        const to =
+          near.find((p) => {
+            const b = p.getBoundingClientRect();
+            return cy >= b.top && cy <= b.bottom;
+          }) ?? near.at(-1);
         for (const p of parts) p.classList.toggle("is-dropon", p === to);
         spot.current.to = to ?? null;
         if (!to) return;

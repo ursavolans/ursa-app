@@ -1,42 +1,23 @@
-// The parts of a large screen that stand still on every route (#525): the list of Today and the projects,
-// a shelf of cards in portrait, and the imprint of the day on the water. A phone never loads this file.
+// The part of a large screen that stands still on every route (#525): the list of Today and the projects,
+// a shelf of cards in portrait. A phone never loads this file.
 // Behavior: docs/design-spec.md, 2.4. Look: docs/design-reference.md, "Large screens";
 // styles/large-screen.css.
 import { Link, useLocation, useParams } from "@tanstack/react-router";
-import {
-  type CSSProperties,
-  type ReactNode,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { type CSSProperties, type ReactNode, useLayoutEffect, useMemo, useRef } from "react";
 import { Icon, PickIcon } from "~/components/icons/icon";
 import type { PickIconName } from "~/components/icons/paths";
 import { useCoverTone } from "~/components/projects/use-cover-tone";
-import { DayPhoto } from "~/components/today/day-photo";
-import { DaySummary } from "~/components/today/day-summary";
 import type { ProjectRow } from "~/data/collections";
 import { useAutoshift } from "~/data/use-autoshift";
 import { useCollection } from "~/data/use-data";
 import { useTodayBoard } from "~/data/use-today-board";
-import { type Day, today } from "~/lib/dates";
+import { today } from "~/lib/dates";
 import { projectLine, todayCaption } from "~/lib/large-screen";
 import { plateOf } from "~/lib/project-plate";
 import { activeProjects, currentYear, okCover } from "~/lib/projects";
-import { onShownDay, peekShownDay, showToday } from "~/lib/show-today";
+import { showToday } from "~/lib/show-today";
 
 export default function LargeShell(): ReactNode {
-  return (
-    <>
-      <LargeList />
-      <DayOnWater />
-    </>
-  );
-}
-
-function LargeList() {
   const day = today();
   const board = useTodayBoard(day);
   const projects = useCollection("projects").data;
@@ -160,27 +141,5 @@ function ProjectPictureCard({
       <b>{project.title || "Untitled"}</b>
       {line ? <span data-late={line.late ? "" : undefined}>{line.text}</span> : null}
     </Link>
-  );
-}
-
-/** The day that Today shows, on every other screen today. */
-function DayOnWater() {
-  const shown = useSyncExternalStore(onShownDay, peekShownDay, () => null) as Day | null;
-  const day = shown ?? today();
-  const board = useTodayBoard(day);
-  const [photoDay, setPhotoDay] = useState<Day | null>(null);
-  return (
-    <div data-slot="ls-water">
-      <DaySummary
-        day={day}
-        tasks={board.tasks}
-        habits={board.habits}
-        habitMarks={board.habitMarksById}
-        projects={board.projects}
-        spheres={board.spheres}
-        onOpenPhoto={() => setPhotoDay(day)}
-      />
-      <DayPhoto day={photoDay} onClose={() => setPhotoDay(null)} />
-    </div>
   );
 }

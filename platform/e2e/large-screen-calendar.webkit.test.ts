@@ -1,5 +1,5 @@
-// Calendar and the page of a habit on a large screen (#525): both stand on the working surface, the list,
-// the water and the bottom bar stay in use. Real touches; own fictitious records are removed at the end.
+// Calendar and the page of a habit on a large screen (#525): both stand on the working surface, the list
+// and the bottom bar stay in use. Real touches; own fictitious records are removed at the end.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import type { Locator, Page } from "playwright";
 import postgres from "postgres";
@@ -7,7 +7,13 @@ import { addMonths, monthGrid } from "~/lib/calendar";
 import { addDays, monthOf, today, weekStart } from "~/lib/dates";
 import { dayMonth } from "~/lib/format";
 import { copy } from "./support/copy";
-import { type AppSession, DEFAULT_VIEWPORT, E2E_URL, openApp } from "./support/session";
+import {
+  type AppSession,
+  DEFAULT_VIEWPORT,
+  E2E_URL,
+  openApp,
+  untilLaidOut,
+} from "./support/session";
 
 const LANDSCAPE = { width: 1180, height: 820 };
 const PORTRAIT = { width: 820, height: 1180 };
@@ -71,7 +77,7 @@ async function openCalendar(size: { width: number; height: number }) {
   await page.setViewportSize(size);
   await page.goto(E2E_URL);
   await page.waitForLoadState("networkidle");
-  await page.locator('[data-slot="ls-water"]').waitFor();
+  await untilLaidOut(page);
   await tapAt(page.locator('[data-slot="date-btn"]'));
   await cal().waitFor();
   // The view used last is kept
@@ -82,10 +88,10 @@ const closed = () => cal().waitFor({ state: "detached" });
 
 test("the calendar takes the place of Today, the other parts stay", async () => {
   for (const [size, expected] of [
-    [LANDSCAPE, [370, 1160, 100, 592]],
-    [PORTRAIT, [20, 800, 100, 848]],
-    [LOW, [356, 1113, 88, 494]],
-    [NARROW, [20, 724, 100, 668]],
+    [LANDSCAPE, [370, 1160, 100, 756]],
+    [PORTRAIT, [20, 800, 172, 1116]],
+    [LOW, [356, 1113, 88, 606]],
+    [NARROW, [20, 724, 172, 936]],
   ] as const) {
     await openCalendar(size);
     expect(await rounded(surface())).toEqual([...expected]);
@@ -106,8 +112,11 @@ test("the calendar takes the place of Today, the other parts stay", async () => 
     const [left, right] = [await boxOf(months()), await boxOf(preview())];
     expect(Math.abs(left.right - right.left)).toBeLessThanOrEqual(1);
     expect(Math.round(right.right)).toBe(expected[1]);
+    // Above the bottom bar, and above the shelf of projects where it stands
+    const list = await boxOf(page.locator('[data-slot="ls-list"]'));
+    const end = list.top > expected[2] ? list.top : expected[3];
     const step = await boxOf(page.getByRole("button", { name: copy.calendar.nextPhoto }));
-    expect(step.bottom).toBeLessThanOrEqual(expected[3] - 20 + 1);
+    expect(step.bottom).toBeLessThanOrEqual(end - 20 + 1);
   }
 }, 90_000);
 
@@ -137,11 +146,10 @@ test("every month fits a landscape iPad and its days stand under their initials"
   }
 }, 60_000);
 
-test("a day appears in the preview, its buttons stay, the water keeps the chosen day", async () => {
+test("a day appears in the preview and its buttons stay", async () => {
   await openCalendar(LANDSCAPE);
   const openDay = page.getByRole("button", { name: copy.calendar.openDay });
-  const water = page.locator('[data-slot="ls-water"]');
-  const [at, day] = [await rounded(openDay), await water.innerText()];
+  const at = await rounded(openDay);
   const now = monthOf(today());
   const other = [`${now}-10`, `${now}-11`].find((d) => d !== today())!;
   await tapAt(card(other));
@@ -150,7 +158,6 @@ test("a day appears in the preview, its buttons stay, the water keeps the chosen
     .filter({ hasText: dayMonth(other) })
     .waitFor();
   expect(await rounded(openDay)).toEqual(at);
-  expect(await water.innerText()).toBe(day);
   await tapAt(openDay);
   await closed();
   await page.locator(`[data-slot="days"] [data-d="${other}"][aria-pressed="true"]`).waitFor();
