@@ -1,9 +1,9 @@
 // Stages of a project: the list, one stage as a form, and the path on the project screen.
 // WebKit, iPhone 390×844; all records are fictitious.
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { type Browser, type Page, webkit } from "playwright";
+import { type Browser, type Locator, type Page, webkit } from "playwright";
 import { copy } from "./support/copy";
-import { signIn } from "./support/session";
+import { saved, signIn } from "./support/session";
 
 const BASE = process.env.E2E_URL ?? "http://127.0.0.1:3000";
 const PROJECT = "Fictitious milestones project";
@@ -32,12 +32,29 @@ afterAll(async () => {
 });
 
 const sheet = () => page.locator('[data-slot="sheet"][data-state="open"]').last();
-const rows = () => sheet().locator('[data-slot="stage-list"] button[data-stage]');
+const rows = () => sheet().locator('[data-slot="stage-list"] [data-stage]');
 const row = (title: string) => rows().filter({ hasText: title });
+const circle = (title: string) => row(title).getByRole("checkbox");
+const undo = () =>
+  page.locator('[data-slot="toast"][data-on]').getByRole("button", { name: words.undo });
 const button = (name: string) => sheet().getByRole("button", { name, exact: true });
 const name = () => sheet().getByLabel(words.nameLabel, { exact: true });
 const marks = () => page.locator('[data-slot="pj-marks"] button');
 const states = () => marks().evaluateAll((els) => els.map((el) => el.getAttribute("data-state")));
+const untilStates = (want: string[]) =>
+  page.waitForFunction(
+    (list) =>
+      [...document.querySelectorAll('[data-slot="pj-marks"] button')]
+        .map((el) => el.getAttribute("data-state"))
+        .join() === list,
+    want.join(),
+  );
+/** A finger on the middle of the element */
+async function touch(el: Locator) {
+  await el.waitFor();
+  const box = (await el.boundingBox())!;
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+}
 const listShown = () => sheet().locator('[data-slot="stage-form"]').waitFor({ state: "detached" });
 
 async function save() {
@@ -109,7 +126,6 @@ test("Cancel drops the draft; the arrows move the stage in the path", async () =
     .getByRole("heading", { name: words.stageTitle(2) })
     .waitFor();
   await name().fill("Renamed fictitious stage");
-  await button(words.markFinished).click();
   await button(words.moveUp).click();
   await button(copy.common.cancel).click();
   await listShown();
@@ -130,6 +146,63 @@ test("Cancel drops the draft; the arrows move the stage in the path", async () =
   await closeSheet();
   expect(await marks().locator("[data-name]").allTextContents()).toEqual([GAMMA, ALPHA, BETA]);
   expect(await states()).toEqual(["ahead", "current", "ahead"]);
+}, 60_000);
+
+test("the circle of a row finishes the stage at once; Undo and a second tap open it again", async () => {
+  await page.getByRole("button", { name: words.editStagesButton, exact: true }).click();
+  const box = (await circle(ALPHA).boundingBox())!;
+  expect(box.width).toBeGreaterThanOrEqual(44);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+
+  // The current stage: Undo makes it current again
+  await touch(circle(ALPHA));
+  await row(ALPHA).getByText(words.finishedPattern).waitFor();
+  expect(await sheet().locator('[data-slot="stage-form"]').count()).toBe(0);
+  await untilStates(["ahead", "reached", "ahead"]);
+  await page.getByText(words.finished(ALPHA), { exact: true }).waitFor();
+  await touch(undo());
+  await row(ALPHA).getByText(words.current, { exact: true }).waitFor();
+  expect(await sheet().count()).toBe(1);
+
+  await saved(page, "achieved", () => touch(circle(BETA)));
+  await closeSheet();
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  expect(await states()).toEqual(["ahead", "current", "reached"]);
+
+  await page.getByRole("button", { name: words.editStagesButton, exact: true }).click();
+  expect(await circle(BETA).getAttribute("aria-checked")).toBe("true");
+  await saved(page, "achieved", () => touch(circle(BETA)));
+  await row(BETA).getByText(words.open, { exact: true }).waitFor();
+  await page.getByText(words.reopened(BETA), { exact: true }).waitFor();
+
+  // The rest of the row still opens the form, also right beside the circle
+  const edge = (await row(BETA).locator('[data-slot="stage-open"]').boundingBox())!;
+  await page.touchscreen.tap(edge.x + 4, edge.y + edge.height / 2);
+  await button(words.markFinished).waitFor();
+}, 60_000);
+
+test("Mark finished in the form needs no Save; the name does", async () => {
+  await name().fill("Renamed fictitious stage");
+  await saved(page, "achieved", () => touch(button(words.markFinished)));
+  await button(words.reopen).waitFor();
+  await touch(undo());
+  await button(words.markFinished).waitFor();
+  expect(await name().inputValue()).toBe("Renamed fictitious stage");
+
+  await saved(page, "achieved", () => touch(button(words.markFinished)));
+  // A tap outside instead of Save
+  await page.touchscreen.tap(20, 20);
+  await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
+  expect(await states()).toEqual(["ahead", "current", "reached"]);
+  expect(await marks().last().locator("[data-name]").textContent()).toBe(BETA);
+
+  await page.getByRole("button", { name: words.editStagesButton, exact: true }).click();
+  await row(BETA).click();
+  await saved(page, "achieved", () => touch(button(words.reopen)));
+  await button(copy.common.cancel).click();
+  await row(BETA).getByText(words.open, { exact: true }).waitFor();
+  await closeSheet();
 }, 60_000);
 
 test("delete asks first; a reached stage opens its day; many stages leave only marks", async () => {

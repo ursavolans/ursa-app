@@ -1,8 +1,9 @@
 // Sheet "Stages": the list of the stages of a project, and one stage as a form. The only place where
-// stages are edited. Target: docs/design-reference.md, "Stages". Look: styles/project-sheets.css.
+// stages are edited. The circle of a row finishes its stage at once (#850), the rest opens the form. Target: docs/design-reference.md, "Stages". Look: styles/project-sheets.css.
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "~/components/icons/icon";
 import { StageForm } from "~/components/projects/stage-form";
+import { useStageMark } from "~/components/projects/use-stage-mark";
 import { SheetBody, SheetFrame, SheetHead } from "~/components/ui/sheet";
 import { SheetViews, useSheetGrow } from "~/components/ui/sheet-motion";
 import { toast } from "~/components/ui/toast";
@@ -24,7 +25,16 @@ export function StagesSheet({
   project: ProjectRow;
 }) {
   return (
-    <SheetFrame open={open} onOpenChange={onOpenChange} split>
+    <SheetFrame
+      open={open}
+      onOpenChange={onOpenChange}
+      // "Undo" of a mark can stand beside the sheet; a tap on it is not a tap away from the sheet
+      onPointerDownOutside={(e) => {
+        const { target } = e.detail.originalEvent;
+        if (target instanceof Element && target.closest('[data-slot="toast"]')) e.preventDefault();
+      }}
+      split
+    >
       {open ? <Stages project={project} /> : null}
     </SheetFrame>
   );
@@ -34,6 +44,7 @@ function Stages({ project }: { project: ProjectRow }) {
   const rows = useCollection("milestones").data;
   const cloud = useCloud(["projects", "milestones"]);
   const path = useMemo(() => stagePath(project, rows ?? []), [project, rows]);
+  const mark = useStageMark(project);
   const [view, setView] = useState<View>("list");
   // Where the list was scrolled when a stage was opened
   const place = useRef(0);
@@ -51,7 +62,7 @@ function Stages({ project }: { project: ProjectRow }) {
       <SheetViews view={view}>
         {(shown) =>
           shown === "list" ? (
-            <StageList path={path} place={place} onOpen={open} />
+            <StageList path={path} place={place} onMark={mark} onOpen={open} />
           ) : (
             <StageForm
               project={project}
@@ -74,10 +85,12 @@ function stateLine(stage: PathStage) {
 function StageList({
   path,
   place,
+  onMark,
   onOpen,
 }: {
   path: PathStage[];
   place: { current: number };
+  onMark: (stage: PathStage) => void;
   onOpen: (view: View, from: Element) => void;
 }) {
   const list = useRef<HTMLDivElement>(null);
@@ -104,22 +117,36 @@ function StageList({
       <SheetBody>
         <div ref={list} data-slot="stage-list">
           {path.map((stage) => (
-            <button
+            <div
               key={stage.id}
-              type="button"
+              data-slot="stage-row"
               data-stage={stage.id}
               data-state={stage.state}
-              onClick={(e) => onOpen(stage.id, e.currentTarget)}
             >
-              <i aria-hidden="true">
-                {stage.state === "reached" ? <Icon name="check" size={12} stroke={2.6} /> : null}
-              </i>
-              <span>
-                <b>{stage.title || "Untitled"}</b>
-                <small>{stateLine(stage)}</small>
-              </span>
-              <Icon name="back" size={14} stroke={1.55} className="rotate-180" />
-            </button>
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={stage.state === "reached"}
+                aria-label={`${stage.title || "Untitled"}, finished`}
+                data-slot="stage-check"
+                onClick={() => onMark(stage)}
+              >
+                <i aria-hidden="true">
+                  {stage.state === "reached" ? <Icon name="check" size={12} stroke={2.6} /> : null}
+                </i>
+              </button>
+              <button
+                type="button"
+                data-slot="stage-open"
+                onClick={(e) => onOpen(stage.id, e.currentTarget)}
+              >
+                <span>
+                  <b>{stage.title || "Untitled"}</b>
+                  <small>{stateLine(stage)}</small>
+                </span>
+                <Icon name="back" size={14} stroke={1.55} className="rotate-180" />
+              </button>
+            </div>
           ))}
           <button
             type="button"
