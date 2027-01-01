@@ -333,8 +333,13 @@ export async function untilLaidOut(page: Page): Promise<void> {
   if (large) await page.locator('[data-slot="ls-list"]').waitFor();
 }
 
-/** Chooses what the list of Today shows, in the row under the panel handle. */
+/**
+ * Chooses what the list of Today shows, in the row under the panel handle. It waits for the panel to
+ * come in: Playwright repeats a click on a moving button and scrolls it to an edge of the window, and
+ * that scroll opens the day summary, which covers the timer panel (#871). A finger does not scroll so.
+ */
 export async function pickTab(page: Page, name: string): Promise<void> {
+  await page.locator('[data-slot="pull-track"][data-ready]').waitFor();
   const tab = page
     .getByRole("group", { name: copy.today.tabsLabel })
     .getByRole("button", { name, exact: true });
