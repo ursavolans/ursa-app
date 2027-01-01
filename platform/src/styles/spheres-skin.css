@@ -85,6 +85,9 @@
 [data-slot="slist"] {
   padding-top: var(--sp-4);
 }
+[data-slot="slist-grid"] {
+  display: contents;
+}
 [data-slot="slist-meta"] {
   display: flex;
   justify-content: space-between;

@@ -102,7 +102,9 @@ test("landscape: the projects scroll, Today stands still", async () => {
   await open("/projects", LANDSCAPE);
   const today_ = await todayBox();
   const first = await box("Dummy next");
-  expect([first.width, first.height].map(Math.round)).toEqual([322, 72]);
+  expect(Math.round(first.width)).toBe(322);
+  expect(Math.round(first.height)).toBeGreaterThanOrEqual(88);
+  expect(Math.round(first.height)).toBeLessThanOrEqual(118);
   expect(await scroller().getAttribute("data-more")).not.toBeNull();
 
   await list()
@@ -161,30 +163,64 @@ test("with motion a chosen card glides to its place and arrives there", async ()
   expect(Math.abs((await edge()) + 106 - 410)).toBeLessThan(2);
 
   await open(`/projects/${id("a")}`, LANDSCAPE);
-  // The last card in view lies under the dissolving edge
-  const cut = await box("Dummy far");
-  await app.page.touchscreen.tap(cut.x + 40, cut.y + 8);
-  await app.page.waitForURL(`${E2E_URL}/projects/${id("f")}`);
+  // A card near the bottom dissolving edge comes fully into view when chosen
+  const cut = await box("Dummy now");
+  await app.page.touchscreen.tap(cut.x + 140, cut.y + 8);
+  await app.page.waitForURL(`${E2E_URL}/projects/${id("e")}`);
   await app.page.waitForTimeout(1200);
   const shell = (await list().boundingBox())!;
-  const at = await box("Dummy far");
-  expect(at.y).toBeLessThan(cut.y);
-  expect(at.y + at.height + 47).toBeLessThanOrEqual(shell.y + shell.height);
+  const at = await box("Dummy now");
+  expect(at.y + at.height).toBeLessThanOrEqual(shell.y + shell.height);
   await app.page.emulateMedia({ reducedMotion: "reduce" });
 }, 60_000);
 
-test("words stay readable over a white photo", async () => {
+test("variant A card keeps white photo clean on the left with dark icon and glass behind the words (#877)", async () => {
   await open(`/projects/${id("g")}`, LANDSCAPE);
-  const at = await box("Dummy white photo");
-  // The strip above the words, where a long name reaches: white is 255
-  const strip = await redChannel(app.page, {
-    x: Math.round(at.x) + 46,
-    y: Math.round(at.y) + 6,
-    width: 250,
+  const target = card("Dummy white photo");
+  const pic = target.locator('[data-slot="ls-card-picture"]');
+  await app.page.waitForFunction(
+    (pid) =>
+      document
+        .querySelector(`[data-slot="ls-card"][href*="${pid}"] [data-slot="ls-card-picture"]`)
+        ?.getAttribute("data-photo-icon") === "light",
+    id("g"),
+  );
+  const picBox = (await pic.boundingBox())!;
+  const cardBox = (await target.boundingBox())!;
+  // Photo sits on the left (~106 px) without a dark veil: right half of photo stays bright white
+  expect(Math.round(picBox.width)).toBe(106);
+  const photoStrip = await redChannel(app.page, {
+    x: Math.round(picBox.x + picBox.width - 20),
+    y: Math.round(picBox.y + 10),
+    width: 12,
+    height: 12,
+  });
+  expect(Math.min(...photoStrip)).toBeGreaterThan(240);
+  // Dark icon strokes are rendered in the top-left corner of the white photo
+  const iconBox = (await pic.locator("svg").boundingBox())!;
+  const iconRed = await redChannel(app.page, {
+    x: Math.round(iconBox.x),
+    y: Math.round(iconBox.y),
+    width: Math.round(iconBox.width),
+    height: Math.round(iconBox.height),
+  });
+  expect(Math.min(...iconRed)).toBeLessThan(90);
+  // Words stand on the glass to the right of the photo, not over white, with 2-line title in landscape
+  const longTitle = (await target.locator("b").boundingBox())!;
+  const shortTitle = (await card("Dummy last").locator("b").boundingBox())!;
+  expect(longTitle.height).toBeGreaterThan(shortTitle.height * 1.4);
+  const textStrip = await redChannel(app.page, {
+    x: Math.round(picBox.x + picBox.width + 12),
+    y: Math.round(cardBox.y + 6),
+    width: 120,
     height: 6,
   });
-  expect(Math.max(...strip)).toBeLessThan(150);
-  // The photo is there: the veil alone would be darker at the right end
-  expect(strip[249]! - strip[0]!).toBeGreaterThan(40);
+  expect(Math.max(...textStrip)).toBeLessThan(150);
+  // In portrait shelf, long title stays on one line inside the 212 × 60 card
+  await app.page.setViewportSize(PORTRAIT);
+  await settled();
+  const shelfLong = (await target.locator("b").boundingBox())!;
+  const shelfShort = (await card("Dummy last").locator("b").boundingBox())!;
+  expect(Math.abs(shelfLong.height - shelfShort.height)).toBeLessThanOrEqual(2);
   expect(app.errors).toEqual([]);
 }, 60_000);

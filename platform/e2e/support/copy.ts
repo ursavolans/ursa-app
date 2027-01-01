@@ -683,6 +683,7 @@ export const copy = {
     themeAtlas: "Celestial Atlas",
     movingLight: "Moving light",
     summaryBehindGlass: "Summary behind glass",
+    foldFinishedTasks: "Fold finished tasks",
     menuItems: /^Menu items/,
     taskNotes: /^Task notes/,
     data: /^Data/,

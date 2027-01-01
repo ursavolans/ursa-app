@@ -54,7 +54,7 @@ afterAll(async () => {
   await db.end();
 });
 
-test("the list and the stars are in view together, in landscape and in portrait, without a handle", async () => {
+test("the stars stand larger above the two-column sphere list, in landscape and in portrait, without a handle (#877)", async () => {
   for (const size of [LANDSCAPE, PORTRAIT]) {
     await open(size);
     await stars().waitFor();
@@ -62,20 +62,26 @@ test("the list and the stars are in view together, in landscape and in portrait,
     const surface = await box('[data-slot="panel"]');
     const list = await box('[data-slot="slist"]');
     const balance = await box('[data-slot="balance"]');
-    expect(list.width).toBeCloseTo(balance.width, 0);
-    expect(Math.round(balance.x - list.x - list.width)).toBe(20);
+    // Stars sit above the list across the surface
+    expect(balance.y + balance.height).toBeLessThanOrEqual(list.y + 4);
     const map = await box('[data-slot="compact-stars"]');
+    expect(map.width).toBeGreaterThanOrEqual(460);
     expect(map.x).toBeGreaterThanOrEqual(surface.x);
     expect(map.x + map.width).toBeLessThanOrEqual(surface.x + surface.width);
     expect(map.y + map.height).toBeLessThan(surface.y + surface.height);
-    const row = await box("[data-sphere-card]");
-    expect(row.height).toBe(48);
+    // Two-column sphere list with no personal context line
+    expect(await loc('[data-slot="sphere-context"]').count()).toBe(0);
+    const cards = loc("[data-sphere-card]");
+    const first = (await cards.first().boundingBox())!;
+    const last = (await cards.last().boundingBox())!;
+    expect(last.x).toBeGreaterThan(first.x + first.width);
+    expect(first.height).toBeGreaterThanOrEqual(52);
     const more = await box('[data-slot="sphere-more"]');
     expect([more.width, more.height]).toEqual([44, 44]);
   }
 }, 60_000);
 
-test("a row has the days of the shown week: active, quiet, still to come", async () => {
+test("a row has the days of the shown week under the full name: active, quiet, still to come", async () => {
   await open();
   await mine().waitFor();
   // Monday first
@@ -84,10 +90,12 @@ test("a row has the days of the shown week: active, quiet, still to come", async
     i === now ? "active" : i < now ? "quiet" : "ahead",
   );
   expect(await marks()).toEqual(expected);
-  // The initials stand over their dots
-  const letter = await box('[data-slot="sphere-days"] i');
-  const dot = await box('[data-slot="sphere-week"] i');
-  expect(Math.abs(letter.x + letter.width / 2 - dot.x - dot.width / 2)).toBeLessThanOrEqual(1);
+  // Dots sit directly below the sphere name, aligned with its left edge
+  const name = (await mine().locator("b").boundingBox())!;
+  const week = (await mine().locator('[data-slot="sphere-week"]').boundingBox())!;
+  expect(week.y).toBeGreaterThanOrEqual(name.y + name.height - 1);
+  expect(Math.abs(week.x - name.x)).toBeLessThanOrEqual(2);
+  expect(await loc('[data-slot="sphere-days"]').count()).toBe(0);
 
   // The week before: nothing is still to come
   const period = app.page.getByRole("group", { name: dash.periodGroup });
@@ -102,18 +110,9 @@ test("a row has the days of the shown week: active, quiet, still to come", async
   expect(await stars().count()).toBe(1);
 }, 60_000);
 
-test("a star opens its details beside the list, which keeps its place", async () => {
-  // A low window and room under the list: something to scroll
-  await open({ width: 1133, height: 660 });
+test("a star opens its details above the list and returns cleanly", async () => {
+  await open();
   await settled();
-  const scroll = loc('[data-slot="panel-scroll"]');
-  await loc('[data-slot="slist"]').evaluate((el) => {
-    (el as HTMLElement).style.paddingBottom = "20vh";
-  });
-  const before = await box('[data-slot="compact-stars"]');
-  await scroll.evaluate((el) => (el.scrollTop = 60));
-  // The stars stay while the list goes under them
-  expect((await box('[data-slot="compact-stars"]')).y).toBeCloseTo(before.y, 0);
   const names = await loc("[data-sphere-card] b").allInnerTexts();
   const star = stars().locator(".pearl-point").nth(1);
   const at = (await star.boundingBox())!;
@@ -121,7 +120,6 @@ test("a star opens its details beside the list, which keeps its place", async ()
   await loc('[data-slot="compact-stars"]:not([data-wide])').waitFor();
   await settled();
   expect(await stars().locator(".pearl-detail h2").innerText()).toBe(names[1]!);
-  expect(await scroll.evaluate((el) => el.scrollTop)).toBe(60);
 
   // Back to all stars; there the button has nothing to do
   const back = stars().locator(".pearl-toggle");

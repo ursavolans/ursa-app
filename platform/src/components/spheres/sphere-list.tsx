@@ -25,7 +25,7 @@ export function SphereList({
 }: {
   spheres: Row<"spheres">[];
   projects: ProjectRow[];
-  /** On a large screen, beside the stars */
+  /** On a large screen, below the stars in a two-column grid (#877) */
   beside?: boolean;
   /** The week whose days stand in the rows; absent on a phone and for a month */
   week?: { from: Day; rows: readonly WheelRow[] };
@@ -53,56 +53,53 @@ export function SphereList({
         <span>
           {list.length} active {list.length === 1 ? "sphere" : "spheres"}
         </span>
-        {week ? (
-          <span data-slot="sphere-days" aria-hidden="true">
-            {[..."MTWTFSS"].map((letter, i) => (
-              <i key={i}>{letter}</i>
-            ))}
-          </span>
-        ) : beside ? null : (
-          <span>Personal context</span>
-        )}
+        {beside ? null : <span>Personal context</span>}
       </div>
-      {list.map((sp) => {
-        const context = sphereContextLine(sp, projects);
-        const days = week?.rows.find((r) => r.id === sp.id);
-        return (
-          <div
-            key={sp.id}
-            data-sphere-card
-            data-id={sp.id}
-            style={{ "--c": sp.color } as CSSProperties}
-          >
-            <button type="button" data-slot="sphere-open" onClick={() => onOpen(sp.id)}>
-              <SphereMark icon={sp.icon} color={sp.color} />
-              <span data-slot="sphere-mid">
-                <b>{sp.title || "Untitled"}</b>
-                {context ? <small data-slot="sphere-context">{context}</small> : null}
-              </span>
-              {week && days ? (
-                <span
-                  data-slot="sphere-week"
-                  role="img"
-                  aria-label={activeDaysLabel(days.active.length)}
-                >
-                  {weekMarks(days, week.from).map((mark, i) => (
-                    <i key={i} data-mark={mark} />
-                  ))}
-                </span>
-              ) : null}
-            </button>
-            <button
-              type="button"
-              data-slot="sphere-more"
-              aria-label={`Actions for ${sp.title || "sphere"}`}
-              aria-haspopup="dialog"
-              onClick={() => setMenuId(sp.id)}
+      <div
+        data-slot="slist-grid"
+        style={{ "--sph-rows": Math.ceil(list.length / 2) } as CSSProperties}
+      >
+        {list.map((sp) => {
+          const context = beside ? "" : sphereContextLine(sp, projects);
+          const days = week?.rows.find((r) => r.id === sp.id);
+          return (
+            <div
+              key={sp.id}
+              data-sphere-card
+              data-id={sp.id}
+              style={{ "--c": sp.color } as CSSProperties}
             >
-              <Icon name="moreThin" size={18} stroke={0.6} />
-            </button>
-          </div>
-        );
-      })}
+              <button type="button" data-slot="sphere-open" onClick={() => onOpen(sp.id)}>
+                <SphereMark icon={sp.icon} color={sp.color} />
+                <span data-slot="sphere-mid">
+                  <b>{sp.title || "Untitled"}</b>
+                  {context ? <small data-slot="sphere-context">{context}</small> : null}
+                  {beside && week && days ? (
+                    <span
+                      data-slot="sphere-week"
+                      role="img"
+                      aria-label={activeDaysLabel(days.active.length)}
+                    >
+                      {weekMarks(days, week.from).map((mark, i) => (
+                        <i key={i} data-mark={mark} />
+                      ))}
+                    </span>
+                  ) : null}
+                </span>
+              </button>
+              <button
+                type="button"
+                data-slot="sphere-more"
+                aria-label={`Actions for ${sp.title || "sphere"}`}
+                aria-haspopup="dialog"
+                onClick={() => setMenuId(sp.id)}
+              >
+                <Icon name="moreThin" size={18} stroke={0.6} />
+              </button>
+            </div>
+          );
+        })}
+      </div>
       <button type="button" data-slot="sphere-new" onClick={onNew}>
         + New sphere
       </button>

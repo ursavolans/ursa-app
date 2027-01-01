@@ -22,6 +22,7 @@ import { ProjectStages } from "~/components/projects/project-stages";
 import { ProjectStatusMenu } from "~/components/projects/project-status-menu";
 import { LIT_JUMP, LIT_NEW, showEntry } from "~/components/projects/show-entry";
 import { useCoverTone } from "~/components/projects/use-cover-tone";
+import { useVariant } from "~/components/settings/use-variant";
 import { useTallScreen } from "~/components/shell/use-large-screen";
 import { DoneFold } from "~/components/today/done-fold";
 import {
@@ -59,6 +60,7 @@ export function ProjectPage(props: ProjectPageProps) {
   const page = useRef<HTMLDivElement>(null);
   const [all, setAll] = useState(false);
   const [stagesAt, setStagesAt] = useState<HTMLDivElement | null>(null);
+  const [foldDone] = useVariant("foldDone");
   const limit = useTallScreen() ? OPEN_TASKS_TALL : OPEN_TASKS;
   const more = open.length - limit;
   const pinnedCard = '[data-slot="pj-card"][data-pinned]';
@@ -131,7 +133,11 @@ export function ProjectPage(props: ProjectPageProps) {
               {(all ? open : open.slice(0, limit)).map(row)}
             </div>
           ) : null}
-          {done.length ? <DoneFold count={done.length}>{done.map(row)}</DoneFold> : null}
+          {done.length ? (
+            <DoneFold key={foldDone} count={done.length} startOpen={foldDone !== "folded"}>
+              {done.map(row)}
+            </DoneFold>
+          ) : null}
 
           <Line title="History" slot="pj-history">
             <button type="button" onClick={history.onNew}>

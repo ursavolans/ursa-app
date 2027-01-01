@@ -18,7 +18,7 @@ import { periodContaining } from "~/lib/sphere-wheel";
 import { liveSpheres } from "~/lib/spheres";
 
 // Spheres: the list, the Stars summary behind it and the first-run choice.
-// On a large screen the stars stand beside the list and the panel has no handle (#844).
+// On a large screen the stars stand larger above the two-column list and the panel has no handle (#877).
 // Without any sphere the panel holds the first run or, once that was answered, a quiet state.
 export const Route = createFileRoute("/_app/spheres/")({
   staticData: { view: "spheres" },
@@ -129,7 +129,6 @@ function Spheres() {
           {has ? (
             large ? (
               <div data-slot="sphere-cols">
-                {list}
                 <aside data-slot="balance" aria-labelledby="balance-title">
                   <div data-slot="balance-view">
                     <h2 id="balance-title" data-slot="part-name">
@@ -138,6 +137,7 @@ function Spheres() {
                     {stars}
                   </div>
                 </aside>
+                {list}
               </div>
             ) : (
               list

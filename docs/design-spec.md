@@ -69,7 +69,7 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 - Today in the list or on the shelf shows how many tasks are left and which one is next, `All done`, or that nothing is planned.
 - The tabs and the menu of modes are those of the phone ([§3.1](#31-parts-of-the-day-and-view-modes)); the tabs stand together at the left (proposed).
 - In Parts of the day `All` shows the tasks on the left and the habits with the day notes on the right; `Tasks` gives the tasks the full width. The other modes and `Notes` keep their phone content except for the habit selection below.
-- Finished tasks of all parts fold into one line with their number and time; it opens in place, and a finished task can be returned from there. On a past day it is open from the start (owner, 1 January 2027). This does not apply to the other modes.
+- Finished tasks of all parts stand under one line with their number and time, open by default; it folds and opens in place, and a finished task can be returned from there. Settings offers `Fold finished tasks` on a large screen to keep today's finished tasks closed by default; on a past day the line stays open (owner, 1 January 2027). This does not apply to the other modes.
 - The current part of the day is marked softly.
 - The day strip stays on Today.
 - The summary of the day stands in the header, for the shown day: photo, mood, energy, facts and the time; the panel has no summary handle. The other screens do not show it (owner, 1 January 2027).
@@ -78,14 +78,14 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 
 **List and Projects**
 
-- Projects in the list and on the shelf are cards with their picture. The line under a name is the next step, `Choose the next step`, or `Add a task` without open tasks. A passed deadline or one at most seven days away stands there instead (owner, 1 January 2027).
+- Projects in the list and on the shelf are cards with their unveiled picture at the left (with the adaptive icon over it) and their two-line title and caption beside it on the glass; in landscape they share the free height below Today, and in portrait the shelf keeps its compact size (owner, 1 January 2027). The line under a name is the next step, `Choose the next step`, or `Add a task` without open tasks. A passed deadline or one at most seven days away stands there instead (owner, 1 January 2027).
 - Today stays in place while the projects scroll. The open project is always in view.
 - On Projects the projects in focus and in progress are rows over the full width with their stages and the last active day; without stages in any of them that column is absent; their pictures are left to the list. `Goals`, the shelves, the years and the summary work as on the phone.
 
 **Project**
 
 - One page without the tabs `Project | History | Links`. Left: `Next step`, tasks, tasks finished today, history. Right: vision, results, pinned note, habits, links. The head holds the name, the status, the deadline and the row of the stages, whose list opens at the top of the right column.
-- Five open tasks are shown, seven in a tall portrait window (owner, 1 January 2027); `Show N more` opens the rest. A task finished today leaves the list for the line `✓ N done` under it, from which it can be returned.
+- Five open tasks are shown, seven in a tall portrait window (owner, 1 January 2027); `Show N more` opens the rest. A task finished today leaves the list for the line `✓ N done` under it, open by default (or folded when `Fold finished tasks` is on in Settings), from which it can be returned.
 - `Change` chooses the next step from the open tasks or clears it. When the next step is finished, nothing takes its place by itself.
 - A new task is always shown after it is added, also in a folded list. `Open in history ›` (of a note or of a finished stage) scroll to their entry on the same page and mark it for a moment.
 - The pinned note has its full text once, on the right; the history names it and leads to it. `Notes only` shows it in full.
@@ -94,8 +94,8 @@ Decided by the owner on 24 December ("Стоят на месте") and 30 Decemb
 
 **Spheres**
 
-- The list and `Light & balance` stand side by side; the summary is always in view and has no handle.
-- A row shows the days of the shown week: active, quiet, still to come. For a month the days are left to `Light & balance` (owner, 1 January 2027).
+- `Light & balance` stands larger and above the list of spheres, always in view and without a handle; the spheres stand below in two columns (owner, 1 January 2027).
+- A row shows the full name with the days of the shown week directly under it (active, quiet, still to come) and omits the personal context line. For a month the days are left to `Light & balance` (owner, 1 January 2027).
 
 **Calendar and habits**
 
@@ -328,7 +328,7 @@ Only direct star and constellation taps start [tap ripples](design-reference.md#
 ### 6.4 Weekly Review, Settings, and Task Rating
 
 - **Weekly Review (planned):** a lightweight 3-step guided sheet tying the three horizons together — (1) triage Inbox and carried-over tasks, (2) review active projects missing a Next step, (3) glance at the upcoming week load and sphere balance/feelings.
-- **Settings sheet:** opens from the round gear in the Today header and from the round gear in the Menu header (owner, 30 Dec). **Personalisation:** theme, moving light, **Summary behind glass** (on by default), visibility of **Menu items** (hiding keeps the data), **Task notes**. **Data & access:** [Data and backups](design-reference.md#data-and-backups) with upload preview and erasing (scoped to the signed-in user), plus owner-only [Agents](design-reference.md#agents) and [Friends](design-reference.md#friends), all as screens of their own. Invited friends see `Signed in as <email>` above `Sign out` and do not see `Agents` or `Friends`. Rows, texts and states: [Settings](design-reference.md#settings).
+- **Settings sheet:** opens from the round gear in the Today header and from the round gear in the Menu header (owner, 30 Dec). **Personalisation:** theme, moving light, **Summary behind glass** (on by default), **Fold finished tasks** (on a large screen, off by default), visibility of **Menu items** (hiding keeps the data), **Task notes**. **Data & access:** [Data and backups](design-reference.md#data-and-backups) with upload preview and erasing (scoped to the signed-in user), plus owner-only [Agents](design-reference.md#agents) and [Friends](design-reference.md#friends), all as screens of their own. Invited friends see `Signed in as <email>` above `Sign out` and do not see `Agents` or `Friends`. Rows, texts and states: [Settings](design-reference.md#settings).
 - **Sign-in, friend invites, and agent access:** see [Sign in and out](design-reference.md#sign-in-and-out) (owner password plus quiet `Sign in with email` for invited friends, and `/invite/<token>` onboarding) and [Access of an agent](design-reference.md#access-of-an-agent).
 - **Task rating (planned):** optional subjective rating shown quietly beside spent time on completed tasks only (exact scale and placement to be validated with the owner).
 

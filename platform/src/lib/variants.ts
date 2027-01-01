@@ -39,6 +39,16 @@ export const VARIANTS = {
     ],
     fallback: "behind",
   },
+  foldDone: {
+    key: "lifeapp.v.foldDone",
+    title: "Fold finished tasks",
+    hint: "Keep completed tasks closed on a large screen",
+    options: [
+      { value: "open", label: "Open" },
+      { value: "folded", label: "Folded" },
+    ],
+    fallback: "open",
+  },
 } as const satisfies Record<string, VariantDef>;
 
 export type VariantName = keyof typeof VARIANTS;

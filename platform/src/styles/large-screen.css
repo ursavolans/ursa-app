@@ -152,42 +152,38 @@
     [data-slot="ls-list"] [data-slot="prow-wrap"]::before {
       display: none;
     }
-    /* A card of a project. The picture lies under the veil, the outline of the open one over both */
+    /* A card of a project (variant A, #877): photo or plate at the left without a veil, text on the glass */
     [data-slot="ls-card"] {
       position: relative;
       isolation: isolate;
       flex: none;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      height: var(--ls-card-h);
-      padding: 0 var(--sp-6) 0 var(--ls-card-text-x);
-      border-radius: var(--r-card);
+      align-items: stretch;
       overflow: hidden;
-      line-height: 1.25;
+      border: var(--frame-w) solid var(--card-edge);
+      border-radius: var(--r-card);
+      background: var(--card-fill);
+      box-shadow: var(--card-sh);
+      line-height: 1.24;
       color: var(--ink);
       text-decoration: none;
-      text-shadow: var(--ls-card-text-sh);
-      box-shadow: var(--card-sh);
     }
     [data-slot="ls-card-picture"] {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
+      position: relative;
+      flex: none;
+      width: var(--ls-card-pic-w);
       background-size: cover;
-      background-position: 50% 62%;
+      background-position: 50% 50%;
     }
     [data-slot="ls-card-picture"][data-plate] {
-      background-position: 100% 20%;
+      background-position: 100% 50%;
     }
-    [data-slot="ls-card-picture"]::after {
-      content: "";
+    [data-slot="ls-card-picture"] > svg {
       position: absolute;
-      inset: 0;
-      background: var(--ls-card-veil-photo);
-    }
-    [data-slot="ls-card-picture"][data-plate]::after {
-      background: var(--ls-card-veil);
+      z-index: 2;
+      top: var(--sp-4);
+      left: var(--sp-4);
+      pointer-events: none;
     }
     [data-slot="ls-card"][aria-current="page"]::after {
       content: "";
@@ -195,26 +191,34 @@
       inset: 0;
       border: 1px solid var(--ink);
       border-radius: inherit;
+      pointer-events: none;
     }
-    [data-slot="ls-card"] > svg {
-      position: absolute;
-      left: var(--ls-card-icon-x);
+    [data-slot="ls-card-body"] {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--sp-1);
+      min-width: 0;
+      padding: var(--sp-4) var(--sp-5);
     }
-    [data-slot="ls-card"] > :is(b, span:not([data-slot])) {
+    [data-slot="ls-card-body"] > b {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
       overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    [data-slot="ls-card"] > b {
       font-size: var(--fs-h3);
       font-weight: 500;
       letter-spacing: var(--plist-title-ls);
     }
-    [data-slot="ls-card"] > span:not([data-slot]) {
+    [data-slot="ls-card-body"] > span {
+      overflow: hidden;
       font-size: var(--fs-ui);
+      text-overflow: ellipsis;
+      white-space: nowrap;
       color: var(--ink2);
     }
-    [data-slot="ls-card"] > span[data-late] {
+    [data-slot="ls-card-body"] > span[data-late] {
       color: var(--ls-late);
     }
 
@@ -778,45 +782,80 @@
       margin-top: var(--sp-7);
     }
 
-    /* ── Spheres: the list beside the stars, which stay in view while it scrolls ── */
+    /* ── Spheres (#877): larger stars above, spheres in two columns below with days under the name ── */
     [data-slot="panel-scroll"]:has(> [data-slot="sphere-cols"]) {
       padding-bottom: var(--timer-room, 0px);
     }
     [data-slot="sphere-cols"] {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+    [data-slot="balance-view"] {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--sp-8);
+      grid-template-rows: auto auto;
+      justify-items: center;
+      padding-top: var(--ls-sph-label-y);
+    }
+    [data-slot="balance-view"] > [data-slot="part-name"] {
+      justify-content: center;
+      margin: 0;
+    }
+    [data-slot="balance-view"] > [data-slot="compact-stars"] {
+      width: min(100%, var(--ls-sph-stars-w));
+      max-width: none;
+      margin: 0;
+    }
+    /* With all stars in view the button has nowhere to go back from */
+    [data-slot="balance-view"] > [data-slot="compact-stars"][data-wide] > .pearl-toggle {
+      display: none;
     }
     [data-slot="sphere-cols"] > [data-slot="slist"] {
-      --sph-row-gap: var(--ls-sph-gap);
-      --sph-row-pad: 2px;
+      --sph-row-gap: var(--sp-5);
+      --sph-row-pad: var(--sp-3);
       --sph-icon: var(--ls-sph-icon);
-      --sph-rule-x: calc(var(--ls-sph-icon) + var(--ls-sph-gap));
+      --sph-rule-x: calc(var(--ls-sph-icon) + var(--sp-5));
       --sph-more-w: var(--btn-l);
       --sph-more-h: var(--btn-l);
-      padding: var(--sp-7) 0 var(--sp-8);
+      padding: 0 0 var(--sp-7);
+    }
+    [data-slot="sphere-cols"] [data-slot="slist-meta"] {
+      padding-bottom: var(--sp-4);
+    }
+    [data-slot="sphere-cols"] [data-slot="slist-grid"] {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(var(--sph-rows, 4), auto);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--sp-10);
+    }
+    [data-slot="sphere-cols"] [data-sphere-card] {
+      border-top: 0;
+    }
+    [data-slot="sphere-cols"] [data-sphere-card]::before {
+      inset: auto 0 0 var(--sph-rule-x);
+      margin-top: 0;
+    }
+    [data-slot="sphere-cols"] [data-slot="sphere-new"]::before {
+      display: none;
     }
     [data-slot="sphere-cols"] [data-slot="sphere-open"] {
       min-height: var(--ls-sph-row-h);
     }
+    [data-slot="sphere-cols"] [data-slot="sphere-mid"] {
+      gap: var(--sp-2);
+    }
+    [data-slot="sphere-cols"] [data-slot="sphere-mid"] > [data-slot="sphere-week"] {
+      display: grid;
+      grid-template-columns: repeat(7, var(--ls-sph-step));
+      align-items: center;
+      justify-items: start;
+      width: var(--ls-sph-days);
+      overflow: visible;
+    }
     [data-slot="sphere-cols"] [data-slot="sphere-more"]::after {
       right: 0;
       width: var(--sph-more-w);
-    }
-    :is([data-slot="sphere-days"], [data-slot="sphere-week"]) {
-      display: grid;
-      grid-template-columns: repeat(7, var(--ls-sph-step));
-      flex: none;
-      place-items: center;
-      width: var(--ls-sph-days);
-    }
-    [data-slot="sphere-days"] {
-      margin-right: calc(var(--btn-l) + var(--ls-sph-gap));
-      font-size: var(--ls-sph-day-size);
-      color: var(--ink2);
-    }
-    [data-slot="sphere-days"] i {
-      font-style: normal;
     }
     [data-slot="sphere-week"] i {
       box-sizing: border-box;
@@ -832,31 +871,6 @@
     [data-slot="sphere-week"] i[data-mark="ahead"] {
       border: 1px dashed var(--ls-sph-day-next);
       background: none;
-    }
-    /* As tall as the list, but never taller than what is in view: a long list scrolls beside it */
-    [data-slot="balance-view"] {
-      position: sticky;
-      top: 0;
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
-      height: min(100%, 100dvh - var(--ls-y) - var(--ls-foot) - var(--ls-shelf));
-      min-height: max-content;
-      padding-top: var(--ls-sph-label-y);
-    }
-    [data-slot="balance-view"] > [data-slot="part-name"] {
-      justify-content: center;
-      margin: 0;
-    }
-    [data-slot="balance-view"] > [data-slot="compact-stars"] {
-      align-self: center;
-      width: min(100% + 2 * var(--sp-7), var(--ls-sph-stars-w));
-      max-width: none;
-      margin: 0;
-      justify-self: center;
-    }
-    /* With all stars in view the button has nowhere to go back from */
-    [data-slot="balance-view"] > [data-slot="compact-stars"][data-wide] > .pearl-toggle {
-      display: none;
     }
 
     /* ── Calendar: in the place of Today on the surface, its header in the place of the day strip ── */
@@ -1146,6 +1160,23 @@
     [data-slot="ls-list"] [data-slot="prow"] {
       height: 100%;
     }
+    /* Portrait shelf keeps its compact size (#877) */
+    [data-slot="ls-card-picture"] {
+      width: var(--ls-shelf-pic-w);
+    }
+    [data-slot="ls-card-picture"] > svg {
+      top: var(--sp-3);
+      left: var(--sp-3);
+    }
+    [data-slot="ls-card-body"] {
+      gap: 0;
+      padding: 0 var(--sp-4);
+    }
+    [data-slot="ls-card-body"] > b {
+      display: block;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     /* The title of Calendar stands over the surface here, so its switch moves to the words at the right */
     [data-slot="cal-view"] {
       right: var(--ls-view-right);
@@ -1172,9 +1203,10 @@
       padding: var(--sp-4) var(--sp-4) var(--sp-9);
       overflow: hidden;
     }
-    /* Today stands still, the projects scroll under it */
+    /* Today stands still, the projects share the free height below it (#877) */
     [data-slot="ls-cards"] {
       display: flex;
+      flex: 1;
       flex-direction: column;
       gap: var(--ls-card-gap);
       min-height: 0;
@@ -1182,6 +1214,11 @@
       overflow: hidden auto;
       scroll-padding-bottom: var(--ls-list-fade);
       scrollbar-width: none;
+    }
+    [data-slot="ls-card"] {
+      flex: 1 1 var(--ls-card-min);
+      min-height: var(--ls-card-min);
+      max-height: var(--ls-card-max);
     }
     [data-slot="ls-cards"]::-webkit-scrollbar {
       display: none;
@@ -1193,7 +1230,7 @@
   }
 }
 
-/* ── Today has its summary in the header and Spheres beside its list, so their panels have no handle. The
+/* ── Today has its summary in the header and Spheres above its list, so their panels have no handle. The
    script takes it away; until it runs, the page of the server still has one ── */
 @media (min-width: 46.5em) and (min-height: 37.5em) {
   :root:not([data-skin="atlas"]) {
