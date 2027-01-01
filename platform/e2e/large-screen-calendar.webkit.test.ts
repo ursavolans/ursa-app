@@ -7,7 +7,13 @@ import { addMonths, monthGrid } from "~/lib/calendar";
 import { addDays, monthOf, today, weekStart } from "~/lib/dates";
 import { dayMonth } from "~/lib/format";
 import { copy } from "./support/copy";
-import { type AppSession, DEFAULT_VIEWPORT, E2E_URL, openApp } from "./support/session";
+import {
+  type AppSession,
+  DEFAULT_VIEWPORT,
+  E2E_URL,
+  openApp,
+  untilLaidOut,
+} from "./support/session";
 
 const LANDSCAPE = { width: 1180, height: 820 };
 const PORTRAIT = { width: 820, height: 1180 };
@@ -71,7 +77,7 @@ async function openCalendar(size: { width: number; height: number }) {
   await page.setViewportSize(size);
   await page.goto(E2E_URL);
   await page.waitForLoadState("networkidle");
-  await page.locator('[data-slot="ls-list"]').waitFor();
+  await untilLaidOut(page);
   await tapAt(page.locator('[data-slot="date-btn"]'));
   await cal().waitFor();
   // The view used last is kept

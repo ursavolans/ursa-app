@@ -7,7 +7,7 @@ import { addDays, today } from "~/lib/dates";
 import { currentYear } from "~/lib/projects";
 import { copy } from "./support/copy";
 import { redChannel } from "./support/pixels";
-import { type AppSession, E2E_URL, openApp } from "./support/session";
+import { type AppSession, E2E_URL, openApp, untilLaidOut } from "./support/session";
 
 const LANDSCAPE = { width: 1180, height: 820 };
 const PORTRAIT = { width: 820, height: 1180 };
@@ -66,6 +66,7 @@ async function open(path: string, size: { width: number; height: number }) {
   await app.page.setViewportSize(size);
   await app.page.goto(E2E_URL + path);
   await app.page.waitForLoadState("networkidle");
+  await untilLaidOut(app.page);
   await card(LAST).waitFor();
   await settled();
 }

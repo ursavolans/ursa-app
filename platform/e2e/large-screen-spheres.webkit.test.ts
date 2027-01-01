@@ -5,7 +5,13 @@ import postgres from "postgres";
 import { today, weekday } from "~/lib/dates";
 import { liveSpheres } from "~/lib/spheres";
 import { copy } from "./support/copy";
-import { type AppSession, DEFAULT_VIEWPORT, E2E_URL, openApp } from "./support/session";
+import {
+  type AppSession,
+  DEFAULT_VIEWPORT,
+  E2E_URL,
+  openApp,
+  untilLaidOut,
+} from "./support/session";
 
 const STAMP = Date.now().toString(36);
 const S = `e2e-sph-${STAMP}`;
@@ -30,6 +36,7 @@ async function open(size = LANDSCAPE) {
   await app.page.setViewportSize(size);
   await app.page.goto(`${E2E_URL}/spheres`);
   await app.page.waitForLoadState("networkidle");
+  await untilLaidOut(app.page);
 }
 
 beforeAll(async () => {

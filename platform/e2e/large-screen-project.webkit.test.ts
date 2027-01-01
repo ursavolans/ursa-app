@@ -6,7 +6,13 @@ import { addDays, today } from "~/lib/dates";
 import { dayDateLine } from "~/lib/format";
 import { currentYear } from "~/lib/projects";
 import { copy } from "./support/copy";
-import { type AppSession, DEFAULT_VIEWPORT, E2E_URL, openApp } from "./support/session";
+import {
+  type AppSession,
+  DEFAULT_VIEWPORT,
+  E2E_URL,
+  openApp,
+  untilLaidOut,
+} from "./support/session";
 
 const STAMP = Date.now().toString(36);
 const PROJECT = `e2e-large-${STAMP}`;
@@ -49,6 +55,7 @@ async function open(size = { width: 1180, height: 820 }) {
   await app.page.setViewportSize(size);
   await app.page.goto(`${E2E_URL}/projects/${PROJECT}`);
   await app.page.waitForLoadState("networkidle");
+  await untilLaidOut(app.page);
   await row(TASKS.next.title).waitFor();
 }
 

@@ -6,7 +6,13 @@ import { addDays, today } from "~/lib/dates";
 import { currentYear } from "~/lib/projects";
 import { copy } from "./support/copy";
 import { tapHandle, waitPanel } from "./support/pulldown";
-import { type AppSession, DEFAULT_VIEWPORT, E2E_URL, openApp } from "./support/session";
+import {
+  type AppSession,
+  DEFAULT_VIEWPORT,
+  E2E_URL,
+  openApp,
+  untilLaidOut,
+} from "./support/session";
 
 const STAMP = Date.now().toString(36);
 const P = `e2e-rows-${STAMP}`;
@@ -28,6 +34,7 @@ async function open(size = LANDSCAPE) {
   await app.page.setViewportSize(size);
   await app.page.goto(`${E2E_URL}/projects`);
   await app.page.waitForLoadState("networkidle");
+  await untilLaidOut(app.page);
 }
 
 beforeAll(async () => {

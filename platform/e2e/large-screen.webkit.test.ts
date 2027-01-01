@@ -6,7 +6,13 @@ import { addDays, today } from "~/lib/dates";
 import { currentPart } from "~/lib/large-screen";
 import { copy } from "./support/copy";
 import { redChannel } from "./support/pixels";
-import { type AppSession, DEFAULT_VIEWPORT, E2E_URL, openApp } from "./support/session";
+import {
+  type AppSession,
+  DEFAULT_VIEWPORT,
+  E2E_URL,
+  openApp,
+  untilLaidOut,
+} from "./support/session";
 
 const LANDSCAPE = { width: 1180, height: 820 };
 const PORTRAIT = { width: 820, height: 1180 };
@@ -70,6 +76,7 @@ async function open(path: string, size: { width: number; height: number }) {
   await page.setViewportSize(size);
   await page.goto(E2E_URL + path);
   await page.waitForLoadState("networkidle");
+  await untilLaidOut(page);
 }
 
 test("a phone has no list and no page of a project, and does not load them", async () => {
