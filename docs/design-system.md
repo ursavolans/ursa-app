@@ -29,7 +29,7 @@ Purpose: nothing drifts from screen to screen, and a change of appearance ("make
 | `src/styles/day-summary.css`, `projects-list.css`, `projects-dash.css`, `spheres-skin.css` | Contents of the main screens: the day summary, the list and the summary of Projects, the list and the summary of Spheres |
 | `src/styles/rows.css`, `timeline.css` | Rows of tasks and habits with the parts of the day; the Timeline mode |
 | `src/styles/large-screen.css` | Large screens of Frosted Light: the frame around the routes (list or shelf, working surface) and what stands on the surface differently from the phone (Today, Projects, a project, Spheres, Calendar, the page of a habit). Loaded last; one media query, equal to `LARGE_SCREEN` in `src/lib/large-screen.ts` |
-| `src/styles/ideas.css` | Idea catcher over the frame of the notes and the rows of Inbox; the sheet of an idea |
+| `src/styles/ideas.css` | Idea catcher over the frame of the notes and the rows of Inbox; the window of an idea |
 | `src/styles/sheets.css`, `timer.css` | Contents of the task sheet, the repeat settings, Inbox and Quick add; the floating timer panel and the list of timers |
 | `src/styles/secondary.css`, `calendar.css` | Frame of the secondary screens: sky, round buttons, title, panel with a list that scrolls inside it (Calendar, Notes, All habits, habit page, project screen, sphere screen, Agents, Data & backups); month calendar |
 | `src/styles/habits.css`, `habit-page.css` | All habits, the habit form and the sheet of a day; the habit page |
@@ -241,6 +241,7 @@ Shared building blocks live in `platform/src/components/ui/` and are previewed o
 | `Sheet` | `sheet.tsx` | bottom sheet (`open`, `onOpenChange`, `title`, `actions`); the header stays, the body scrolls; closes by button, backdrop tap, Escape, pull-down or flick; its movement is in `use-sheet-move.ts` |
 | `SheetFrame`, `FormHead`, `SheetBody` | `sheet.tsx` | sheet with a form: `<SheetFrame split>` holds `FormHead` (Cancel, title, `···`, Save) and `SheetBody` |
 | `SheetHead` | `sheet.tsx` | title and close button of a sheet without a form, for a view inside `SheetFrame` |
+| `WindowFrame` | `window.tsx` | small window in the middle of the screen, for a short text edited apart from a list (`open`, `onOpenChange`, `onTop`); holds `FormHead` and `SheetBody`; closes by its buttons, a tap outside or Escape |
 | `LookCard` | `look-card.tsx` | card with twelve icons and `All icons ›`; what stands under them is passed in (colors of a habit, photo of a project) |
 | `SheetViews`, `useSheetGrow` | `sheet-motion.tsx` | one view of a sheet replaces another; a sheet changes its height smoothly when a part opens |
 | `Menu` … | `menu.tsx` | small menu; `danger` puts a row under a rule, a caption goes into `<small>`; inside a sheet it darkens the sheet (`MenuTrigger`, `MenuContent`, `MenuItem`, `MenuRadioGroup`, `MenuRadioItem`) |
@@ -249,7 +250,7 @@ Shared building blocks live in `platform/src/components/ui/` and are previewed o
 | `Notice` | `notice.tsx` | state of the screen as the first row of the list (`icon`, `title`, `text`, `action`) |
 | `ListSkeleton`, `LoadErrorState`, `SaveErrorStrip` | `state.tsx` | delayed loading skeleton, empty load-error state, and inline failed-save strip for sheets (paired with `useSheetSave` in `use-sheet-save.ts`) |
 
-`<Toaster />` and `<ConfirmHost />` are mounted once at the root (`routes/__root.tsx`). Sheet and Menu use Radix primitives (via shadcn/ui) for keyboard and screen-reader accessibility; focus does not auto-jump into text fields on open so mobile keyboards do not pop up unexpectedly; only Quick add, a new task and a new project put it into their first field once the sheet stands. With the keyboard open a sheet stands on it (`use-keyboard.ts`).
+`<Toaster />` and `<ConfirmHost />` are mounted once at the root (`routes/__root.tsx`). Sheet and Menu use Radix primitives (via shadcn/ui) for keyboard and screen-reader accessibility; focus does not auto-jump into text fields on open so mobile keyboards do not pop up unexpectedly; only Quick add, a new task and a new project put it into their first field once the sheet stands. With the keyboard open a sheet stands on it and a window in the middle of the space above it (`use-keyboard.ts`).
 
 ## Icons
 

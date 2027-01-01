@@ -20,12 +20,17 @@ Quick add SHALL save its text as an idea of today. On the screen of the Idea cat
 - **THEN** there are two ideas, and the first line stands above the second
 
 ### Requirement: Ideas stand by month
-The Idea catcher SHALL list the ideas that wait by the month they were caught in, the newest first, with nothing to sort or count. Source: `docs/design-spec.md` 6.3.
+The Idea catcher SHALL list the ideas that wait by the month they were caught in, the newest first, each with its whole text and with nothing to sort or count. Source: `docs/design-spec.md` 6.3.
 
 #### Scenario: Two months
 - **GIVEN** an idea of November and one of December
 - **WHEN** the Idea catcher is opened
 - **THEN** December stands above November, each with its idea
+
+#### Scenario: A long idea
+- **GIVEN** an idea of several lines, longer than two rows of the list
+- **WHEN** the Idea catcher is opened
+- **THEN** the whole text is seen in the list with its line breaks
 
 #### Scenario: No ideas
 - **WHEN** there are no ideas
@@ -47,7 +52,7 @@ Once a day the Idea catcher SHALL show one idea older than 30 days under `Rememb
 `→ Task` SHALL make a task in Inbox with the first line as the title and the rest as the note, and SHALL offer `Undo`. Source: `docs/design-spec.md` 6.3.
 
 #### Scenario: Text changed in the sheet
-- **GIVEN** the sheet of an idea with a changed text
+- **GIVEN** the window of an idea with a changed text
 - **WHEN** `→ Task` is tapped
 - **THEN** the task holds the changed text
 
@@ -80,7 +85,7 @@ An idea that has become something SHALL leave its month, stand under `Grown` and
 #### Scenario: The new entry was deleted
 - **GIVEN** an idea whose task was deleted
 - **WHEN** its row under `Grown` is tapped
-- **THEN** the sheet of the idea is opened
+- **THEN** the window of the idea is opened
 
 ### Requirement: A deleted idea can be brought back
 `Delete idea` SHALL remove the idea at once and offer `Undo`. Source: `docs/design-reference.md`, Idea catcher.
@@ -102,3 +107,16 @@ The Idea catcher SHALL show `+ Idea` beside its first heading, and with no ideas
 - **GIVEN** the Idea catcher without ideas
 - **WHEN** `+ Idea` is tapped
 - **THEN** Quick add is open
+
+### Requirement: An idea is edited in a small window
+The arrow beside an idea, or a tap anywhere on it, SHALL open its text in a small window in the middle of the screen and not in a sheet. With the keyboard open the window SHALL stand above it. Source: `docs/design-reference.md`, Idea catcher.
+
+#### Scenario: Opened by the arrow
+- **GIVEN** an idea in the list
+- **WHEN** the arrow beside it is tapped
+- **THEN** a window with its whole text stands in the middle of the screen, and the keyboard stays closed
+
+#### Scenario: Closed by a tap outside
+- **GIVEN** the window of an idea with a changed text that is not saved
+- **WHEN** the screen outside the window is tapped
+- **THEN** the window closes, and the changed text is there when the idea is opened again

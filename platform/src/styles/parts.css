@@ -228,6 +228,17 @@
     mask-composite: exclude;
     pointer-events: none;
   }
+  /* A small window of the same glass stands in the middle of the screen and ends with its own edge (#866) */
+  [data-slot="sheet"][data-window] {
+    --sheet-foot: calc(-1 * var(--sp-6));
+    top: var(--sheet-top);
+    bottom: var(--window-bottom);
+    max-height: var(--window-max-h);
+    padding-top: var(--window-pt);
+    border: var(--frame-w) solid var(--menu-edge);
+    box-shadow: var(--menu-sh);
+    transition: bottom 0.32s var(--spring);
+  }
   [data-skin="atlas"] [data-slot="sheet-grab"] > i {
     background: var(--sheet-grab);
   }

@@ -10,7 +10,7 @@ import { IdeaProject } from "~/components/ideas/idea-project";
 import { type GrowingIdea, useIdeaGrowth } from "~/components/ideas/use-idea-growth";
 import { SecondaryScroll, SecondarySky } from "~/components/shell/secondary-sky";
 import type { DayLogTarget } from "~/components/today/day-logs";
-import { DayLogSheet, IdeaSheet, TaskSheet } from "~/components/today/entry-sheet";
+import { DayLogSheet, IdeaWindow, TaskSheet } from "~/components/today/entry-sheet";
 import type { TaskSheetTarget } from "~/components/today/task-sheet";
 import { Button, Round } from "~/components/ui/button";
 import type { Row } from "~/data/collections";
@@ -127,7 +127,7 @@ export function IdeasScreen() {
           </ListGate>
         </SecondaryScroll>
       </div>
-      <IdeaSheet
+      <IdeaWindow
         target={open ? { mode: "edit", id: open } : null}
         onOpenChange={(o) => !o && setOpen(null)}
       />
@@ -149,14 +149,15 @@ function NewIdea() {
 const caughtDay = (day: Day, now: Day) =>
   day.slice(0, 4) === now.slice(0, 4) ? dayMonth(day) : dayMonthYear(day);
 
-/** The first line, under it one line of the rest. */
+/** The whole text; the arrow beside it leads to the window where it is edited. */
 function IdeaTitle({ idea, onOpen }: { idea: Idea; onOpen: () => void }) {
-  const { title, note } = splitQuickText(idea.text);
+  const text = idea.text.trim();
+  const end = text.indexOf("\n");
   return (
     <button type="button" data-slot="ib-title" onClick={onOpen}>
       <span data-idea-text="">
-        <b>{title}</b>
-        {note ? <small>{note.replace(/\s+/g, " ")}</small> : null}
+        <b>{end < 0 ? text : text.slice(0, end)}</b>
+        {end < 0 ? null : <small>{text.slice(end + 1)}</small>}
       </span>
       <i aria-hidden="true">›</i>
     </button>

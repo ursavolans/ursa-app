@@ -1,5 +1,5 @@
-// The form of one idea (#625): the whole text, "→ Task" and "→ Project" beside it. Used in the sheet
-// of an entry (today/entry-sheet.tsx) and for an entry of another kind that turns into an idea.
+// The form of one idea (#625): the whole text, "→ Task" and "→ Project" beside it. Used in the window
+// of an idea (today/entry-sheet.tsx) and for an entry of another kind that turns into an idea.
 // Target: docs/design-reference.md, "Idea catcher". Look: styles/ideas.css over the note editor.
 import { useEffect, useRef, useState } from "react";
 import { type GrowingIdea, useIdeaGrowth } from "~/components/ideas/use-idea-growth";
@@ -30,7 +30,7 @@ export function IdeaForm({
 }: {
   target: IdeaTarget;
   turn: TurnProps;
-  /** "→ Project": the sheet gives way to "New project" */
+  /** "→ Project": the window gives way to "New project" */
   onProject?: (idea: GrowingIdea) => void;
   onClose: () => void;
 }) {
@@ -39,7 +39,7 @@ export function IdeaForm({
   const ideas = useRecords("ideas");
   const id = target.mode === "edit" ? target.id : null;
   const found = id ? rows.find((r) => r.id === id) : undefined;
-  // A deleted idea stays in the sheet while it slides away
+  // A deleted idea stays in the window while it leaves
   const [known, setKnown] = useState(found);
   if (found && found !== known) setKnown(found);
   const editing = found ?? known;

@@ -1,5 +1,6 @@
-// The sheet of a task, a habit, a day note or an idea (#625). An existing one can be turned into another kind (#694):
-// its form then gives way to the form of that kind, and choosing the first kind again brings it back.
+// The sheet of a task, a habit or a day note, and the small window of an idea (#625, #866). An existing one
+// can be turned into another kind (#694): its form then gives way to the form of that kind, and choosing
+// the first kind again brings it back.
 // Forms: task-sheet, habit-sheet, day-logs, ideas/idea-form. The switch and what it writes: turn-into.tsx.
 import { useMemo, useState } from "react";
 import { IdeaForm, type IdeaTarget } from "~/components/ideas/idea-form";
@@ -19,6 +20,7 @@ import {
 } from "~/components/today/task-sheet";
 import type { TurnProps, TurnSource } from "~/components/today/turn-into";
 import { SheetFrame } from "~/components/ui/sheet";
+import { WindowFrame } from "~/components/ui/window";
 import { today } from "~/lib/dates";
 import type { EntryKind, EntrySeed } from "~/lib/turn-into";
 
@@ -45,8 +47,8 @@ export const DayLogSheet = ({ target, ...props }: SheetProps<DayLogTarget>) => (
   <EntrySheet entry={target && { kind: "note", target }} {...props} />
 );
 
-/** "→ Project" of an idea opens "New project" in place of its sheet. */
-export function IdeaSheet({ target, ...props }: SheetProps<IdeaTarget | null>) {
+/** "→ Project" of an idea opens "New project" in place of its window. */
+export function IdeaWindow({ target, ...props }: SheetProps<IdeaTarget | null>) {
   const [project, setProject] = useState<GrowingIdea | null>(null);
   // The target is an object made on every render: the same idea must not open anew
   const id = target?.mode === "edit" ? target.id : null;
@@ -120,12 +122,13 @@ function EntrySheet({
     return <DayLogForm key={n} target={now.target} {...props} />;
   };
   const kind = shown?.turned?.kind ?? shown?.entry.kind;
+  const frame = { open: entry !== null, onOpenChange, onTop };
 
+  // An idea stays in its window also while it is turned into another kind
+  if (shown?.entry.kind === "idea") return <WindowFrame {...frame}>{form()}</WindowFrame>;
   return (
     <SheetFrame
-      open={entry !== null}
-      onOpenChange={onOpenChange}
-      onTop={onTop}
+      {...frame}
       split
       className={kind === "note" || kind === "idea" ? undefined : "max-h-sheet-task"}
     >
