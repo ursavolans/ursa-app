@@ -132,6 +132,17 @@
   text-align: left;
   color: var(--accent);
 }
+/* The field for new names (#870); its row is that of "New project" (project-sheets.css) */
+[data-slot="stage-field"] {
+  padding: var(--sp-2) 0 var(--sp-5);
+}
+/* The first stages are typed before there is a row */
+[data-slot="pj-stages"]:empty {
+  display: none;
+}
+[data-slot="pj-stages"] > [data-slot="stage-list"]:first-child > :first-child::before {
+  content: none;
+}
 /* Without stages: in the place of the row */
 :not([data-slot="stage-list"]) > [data-slot="stage-new"] {
   width: auto;

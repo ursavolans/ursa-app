@@ -115,34 +115,6 @@ The circle of a stage in the open list SHALL finish the stage with the date of t
 - **WHEN** the circle of a finished stage is tapped
 - **THEN** the stage is open again
 
-### Requirement: The buttons of a saved stage need no Save
-`Mark finished`, `Reopen stage` and `Make current` of a saved stage SHALL be saved at once and SHALL offer `Undo`. The name, the place and the date SHALL wait for `Save`, and so SHALL everything in a new stage. Source: `docs/design-reference.md`, Stages.
-
-#### Scenario: Closed without Save
-- **GIVEN** a saved stage with a changed name in the form
-- **WHEN** `Mark finished` is tapped and the sheet is closed by a tap outside
-- **THEN** the stage is finished and keeps its old name
-
-#### Scenario: Made current without Save
-- **GIVEN** a saved stage with a changed name in the form
-- **WHEN** `Make current` is tapped and the sheet is closed by a tap outside
-- **THEN** the stage is current, also after the page is loaded again, and keeps its old name
-
-#### Scenario: Undo of Make current
-- **GIVEN** another stage is current
-- **WHEN** `Make current` and then `Undo` are tapped
-- **THEN** the other stage is current again, and the form stays open
-
-#### Scenario: Clear current
-- **GIVEN** the form of a new stage in which `Make current` was tapped
-- **WHEN** `Clear current` is tapped and the form is saved
-- **THEN** the stage is added and the current stage does not change
-
-#### Scenario: A new stage
-- **GIVEN** the form of a new stage
-- **WHEN** it is left with `Cancel`
-- **THEN** no stage is added and the current stage does not change
-
 ### Requirement: The stages of a project open in place
 The project screen SHALL show its stages as one row with the number of finished ones and the current stage. The row SHALL only open and close the list in place, without a sheet, and SHALL hold no circle. Without stages `+ Add stages` SHALL stand in its place. Source: `docs/design-reference.md`, Stages.
 
@@ -217,3 +189,44 @@ The screen of a completed, closed or cancelled project SHALL offer `Results` und
 - **GIVEN** a closed project with results
 - **WHEN** it becomes `In progress`
 - **THEN** its results are still shown
+
+### Requirement: Stages are typed one after another in the list
+`+ New stage` and `+ Add stages` SHALL open a field in the list, without a sheet. Enter or `Add` SHALL save the name at once as the last stage and SHALL leave the field empty and ready for the next name. Source: `docs/design-reference.md`, Stages.
+
+#### Scenario: Two names in a row
+- **GIVEN** a project without stages
+- **WHEN** `+ Add stages` is tapped and two names are typed, each ended with Enter
+- **THEN** both stages stand in the list in that order, and the caret is still in the field
+
+#### Scenario: A pasted list
+- **GIVEN** the open field and a copied list of two lines with bullets
+- **WHEN** the list is pasted
+- **THEN** there are two stages with the names without the bullets, and `Undo` takes both back
+
+#### Scenario: Leaving the field
+- **GIVEN** a name in the field
+- **WHEN** the field is left
+- **THEN** the stage is saved and `+ New stage` is in its place again
+
+#### Scenario: Nothing typed
+- **GIVEN** a project without stages and the open field
+- **WHEN** it is left empty, or with Escape
+- **THEN** no stage is added and `+ Add stages` is there again
+
+### Requirement: The buttons in the form of a stage need no Save
+`Mark finished`, `Reopen stage` and `Make current` SHALL be saved at once and SHALL offer `Undo`. The name, the place and the date SHALL wait for `Save`. Source: `docs/design-reference.md`, Stages.
+
+#### Scenario: Closed without Save
+- **GIVEN** the form of a stage with a changed name
+- **WHEN** `Mark finished` is tapped and the sheet is closed by a tap outside
+- **THEN** the stage is finished and keeps its old name
+
+#### Scenario: Made current without Save
+- **GIVEN** the form of a stage with a changed name
+- **WHEN** `Make current` is tapped and the sheet is closed by a tap outside
+- **THEN** the stage is current, also after the page is loaded again, and keeps its old name
+
+#### Scenario: Undo of Make current
+- **GIVEN** another stage is current
+- **WHEN** `Make current` and then `Undo` are tapped
+- **THEN** the other stage is current again, and the form stays open

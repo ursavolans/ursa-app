@@ -1,12 +1,14 @@
 // Stages of a project in one row between the cover and the tabs (#861): how many are finished, the current
 // one and a bar of segments. The row opens the list in place: a circle finishes a stage or opens it again,
-// a name opens its form in a sheet. An ended project only shows its stages.
+// a name opens its form in a sheet, and new names are typed in the list itself (#870). An ended project only
+// shows its stages.
 // Target: docs/design-reference.md, "Stages". Look: styles/project-stages.css.
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "~/components/icons/icon";
 import { useProjectStatus } from "~/components/projects/project-status-menu";
 import { StageForm } from "~/components/projects/stage-form";
+import { StageField } from "~/components/projects/stage-input";
 import { useStageMark } from "~/components/projects/use-stage-mark";
 import { SheetFrame } from "~/components/ui/sheet";
 import { toast } from "~/components/ui/toast";
@@ -17,8 +19,7 @@ import { dayMonthThisYear } from "~/lib/format";
 import type { PathStage } from "~/lib/milestones";
 import { isEndedStatus, statusOf } from "~/lib/projects";
 
-/** id null: a new stage */
-type Target = { id: string | null };
+type Target = { id: string };
 
 export function ProjectStages({
   project,
@@ -42,13 +43,23 @@ export function ProjectStages({
   const setStatus = useProjectStatus();
   const [open, setOpen] = useState(false);
   const [target, setTarget] = useState<Target | null>(null);
-  const edit = (next: Target) => (cloud.ok ? setTarget(next) : toast(OFFLINE_TEXT));
+  const [typing, setTyping] = useState(false);
+  const online = (act: () => void) => (cloud.ok ? act() : toast(OFFLINE_TEXT));
 
   const reached = path.filter((s) => s.state === "reached").length;
   const all = reached === path.length;
   const name = path.find((s) => s.state === "current")?.title || "Untitled";
   const newStage = (text: string) => (
-    <button type="button" data-slot="stage-new" onClick={() => edit({ id: null })}>
+    <button
+      type="button"
+      data-slot="stage-new"
+      onClick={() =>
+        online(() => {
+          setOpen(true);
+          setTyping(true);
+        })
+      }
+    >
       {text}
     </button>
   );
@@ -61,12 +72,16 @@ export function ProjectStages({
           stage={stage}
           ended={ended}
           onMark={mark}
-          onEdit={() => edit({ id: stage.id })}
+          onEdit={() => online(() => setTarget({ id: stage.id }))}
           onOpenDay={onOpenDay}
         />
       ))}
-      {ended ? null : newStage("+ New stage")}
-      {all && !ended ? (
+      {ended ? null : typing ? (
+        <StageField project={project} onClose={() => setTyping(false)} />
+      ) : (
+        newStage("+ New stage")
+      )}
+      {all && path.length && !ended ? (
         <button type="button" data-slot="stage-complete" onClick={() => setStatus(project, "done")}>
           Complete project
         </button>
@@ -76,27 +91,30 @@ export function ProjectStages({
 
   return (
     <>
-      {path.length ? (
+      {path.length || typing ? (
+        // One frame with and without stages, so that the field keeps the caret when the first one is there
         <div data-slot="pj-stages">
-          <button
-            type="button"
-            data-slot="stages-row"
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            <span>
-              <small>
-                Stages · {reached} of {path.length}
-              </small>
-              <b>{all ? "All finished" : ended ? "Not all finished" : name}</b>
-            </span>
-            <Icon name="chevronDown" size={16} stroke={1.6} />
-            <span data-slot="stages-bar" aria-hidden="true">
-              {path.map((s) => (
-                <i key={s.id} data-state={s.state} />
-              ))}
-            </span>
-          </button>
+          {path.length ? (
+            <button
+              type="button"
+              data-slot="stages-row"
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+            >
+              <span>
+                <small>
+                  Stages · {reached} of {path.length}
+                </small>
+                <b>{all ? "All finished" : ended ? "Not all finished" : name}</b>
+              </span>
+              <Icon name="chevronDown" size={16} stroke={1.6} />
+              <span data-slot="stages-bar" aria-hidden="true">
+                {path.map((s) => (
+                  <i key={s.id} data-state={s.state} />
+                ))}
+              </span>
+            </button>
+          ) : null}
           {open ? (listAt ? createPortal(list, listAt) : list) : null}
         </div>
       ) : ended ? null : (
@@ -172,9 +190,14 @@ function StageSheet({
   onClose: () => void;
   onOpenDay: (day: Day) => void;
 }) {
-  // What the sheet shows while it leaves
-  const [shown, setShown] = useState<{ target: Target | null; n: number }>({ target: null, n: 0 });
-  if (target && target !== shown.target) setShown({ target, n: shown.n + 1 });
+  // What the sheet shows, also while it leaves after the stage was deleted
+  const [shown, setShown] = useState<{ target: Target; path: PathStage[]; n: number } | null>(null);
+  if (
+    target &&
+    (target !== shown?.target || path !== shown.path) &&
+    path.some((s) => s.id === target.id)
+  )
+    setShown({ target, path, n: (shown?.n ?? 0) + (target === shown?.target ? 0 : 1) });
   return (
     <SheetFrame
       open={target !== null}
@@ -186,11 +209,11 @@ function StageSheet({
       }}
       split
     >
-      {shown.target ? (
+      {shown ? (
         <StageForm
           key={shown.n}
           project={project}
-          path={path}
+          path={shown.path}
           id={shown.target.id}
           onDone={onClose}
           onOpenDay={onOpenDay}

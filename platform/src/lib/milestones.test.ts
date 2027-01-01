@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { Row } from "~/data/collections";
-import { sortMilestones, stagePath, stageSave } from "./milestones";
+import { newStages, sortMilestones, stagePath, stageSave, stageTitles } from "./milestones";
 
 function milestone(id: string, options: Partial<Row<"milestones">> = {}): Row<"milestones"> {
   return {
@@ -55,47 +55,50 @@ describe("saving one stage", () => {
     milestone("Sleeves", { order: 3 }),
   ];
   const project = { id: "demo-project", currentStageId: "Body" };
-  const draft = { title: " Body ", achieved: null, current: true, index: 1 };
+  const draft = { title: " Body ", achieved: null, index: 1 };
 
   test("finishing the current stage leaves none current", () => {
     const write = stageSave(rows, project, "Body", {
       ...draft,
       achieved: "2026-12-05",
-      current: false,
     });
     expect(write.currentStageId).toBeNull();
     expect(write.stage).toEqual({ id: "Body", title: "Body", achieved: "2026-12-05", order: 2 });
     expect(write.others).toEqual([]);
   });
 
-  test("a finished stage is never stored as current", () => {
-    const write = stageSave(rows, project, "Sleeves", {
-      title: "Sleeves",
-      achieved: "2026-12-05",
-      current: true,
-      index: 2,
-    });
-    expect(write.currentStageId).toBeUndefined();
+  test("another stage and an open current one leave the choice", () => {
+    const other = { title: "Sleeves", achieved: "2026-12-05", index: 2 };
+    expect(stageSave(rows, project, "Sleeves", other).currentStageId).toBeUndefined();
+    expect(stageSave(rows, project, "Body", draft).currentStageId).toBeUndefined();
   });
 
-  test("a stage made current takes over, and a finished one opens again", () => {
-    const finished = rows.map((m) => (m.id === "Yarn" ? { ...m, achieved: "2026-12-01" } : m));
-    const write = stageSave(finished, project, "Yarn", {
-      title: "Yarn",
-      achieved: null,
-      current: true,
-      index: 0,
-    });
-    expect(write.stage.achieved).toBeNull();
-    expect(write.currentStageId).toBe("Yarn");
-  });
-
-  test("the arrows move the stage by places; a new one can stand anywhere", () => {
+  test("the arrows move the stage by places", () => {
     expect(stageSave(rows, project, "Body", { ...draft, index: 0 }).others).toEqual([
       { id: "Yarn", order: 2 },
     ]);
-    const added = stageSave(rows, project, "new", { ...draft, current: false, index: 3 });
-    expect(added.stage.order).toBe(4);
-    expect(added.others).toEqual([]);
+  });
+});
+
+describe("new stages", () => {
+  test("a pasted list gives one name for every line, without its marks", () => {
+    expect(
+      stageTitles("- Yarn\r\n\n2. Body  and neck\n- [ ] Sleeves\n☐ Collar\nPart 2: finish\n"),
+    ).toEqual(["Yarn", "Body and neck", "Sleeves", "Collar", "Part 2: finish"]);
+    expect(stageTitles("a".repeat(300))[0]).toHaveLength(200);
+  });
+
+  test("they stand after the last stage of their project, open", () => {
+    const rows = [
+      milestone("Yarn", { order: 4 }),
+      milestone("gone", { order: 9, deletedAt: new Date() }),
+      milestone("other", { order: 7, projectId: "another-project" }),
+    ];
+    const made = newStages(rows, "demo-project", ["Body", "Sleeves"]);
+    expect(made.map((s) => [s.title, s.order, s.achieved])).toEqual([
+      ["Body", 5, null],
+      ["Sleeves", 6, null],
+    ]);
+    expect(newStages([], "demo-project", ["Yarn"])[0]!.order).toBe(1);
   });
 });
