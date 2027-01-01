@@ -1,5 +1,6 @@
-// A stage finished or opened again, saved at once, with "Undo" (#850). Shared by the circle in the list
-// "Stages" and the buttons of one stage. Target: docs/design-reference.md, "Stages".
+// What is saved at once about a stage, with "Undo": finished or opened again (#850), shared by the circle
+// in the list "Stages" and the buttons of one stage; made current or not (#854), the buttons only.
+// Target: docs/design-reference.md, "Stages".
 import { toast } from "~/components/ui/toast";
 import type { ProjectRow } from "~/data/collections";
 import { OFFLINE_TEXT, useCloud, useRecords } from "~/data/use-data";
@@ -37,5 +38,22 @@ export function useStageMark(project: ProjectRow) {
       },
     });
     return true;
+  };
+}
+
+export function useStageCurrent(project: ProjectRow) {
+  const projects = useRecords("projects");
+  const cloud = useCloud(["projects", "milestones"]);
+
+  return (stage: Pick<PathStage, "id" | "title">) => {
+    if (!cloud.ok) return void toast(OFFLINE_TEXT);
+    const before = project.currentStageId ?? null;
+    const on = before !== stage.id;
+    const put = (currentStageId: string | null) =>
+      projects.save({ id: project.id, currentStageId });
+    put(on ? stage.id : null);
+    toast(`${stage.title || "Untitled"} ${on ? "is current" : "is no longer current"}`, {
+      action: { label: "Undo", run: () => put(before) },
+    });
   };
 }

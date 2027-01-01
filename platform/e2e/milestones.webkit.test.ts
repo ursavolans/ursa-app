@@ -205,6 +205,49 @@ test("Mark finished in the form needs no Save; the name does", async () => {
   await closeSheet();
 }, 60_000);
 
+test("Make current and Clear current need no Save; Undo returns the stage that was current", async () => {
+  const at = (title: string) => page.getByText(title, { exact: true });
+  await page.getByRole("button", { name: words.editStagesButton, exact: true }).click();
+  await row(BETA).click();
+  await name().fill("Renamed fictitious stage");
+  await saved(page, "currentStageId", () => touch(button(words.makeCurrent)));
+  await button(words.clearCurrent).waitFor();
+  await at(words.madeCurrent(BETA)).waitFor();
+  await untilStates(["ahead", "ahead", "current"]);
+  await saved(page, "currentStageId", () => touch(undo()));
+  await button(words.makeCurrent).waitFor();
+  await untilStates(["ahead", "current", "ahead"]);
+  expect(await name().inputValue()).toBe("Renamed fictitious stage");
+
+  await saved(page, "currentStageId", () => touch(button(words.makeCurrent)));
+  // A tap outside instead of Save
+  await page.touchscreen.tap(20, 20);
+  await page.locator('[data-slot="sheet"]').waitFor({ state: "detached" });
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  expect(await states()).toEqual(["ahead", "ahead", "current"]);
+  expect(await marks().last().locator("[data-name]").textContent()).toBe(BETA);
+
+  await page.getByRole("button", { name: words.editStagesButton, exact: true }).click();
+  await row(BETA).click();
+  await saved(page, "currentStageId", () => touch(button(words.clearCurrent)));
+  await at(words.notCurrent(BETA)).waitFor();
+  await button(copy.common.cancel).click();
+  await row(BETA).getByText(words.open, { exact: true }).waitFor();
+  expect(await sheet().getByText(words.current, { exact: true }).count()).toBe(0);
+
+  // In a new stage everything waits for Save
+  await button(words.newStageButton).click();
+  await name().fill("Dropped fictitious stage");
+  await button(words.makeCurrent).click();
+  await button(words.clearCurrent).waitFor();
+  await button(copy.common.cancel).click();
+  await listShown();
+  expect(await rows().count()).toBe(3);
+  expect(await sheet().getByText(words.current, { exact: true }).count()).toBe(0);
+  await closeSheet();
+}, 60_000);
+
 test("delete asks first; a reached stage opens its day; many stages leave only marks", async () => {
   await page.getByRole("button", { name: words.editStagesButton, exact: true }).click();
   await row(BETA).click();
