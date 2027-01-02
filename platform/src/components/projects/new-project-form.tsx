@@ -5,13 +5,13 @@ import { SaveErrorStrip } from "~/components/ui/state";
 import { useSheetSave } from "~/components/ui/use-sheet-save";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useId, useRef, useState } from "react";
-import { Icon } from "~/components/icons/icon";
+import { Icon, PickIcon } from "~/components/icons/icon";
 import type { PickIconName } from "~/components/icons/paths";
 import {
+  CoverPicker,
   CoverSquare,
   FormCalendar,
   FormLabel,
-  PhotoPick,
   SphereChips,
 } from "~/components/projects/project-form-parts";
 import { StageInput } from "~/components/projects/stage-input";
@@ -31,6 +31,7 @@ import { draftStore } from "~/lib/drafts";
 import { dayMonth, dayMonthYear } from "~/lib/format";
 import { newId } from "~/lib/id";
 import { linkDefaultTitle, linkParse } from "~/lib/links";
+import { pickUnusedPlate } from "~/lib/project-plate";
 import { closedAtForStatus, currentYear, liveProjects, mainSphere } from "~/lib/projects";
 import { FALLBACK_COLOR } from "~/lib/spheres";
 import { ICONS } from "./project-icons";
@@ -39,8 +40,11 @@ type Draft = {
   id: string;
   title: string;
   vision: string;
+  link: string;
   icon: PickIconName;
   cover: string | null;
+  plate: number;
+  platePicked: boolean;
   sphereIds: string[];
   year: number;
   status: "active" | "frozen";
@@ -86,26 +90,31 @@ export function NewProjectForm({
   const cy = currentYear();
   const firstYear = Math.max(defaultYear, cy);
   const key = from?.key ?? `${firstYear}:${(defaultSphereIds ?? []).join()}`;
-  const [form, setForm] = useState<Draft>(
-    () =>
-      drafts.get(key) ?? {
-        id: newId(),
-        title: from?.title ?? "",
-        vision: from?.vision ?? "",
-        icon: "leaf",
-        cover: null,
-        sphereIds: (defaultSphereIds ?? []).filter((id) => spheres.some((s) => s.id === id)),
-        year: firstYear,
-        status: "active",
-        stages: [],
-        stageDraft: "",
-        stagesOpen: false,
-        extrasOpen: false,
-        deadline: null,
-        links: [],
-        linkDraft: "",
-      },
-  );
+  const [form, setForm] = useState<Draft>(() => {
+    const saved = drafts.get(key);
+    if (saved) return saved;
+    const id = newId();
+    return {
+      id,
+      title: from?.title ?? "",
+      vision: from?.vision ?? "",
+      link: "",
+      icon: "leaf",
+      cover: null,
+      plate: pickUnusedPlate(firstYear, projects, id),
+      platePicked: false,
+      sphereIds: (defaultSphereIds ?? []).filter((sid) => spheres.some((s) => s.id === sid)),
+      year: firstYear,
+      status: "active",
+      stages: [],
+      stageDraft: "",
+      stagesOpen: false,
+      extrasOpen: false,
+      deadline: null,
+      links: [],
+      linkDraft: "",
+    };
+  });
   const change = (patch: Partial<Draft> | ((prev: Draft) => Partial<Draft>)) =>
     setForm((prev) => {
       const next = { ...prev, ...(typeof patch === "function" ? patch(prev) : patch) };
@@ -117,6 +126,7 @@ export function NewProjectForm({
   const [calendar, setCalendar] = useState(false);
   const [rows, setRows] = useState(0);
   const [invalid, setInvalid] = useState(false);
+  const [mainInvalid, setMainInvalid] = useState(false);
   const body = useRef<HTMLDivElement>(null);
   useSheetGrow(
     body,
@@ -139,6 +149,8 @@ export function NewProjectForm({
 
   const nameId = useId();
   const visionId = useId();
+  const linkId = useId();
+  const mainErrorId = useId();
   const errorId = useId();
 
   const years = [...new Set([cy, cy + 1, firstYear])].sort((a, b) => a - b);
@@ -166,6 +178,12 @@ export function NewProjectForm({
   const create = () => {
     const title = form.title.trim();
     if (!title) return;
+    let mainLink = "";
+    if (form.link.trim()) {
+      const parsed = linkParse(form.link);
+      if (!parsed) return setMainInvalid(true);
+      mainLink = parsed.href;
+    }
     // Text left in a field counts too: nobody should lose it for not pressing "Add"
     const stages = [...form.stages, form.stageDraft.trim()].filter(Boolean);
     let links = form.links;
@@ -180,11 +198,13 @@ export function NewProjectForm({
       vision: form.vision.trim(),
       icon: form.icon,
       cover: form.cover,
+      plate: form.plate,
       sphereIds: form.sphereIds,
       year: form.year,
       deadline: form.deadline,
       status: form.status as ProjectStatus,
       closedAt: closedAtForStatus(form.status),
+      link: mainLink,
       links,
       obsidianNote: "",
       order: 1 + Math.max(0, ...liveProjects(projects).map((p) => p.order || 0)),
@@ -238,64 +258,60 @@ export function NewProjectForm({
             <button
               type="button"
               data-slot="pf-coverbtn"
-              aria-label="Cover and icon"
+              aria-label="Icon"
               onClick={() => setLook((v) => (v === "closed" ? "open" : "closed"))}
             >
-              <CoverSquare projectId={form.id} cover={form.cover} icon={form.icon} />
+              <CoverSquare
+                projectId={form.id}
+                cover={form.cover}
+                plate={form.plate}
+                icon={form.icon}
+              />
             </button>
             <div data-slot="pf-headside">
-              <Input
-                id={nameId}
-                ref={nameRef}
-                className="mb-0"
-                maxLength={80}
-                autoComplete="off"
-                aria-label="Project name"
-                placeholder="Project name"
-                value={form.title}
-                onChange={(e) => change({ title: e.target.value })}
-              />
-              <button
-                type="button"
-                data-slot="pf-link"
-                aria-expanded={look !== "closed"}
-                onClick={() => setLook((v) => (v === "closed" ? "open" : "closed"))}
-              >
-                Cover & icon
-              </button>
+              <div data-slot="pf-name">
+                <button
+                  type="button"
+                  data-slot="pf-icon"
+                  aria-label="Icon"
+                  aria-expanded={look !== "closed"}
+                  onClick={() => setLook((v) => (v === "closed" ? "open" : "closed"))}
+                >
+                  <PickIcon name={form.icon} size={20} stroke={1.55} />
+                </button>
+                <Input
+                  id={nameId}
+                  ref={nameRef}
+                  className="mb-0"
+                  maxLength={80}
+                  autoComplete="off"
+                  aria-label="Project name"
+                  placeholder="Project name"
+                  value={form.title}
+                  onChange={(e) => change({ title: e.target.value })}
+                />
+              </div>
             </div>
           </div>
           {look !== "closed" ? (
             <LookCard
-              label="Cover and icon"
+              label="Icon"
               quick={ICONS}
               icon={form.icon}
               style={habitTint(color)}
               all={look === "all"}
               onIcon={(icon) => change({ icon })}
               onAll={() => setLook((v) => (v === "all" ? "open" : "all"))}
-            >
-              <div data-slot="pf-photo">
-                <PhotoPick
-                  slot="pf-photobtn"
-                  label={form.cover ? "Replace photo" : "Choose photo"}
-                  onPhoto={(cover) => change({ cover })}
-                >
-                  <Icon name="photo" size={17} stroke={1.6} />
-                  {form.cover ? "Replace photo" : "Choose photo"}
-                </PhotoPick>
-                {form.cover ? (
-                  <button
-                    type="button"
-                    data-slot="pf-photobtn"
-                    onClick={() => change({ cover: null })}
-                  >
-                    Remove
-                  </button>
-                ) : null}
-              </div>
-            </LookCard>
+            />
           ) : null}
+
+          <CoverPicker
+            projectId={form.id}
+            cover={form.cover}
+            plate={form.plate}
+            onPhoto={(cover) => change({ cover })}
+            onPlate={(plate) => change({ cover: null, plate, platePicked: true })}
+          />
 
           <FormLabel htmlFor={visionId}>Vision</FormLabel>
           <GrowText
@@ -306,6 +322,31 @@ export function NewProjectForm({
             value={form.vision}
             onChange={(e) => change({ vision: e.target.value })}
           />
+
+          <FormLabel htmlFor={linkId}>Link</FormLabel>
+          <Input
+            id={linkId}
+            className="mb-0"
+            type="url"
+            inputMode="url"
+            autoCapitalize="off"
+            autoCorrect="off"
+            autoComplete="off"
+            maxLength={2048}
+            placeholder="https://…"
+            value={form.link}
+            aria-invalid={mainInvalid || undefined}
+            aria-describedby={mainInvalid ? mainErrorId : undefined}
+            onChange={(e) => {
+              setMainInvalid(false);
+              change({ link: e.target.value });
+            }}
+          />
+          {mainInvalid ? (
+            <p data-slot="pf-error" id={mainErrorId} role="alert">
+              Enter an http:// or https:// address.
+            </p>
+          ) : null}
 
           <SphereChips
             spheres={spheres}
@@ -359,7 +400,15 @@ export function NewProjectForm({
               <Segmented
                 label="Year"
                 value={String(form.year)}
-                onChange={(year) => change({ year: Number(year) })}
+                onChange={(year) => {
+                  const y = Number(year);
+                  change((prev) => ({
+                    year: y,
+                    ...(prev.platePicked || prev.cover
+                      ? {}
+                      : { plate: pickUnusedPlate(y, projects, prev.id) }),
+                  }));
+                }}
                 options={years.map((y) => ({ value: String(y), label: y }))}
               />
             </div>

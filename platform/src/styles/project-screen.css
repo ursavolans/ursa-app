@@ -92,9 +92,12 @@
 [data-slot="pj-cover"][data-plate]::after {
   background: var(--pj-plate-shade);
 }
-[data-slot="pj-cover"][data-plate] > svg {
+[data-slot="pj-cover"]:is([data-plate], [data-photo-icon]) > svg {
+  position: absolute;
+  z-index: 2;
   top: var(--pj-inset);
   left: var(--pj-inset);
+  pointer-events: none;
 }
 [data-slot="pj-cover-tap"] {
   position: absolute;
@@ -226,6 +229,38 @@
 }
 [data-slot="pj-notext"] {
   color: var(--ink3);
+}
+/* Main link of the project under Vision (#872) */
+[data-slot="pj-main-link"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  max-width: 100%;
+  min-height: var(--btn-s);
+  margin-top: var(--sp-3);
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  color: var(--ink);
+  text-decoration: none;
+}
+[data-slot="pj-main-link"]::after {
+  content: "";
+  position: absolute;
+  inset: calc((var(--btn-s) - var(--btn-l)) / 2) 0;
+}
+[data-slot="pj-main-link"] svg {
+  flex: none;
+  color: var(--ink2);
+}
+[data-slot="pj-main-link"] > span:first-of-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-slot="pj-main-link"] > span:last-of-type {
+  flex: none;
+  color: var(--ink2);
 }
 /* 16 px, so that the phone does not zoom into the field */
 .pj-text-field {
@@ -733,6 +768,14 @@
   line-height: 1.4616;
   color: var(--ink3);
 }
+[data-slot="pl-make-main"] {
+  width: 100%;
+  height: var(--btn-l);
+  margin-top: var(--pj-inset);
+  border-top: 1px solid var(--frost-divider);
+  font-size: var(--fs-body);
+  color: var(--ink);
+}
 [data-slot="pn-delete"] {
   width: 100%;
   height: var(--btn-l);
@@ -740,6 +783,9 @@
   border-top: 1px solid var(--frost-divider);
   font-size: var(--fs-body);
   color: var(--warn);
+}
+[data-slot="pl-make-main"] + [data-slot="pn-delete"] {
+  margin-top: 0;
 }
 
 [data-slot="project-photo-viewer"] img {

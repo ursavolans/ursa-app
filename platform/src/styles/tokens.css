@@ -905,7 +905,6 @@
   --pf-cover-l: 92px;
   --pf-cover-r: 16px;
   --pf-head-line-h: 34px;
-  --pf-photo-h: 42px;
   --pf-vision: 68px;
   --pf-vision-l: 89px;
   --pf-deadline-h: 55px;
@@ -920,6 +919,19 @@
   --plate-4: url("/art/plate-frosted-4.svg");
   --plate-ink: #ffffff;
   --plate-ink-sh: drop-shadow(0 1px 5px rgba(14, 28, 50, 0.5));
+  --pf-tile-r: 14px;
+  --pf-tile-on: rgba(242, 249, 255, 0.92);
+  --pf-tile-on-sh: 0 0 0 1px rgba(242, 249, 255, 0.42), 0 4px 12px rgba(10, 22, 42, 0.34);
+  --pf-photo-edge: rgba(232, 246, 255, 0.34);
+  --photo-icon-dark: #102033;
+  --photo-icon-sh-dark: drop-shadow(0 1px 4px rgba(8, 18, 34, 0.65))
+    drop-shadow(0 0 2px rgba(8, 18, 34, 0.45));
+  --photo-icon-sh-dark-busy: drop-shadow(0 0 2px rgba(8, 18, 34, 0.94))
+    drop-shadow(0 0 5px rgba(8, 18, 34, 0.8)) drop-shadow(0 1px 8px rgba(8, 18, 34, 0.62));
+  --photo-icon-sh-light: drop-shadow(0 0 3px rgba(255, 255, 255, 0.88))
+    drop-shadow(0 1px 5px rgba(255, 255, 255, 0.68));
+  --photo-icon-sh-light-busy: drop-shadow(0 0 2px rgba(255, 255, 255, 1))
+    drop-shadow(0 0 5px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.82));
   --gauge-glow: 0 0 6px rgba(156, 238, 226, 0.5);
 
   /* Spheres: header, list and the Stars summary (styles/spheres-skin.css) */
@@ -1732,6 +1744,11 @@
   --plate-3: url("/art/plate-atlas-3.svg");
   --plate-4: url("/art/plate-atlas-4.svg");
   --plate-ink: #e8c68d;
+  --pf-tile-r: 10px;
+  --pf-tile-on: #e8c68d;
+  --pf-tile-on-sh: 0 0 0 1px rgba(232, 198, 141, 0.42), 0 4px 12px rgba(4, 10, 18, 0.48);
+  --pf-photo-edge: rgba(218, 229, 240, 0.24);
+  --photo-icon-dark: #0f1c2c;
   /* Quiet choice (years, time window): clean matte frame with filled cell */
   --quiet-bg: rgba(15, 28, 44, 0.86);
   --quiet-on: #21354c;

@@ -101,3 +101,27 @@ What the backup file of the owner carries, so that a download followed by an upl
 #### Scenario: An older file
 - **WHEN** a file without results is uploaded
 - **THEN** its projects are restored with empty results
+
+### Requirement: The backup file carries the main link of a project
+"Download backup" SHALL include the main link of a project and "Upload from file" SHALL restore it. Source: `docs/tech-spec.md`, snapshot and backups.
+
+#### Scenario: Round trip
+- **GIVEN** a project with a main link
+- **WHEN** the data is downloaded, erased and uploaded again
+- **THEN** the project has the same main link
+
+#### Scenario: An older file
+- **WHEN** a file without a main link field is uploaded
+- **THEN** its projects are restored with an empty main link
+
+### Requirement: The backup file carries the chosen cover drawing of a project
+"Download backup" SHALL include the chosen cover drawing (`plate`) of a project and "Upload from file" SHALL restore it. Source: `docs/tech-spec.md`, snapshot and backups.
+
+#### Scenario: Round trip
+- **GIVEN** a project with a chosen cover drawing
+- **WHEN** the data is downloaded, erased and uploaded again
+- **THEN** the project keeps the same cover drawing
+
+#### Scenario: An older file
+- **WHEN** a file without a `plate` field is uploaded
+- **THEN** its projects are restored with `plate` unset and keep their id-derived drawing

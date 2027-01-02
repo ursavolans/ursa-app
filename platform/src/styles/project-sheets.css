@@ -112,35 +112,21 @@
   height: var(--pf-cover-l);
 }
 [data-slot="pf-cover"] img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-/* The icon of a plate stands in the middle of the square */
-[data-slot="pf-cover"][data-plate] > svg {
-  position: static;
+/* The icon of the cover square stands centered over both a drawing and a photo */
+[data-slot="pf-cover"]:is([data-plate], [data-photo-icon]) > svg {
+  position: relative;
+  z-index: 2;
+  inset: auto;
 }
 [data-slot="pf-headside"] {
   flex: 1;
   min-width: 0;
-}
-/* The line under the name ends level with the cover */
-[data-slot="pf-headside"] > [data-slot="pf-link"],
-[data-slot="pf-coveracts"] {
-  display: flex;
-  align-items: center;
-  height: var(--pf-head-line-h);
-  margin-bottom: calc(-1 * var(--sp-3));
-}
-[data-slot="pf-coveracts"] {
-  gap: var(--actions-gap);
-  margin-top: var(--sp-1);
-  margin-bottom: 0;
-}
-[data-slot="pf-link"] {
-  font-size: var(--fs-body);
-  color: var(--accent);
-  cursor: pointer;
 }
 [data-slot="pf-quiet"] {
   height: var(--pf-head-line-h);
@@ -171,25 +157,41 @@
   background: var(--field-bg);
   color: var(--ink2);
 }
-[data-slot="pf-photo"] {
-  display: flex;
-  gap: var(--sp-5);
-  margin-top: var(--sp-3);
-}
-[data-slot="pf-photobtn"] {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
+/* Cover picker row in project forms (#874): Photo tile + four built-in drawings */
+[data-slot="pf-covers"] {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--sp-4);
-  height: var(--pf-photo-h);
-  border: var(--frame-w) solid var(--btn-sec-edge);
-  border-radius: var(--r-ctl);
-  background: var(--btn-sec);
-  box-shadow: var(--btn-sec-sh);
-  font-size: var(--fs-body);
-  color: var(--btn-sec-ink);
+}
+[data-slot="pf-covertile"] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--card-edge);
+  border-radius: var(--pf-tile-r);
+  background-position: 100% 50%;
+  background-size: cover;
   cursor: pointer;
+}
+[data-slot="pf-covertile"][data-photo][data-empty] {
+  border: 1px dashed var(--pf-photo-edge);
+  background: var(--field-bg);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  color: var(--ink2);
+}
+[data-slot="pf-covertile"] img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-slot="pf-covertile"][data-on] {
+  border: 2px solid var(--pf-tile-on);
+  box-shadow: var(--pf-tile-on-sh);
 }
 [data-slot="pf-label"] {
   display: block;

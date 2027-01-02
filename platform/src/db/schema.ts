@@ -93,6 +93,8 @@ export const projects = ursa.table(
     icon: text(),
     // Compressed image (data URL) or external URL, matching prototype.
     cover: text(),
+    // Chosen built-in drawing (1..4) when without a photo (#874); null falls back to id hash.
+    plate: smallint(),
     year: integer(),
     // Multi-year membership and per-year Focus (study 165 A, #599); null falls back to [year] / starred.
     years: integer().array(),
@@ -104,6 +106,8 @@ export const projects = ursa.table(
     currentStageId: text().references((): AnyPgColumn => milestones.id, { onDelete: "set null" }),
     // The one note shown on the Project tab, or none (#658). A deleted note does not count.
     pinnedNoteId: text().references((): AnyPgColumn => projectNotes.id, { onDelete: "set null" }),
+    // Main link of the project itself (#872), shown under Vision.
+    link: text().notNull().default(""),
     links: jsonb().$type<ProjectLink[]>().notNull().default([]),
     obsidianNote: text().notNull().default(""),
     order: doublePrecision(),
