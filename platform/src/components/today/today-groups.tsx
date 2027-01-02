@@ -192,10 +192,12 @@ export function TodayGroups({
                 </h2>
                 {g === first ? menu : null}
               </div>
-              {g.items.map(row)}
-              {g.key === "now" && !g.items.length ? (
-                <p data-slot="now-hint">Drag here from Later</p>
-              ) : null}
+              <div data-slot="part-rows">
+                {g.items.map(row)}
+                {g.key === "now" && !g.items.length ? (
+                  <p data-slot="now-hint">Drag here from Later</p>
+                ) : null}
+              </div>
             </section>
           ))
         ) : fold && finished.length ? (

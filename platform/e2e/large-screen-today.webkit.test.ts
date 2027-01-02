@@ -12,6 +12,7 @@ const YESTERDAY = addDays(today(), -1);
 const { filters, groupModes } = copy.today;
 const label = copy.largeScreen;
 const name = (key: string) => `Dummy ${key} ${STAMP}`;
+const LONG_TITLE = `Compare rainwater cistern pump specs and greenhouse layout ${STAMP}`;
 const TASKS = [
   ["one", "morning", "open", today()],
   ["two", "morning", "open", today()],
@@ -237,4 +238,142 @@ test("the name of a running timer leads to its task from another tab", async () 
   // Under 5 seconds nothing is recorded
   await pill.getByRole("button", { name: copy.timer.stopAndSave }).tap();
   await pill.waitFor({ state: "detached" });
+}, 60_000);
+
+test("multi-line task titles never overlap the next row after switching Tasks -> All (#890)", async () => {
+  const long1Id = `${T}-long-1`;
+  const next1Id = `${T}-long-2`;
+  const longAId = `${T}-long-a`;
+  const nextAId = `${T}-long-b`;
+  const nextTitle = `Dummy follow-up ${STAMP}`;
+  await db`insert into ursa.tasks (id, title, note, date, first_planned_date, day_part, status, project_id, "order")
+    values
+      (${long1Id}, ${LONG_TITLE}, 'Check valve pressure rating before ordering.', ${today()}, ${today()}, 'evening', 'open', 'seed-project-garden', -60),
+      (${next1Id}, ${nextTitle}, '', ${today()}, ${today()}, 'evening', 'open', 'seed-project-garden', -59),
+      (${longAId}, ${LONG_TITLE}, '', ${today()}, ${today()}, 'day', 'open', 'seed-project-garden', -45),
+      (${nextAId}, ${nextTitle}, '', ${today()}, ${today()}, 'day', 'open', 'seed-project-garden', -44)`;
+  try {
+    const inspectPair = async (aId: string, bId: string, label: string) => {
+      const info = await app.page.evaluate(
+        ([firstId, secondId]) => {
+          const rowA = document.querySelector(`[data-slot="twrap"][data-id="${firstId}"]`);
+          const rowB = document.querySelector(`[data-slot="twrap"][data-id="${secondId}"]`);
+          if (!rowA || !rowB) return null;
+          const bodyA = rowA.querySelector('[data-slot="tbody"]');
+          const spanA = rowA.querySelector<HTMLElement>('[data-slot="tt"] span');
+          const metaA = rowA.querySelector('[data-slot="meta"]');
+          const head = rowA.closest('[data-slot="part"]')?.querySelector('[data-slot="part-head"]');
+          const rect = (el: Element | null | undefined) => {
+            if (!el) return null;
+            const r = el.getBoundingClientRect();
+            return {
+              left: r.left,
+              right: r.right,
+              top: r.top,
+              bottom: r.bottom,
+              height: r.height,
+              width: r.width,
+            };
+          };
+          let lines = 0;
+          if (spanA) {
+            const range = document.createRange();
+            range.selectNodeContents(spanA);
+            lines = range.getClientRects().length;
+          }
+          const spanStyle = spanA ? getComputedStyle(spanA) : null;
+          return {
+            rowA: rect(rowA),
+            bodyA: rect(bodyA),
+            spanA: rect(spanA),
+            metaA: rect(metaA),
+            rowB: rect(rowB),
+            head: rect(head),
+            lines,
+            clipped: spanA ? spanA.scrollHeight > spanA.clientHeight + 1 : false,
+            lineClamp: spanStyle?.getPropertyValue("-webkit-line-clamp") ?? "",
+            overflow: spanStyle?.overflow ?? "",
+          };
+        },
+        [aId, bId] as const,
+      );
+      expect(info, label).not.toBeNull();
+      return info!;
+    };
+
+    const assertNoOverlap = (
+      info: NonNullable<Awaited<ReturnType<typeof inspectPair>>>,
+      label: string,
+    ) => {
+      const { rowA, bodyA, spanA, metaA, rowB, head } = info;
+      expect(info.clipped, `${label}: title is not clipped`).toBe(false);
+      expect(info.lineClamp, `${label}: -webkit-line-clamp reset`).toBe("none");
+      expect(info.overflow, `${label}: overflow reset`).toBe("visible");
+      expect(head!.right, `${label}: part-head stays left of row`).toBeLessThanOrEqual(
+        rowA!.left + 0.5,
+      );
+      expect(rowA!.bottom, `${label}: rowA.bottom <= rowB.top`).toBeLessThanOrEqual(
+        rowB!.top + 0.5,
+      );
+      expect(bodyA!.bottom, `${label}: bodyA.bottom <= rowB.top`).toBeLessThanOrEqual(
+        rowB!.top + 0.5,
+      );
+      expect(spanA!.bottom, `${label}: spanA.bottom <= rowB.top`).toBeLessThanOrEqual(
+        rowB!.top + 0.5,
+      );
+      expect(metaA, `${label}: meta present`).not.toBeNull();
+      expect(metaA!.bottom, `${label}: metaA.bottom <= rowB.top`).toBeLessThanOrEqual(
+        rowB!.top + 0.5,
+      );
+    };
+
+    // Start in Tasks where the long title fits on 1 line, then narrow into All (3+ lines)
+    await open({ width: 1180, height: 820 });
+    await tab(filters.tasks).tap();
+    await loc('[data-slot="day-habits"]').waitFor({ state: "detached" });
+    await app.page.reload({ waitUntil: "networkidle" });
+    await untilLaidOut(app.page);
+    await loc(`[data-slot="twrap"][data-id="${long1Id}"]`).waitFor();
+
+    const tasksFirst = await inspectPair(long1Id, next1Id, "Tasks 1180x820 first");
+    const tasksSecond = await inspectPair(longAId, nextAId, "Tasks 1180x820 second");
+    expect(tasksFirst.lines).toBe(1);
+    expect(tasksSecond.lines).toBe(1);
+    assertNoOverlap(tasksFirst, "Tasks 1180x820 first");
+    assertNoOverlap(tasksSecond, "Tasks 1180x820 second");
+
+    await tab(filters.all).tap();
+    await loc('[data-slot="day-habits"]').waitFor();
+    const allFirst = await inspectPair(long1Id, next1Id, "Tasks->All 1180x820 first");
+    const allSecond = await inspectPair(longAId, nextAId, "Tasks->All 1180x820 second");
+    expect(allFirst.lines).toBeGreaterThanOrEqual(3);
+    expect(allSecond.lines).toBeGreaterThanOrEqual(3);
+    assertNoOverlap(allFirst, "Tasks->All 1180x820 first");
+    assertNoOverlap(allSecond, "Tasks->All 1180x820 second");
+
+    // Narrower landscape and portrait resizes keep rows non-overlapping too
+    for (const size of [
+      { width: 1024, height: 768 },
+      { width: 820, height: 1180 },
+    ]) {
+      await app.page.setViewportSize(size);
+      await untilLaidOut(app.page);
+      const resizedFirst = await inspectPair(
+        long1Id,
+        next1Id,
+        `All resize ${size.width}x${size.height} first`,
+      );
+      const resizedSecond = await inspectPair(
+        longAId,
+        nextAId,
+        `All resize ${size.width}x${size.height} second`,
+      );
+      expect(resizedFirst.lines).toBeGreaterThanOrEqual(3);
+      expect(resizedSecond.lines).toBeGreaterThanOrEqual(3);
+      assertNoOverlap(resizedFirst, `All resize ${size.width}x${size.height} first`);
+      assertNoOverlap(resizedSecond, `All resize ${size.width}x${size.height} second`);
+    }
+  } finally {
+    await db`delete from ursa.tasks where id in (${long1Id}, ${next1Id}, ${longAId}, ${nextAId})`;
+  }
 }, 60_000);
