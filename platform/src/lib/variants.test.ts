@@ -20,6 +20,10 @@ describe("on-device variants", () => {
     expect(parseVariant("summaryGlass", "other")).toBe("behind");
     expect(parseVariant("summaryGlass", "behind")).toBe("behind");
     expect(parseVariant("summaryGlass", "fade")).toBe("fade");
+    expect(parseVariant("foldDone", null)).toBe("open");
+    expect(parseVariant("foldDone", "other")).toBe("open");
+    expect(parseVariant("foldDone", "folded")).toBe("folded");
+    expect(parseVariant("foldDone", "open")).toBe("open");
   });
 
   test("read and write; default value clears storage entry", () => {
@@ -37,6 +41,13 @@ describe("on-device variants", () => {
     writeVariant("summaryGlass", "behind", s);
     expect(s.m.has(VARIANTS.summaryGlass.key)).toBe(false);
     expect(readVariant("summaryGlass", s)).toBe("behind");
+
+    writeVariant("foldDone", "folded", s);
+    expect(s.m.get(VARIANTS.foldDone.key)).toBe("folded");
+    expect(readVariant("foldDone", s)).toBe("folded");
+    writeVariant("foldDone", "open", s);
+    expect(s.m.has(VARIANTS.foldDone.key)).toBe(false);
+    expect(readVariant("foldDone", s)).toBe("open");
   });
 
   test("unavailable storage falls back to default", () => {

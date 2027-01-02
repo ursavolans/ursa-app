@@ -114,15 +114,26 @@ test("All: tasks beside habits and notes; Tasks: the same rows over the full wid
   await tab(filters.all).tap();
 }, 60_000);
 
-test("a finished task joins one line with its time and is returned from there", async () => {
+test("finished tasks stand open by default under their line with time and can be returned or folded (#877)", async () => {
   await open();
   const line = fold().locator("> button");
   const count = async () => Number(/\d+/.exec((await line.innerText())!)![0]);
   const before = await count();
-  expect(await row("late").count()).toBe(0);
+  // Open by default on today (#877)
+  expect(await line.getAttribute("aria-expanded")).toBe("true");
+  expect(await row("late").count()).toBe(1);
   expect(await line.locator("small").innerText()).toMatch(/h/);
   await row("one").locator('[data-slot="ring"]').tap();
   await line.getByText(label.done(before + 1), { exact: true }).waitFor();
+  expect(
+    await fold()
+      .locator('[data-slot="twrap"]')
+      .filter({ hasText: name("one") })
+      .count(),
+  ).toBe(1);
+  // Tapping the line folds and reopens it
+  await line.tap();
+  expect(await line.getAttribute("aria-expanded")).toBe("false");
   expect(await row("one").count()).toBe(0);
   await line.tap();
   await app.page.waitForTimeout(600);
@@ -135,14 +146,31 @@ test("a finished task joins one line with its time and is returned from there", 
   await app.page.waitForLoadState("networkidle");
 }, 60_000);
 
-test("the line of a past day is open from the start", async () => {
+test("Settings can keep finished tasks folded on today while a past day stays open (#877)", async () => {
   await open();
-  expect(await fold().locator("> button").getAttribute("aria-expanded")).toBe("false");
-  const strip = loc(`[data-slot="days"] [data-d="${YESTERDAY}"]`);
-  await strip.scrollIntoViewIfNeeded();
-  await strip.tap();
-  await row("past").waitFor();
-  expect(await fold().locator("> button").getAttribute("aria-expanded")).toBe("true");
+  try {
+    expect(await fold().locator("> button").getAttribute("aria-expanded")).toBe("true");
+    // Toggle Fold finished tasks in Settings
+    await app.page.getByRole("button", { name: copy.settings.openButton, exact: true }).tap();
+    const sheet = app.page.locator('[data-slot="sheet"][data-state="open"]');
+    await sheet.waitFor();
+    const toggle = sheet.getByRole("switch", { name: copy.settings.foldFinishedTasks });
+    await toggle.tap();
+    expect(await toggle.getAttribute("aria-checked")).toBe("true");
+    await sheet.getByRole("button", { name: copy.common.done }).tap();
+    await sheet.waitFor({ state: "hidden" });
+    expect(await fold().locator("> button").getAttribute("aria-expanded")).toBe("false");
+    expect(await row("late").count()).toBe(0);
+
+    // Past day still opens from the start
+    const strip = loc(`[data-slot="days"] [data-d="${YESTERDAY}"]`);
+    await strip.scrollIntoViewIfNeeded();
+    await strip.tap();
+    await row("past").waitFor();
+    expect(await fold().locator("> button").getAttribute("aria-expanded")).toBe("true");
+  } finally {
+    await app.page.evaluate(() => localStorage.removeItem("lifeapp.v.foldDone"));
+  }
 }, 60_000);
 
 test("a task is carried to another part of the day, and from Later to Now beside it", async () => {

@@ -145,9 +145,30 @@ test("five open tasks, the rest in place; finished ones make room and can be ret
   for (const n of [1, 2, 3]) await ring(title(n)).tap();
   await button(label.showMore(2)).waitFor();
   expect(await openRows().count()).toBe(5);
+  // Finished tasks stand open by default (#877); tapping folds and reopens
+  await row(title(3)).waitFor();
+  await button(label.done(3)).tap();
+  await row(title(3)).waitFor({ state: "detached" });
   await button(label.done(3)).tap();
   await app.page.waitForTimeout(600);
   await inView(row(title(3)));
+  // With Fold finished tasks enabled in Settings, ✓ N done starts closed (#877)
+  try {
+    await app.page.evaluate(() => {
+      localStorage.setItem("lifeapp.v.foldDone", "folded");
+      window.dispatchEvent(new Event("ursa:variant"));
+    });
+    await row(title(3)).waitFor({ state: "detached" });
+    expect(await button(label.done(3)).getAttribute("aria-expanded")).toBe("false");
+    await button(label.done(3)).tap();
+    await row(title(3)).waitFor();
+  } finally {
+    await app.page.evaluate(() => {
+      localStorage.removeItem("lifeapp.v.foldDone");
+      window.dispatchEvent(new Event("ursa:variant"));
+    });
+  }
+  await row(title(3)).waitFor();
   for (const n of [1, 2, 3]) await ring(title(n)).tap();
   await page().getByText(label.tasks(10), { exact: true }).waitFor();
   expect(await page().locator('[data-slot="done-fold"]').count()).toBe(0);
@@ -180,11 +201,11 @@ test("the next step is chosen from the menu, cleared, and has no heir when finis
   await slot().getByText(title(4)).waitFor();
   await untilNext(`${P}-t4`);
   await row(title(0)).waitFor();
-  // Finished: it goes to the finished tasks
+  // Finished: it goes to the finished tasks (open by default, #877)
   await ring(title(4)).tap();
   await button(label.chooseStep).waitFor();
   expect(await slot().count()).toBe(0);
-  await button(label.done(1)).tap();
+  await button(label.done(1)).waitFor();
   await ring(title(4)).tap();
   await slot().waitFor();
   await button(label.changeStep).tap();

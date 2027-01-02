@@ -3,6 +3,7 @@
 import { type ReactNode, useRef } from "react";
 import { HabitPair, shownHabit } from "~/components/habits/habit-view";
 import { Icon } from "~/components/icons/icon";
+import { useVariant } from "~/components/settings/use-variant";
 import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { DoneFold } from "~/components/today/done-fold";
 import { HabitDayRow } from "~/components/today/habit-day-row";
@@ -80,6 +81,7 @@ export function TodayGroups({
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const large = useLargeScreen();
+  const [foldDone] = useVariant("foldDone");
   useTaskDrag({
     boxRef,
     enabled: dragEnabled,
@@ -205,10 +207,10 @@ export function TodayGroups({
       </div>
       {fold && finished.length ? (
         <DoneFold
-          key={day}
+          key={`${day}:${foldDone}`}
           count={finished.length}
           time={minutes ? fmtMin(minutes) : undefined}
-          startOpen={day < today()}
+          startOpen={foldDone !== "folded" || day < today()}
         >
           {finished.map(row)}
         </DoneFold>

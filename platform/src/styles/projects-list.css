@@ -136,7 +136,8 @@ section + section > [data-slot="psec-head"] {
 :is(
     [data-slot="pfocus-media"],
     [data-slot="pj-cover"],
-    [data-slot="pf-cover"]
+    [data-slot="pf-cover"],
+    [data-slot="ls-card-picture"]
   )[data-photo-icon="dark"]
   > svg {
   color: var(--plate-ink);
@@ -145,7 +146,8 @@ section + section > [data-slot="psec-head"] {
 :is(
     [data-slot="pfocus-media"],
     [data-slot="pj-cover"],
-    [data-slot="pf-cover"]
+    [data-slot="pf-cover"],
+    [data-slot="ls-card-picture"]
   )[data-photo-icon="dark"][data-photo-busy]
   > svg {
   filter: var(--photo-icon-sh-dark-busy);
@@ -153,7 +155,8 @@ section + section > [data-slot="psec-head"] {
 :is(
     [data-slot="pfocus-media"],
     [data-slot="pj-cover"],
-    [data-slot="pf-cover"]
+    [data-slot="pf-cover"],
+    [data-slot="ls-card-picture"]
   )[data-photo-icon="light"]
   > svg {
   color: var(--photo-icon-dark);
@@ -162,7 +165,8 @@ section + section > [data-slot="psec-head"] {
 :is(
     [data-slot="pfocus-media"],
     [data-slot="pj-cover"],
-    [data-slot="pf-cover"]
+    [data-slot="pf-cover"],
+    [data-slot="ls-card-picture"]
   )[data-photo-icon="light"][data-photo-busy]
   > svg {
   filter: var(--photo-icon-sh-light-busy);

@@ -6,7 +6,7 @@ import { Link, useLocation, useParams } from "@tanstack/react-router";
 import { type CSSProperties, type ReactNode, useLayoutEffect, useMemo, useRef } from "react";
 import { Icon, PickIcon } from "~/components/icons/icon";
 import type { PickIconName } from "~/components/icons/paths";
-import { useCoverTone } from "~/components/projects/use-cover-tone";
+import { useCornerTone } from "~/components/projects/use-cover-tone";
 import type { ProjectRow } from "~/data/collections";
 import { useAutoshift } from "~/data/use-autoshift";
 import { useCollection } from "~/data/use-data";
@@ -108,7 +108,8 @@ function useListPlace(ids: string, projectId: string | undefined) {
   return scroller;
 }
 
-/** A project of the list: its photo or the drawing of its plate under a veil, the icon, the name and one line. */
+/** A project of the list (#877, variant A): nearly square photo/plate on the left with adaptive icon
+ *  over it and no veil; title (up to 2 lines) and caption beside it on the glass. */
 function ProjectPictureCard({
   project,
   line,
@@ -121,7 +122,7 @@ function ProjectPictureCard({
   replace: boolean;
 }) {
   const own = okCover(project.cover);
-  const { failed } = useCoverTone(own ? project.cover : null);
+  const { light, busy, failed } = useCornerTone(own ? project.cover : null, "sideCard");
   const photo = own && !failed;
   return (
     <Link
@@ -133,13 +134,21 @@ function ProjectPictureCard({
     >
       <span
         data-slot="ls-card-picture"
-        data-plate={photo ? undefined : plateOf(project.id, project.plate)}
-        style={photo ? { backgroundImage: `url("${project.cover}")` } : undefined}
+        {...(photo
+          ? {
+              "data-photo-icon": light ? "light" : "dark",
+              "data-photo-busy": busy ? "" : undefined,
+              style: { backgroundImage: `url("${project.cover}")` },
+            }
+          : { "data-plate": plateOf(project.id, project.plate) })}
         aria-hidden="true"
-      />
-      <PickIcon name={(project.icon as PickIconName) || "star"} size={22} stroke={1.6} />
-      <b>{project.title || "Untitled"}</b>
-      {line ? <span data-late={line.late ? "" : undefined}>{line.text}</span> : null}
+      >
+        <PickIcon name={(project.icon as PickIconName) || "star"} size={20} stroke={1.55} />
+      </span>
+      <span data-slot="ls-card-body">
+        <b>{project.title || "Untitled"}</b>
+        {line ? <span data-late={line.late ? "" : undefined}>{line.text}</span> : null}
+      </span>
     </Link>
   );
 }

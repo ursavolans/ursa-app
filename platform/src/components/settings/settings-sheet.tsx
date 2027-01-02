@@ -6,6 +6,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { Dialog } from "radix-ui";
 import { type ReactNode, useState, useSyncExternalStore } from "react";
 import { Icon } from "~/components/icons/icon";
+import { useLargeScreen } from "~/components/shell/use-large-screen";
 import { Button } from "~/components/ui/button";
 import { Segmented } from "~/components/ui/segmented";
 import { SheetBody, SheetFrame } from "~/components/ui/sheet";
@@ -128,6 +129,8 @@ function MainPage({ onPage }: { onPage: (page: Page) => void }) {
   const { hidden } = useHiddenMenu();
   const [noteMode] = useVariant("taskNotes");
   const [summaryGlass, setSummaryGlass] = useVariant("summaryGlass");
+  const [foldDone, setFoldDone] = useVariant("foldDone");
+  const large = useLargeScreen();
 
   const stored = rows?.find((r) => r.id === "main")?.theme;
   const skin: Skin =
@@ -181,6 +184,18 @@ function MainPage({ onPage }: { onPage: (page: Page) => void }) {
             onChange={(on) => setSummaryGlass(on ? "behind" : "fade")}
           />
         </div>
+        {large ? (
+          <div data-slot="set-row" data-tall="">
+            <span>
+              Fold finished tasks<small>Keep completed tasks closed</small>
+            </span>
+            <Switch
+              aria-label="Fold finished tasks"
+              checked={foldDone === "folded"}
+              onChange={(on) => setFoldDone(on ? "folded" : "open")}
+            />
+          </div>
+        ) : null}
         <Row
           title="Menu items"
           value={`${shown} of ${MENU_ITEM_CATALOG.length}`}

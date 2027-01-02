@@ -18,11 +18,12 @@ export type CornerPatch = {
   h: number;
 };
 
-/** Presets matching the CSS cover boxes: card (170×105, 50% 62%), head (351×132, 50% 60%), form square (1:1). */
+/** Presets matching the CSS cover boxes: card (170×105, 50% 62%), head (351×132, 50% 60%), form square (1:1), and large-screen sideCard (1:1 top-left). */
 export const COVER_PATCHES = {
   card: { aspect: 170 / 105, posX: 0.5, posY: 0.62, x: 0.04, y: 0.06, w: 0.2, h: 0.3 },
   head: { aspect: 351 / 132, posX: 0.5, posY: 0.6, x: 0.03, y: 0.08, w: 0.13, h: 0.3 },
   square: { aspect: 1, posX: 0.5, posY: 0.5, x: 0.3, y: 0.3, w: 0.4, h: 0.4 },
+  sideCard: { aspect: 1, posX: 0.5, posY: 0.5, x: 0.06, y: 0.06, w: 0.26, h: 0.26 },
 } as const satisfies Record<string, CornerPatch>;
 
 export type CoverPatchKind = keyof typeof COVER_PATCHES;

@@ -2723,25 +2723,12 @@
     --ls-sum-cols: minmax(0, 1fr) 265px;
     --ls-sum-pop-w: 306px;
     --ls-sum-pop-h: 385px;
-    /* Cards of the projects: the picture under a veil that is dark behind the words */
-    --ls-card-h: 72px;
-    --ls-card-gap: 7px;
-    --ls-card-icon-x: 14px;
-    --ls-card-text-x: 46px;
-    --ls-card-veil: linear-gradient(
-      92deg,
-      rgba(16, 42, 73, 0.93),
-      rgba(24, 53, 81, 0.66) 65%,
-      rgba(10, 28, 52, 0.15)
-    );
-    /* A photo can be white where a long name ends */
-    --ls-card-veil-photo: linear-gradient(
-      92deg,
-      rgba(16, 42, 73, 0.93),
-      rgba(24, 53, 81, 0.76) 65%,
-      rgba(10, 28, 52, 0.55)
-    );
-    --ls-card-text-sh: 0 1px 4px rgba(10, 28, 52, 0.55);
+    /* Cards of the projects (variant A, #877): nearly square picture at the left, text on the glass */
+    --ls-card-min: 88px;
+    --ls-card-max: 118px;
+    --ls-card-pic-w: 106px;
+    --ls-shelf-pic-w: 60px;
+    --ls-card-gap: 8px;
     --ls-late: #ffdcad;
     --ls-list-fade: 47px;
     --ls-strip-w: clamp(332px, 34vw, 440px);
@@ -2777,18 +2764,16 @@
     --ls-pov-cols: 28px minmax(0, 1fr) 68px 90px;
     --ls-pov-h: 58px;
     --ls-pov-focus-h: 65px;
-    /* Spheres: the list beside the stars; seven days in a row, 14 apart */
-    --ls-sph-row-h: 47px;
+    /* Spheres (#877): stars larger and above, two columns of spheres below with days under the name */
+    --ls-sph-row-h: 54px;
     --ls-sph-icon: 32px;
-    --ls-sph-gap: 7px;
     --ls-sph-day: 7px;
     --ls-sph-step: 14px;
     --ls-sph-days: calc(var(--ls-sph-step) * 7);
-    --ls-sph-day-size: 10px;
     --ls-sph-day-off: rgba(204, 227, 255, 0.21);
     --ls-sph-day-next: rgba(204, 227, 255, 0.4);
-    --ls-sph-stars-w: 425px;
-    --ls-sph-label-y: 26px;
+    --ls-sph-stars-w: 500px;
+    --ls-sph-label-y: 20px;
     /* Page of a project: the work beside what the project is for (433 and 289 of 750 at 1180) */
     --ls-pj-cols: minmax(0, 3fr) minmax(0, 2fr);
     --ls-pj-gap: 28px;
