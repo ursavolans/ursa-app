@@ -328,6 +328,7 @@
       --trow-h: var(--ls-trow-h);
       --trow-pad: var(--ls-trow-pad);
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       align-items: start;
       gap: var(--ls-day-gap);
     }
@@ -346,6 +347,9 @@
     /* A long name is shown whole */
     [data-slot="day-cols"] [data-slot="tt"] span {
       display: block;
+      -webkit-box-orient: initial;
+      -webkit-line-clamp: none;
+      overflow: visible;
     }
     [data-slot="day-cols"] [data-slot="day-empty"] {
       padding: var(--ls-day-empty-y) var(--sp-4) var(--sp-4);
@@ -354,21 +358,24 @@
     [data-slot="day-cols"] > * {
       min-width: 0;
     }
-    /* The name of a part stands beside its tasks, level with the title of the first one */
+    /* The name of a part stands beside its tasks, level with the title of the first one.
+       Rows flow in their own block column rather than grid tracks under a multi-row head span,
+       so narrowing from Tasks to All never leaves a stale row height in WebKit (#890). */
     [data-slot="parts"][data-fold] > [data-slot="part"] {
       padding: var(--sp-3) var(--sp-4);
       border-radius: var(--ls-part-r);
     }
     [data-slot="parts"][data-fold] > [data-slot="part"]:not([data-empty]),
     [data-slot="parts"][data-fold][data-dragging] > [data-slot="part"] {
-      display: grid;
-      grid-template-columns: var(--ls-part-name-w) minmax(0, 1fr);
+      display: flex;
+      align-items: flex-start;
     }
     [data-slot="parts"][data-fold] > [data-slot="part"]:not([data-empty]) ~ [data-slot="part"] {
       margin-top: var(--ls-part-gap);
     }
     [data-slot="parts"][data-fold] [data-slot="part-head"] {
-      grid-row: 1 / span 40;
+      flex: 0 0 var(--ls-part-name-w);
+      min-width: 0;
       flex-direction: column;
       justify-content: flex-start;
       gap: 0;
@@ -377,14 +384,16 @@
       padding-top: var(--ls-part-name-mid);
     }
     [data-slot="parts"][data-fold]
-      [data-slot="part-head"]:has(+ [data-slot="twrap"] [data-slot="meta"]) {
+      [data-slot="part-head"]:has(
+        + [data-slot="part-rows"] > [data-slot="twrap"]:first-child [data-slot="meta"]
+      ) {
       padding-top: var(--ls-part-name-y);
     }
     [data-slot="parts"][data-fold] [data-slot="part-name"] {
       margin: 0;
     }
-    [data-slot="parts"][data-fold] [data-slot="twrap"] {
-      grid-column: 2;
+    [data-slot="parts"][data-fold] [data-slot="part-rows"] {
+      flex: 1 1 0%;
       min-width: 0;
     }
     [data-slot="parts"][data-fold] > [data-slot="part"][aria-current="time"] {
