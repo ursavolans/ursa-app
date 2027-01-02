@@ -57,7 +57,7 @@ type Draft = {
   deadline: Day | null;
 };
 
-const drafts = draftStore<Draft>("project-settings");
+const drafts = draftStore<Draft>("project-settings-v2");
 
 export function ProjectSettingsForm({
   project,

@@ -344,7 +344,7 @@ On a large screen the projects in focus and in progress SHALL be rows with the l
 - **GIVEN** no shown project has stages
 - **THEN** the rows and their headings have no place for stages
 
-### Requirement: Spheres shows its summary beside the list
+### Requirement: Spheres shows its summary above the list
 On a large screen `Light & balance` SHALL stand larger and above the two-column list of spheres, always in view and without a handle. Source: `docs/design-spec.md` 2.4.
 
 #### Scenario: Opening Spheres

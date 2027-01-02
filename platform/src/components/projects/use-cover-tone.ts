@@ -12,14 +12,15 @@ export function useCoverTone(src: string | null | undefined): {
   useEffect(() => {
     if (!src) return;
     let cancelled = false;
-    const img = new Image();
-    img.onerror = () => {
-      if (!cancelled) setState({ src, light: false, failed: true });
-    };
-    img.src = src;
-    coverTone(src, (light) => {
-      if (!cancelled) setState({ src, light, failed: false });
-    });
+    coverTone(
+      src,
+      (light) => {
+        if (!cancelled) setState({ src, light, failed: false });
+      },
+      () => {
+        if (!cancelled) setState({ src, light: false, failed: true });
+      },
+    );
     return () => {
       cancelled = true;
     };
@@ -45,14 +46,16 @@ export function useCornerTone(
   useEffect(() => {
     if (!src) return;
     let cancelled = false;
-    const img = new Image();
-    img.onerror = () => {
-      if (!cancelled) setState({ src, kind, light: false, busy: false, failed: true });
-    };
-    img.src = src;
-    cornerTone(src, kind, (tone) => {
-      if (!cancelled) setState({ src, kind, ...tone, failed: false });
-    });
+    cornerTone(
+      src,
+      kind,
+      (tone) => {
+        if (!cancelled) setState({ src, kind, ...tone, failed: false });
+      },
+      () => {
+        if (!cancelled) setState({ src, kind, light: false, busy: false, failed: true });
+      },
+    );
     return () => {
       cancelled = true;
     };

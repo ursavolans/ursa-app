@@ -8,6 +8,7 @@ import * as t from "~/db/schema";
 import { isMoodWord, normalizeEnergy } from "~/lib/day-state";
 import { GOAL_STATUSES, type GoalStatus } from "~/lib/goals";
 import { GROWN_KINDS, type GrownKind } from "~/lib/ideas";
+import { linkParse } from "~/lib/links";
 import { PLATES } from "~/lib/project-plate";
 import {
   SHOPPING_LISTS,
@@ -288,7 +289,7 @@ export async function applyPlan(
       deadline: dayOrNull(record.deadline),
       status: oneOf<ProjectStatus>(record.status, PROJECT_STATUSES, "active"),
       nextTaskId: nextTaskId && have.tasks.has(nextTaskId) ? nextTaskId : null,
-      link: str(record.link) ?? "",
+      link: linkParse(str(record.link) ?? "")?.href ?? "",
       links: linksOf(record.links),
       obsidianNote: str(record.obsidianNote) ?? "",
       order: num(record.order),

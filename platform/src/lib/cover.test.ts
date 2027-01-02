@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { COVER_PATCHES, analyzeCornerPixels, coverCropRect } from "./cover";
+import { COVER_PATCHES, analyzeCornerPixels, cornerTone, coverCropRect, coverTone } from "./cover";
 
 function solid(r: number, g: number, b: number, count = 64): Uint8ClampedArray {
   const out = new Uint8ClampedArray(count * 4);
@@ -45,5 +45,41 @@ describe("cover corner analysis (#874)", () => {
     const sq = coverCropRect(900, 300, COVER_PATCHES.square);
     expect(sq.sx).toBeCloseTo(300 + 300 * 0.3, 4);
     expect(sq.sy).toBeCloseTo(300 * 0.3, 4);
+  });
+
+  test("invokes onError without clobbering failure when image loading fails (#887)", () => {
+    const prevImage = globalThis.Image;
+    class FailingImage {
+      onload: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      set src(_value: string) {
+        this.onerror?.();
+      }
+    }
+    globalThis.Image = FailingImage as unknown as typeof Image;
+    try {
+      let cornerCb = 0;
+      let cornerErr = 0;
+      cornerTone(
+        "data:image/png;base64,broken-corner",
+        "card",
+        () => cornerCb++,
+        () => cornerErr++,
+      );
+      expect(cornerCb).toBe(0);
+      expect(cornerErr).toBe(1);
+
+      let coverCb = 0;
+      let coverErr = 0;
+      coverTone(
+        "data:image/png;base64,broken-cover",
+        () => coverCb++,
+        () => coverErr++,
+      );
+      expect(coverCb).toBe(0);
+      expect(coverErr).toBe(1);
+    } finally {
+      globalThis.Image = prevImage;
+    }
   });
 });

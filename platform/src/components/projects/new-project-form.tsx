@@ -66,7 +66,7 @@ export type NewProjectSource = {
 };
 
 /** Left by a pull down or a tap outside; restored when the sheet is opened again from the same place. */
-const drafts = draftStore<Draft>("new-project");
+const drafts = draftStore<Draft>("new-project-v2");
 
 export function NewProjectForm({
   projects,
