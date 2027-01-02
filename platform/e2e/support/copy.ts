@@ -528,6 +528,9 @@ export const copy = {
       create: "Create",
       optional: "Optional",
       alsoIn: (years: string) => `Also in ${years}`,
+      linkField: "Link",
+      coverGroup: "Cover",
+      builtInCover: (n: number) => `Built-in cover ${n}`,
     },
     screen: {
       chooseNextStep: "Choose the next step",
@@ -582,6 +585,8 @@ export const copy = {
       edit: "Edit",
       address: "Web address",
       name: "Name",
+      makeMain: "Make main link",
+      madeMainToast: "Set as main link",
       remove: "Remove link",
       error: "Enter an http:// or https:// address.",
       addedToast: "Link added",

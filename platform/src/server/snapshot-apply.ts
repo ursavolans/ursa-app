@@ -8,6 +8,7 @@ import * as t from "~/db/schema";
 import { isMoodWord, normalizeEnergy } from "~/lib/day-state";
 import { GOAL_STATUSES, type GoalStatus } from "~/lib/goals";
 import { GROWN_KINDS, type GrownKind } from "~/lib/ideas";
+import { PLATES } from "~/lib/project-plate";
 import {
   SHOPPING_LISTS,
   WISHLIST_CATEGORIES,
@@ -276,6 +277,7 @@ export async function applyPlan(
       results: str(record.results) ?? "",
       icon: str(record.icon),
       cover: str(record.cover),
+      plate: intIn(record.plate, 1, PLATES),
       year: intIn(record.year, 1, 9999),
       years: Array.isArray(record.years)
         ? record.years.map((y) => intIn(y, 1, 9999)).filter((y): y is number => y !== null)
@@ -286,6 +288,7 @@ export async function applyPlan(
       deadline: dayOrNull(record.deadline),
       status: oneOf<ProjectStatus>(record.status, PROJECT_STATUSES, "active"),
       nextTaskId: nextTaskId && have.tasks.has(nextTaskId) ? nextTaskId : null,
+      link: str(record.link) ?? "",
       links: linksOf(record.links),
       obsidianNote: str(record.obsidianNote) ?? "",
       order: num(record.order),

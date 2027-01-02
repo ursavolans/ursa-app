@@ -30,6 +30,8 @@ const FIXTURE: SnapshotFile = {
         id: "fx-project-1",
         title: "Выдуманный огород",
         results: "Восемь горшков",
+        plate: 3,
+        link: "https://garden.example",
         status: "active",
         sphereIds: ["fx-sphere-2", "fx-sphere-1"],
         currentStageId: "fx-stage-2",
@@ -286,13 +288,20 @@ describe.skipIf(!hasDb)("download, erase, and upload", () => {
           expect(ids(after, coll)).toEqual(ids(before, coll));
         }
         const garden = after.data.projects?.find((p) => p.id === "fx-project-1");
-        expect(garden).toMatchObject({ title: "Выдуманный огород", results: "Восемь горшков" });
+        expect(garden).toMatchObject({
+          title: "Выдуманный огород",
+          results: "Восемь горшков",
+          plate: 3,
+          link: "https://garden.example",
+        });
         expect(garden?.sphereIds).toEqual(["fx-sphere-2", "fx-sphere-1"]);
         // The current stage and the pinned note (#658) return with their project only.
         expect(garden).toMatchObject({ currentStageId: "fx-stage-2", pinnedNoteId: "fx-note-1" });
         expect(after.data.projects?.find((p) => p.id === "fx-project-2")).toMatchObject({
-          // A file from before the results (#127)
+          // A file from before the results (#127), main link (#872) and chosen plate (#874)
           results: "",
+          link: "",
+          plate: null,
           currentStageId: null,
           pinnedNoteId: null,
         });

@@ -8,10 +8,10 @@ import { Icon, PickIcon } from "~/components/icons/icon";
 import type { PickIconName } from "~/components/icons/paths";
 import { habitTint } from "~/components/habits/habit-tile";
 import {
+  CoverPicker,
   CoverSquare,
   FormCalendar,
   FormLabel,
-  PhotoPick,
   SphereChips,
 } from "~/components/projects/project-form-parts";
 import { confirm } from "~/components/ui/confirm";
@@ -27,7 +27,7 @@ import { monthGrid } from "~/lib/calendar";
 import { monthOf, today, type Day } from "~/lib/dates";
 import { draftStore } from "~/lib/drafts";
 import { dayMonthYear } from "~/lib/format";
-import { linkAutoTitle, linksInText } from "~/lib/links";
+import { linkAutoTitle, linkParse, linksInText } from "~/lib/links";
 import {
   PROJECT_STATUSES,
   closedAtForStatus,
@@ -46,9 +46,11 @@ type Draft = {
   base: number;
   title: string;
   vision: string;
+  link: string;
   note: string;
   icon: PickIconName;
   cover: string | null;
+  plate: number | null;
   sphereIds: string[];
   year: number;
   status: ProjectStatus;
@@ -80,9 +82,11 @@ export function ProjectSettingsForm({
       base,
       title: project.title,
       vision: project.vision ?? "",
+      link: project.link ?? "",
       note: project.obsidianNote ?? "",
       icon: (project.icon as PickIconName) || "star",
       cover: project.cover,
+      plate: project.plate ?? null,
       sphereIds: (project.sphereIds ?? []).filter((id) => spheres.some((s) => s.id === id)),
       year: projectLatestYear(project, cy),
       status: statusOf(project),
@@ -100,11 +104,14 @@ export function ProjectSettingsForm({
   const [list, setList] = useState<"year" | "status" | null>(null);
   const [calendar, setCalendar] = useState(false);
   const [rows, setRows] = useState(0);
+  const [linkInvalid, setLinkInvalid] = useState(false);
   const body = useRef<HTMLDivElement>(null);
   useSheetGrow(body, [look, list, calendar && rows, !!form.cover].join());
 
   const nameId = useId();
   const visionId = useId();
+  const linkId = useId();
+  const linkErrorId = useId();
   const noteId = useId();
 
   const years = [...new Set([cy - 2, cy - 1, cy, cy + 1, cy + 2, form.year])].sort((a, b) => a - b);
@@ -121,12 +128,20 @@ export function ProjectSettingsForm({
   const submit = async () => {
     const title = form.title.trim();
     if (!title) return;
+    let link = "";
+    if (form.link.trim()) {
+      const parsed = linkParse(form.link);
+      if (!parsed) return setLinkInvalid(true);
+      link = parsed.href;
+    }
     const patch = {
       id: project.id,
       title,
       vision: form.vision.trim(),
+      link,
       icon: form.icon,
       cover: form.cover,
+      plate: form.plate,
       sphereIds: form.sphereIds,
       ...moveProjectYearPatch(project, form.year, cy),
       deadline: form.deadline,
@@ -206,7 +221,12 @@ export function ProjectSettingsForm({
         {sheetSave.failed ? <SaveErrorStrip /> : null}
         <div ref={body} data-slot="pf" data-settings="">
           <div data-slot="pf-head">
-            <CoverSquare projectId={project.id} cover={form.cover} icon={form.icon} />
+            <CoverSquare
+              projectId={project.id}
+              cover={form.cover}
+              plate={form.plate}
+              icon={form.icon}
+            />
             <div data-slot="pf-headside">
               <div data-slot="pf-name">
                 <button
@@ -229,24 +249,6 @@ export function ProjectSettingsForm({
                   onChange={(e) => change({ title: e.target.value })}
                 />
               </div>
-              <div data-slot="pf-coveracts">
-                <PhotoPick
-                  slot="pf-link"
-                  label={form.cover ? "Change cover" : "Choose photo"}
-                  onPhoto={(cover) => change({ cover })}
-                >
-                  {form.cover ? "Change cover" : "Choose photo"}
-                </PhotoPick>
-                {form.cover ? (
-                  <button
-                    type="button"
-                    data-slot="pf-quiet"
-                    onClick={() => change({ cover: null })}
-                  >
-                    Remove
-                  </button>
-                ) : null}
-              </div>
             </div>
           </div>
           {look !== "closed" ? (
@@ -261,6 +263,14 @@ export function ProjectSettingsForm({
             />
           ) : null}
 
+          <CoverPicker
+            projectId={project.id}
+            cover={form.cover}
+            plate={form.plate}
+            onPhoto={(cover) => change({ cover })}
+            onPlate={(plate) => change({ cover: null, plate })}
+          />
+
           <FormLabel htmlFor={visionId}>Vision</FormLabel>
           <GrowText
             id={visionId}
@@ -270,6 +280,31 @@ export function ProjectSettingsForm({
             value={form.vision}
             onChange={(e) => change({ vision: e.target.value })}
           />
+
+          <FormLabel htmlFor={linkId}>Link</FormLabel>
+          <Input
+            id={linkId}
+            className="mb-0"
+            type="url"
+            inputMode="url"
+            autoCapitalize="off"
+            autoCorrect="off"
+            autoComplete="off"
+            maxLength={2048}
+            placeholder="https://…"
+            value={form.link}
+            aria-invalid={linkInvalid || undefined}
+            aria-describedby={linkInvalid ? linkErrorId : undefined}
+            onChange={(e) => {
+              setLinkInvalid(false);
+              change({ link: e.target.value });
+            }}
+          />
+          {linkInvalid ? (
+            <p data-slot="pf-error" id={linkErrorId} role="alert">
+              Enter an http:// or https:// address.
+            </p>
+          ) : null}
 
           <SphereChips
             spheres={spheres}

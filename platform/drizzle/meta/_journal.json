@@ -183,6 +183,13 @@
       "when": 1798830591132,
       "tag": "0025_nasty_sumo",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1798845456221,
+      "tag": "0026_groovy_sabretooth",
+      "breakpoints": true
     }
   ]
 }

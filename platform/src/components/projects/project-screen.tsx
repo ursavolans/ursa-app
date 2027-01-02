@@ -417,10 +417,15 @@ function Screen({ project, onBack }: { project: ProjectRow; onBack: () => void }
       <LinkSheet
         target={linkSheet}
         projectId={projectId}
+        mainLink={project.link}
         links={project.links}
         onChange={async (links, silent) => {
           if (!silent && !online()) return false;
           return projects.saveAsync({ id: projectId, links }, { silent, label: "Links" });
+        }}
+        onMakeMain={async (link, links, silent) => {
+          if (!silent && !online()) return false;
+          return projects.saveAsync({ id: projectId, link, links }, { silent, label: "Links" });
         }}
         onClose={() => setLinkSheet(null)}
       />

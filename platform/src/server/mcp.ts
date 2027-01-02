@@ -459,7 +459,7 @@ function buildServer(agent: string, mode: AccessMode) {
     {
       title: "One project",
       description:
-        "Full project: vision, results of an ended one, next step, tasks, milestones (one may be current), and notes (one may be pinned).",
+        "Full project: vision, results of an ended one, main link and links, next step, tasks, milestones (one may be current), and notes (one may be pinned).",
       inputSchema: z.object({ id: z.string().max(120).describe("id from list_projects") }),
       annotations: READ_ONLY,
     },

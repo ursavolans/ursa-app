@@ -67,15 +67,20 @@ const drafts = draftStore<Draft>("project-link");
 export function LinkSheet({
   target,
   projectId,
+  mainLink,
   links,
   onChange,
+  onMakeMain,
   onClose,
 }: {
   target: LinkSheetTarget;
   projectId: string;
+  mainLink: string;
   links: ProjectLink[];
   /** false: nothing was saved */
   onChange: (links: ProjectLink[], silent?: boolean) => Promise<boolean>;
+  /** Promote a link to the main link, returning any former main link to the list (#872). */
+  onMakeMain: (link: string, links: ProjectLink[], silent?: boolean) => Promise<boolean>;
   onClose: () => void;
 }) {
   const [shown, setShown] = useState<{ target: LinkSheetTarget; n: number }>({
@@ -91,8 +96,10 @@ export function LinkSheet({
           key={shown.n}
           index={shown.target.index}
           projectId={projectId}
+          mainLink={mainLink}
           links={links}
           onChange={onChange}
+          onMakeMain={onMakeMain}
           onClose={onClose}
         />
       ) : null}
@@ -103,14 +110,18 @@ export function LinkSheet({
 function LinkForm({
   index,
   projectId,
+  mainLink,
   links,
   onChange,
+  onMakeMain,
   onClose,
 }: {
   index: number | null;
   projectId: string;
+  mainLink: string;
   links: ProjectLink[];
   onChange: (links: ProjectLink[], silent?: boolean) => Promise<boolean>;
+  onMakeMain: (link: string, links: ProjectLink[], silent?: boolean) => Promise<boolean>;
   onClose: () => void;
 }) {
   const link = index === null ? null : (links[index] ?? null);
@@ -144,6 +155,30 @@ function LinkForm({
     const next = link ? links.map((l, i) => (i === index ? row : l)) : [...links, row];
     if (!(await sheetSave.run(() => onChange(next, true)))) return;
     toast(link ? "Link updated" : "Link added");
+    close();
+  };
+
+  const makeMain = async () => {
+    if (!link || sheetSave.busy) return;
+    const url = linkParse(form.address.trim() || link.url);
+    if (!url) return setInvalid(true);
+    const rest = links.filter((_, i) => i !== index);
+    const prevMain = mainLink.trim();
+    const prevUrl = prevMain ? linkParse(prevMain) : null;
+    const nextLinks =
+      prevMain && prevMain !== url.href
+        ? [
+            ...rest,
+            {
+              url: prevUrl ? prevUrl.href : prevMain,
+              title: prevUrl ? linkDefaultTitle(prevUrl) : linkSite(prevMain),
+            },
+          ]
+        : rest;
+    if (!(await sheetSave.run(() => onMakeMain(url.href, nextLinks, true)))) return;
+    toast("Set as main link", {
+      action: { label: "Undo", run: () => void onMakeMain(mainLink, links, false) },
+    });
     close();
   };
 
@@ -213,9 +248,14 @@ function LinkForm({
           </Field>
           <button type="submit" hidden />
           {link ? (
-            <button type="button" data-slot="pn-delete" onClick={() => void remove()}>
-              Remove link
-            </button>
+            <>
+              <button type="button" data-slot="pl-make-main" onClick={() => void makeMain()}>
+                Make main link
+              </button>
+              <button type="button" data-slot="pn-delete" onClick={() => void remove()}>
+                Remove link
+              </button>
+            </>
           ) : null}
         </form>
       </SheetBody>
