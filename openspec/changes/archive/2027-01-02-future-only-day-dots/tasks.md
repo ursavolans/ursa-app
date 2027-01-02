@@ -13,4 +13,4 @@
 ## 3. Checks and visual acceptance
 
 - [x] 3.1 Run `bun run check` (`lint`, `format --check`, `typecheck`, `check:specs`, unit tests)
-- [ ] 3.2 Run touch-mode E2E (`today-days.webkit.test.ts`, `calendar.webkit.test.ts`) and verify 390 px screenshots of the day strip in both Frosted Light and Celestial Atlas (Chromium and WebKit) before archiving
+- [x] 3.2 Run touch-mode E2E (`today-days.webkit.test.ts`, `calendar.webkit.test.ts`) and verify 390 px screenshots of the day strip in both Frosted Light and Celestial Atlas (Chromium and WebKit) before archiving
