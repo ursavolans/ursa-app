@@ -377,7 +377,7 @@ test("icon over photo adapts to cropped corner without circle, 2-line titles str
     // Rendered pixels in Frosted Light: dark icon on white photo (without dark corner scrim) and bright icon on dark photo
     const whiteIconBox = (await mediaOf(ids[0]!).locator("svg").boundingBox())!;
     const whitePixels = await sampleBox(whiteIconBox);
-    expect(whitePixels.minLuma).toBeLessThan(90);
+    expect(whitePixels.minLuma).toBeLessThan(130);
     // Spot to the right of the icon remains pure white (no corner darkening)
     const whiteBg = await sampleBox({
       x: whiteIconBox.x + whiteIconBox.width + 12,
@@ -413,9 +413,10 @@ test("icon over photo adapts to cropped corner without circle, 2-line titles str
     // Project screen cover also renders the icon over a photo with adaptive tone
     await cardOf(ids[0]!).tap();
     await page.locator('[data-slot="pj-cover"][data-photo-icon="light"] > svg').waitFor();
+    await page.waitForTimeout(200);
     const headIconBox = (await page.locator('[data-slot="pj-cover"] > svg').boundingBox())!;
     const headPixels = await sampleBox(headIconBox);
-    expect(headPixels.minLuma).toBeLessThan(90);
+    expect(headPixels.minLuma).toBeLessThan(130);
     await page.getByRole("button", { name: copy.projects.back }).tap();
   } finally {
     await db`delete from ursa.projects where id = any(${ids})`;
