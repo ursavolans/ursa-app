@@ -117,6 +117,17 @@ test("a pinned note replaces the pinned one; Undo brings it back", async () => {
   await pinned().getByText(SECOND).waitFor();
 
   await tab(tabs.history).click();
+  // Consecutive notes on the same day are separated by a 1 px hairline (#885)
+  const dividers = await page.locator('[data-slot="ph-note"]').evaluateAll((els) =>
+    els.map((el) => {
+      const s = getComputedStyle(el, "::before");
+      return { content: s.content, height: s.height, bg: s.backgroundImage };
+    }),
+  );
+  expect(dividers.length).toBeGreaterThanOrEqual(2);
+  expect(dividers[0]!.content).toBe("none");
+  expect(dividers[1]!.height).toBe("1px");
+  expect(dividers[1]!.bg).not.toBe("none");
   await entry("First fictitious note").getByRole("button", { name: history.pin }).click();
   await page.getByText(notes.pinnedToast, { exact: true }).waitFor();
   await entry("First fictitious note").getByRole("button", { name: history.unpin }).waitFor();

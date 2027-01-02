@@ -160,6 +160,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 1 Jan 2027 | Habits — “Мне кажется календарь и привычки можно обьединить на одном экране, просто от тыца на привычку показываются ее данные”, then “На все да, если что - поправим” (owner, translated as combining the list and calendar on a large screen and selecting a habit by tapping it). Future days on the year map have a faint outline in both themes. |
 | 1 Jan 2027 | Project main link, both themes and large screens — “Я в первую очередь искала куда добавить линк по проекту, а эти линки ощущаются как дополнительные линки по проекту”, then “Ок” (owner, translated: I was looking for where to add the project link first, and these feel like additional links; OK). `Project settings` and `New project` have a `Link` field under `Vision`; the project screen shows it under `Vision` as its host with `↗`; `Links` holds the other links and its sheet offers `Make main link`. See [Project screen](#project-screen), [Project links](#project-links) and [Project settings](#project-settings). |
 | 1 Jan 2027 | Project covers and icons, both themes — “Фото заменяет встроенную обложку ок, а то что иконку и информацию закрывает - не классно”; “Иконки в кружочке не нравятся, нравятся без, но надо чтоб на светлом фоне их было видно и на темном”, then “Да” (owner, translated: photo replacing the built-in cover is fine, hiding the icon and information is not; no circle around the icon, visible on light and dark backgrounds; yes). The icon stands over photos without a circle or corner darkening, adapting ink and halo to the cropped corner; card titles wrap to two lines with equal row height; project forms show a `Cover` row with `Photo` and the four drawings, defaulting new projects to an unused drawing of the year. See [Projects](#projects), [Plate of a project without a photo](#plate-of-a-project-without-a-photo), [New project](#new-project) and [Project settings](#project-settings). |
+| 2 Jan 2027 | Today Timeline and Project history, both themes — “Мне кажется что ноут слишком крупным шрифтом. А в хистори хочется заметки как-то разграничить, мб тонкими линиями как сферы?”, then “Да” (owner, translated: the note feels too large in font size, and notes in History should be separated by thin lines like Spheres; yes). Timeline notes match Day notes (`15/22` in Frosted Light, `15.5/23` Literata in Celestial Atlas); consecutive notes of the same day in Project history are separated by a thin `1 px` Spheres-style rule below their actions. See [Today](#today) and [Project history](#project-history). |
 
 ## How to read the tables
 
@@ -702,7 +703,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Node, small node | 7 × 7 `#eef6fc`, 4 × 4 `#95afc4` | `#e5e8e7`, `#96aebb` |
 | `Now` | star 19 `#fff5e4`; text 15/20 w500 `#ffebd2`; line `rgba(255,232,202,.52)`, fades to the right | star 18 `#ffe9b5`; `#ffe4ac`; line `#ffdfa987` |
 | Time | 13/20 at x 55, `#dbe8f5` | same, `#dbe3e9` |
-| Note | 18.5/25 w400 ls −0.15, `#ffffff` | Literata 19/25.5, `#f5ede0` |
+| Note | 15/22 w400, `#ffffff` (owner, 2 Jan 2027) | Literata 15.5/23, `#f5ede0` |
 | Task | 40 tall; checkbox 19 at x 55, text 16/21 at x 84 | same |
 | Task with a time | the time at x 55 as in `Time`, then the checkbox, 10 after it, and the text, 10 after the checkbox; a small node on the thread (owner, 25 Dec) | same |
 | Completed line | 34 tall, 15/20, `#cde0f0`; time `#cfe0ef`; `✓` 13 `#bdd4e8` | `#b0bec9`, `#b8c5cf`, `#a6bbc9` |
@@ -1408,7 +1409,7 @@ The second tab of the [project screen](#project-screen): notes, stages and finis
 | Tabs and line that stay | tabs y 72, line y 110; the text starts at y 154 |
 | Day | 18 above and below, 6 above the first; 1 px rule between days |
 | Date | 19/24, accent color, type of a sheet title; 8 below it |
-| Note | 16/23, main text |
+| Note | 16/23, main text; consecutive notes of the same day separated by a 1 px Spheres-style rule below their actions (owner, 2 Jan 2027) |
 | One photo | whole, in its own proportions, in the middle; at most the width of the text and 32 % of the screen tall; r F 14 · A 10; 12 above |
 | Several photos | two columns of squares 171.5, gap 8, same radius |
 | Actions | row 44 tall under the note, 13, accent color: `Edit` on the left, `Pin to project` or `Unpin` on the right |

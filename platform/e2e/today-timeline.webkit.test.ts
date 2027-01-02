@@ -111,6 +111,22 @@ test("appointments: the time before the checkbox, in order; Timeline opens with 
   await page.setViewportSize({ width: 390, height: 844 });
 }, 60_000);
 
+test("a day note in Timeline matches the Day notes type scale (#885)", async () => {
+  const noteText = `Fictitious timeline note ${Date.now().toString(36)}`;
+  await page.getByRole("button", { name: copy.nav.quickAddButton, exact: true }).click();
+  const field = page.getByRole("textbox", { name: copy.quickAdd.text });
+  await field.waitFor();
+  await field.fill(noteText);
+  await page.getByRole("button", { name: copy.quickAdd.toNote }).click();
+  const note = page.locator('[data-slot="tl-note"] span').filter({ hasText: noteText });
+  await note.waitFor();
+  const type = await note.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { fontSize: s.fontSize, lineHeight: s.lineHeight };
+  });
+  expect(type).toEqual({ fontSize: "15px", lineHeight: "22px" });
+}, 45_000);
+
 test("switching back to the parts of the day", async () => {
   await setMode(page, copy.today.groupModes.parts);
   expect(await page.locator('[data-slot="parts"]').getAttribute("data-mode")).toBe("parts");
