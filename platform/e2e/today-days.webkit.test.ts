@@ -2,6 +2,7 @@
 // WebKit, iPhone 390×844. Data from db:seed (fictitious).
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { type Browser, type Page, webkit } from "playwright";
+import postgres from "postgres";
 import { addDays, today } from "../src/lib/dates";
 import { dayDateLine } from "~/lib/format";
 import { copy } from "./support/copy";
@@ -266,4 +267,35 @@ test("keeps scrolling into the future without jumping back to the selected day (
   expect(state.fromEnd).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
   await waitEdgesInside();
   expect(errors).toEqual([]);
+}, 30_000);
+
+test("past days have no plan dot even with done tasks (#896)", async () => {
+  const yesterday = addDays(today(), -1);
+  const tomorrow = addDays(today(), 1);
+  const db = postgres(process.env.DATABASE_URL ?? "", { max: 1, onnotice: () => {} });
+  await db`insert into ursa.tasks (id, title, date, status, done_at)
+    values ('e2e-strip-past-done', 'Past done task', ${yesterday}, 'done', now())`;
+  try {
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await page.locator('[data-slot="days"] [data-slot="day"].today').waitFor();
+    await stripSettled();
+
+    await dayBtn(yesterday).waitFor({ state: "attached" });
+    expect(await dayBtn(yesterday).evaluate((el) => el.classList.contains("planned"))).toBe(false);
+    const pastDot = await dayBtn(yesterday).evaluate(
+      (el) => getComputedStyle(el.querySelector("b")!, "::after").content,
+    );
+    expect(pastDot).toBe("none");
+
+    // Today still has no dot, and tomorrow keeps its dot
+    expect(await page.locator('[data-slot="days"] [data-slot="day"].today.planned').count()).toBe(
+      0,
+    );
+    expect(await dayBtn(tomorrow).evaluate((el) => el.classList.contains("planned"))).toBe(true);
+    expect(errors).toEqual([]);
+  } finally {
+    await db`delete from ursa.tasks where id = 'e2e-strip-past-done'`;
+    await db.end();
+  }
 }, 30_000);

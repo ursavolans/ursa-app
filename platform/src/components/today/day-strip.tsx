@@ -85,7 +85,7 @@ export function DayStrip({
                 day={day}
                 today={today}
                 selected={isSel}
-                planned={day !== today && planned.has(day)}
+                planned={day > today && planned.has(day)}
                 photoId={photoId}
                 ref={isSel ? selRef : undefined}
                 onSelect={() => onSelect(day, { pop: true })}
@@ -111,7 +111,7 @@ function StripDay({
   day: Day;
   today: Day;
   selected: boolean;
-  /** The day has plans: a dot under the circle. Today never shows one here */
+  /** The future day has open tasks: a dot under the circle. Past days and today never show one */
   planned: boolean;
   photoId: string | null;
   ref?: Ref<HTMLButtonElement>;

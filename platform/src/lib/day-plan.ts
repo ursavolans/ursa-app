@@ -1,5 +1,5 @@
-// Plan dots of the day strip (#67, #656), past days included.
-// Habits, cancelled and deleted tasks and tasks of inactive projects do not count.
+// Plan dots of the day strip (#67, #656, #896): future days only (owner decision of 2027-01-02).
+// Habits, cancelled and deleted tasks, done tasks and tasks of inactive projects do not count.
 // Repeating tasks (#84) do not light the dot (owner decision of 2026-12-02).
 import type { Day } from "./dates";
 
@@ -29,8 +29,8 @@ export function isInactiveTask(
 }
 
 /**
- * Days with a plan dot: today and a past day keep it for the tasks done on them; a day to come
- * counts open tasks only.
+ * Days with a plan dot: future days (`date > today`) that have at least one open task.
+ * Past days and today never show a dot.
  */
 export function planDays(
   tasks: readonly PlanTask[],
@@ -40,8 +40,8 @@ export function planDays(
   const byId = new Map(projects.map((p) => [p.id, p]));
   const out = new Set<Day>();
   for (const t of tasks) {
-    if (t.deletedAt || !t.date || t.repeat || isInactiveTask(t, byId)) continue;
-    if (t.status === "open" || (t.status === "done" && t.date <= today)) out.add(t.date);
+    if (t.deletedAt || !t.date || t.date <= today || t.repeat || isInactiveTask(t, byId)) continue;
+    if (t.status === "open") out.add(t.date);
   }
   return out;
 }
