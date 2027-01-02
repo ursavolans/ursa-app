@@ -14,7 +14,7 @@ import { useCollection } from "~/data/use-data";
 import { useTodayActions } from "~/data/use-today-board";
 import { type Day, today } from "~/lib/dates";
 import { habitOnDay, projectHabits, type HabitMarkRecord } from "~/lib/habits";
-import { linkSite } from "~/lib/links";
+import { linkParse, linkSite } from "~/lib/links";
 import { notePhotoIds, type ProjectNote } from "~/lib/project-notes";
 import { isEndedStatus, statusOf } from "~/lib/projects";
 import { type BoardTask, cardDone, toBoardHabit } from "~/lib/today-board";
@@ -46,7 +46,8 @@ export function VisionSection({
 }: Pick<ProjectSections, "project" | "onVision">) {
   const ended = isEndedStatus(statusOf(project));
   const hasVision = !!project.vision.trim();
-  const mainLink = project.link.trim();
+  const parsedLink = linkParse(project.link);
+  const mainLink = parsedLink ? parsedLink.href : "";
   if (ended && !hasVision && !mainLink) return null;
   return (
     <div>

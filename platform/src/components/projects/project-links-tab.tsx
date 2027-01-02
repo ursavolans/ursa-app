@@ -165,12 +165,17 @@ function LinkForm({
     const rest = links.filter((_, i) => i !== index);
     const prevMain = mainLink.trim();
     const prevUrl = prevMain ? linkParse(prevMain) : null;
+    const prevHref = prevUrl ? prevUrl.href : prevMain;
+    const alreadyInRest = rest.some((item) => {
+      const parsed = linkParse(item.url);
+      return (parsed ? parsed.href : item.url.trim()) === prevHref;
+    });
     const nextLinks =
-      prevMain && prevMain !== url.href
+      prevHref && prevHref !== url.href && !alreadyInRest
         ? [
             ...rest,
             {
-              url: prevUrl ? prevUrl.href : prevMain,
+              url: prevHref,
               title: prevUrl ? linkDefaultTitle(prevUrl) : linkSite(prevMain),
             },
           ]

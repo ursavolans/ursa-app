@@ -31,7 +31,7 @@ const FIXTURE: SnapshotFile = {
         title: "Выдуманный огород",
         results: "Восемь горшков",
         plate: 3,
-        link: "https://garden.example",
+        link: "https://garden.example/",
         status: "active",
         sphereIds: ["fx-sphere-2", "fx-sphere-1"],
         currentStageId: "fx-stage-2",
@@ -39,9 +39,11 @@ const FIXTURE: SnapshotFile = {
         ...stamps,
       },
       // The stage and the note belong to another project: the import leaves both fields empty.
+      // Unsafe link schemes are stripped on import (#887).
       {
         id: "fx-project-2",
         title: "Выдуманный шарф",
+        link: "javascript:alert(1)",
         currentStageId: "fx-stage-2",
         pinnedNoteId: "fx-note-1",
         ...stamps,
@@ -292,7 +294,7 @@ describe.skipIf(!hasDb)("download, erase, and upload", () => {
           title: "Выдуманный огород",
           results: "Восемь горшков",
           plate: 3,
-          link: "https://garden.example",
+          link: "https://garden.example/",
         });
         expect(garden?.sphereIds).toEqual(["fx-sphere-2", "fx-sphere-1"]);
         // The current stage and the pinned note (#658) return with their project only.

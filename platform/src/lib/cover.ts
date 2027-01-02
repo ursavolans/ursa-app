@@ -82,6 +82,7 @@ export function cornerTone(
   src: string,
   kind: CoverPatchKind,
   cb: (tone: CornerTone) => void,
+  onError?: () => void,
 ): void {
   const key = `${kind}:${src.length}:${src.slice(-48)}`;
   const cached = cornerCache.get(key);
@@ -109,12 +110,12 @@ export function cornerTone(
       cb({ light: false, busy: false });
     }
   };
-  img.onerror = () => cb({ light: false, busy: false });
+  img.onerror = () => (onError ? onError() : cb({ light: false, busy: false }));
   img.src = src;
 }
 
 /** Whether cover image edges are light: samples 24×24 brightness around the border (skips center). */
-export function coverTone(src: string, cb: (light: boolean) => void): void {
+export function coverTone(src: string, cb: (light: boolean) => void, onError?: () => void): void {
   const key = src.length + ":" + src.slice(-48);
   if (toneCache.has(key)) {
     cb(toneCache.get(key)!);
@@ -150,7 +151,7 @@ export function coverTone(src: string, cb: (light: boolean) => void): void {
       cb(false);
     }
   };
-  img.onerror = () => cb(false);
+  img.onerror = () => (onError ? onError() : cb(false));
   img.src = src;
 }
 
