@@ -816,6 +816,10 @@
     justify-content: space-between;
     margin-top: var(--sp-4);
   }
+  /* A later date in the first place needs the room inside the 342 px window (#893) */
+  [data-slot="quick-places"][data-date] {
+    --qa-icon: none;
+  }
   [data-slot="quick-hint"] + [data-slot="quick-places"] {
     margin-top: calc(-1 * var(--sp-2));
   }

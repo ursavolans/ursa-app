@@ -68,8 +68,7 @@ async function dragHandle(dy: number, steps: number, pause: number) {
 }
 
 test("a slow short drag springs back; a fast flick of the same length dismisses", async () => {
-  const launch = page.getByRole("button", { name: copy.nav.quickAddButton });
-  await launch.click();
+  await page.getByRole("button", { name: copy.habits.newButton, exact: true }).first().click();
   await openSheet().waitFor();
   await stands();
 
@@ -121,7 +120,7 @@ const stands = () =>
   });
 
 test("a sheet is caught while it comes in and goes on from there (#723)", async () => {
-  await page.getByRole("button", { name: copy.nav.quickAddButton }).click();
+  await page.getByRole("button", { name: copy.habits.newButton, exact: true }).first().click();
   await openSheet().waitFor({ state: "attached" });
   const caught = await touchHandle([
     [8, 20],
