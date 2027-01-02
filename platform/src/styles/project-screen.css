@@ -453,7 +453,17 @@
   margin-bottom: calc(-1 * var(--sp-4));
 }
 [data-slot="ph-note"] + [data-slot="ph-note"] {
-  margin-top: var(--sp-6);
+  position: relative;
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-7);
+}
+[data-slot="ph-note"] + [data-slot="ph-note"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--divider-h);
+  background: var(--sph-rule);
+  pointer-events: none;
 }
 [data-slot="ph-note"] p {
   margin: 0;

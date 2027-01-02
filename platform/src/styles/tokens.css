@@ -603,8 +603,8 @@
   --tl-star: 19px;
   --tl-star-bg: #fff5e4;
   --tl-star-glow: drop-shadow(0 0 7px rgba(255, 214, 166, 0.88));
-  --tl-note: 400 18.5px / 25px var(--font);
-  --tl-note-ls: -0.15px;
+  --tl-note: 400 15px / 22px var(--font);
+  --tl-note-ls: 0;
   --tl-note-ink: #ffffff;
   --tl-note-m: 4px 0 3px;
   --tl-done-pad: 7px;
@@ -2008,7 +2008,7 @@
   --tl-star: 18px;
   --tl-star-bg: #e8c68d;
   --tl-star-glow: drop-shadow(0 0 4px rgba(232, 198, 141, 0.65));
-  --tl-note: 19px / 25.5px var(--font-display);
+  --tl-note: 15.5px / 23px var(--font-display);
   --tl-note-ls: -0.01em;
   --tl-note-ink: #f5ede0;
   --tl-note-m: 5px 0 2px;
