@@ -1,7 +1,8 @@
-// A small window in the middle of the screen, over the page it belongs to (#866): for a short text that is
-// written apart from a list. Made of the glass of a sheet and takes the same content: FormHead and SheetBody.
-// Closes with the buttons of its form, a tap outside or Escape. With the keyboard open it stands in the
-// middle of what is left above it (use-keyboard.ts). Look: styles/parts.css.
+// A small window in the middle of the screen, over the page it belongs to (#866, #893): for a short
+// text written apart from a list. Made of the glass of a sheet and takes the same content:
+// SheetHead or FormHead, and SheetBody. Closes with the buttons of its form, a tap outside or
+// Escape. With the keyboard open it stands in the middle of what is left above it
+// (use-keyboard.ts). Look: styles/parts.css.
 import { Dialog } from "radix-ui";
 import type { ReactNode } from "react";
 import { cn } from "~/lib/utils";
@@ -38,7 +39,7 @@ export function WindowFrame({
             e.preventDefault();
             (e.currentTarget as HTMLElement).focus();
           }}
-          className="fixed inset-x-0 z-9 m-auto flex h-fit w-window flex-col overflow-hidden rounded-sheet outline-none motion-safe:animate-menu-in motion-safe:data-[state=closed]:animate-part-out"
+          className="fixed inset-x-0 z-9 m-auto flex h-fit w-window max-w-[calc(100%-2*var(--sp-6))] flex-col overflow-hidden rounded-sheet outline-none motion-safe:animate-menu-in motion-safe:data-[state=closed]:animate-part-out"
         >
           {children}
         </Dialog.Content>

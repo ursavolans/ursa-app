@@ -1,8 +1,8 @@
-// Quick add (#494, #655, #706), opened by the round button of the bottom bar on every screen: one
-// field and four places in a row, a tap on a place saves there. A task goes to the shown day or to
-// Inbox (no date), always without a project and a sphere; a note to the notes of today; an idea to the
-// Idea catcher (#625). The light place depends on the screen. Closing keeps the text until the next
-// opening. Rules: lib/quick-add.ts. Look: styles/sheets.css.
+// Quick add (#494, #655, #706, #893), opened by the round button of the bottom bar on every screen:
+// a small centered window with one field and four places in a row, a tap on a place saves there. A
+// task goes to the shown day or to Inbox (no date), always without a project and a sphere; a note
+// to the notes of today; an idea to the Idea catcher (#625). The light place depends on the screen.
+// Closing keeps the text until the next opening. Rules: lib/quick-add.ts. Look: styles/sheets.css.
 import { SaveErrorStrip } from "~/components/ui/state";
 import { useSheetSave } from "~/components/ui/use-sheet-save";
 import { useBlocker, useLocation } from "@tanstack/react-router";
@@ -11,9 +11,10 @@ import { Icon } from "~/components/icons/icon";
 import type { UiIconName } from "~/components/icons/paths";
 import { Button } from "~/components/ui/button";
 import { GrowText } from "~/components/ui/field";
-import { Sheet } from "~/components/ui/sheet";
+import { SheetBody, SheetHead } from "~/components/ui/sheet";
 import { useSheetGrow } from "~/components/ui/sheet-motion";
 import { toast } from "~/components/ui/toast";
+import { WindowFrame } from "~/components/ui/window";
 import { useCollection, useOffline, useRecords } from "~/data/use-data";
 import { clockTime, type Day, today } from "~/lib/dates";
 import { draftStore } from "~/lib/drafts";
@@ -46,7 +47,7 @@ export function QuickAddSheet({
     else drafts.delete("text");
     setText(next);
   };
-  // "Back" of the system closes the sheet first; the screen behind it stays
+  // "Back" of the system closes the window first; the screen behind it stays
   const closeOnBack = useCallback(
     ({ action }: { action: string }) => {
       if (action !== "BACK") return false;
@@ -57,9 +58,12 @@ export function QuickAddSheet({
   );
   useBlocker({ shouldBlockFn: closeOnBack, enableBeforeUnload: false, disabled: !open });
   return (
-    <Sheet open={open} onOpenChange={onOpenChange} title="Quick add" bodyClassName="pt-0">
-      <QuickAddForm text={text} onText={changeText} onClose={() => onOpenChange(false)} />
-    </Sheet>
+    <WindowFrame open={open} onOpenChange={onOpenChange}>
+      <SheetHead title="Quick add" />
+      <SheetBody className="pt-0">
+        <QuickAddForm text={text} onText={changeText} onClose={() => onOpenChange(false)} />
+      </SheetBody>
+    </WindowFrame>
   );
 }
 
@@ -89,13 +93,13 @@ function QuickAddForm({
   const lines = count >= 2;
   useSheetGrow(form, String(lines));
 
-  // The keyboard opens once the sheet has come up; the caret goes to the end of a kept text
+  // The keyboard opens once the window has come in; the caret goes to the end of a kept text
   useEffect(() => {
     const t = window.setTimeout(() => {
       const el = field.current;
       el?.focus();
       el?.setSelectionRange(el.value.length, el.value.length);
-    }, 320);
+    }, 200);
     return () => window.clearTimeout(t);
   }, []);
 
@@ -203,7 +207,7 @@ function QuickAddForm({
             : "The first line is the title. The rest goes under it."}
         </p>
       ) : null}
-      <div data-slot="quick-places">
+      <div data-slot="quick-places" data-date={day !== now ? "" : undefined}>
         {places.map(({ place, icon, name, label }) => {
           const inner = (
             <>

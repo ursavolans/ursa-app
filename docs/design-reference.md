@@ -158,6 +158,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 1 Jan 2027 | Large screens — “Мне нравится вариант Д”, then “да, убираем”, “строки”, “ок”, “да, без” (owner, translated: I like variant D; yes, we remove it; rows; ok; yes, without). The summary of the day moves into the header of Today and the other screens have none; the water at the bottom goes away; tasks stay rows, not cards; Today in the list keeps its next task; the mood and the energy in the header have no dashed frames. See [Header](#header). |
 | 1 Jan 2027 | Large screens — “вариант с растворением мне кажется не подходит к нашему дизайну, у нас нет растворяющихся стекол, но есть шторки, так что можно сделать по типу шторок, только не шторку”, then “Да” (owner, translated: the dissolving variant does not suit our design, we have no dissolving glass, but we do have sheets, so it can be made in the manner of the sheets, only not a sheet; yes). The glass keeps one height on every screen and its foot goes behind the bottom bar; it has no handle and is not dragged. In portrait the shelf of projects stands on the same glass. See [Geometry](#geometry). |
 | 1 Jan 2027 | Habits — “Мне кажется календарь и привычки можно обьединить на одном экране, просто от тыца на привычку показываются ее данные”, then “На все да, если что - поправим” (owner, translated as combining the list and calendar on a large screen and selecting a habit by tapping it). Future days on the year map have a faint outline in both themes. |
+| 2 Jan 2027 | Quick add, both themes — opens in the same small centered window as editing an idea, instead of a bottom sheet over the glass panel, eliminating the sheet-on-sheet appearance (owner, 2 Jan 2027). See [Quick add](#quick-add). |
 | 1 Jan 2027 | Project main link, both themes and large screens — “Я в первую очередь искала куда добавить линк по проекту, а эти линки ощущаются как дополнительные линки по проекту”, then “Ок” (owner, translated: I was looking for where to add the project link first, and these feel like additional links; OK). `Project settings` and `New project` have a `Link` field under `Vision`; the project screen shows it under `Vision` as its host with `↗`; `Links` holds the other links and its sheet offers `Make main link`. See [Project screen](#project-screen), [Project links](#project-links) and [Project settings](#project-settings). |
 | 1 Jan 2027 | Project covers and icons, both themes — “Фото заменяет встроенную обложку ок, а то что иконку и информацию закрывает - не классно”; “Иконки в кружочке не нравятся, нравятся без, но надо чтоб на светлом фоне их было видно и на темном”, then “Да” (owner, translated: photo replacing the built-in cover is fine, hiding the icon and information is not; no circle around the icon, visible on light and dark backgrounds; yes). The icon stands over photos without a circle or corner darkening, adapting ink and halo to the cropped corner; card titles wrap to two lines with equal row height; project forms show a `Cover` row with `Photo` and the four drawings, defaulting new projects to an unused drawing of the year. See [Projects](#projects), [Plate of a project without a photo](#plate-of-a-project-without-a-photo), [New project](#new-project) and [Project settings](#project-settings). |
 | 1 Jan 2027 | Large screens — “Карточки а / сферы да” and “И давай сделаем сделанные задачи по умолчанию открытыми, но в настройках сделаем возможность оставить их закрытыми?” (owner, translated: cards A, spheres yes; make finished tasks open by default with a setting to keep them folded). In landscape the list shows larger project cards (variant A: nearly square photo at the left without a veil, adaptive icon over it, 2-line title and caption beside it on the glass, sharing the free height; portrait shelf keeps `212 × 60`). On Spheres `Light & balance` stands larger and above the two-column sphere list with weekday dots under each full name and no personal context line. Finished tasks (`✓ N done`) start open by default on large screens; Settings offers `Fold finished tasks`. See [List and shelf](#list-and-shelf), [Today on the surface](#today-on-the-surface), [Spheres on the surface](#spheres-on-the-surface) and [Settings](#settings). |
@@ -1907,18 +1908,19 @@ A sheet over the current screen, opened with `From Inbox ›` at the end of the 
 
 ### Quick add
 
-Opened with `+` of the bottom bar on every screen; closes back to the same screen at the same place. One field for everything, and a tap on one of four places saves the text there (owner, 28 Dec).
+Opened with `+` of the bottom bar on every screen; closes back to the same screen at the same place. Opens in the small centered window of [Idea catcher](#idea-catcher) rather than a bottom sheet, with no grab handle (owner, 2 Jan 2027). One field for everything, and a tap on one of four places saves the text there (owner, 28 Dec).
 
-**Structure:** handle · title and close button · text field · `One per line` · hint · four places.
+**Structure:** title and close button · text field · `One per line` · hint · four places.
 
 | Element | Geometry |
 | --- | --- |
+| Window | 342 wide, centered in the screen, as tall as its content and at most up to 30 from the top and the bottom of the screen, then the body scrolls; radius, fill and scrim of a sheet, edge and shadow of the small menu, no handle; 8 above the header, 12 below the last row (as the [window of an idea](#idea-catcher)) |
 | Title, close button | 22 in a row 44 tall; 32 × 32 |
-| Field | 350 wide, at least 76 tall, 6 below the title row; text 16/24, padding 14, r as a field; grows by lines |
+| Field | as wide as the window without its margins of 20, at least 76 tall, 6 below the title row; text 16/24, padding 14, r as a field; grows by lines |
 | `One per line` | row 48 tall, 9 below the field: switch 46 × 26, then text 15.5, gap 12 |
 | Hint | 14/19, secondary text; 8 above, 12 below |
 | Places | one row over the whole width, 8 below the field, spread evenly, touch area 44 tall: icon 18, stroke 1.55, gap 6, name 14. The main place is a pill 36 tall, name w500, padding 12 on the left and 14 on the right; the others have no frame |
-| Places at 345 and narrower | only the main one keeps its icon (proposed) |
+| Places with a later date, or at 345 and narrower | only the main one keeps its icon (proposed) |
 
 **Labels and behavior**
 
@@ -1929,15 +1931,17 @@ Opened with `+` of the bottom bar on every screen; closes back to the same scree
 | Two or more lines with text | off | `The first line is the title. The rest goes under it.` | same |
 | Same, switch on | on | `3 tasks or ideas. A note keeps the lines together.` (proposed) | same |
 
-- The keyboard opens with the sheet, and the sheet stands on it. Placeholder: `What’s on your mind?`
+- The keyboard opens once the window has come in, and the window stands in the middle of the space left above it (16 from the keyboard at the least). Placeholder: `What’s on your mind?`
 - The switch is off every time; when fewer than two lines remain it turns off and disappears.
 - The order of the places never changes. The main one is `Today` on Today, `Idea` in the [Idea catcher](#idea-catcher) and `Inbox` on every other screen.
 - `Today` makes a task of today in `Any time`. While Today shows a later day, the place carries its date, `Wed, 30 Dec`, and the task goes there; with a past day it stays `Today` (proposed), because an open task of a past day is carried over. `Inbox` makes a task without a date. Neither has a project or a sphere. `Note` adds a note to the current day with the current time, `Idea` an idea to the Idea catcher.
-- After saving the sheet closes and a toast says `Task saved · Today`, `Task saved · Wed, 30 Dec`, `3 tasks saved · Inbox`, `Note saved · Today`, `Idea saved · Idea catcher` or `3 ideas saved · Idea catcher`.
-- Closing without saving keeps the text until the next opening.
+- After saving the window closes and a toast says `Task saved · Today`, `Task saved · Wed, 30 Dec`, `3 tasks saved · Inbox`, `Note saved · Today`, `Idea saved · Idea catcher` or `3 ideas saved · Idea catcher`.
+- Closing without saving (by `×`, tapping outside, Escape or system Back) keeps the text until the next opening.
 - A tap on `+` inside a project does the same. A task for the project is added with its own `+ Add task`.
 
 **Look.** The main place has the fill of the primary button, the others are main text without a fill. The field is the common field; the switch as in [Controls](#bottom-sheet-and-controls). In Celestial Atlas the field keeps a quiet frame `rgba(218,229,240,.14)`; the hint has a 2 px left brass bar `rgba(232,198,141,.55)`; the secondary places are warm brass `#e8c68d` (owner, 30 Dec).
+
+**Motion.** The window comes in 180 ms from 96 % of its size and fades out in 180 ms (as the [window of an idea](#idea-catcher)); with Reduce Motion at once.
 
 ### Floating timer
 
@@ -2085,7 +2089,7 @@ All day notes in one list, opened from Menu. Reading and editing only: a new not
 
 ### Idea catcher
 
-Everything that is not a task yet: an idea is written down in a second and waits as long as it likes (owner, 26 Dec). Opened from Menu; a new idea comes from [`+`](#quick-add) and from `+ Idea`, which opens the same sheet (owner, 28 Dec). There are no tags, folders and counters, and nothing here reminds of itself on Today.
+Everything that is not a task yet: an idea is written down in a second and waits as long as it likes (owner, 26 Dec). Opened from Menu; a new idea comes from [`+`](#quick-add) and from `+ Idea`, which opens the same window (owner, 28 Dec, 2 Jan 2027). There are no tags, folders and counters, and nothing here reminds of itself on Today.
 
 **Structure, top to bottom:** Back, title and Search in one line · panel: `Remember this?` with one old idea · the months with their ideas · `Grown`, folded · bottom bar with `Menu` active.
 
