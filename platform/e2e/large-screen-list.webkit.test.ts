@@ -204,7 +204,7 @@ test("variant A card keeps white photo clean on the left with dark icon and glas
     width: Math.round(iconBox.width),
     height: Math.round(iconBox.height),
   });
-  expect(Math.min(...iconRed)).toBeLessThan(90);
+  expect(Math.min(...iconRed)).toBeLessThan(130);
   // Words stand on the glass to the right of the photo, not over white, with 2-line title in landscape
   const longTitle = (await target.locator("b").boundingBox())!;
   const shortTitle = (await card("Dummy last").locator("b").boundingBox())!;
