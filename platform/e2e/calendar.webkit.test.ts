@@ -264,7 +264,7 @@ test("a month day has no plan dot, even when it has plans", async () => {
   }
 }, 30_000);
 
-test("an old day with a done task brings its whole year into the feed; the strip keeps its dot", async () => {
+test("an old day with a done task brings its whole year into the feed; the strip has no dot on past days", async () => {
   const past = `${Number(today().slice(0, 4)) - 3}-05-07`;
   const db = postgres(process.env.DATABASE_URL ?? "", { max: 1, onnotice: () => {} });
   await db`insert into ursa.tasks (id, title, date, status, done_at)
@@ -280,12 +280,12 @@ test("an old day with a done task brings its whole year into the feed; the strip
     expect(await page.locator('[data-slot="cal-month"]').first().getAttribute("data-month")).toBe(
       `${past.slice(0, 4)}-01`,
     );
-    // The strip on Today still marks a past planned day
+    // Past days never show a plan dot in the strip (#896)
     await calDay(past).tap();
     await calDay(past).tap();
     const stripDay = page.locator(`[data-slot="days"] [data-d="${past}"].sel`);
     await stripDay.waitFor();
-    expect(await stripDay.evaluate((el) => el.classList.contains("planned"))).toBe(true);
+    expect(await stripDay.evaluate((el) => el.classList.contains("planned"))).toBe(false);
     // The next test starts from the open calendar
     await waitClosed();
     await dateBtn().tap();
