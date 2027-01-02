@@ -158,6 +158,7 @@ Where a theme mockup omits or changes something that the layout contains, the la
 | 1 Jan 2027 | Large screens — “Мне нравится вариант Д”, then “да, убираем”, “строки”, “ок”, “да, без” (owner, translated: I like variant D; yes, we remove it; rows; ok; yes, without). The summary of the day moves into the header of Today and the other screens have none; the water at the bottom goes away; tasks stay rows, not cards; Today in the list keeps its next task; the mood and the energy in the header have no dashed frames. See [Header](#header). |
 | 1 Jan 2027 | Large screens — “вариант с растворением мне кажется не подходит к нашему дизайну, у нас нет растворяющихся стекол, но есть шторки, так что можно сделать по типу шторок, только не шторку”, then “Да” (owner, translated: the dissolving variant does not suit our design, we have no dissolving glass, but we do have sheets, so it can be made in the manner of the sheets, only not a sheet; yes). The glass keeps one height on every screen and its foot goes behind the bottom bar; it has no handle and is not dragged. In portrait the shelf of projects stands on the same glass. See [Geometry](#geometry). |
 | 1 Jan 2027 | Habits — “Мне кажется календарь и привычки можно обьединить на одном экране, просто от тыца на привычку показываются ее данные”, then “На все да, если что - поправим” (owner, translated as combining the list and calendar on a large screen and selecting a habit by tapping it). Future days on the year map have a faint outline in both themes. |
+| 2 Jan 2027 | Today Timeline and Project history, both themes — “Мне кажется что ноут слишком крупным шрифтом. А в хистори хочется заметки как-то разграничить, мб тонкими линиями как сферы?”, then “Да” (owner, translated: the note feels too large in font size, and notes in History should be separated by thin lines like Spheres; yes). Timeline notes match Day notes (`15/22` in Frosted Light, `15.5/23` Literata in Celestial Atlas); consecutive notes of the same day in Project history are separated by a thin `1 px` Spheres-style rule below their actions. See [Today](#today) and [Project history](#project-history). |
 
 ## How to read the tables
 
@@ -700,7 +701,7 @@ One day: what is planned, what is done, and a summary behind the list. The heade
 | Node, small node | 7 × 7 `#eef6fc`, 4 × 4 `#95afc4` | `#e5e8e7`, `#96aebb` |
 | `Now` | star 19 `#fff5e4`; text 15/20 w500 `#ffebd2`; line `rgba(255,232,202,.52)`, fades to the right | star 18 `#ffe9b5`; `#ffe4ac`; line `#ffdfa987` |
 | Time | 13/20 at x 55, `#dbe8f5` | same, `#dbe3e9` |
-| Note | 18.5/25 w400 ls −0.15, `#ffffff` | Literata 19/25.5, `#f5ede0` |
+| Note | 15/22 w400, `#ffffff` (owner, 2 Jan 2027) | Literata 15.5/23, `#f5ede0` |
 | Task | 40 tall; checkbox 19 at x 55, text 16/21 at x 84 | same |
 | Task with a time | the time at x 55 as in `Time`, then the checkbox, 10 after it, and the text, 10 after the checkbox; a small node on the thread (owner, 25 Dec) | same |
 | Completed line | 34 tall, 15/20, `#cde0f0`; time `#cfe0ef`; `✓` 13 `#bdd4e8` | `#b0bec9`, `#b8c5cf`, `#a6bbc9` |
@@ -1405,7 +1406,7 @@ The second tab of the [project screen](#project-screen): notes, stages and finis
 | Tabs and line that stay | tabs y 72, line y 110; the text starts at y 154 |
 | Day | 18 above and below, 6 above the first; 1 px rule between days |
 | Date | 19/24, accent color, type of a sheet title; 8 below it |
-| Note | 16/23, main text |
+| Note | 16/23, main text; consecutive notes of the same day separated by a 1 px Spheres-style rule below their actions (owner, 2 Jan 2027) |
 | One photo | whole, in its own proportions, in the middle; at most the width of the text and 32 % of the screen tall; r F 14 · A 10; 12 above |
 | Several photos | two columns of squares 171.5, gap 8, same radius |
 | Actions | row 44 tall under the note, 13, accent color: `Edit` on the left, `Pin to project` or `Unpin` on the right |
